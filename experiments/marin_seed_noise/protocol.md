@@ -1,0 +1,65 @@
+# Seed-noise forecast protocol
+
+Author: Deepak Buddha. Fixed November 18, 2026, before any fit. Design rationale is in [analysis/design.md](../../analysis/design.md).
+
+## Question
+
+Does training-seed noise in evaluation scores follow a law in compute that forecasts held-out larger runs better than simple baselines?
+
+## Data
+
+- **DataDecide.** `allenai/DataDecide-eval-instances` revision `23f3b2e`, recipes `c4`, `dclm-baseline`, `dolma1.7`, `falcon-with-cc` and `fineweb-edu`.
+  - Each seed is read at the largest step that all three seeds of a recipe and size share.
+  - Fit sizes: 150M, 300M, 530M. Held out: 1B (primary) and 750M (secondary; its shared step is mid-schedule).
+  - Compute: C = 6ND, with nominal N and D = step × 100N / (final step of seed 2).
+  - Reference run for single-run quantities: seed 2.
+- **Delphi GSM8K.** `tatsu-lab/hinted-scaling-laws` commit `c0490e5`, `data/results/rollouts/gsm8k__*.csv` and `models.csv`.
+  - Fit rungs: 3e18, 9e18, 2e19, 3e19, 5e19, 9e19, 2e20, 3e20, 6e20, each with 3 seeds.
+  - Held out: 1e21 and 1e22. 1e23 has one seed and is unused.
+  - Compute: the `capability` column, log10 of recorded FLOPs.
+  - Reference run: seed `original`, or `0` where `original` is absent.
+
+## Metrics
+
+- **DataDecide primary.**
+  - Tasks: ARC-Easy, HellaSwag and MMLU (57 subjects pooled).
+  - Score 1: accuracy under each task's `primary_metric`.
+  - Score 2: gold-choice log-probability per character.
+  - Secondary: the other seven tasks.
+- **Delphi primary.** Logit-mixing hint level 0.7.
+- **Delphi secondary.** Masking at 0.5, logit mixing at 0.5 and 1.0, and unhinted accuracy.
+- **Amendment.** The design note listed unhinted GSM8K accuracy as primary. It was moved to secondary before fitting, because unhinted accuracy is 0.45% to 2.1% on every fitting rung. The hint levels were chosen after viewing per-seed accuracy at 3e18 and 3e20 only.
+
+## Seed variance
+
+- For each run, the score y is the mean over questions.
+- s² is the sample variance of y across the three seeds (2 degrees of freedom).
+- For GSM8K, the expected rollout variance of y, v = Σ x(1 - x) / ((R - 1) n²), is added to the model variance. Here x is a question's pass rate over R rollouts. The forecast target is the seed component.
+
+## Forecasts
+
+- **F1.** log σ² = a + b log10 C, fit by maximum likelihood, assuming s² ~ (σ² + v) χ²₂ / 2.
+- **F2.** σ² = c² SE², where SE is the item-sampling standard error of one reference run. Fit c² by maximum likelihood.
+- **Baselines.**
+  - B1: σ = SE of the reference run at the target.
+  - B2: σ² = the estimated seed variance at the largest fitting rung.
+  - B3: σ² = the mean estimated seed variance over fitting rungs.
+- **Oracle.** The observed held-out variance.
+- **Pooling.** DataDecide fits pool the five recipes and assume one σ per size, task and score.
+
+## Scoring
+
+Score held-out rungs by the χ² log-likelihood of each observed s². Report:
+
+- The log-ratio |log(s / σ̂)|.
+- Coverage of the 90% predictive interval for s². It comes from 4,000 draws: parameters from the asymptotic normal of the fit, then the χ² noise.
+- Baseline-to-oracle gap: the oracle log-likelihood minus the best baseline's log-likelihood.
+
+## Order
+
+1. Extract the data.
+2. Fit on fitting rungs only.
+3. Write `forecasts/*.json` and commit them.
+4. Read held-out rungs and score.
+
+A failed forecast is reported as committed. Refits are labeled as refits.
