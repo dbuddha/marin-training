@@ -21,13 +21,14 @@ def plan(path):
             p = name.split("/")
             if len(p) == 4 and p[1] in SIZES and p[3].startswith("step-"):
                 steps[(p[1], p[2])].add(int(p[3][5:-7]))
+                top = p[0]
     shared, final = {}, {}
     for size in SIZES:
         seeds = [s for (z, s) in steps if z == size]
         shared[size] = max(set.intersection(*(steps[(size, s)] for s in seeds)))
         final[size] = max(steps[(size, "seed-2")])
-    want = {f"{path.name[:-7]}/{z}/{s}/step-{shared[z]}.tar.gz": (z, s) for (z, s) in steps}
-    return want, shared, final
+    want = {f"{top}/{z}/{s}/step-{shared[z]}.tar.gz": (z, s) for (z, s) in steps}
+    return want, shared, final, top
 
 
 def rows(inner, recipe, size, seed, step):
@@ -51,11 +52,11 @@ COMMON = {"150M": 37500, "300M": 45000, "1B": 69369}
 
 def main(recipe, common=False):
     path = SRC / f"{recipe}.tar.gz"
-    want, shared, final = plan(path)
+    want, shared, final, top = plan(path)
     out = OUT
     if common:
         shared = COMMON
-        want = {f"{recipe}/{z}/{s}/step-{shared[z]}.tar.gz": (z, s) for (z, s) in set(want.values()) if z in shared}
+        want = {f"{top}/{z}/{s}/step-{shared[z]}.tar.gz": (z, s) for (z, s) in set(want.values()) if z in shared}
         out = DATA / "datadecide-extract-common"
     cols = [[] for _ in range(9)]
     with tarfile.open(path, "r|gz") as t:

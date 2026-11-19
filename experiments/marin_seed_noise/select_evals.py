@@ -18,10 +18,15 @@ SNR_SIZES = ["150M"]
 TRUTH = "1B"
 
 
+EXCLUDED = {"dolma1.7-no-math-no-code"}
+
+
 def runs():
     out = defaultdict(dict)
     for path in sorted(DD.glob("*.parquet")):
         recipe = path.stem
+        if recipe in EXCLUDED:
+            continue
         t = pq.read_table(path, filters=[("size", "in", SIZES)])
         g = t.group_by(["size", "seed", "task"]).aggregate([
             ("correct", "mean"), ("correct", "variance", pc.VarianceOptions(ddof=1)), ("correct", "count"),

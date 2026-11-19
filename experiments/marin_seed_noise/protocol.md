@@ -88,6 +88,13 @@ Added November 19, before any decision outcome at 1B was computed.
 - **Data** is read by `extract.py --common` into `datadecide-extract-common/`.
 - **530M and 750M are not used in Part 2.**
 
+**Amendment 2, November 19, before any Part 2 outcome was computed.**
+
+- **Inclusion rule.** A recipe is included only if all three seeds exist at all three common steps.
+- **Excluded.** `dolma1.7-no-math-no-code`: its 1B seed 4 has a single checkpoint, at step 57500.
+- **Fixed.** Two Falcon recipes have a capitalized top-level folder inside their archives. The extractor now reads that folder name.
+- **Result.** 24 recipes, 276 pairs.
+
 **Delphi.** Marin's suite on the public 1e21 and 1e22 seed triples gives seed SD, item SE and their ratio for Marin's own metrics. It is checked first against Marin's published default-seed values in `delphi-blog-data`. Delphi has no recipe pairs, so it informs thresholds, not decision accuracy.
 
 ## Order
