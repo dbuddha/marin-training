@@ -1,0 +1,19 @@
+task: logprob_gsm8k_5shot
+tag:
+  - logprob_generative
+  - math_word_problems
+dataset_path: openai/gsm8k
+dataset_name: main
+output_type: loglikelihood
+training_split: train
+fewshot_split: train
+test_split: test
+num_fewshot: 5
+doc_to_text: "Question: {{question}}\nAnswer:"
+doc_to_target: " {{answer}}"
+metric_list:
+  - metric: perplexity
+    aggregation: perplexity
+    higher_is_better: false
+metadata:
+  version: 1.0

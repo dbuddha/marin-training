@@ -55,6 +55,33 @@ Score held-out rungs by the χ² log-likelihood of each observed s². Report:
 - Coverage of the 90% predictive interval for s². It comes from 4,000 draws: parameters from the asymptotic normal of the fit, then the χ² noise.
 - Baseline-to-oracle gap: the oracle log-likelihood minus the best baseline's log-likelihood.
 
+## Part 2: eval selection under seed noise
+
+Added November 19, before any decision outcome at 1B was computed.
+
+**Question.** Calvin Xu's: with the same number of training runs, does one eval chosen from small-run noise estimates recover the 1B winner as often as the aggregate of many evals?
+
+**Data.** All 25 DataDecide recipes, read at shared steps as above.
+
+**Ground truth.** For each recipe pair, the sign of the difference in 3-seed mean OLMES macro accuracy (10 tasks, primary normalization) at 1B.
+
+**Rules compared.** Each rule runs at 530M with k seeds per recipe, k = 1 and k = 3.
+
+- **Aggregate:** macro accuracy over the 10 tasks.
+- **SNR-selected single eval:** the task and score (accuracy or gold log-probability per character) with the highest signal-to-noise ratio. SNR is the SD across recipes of the recipe means, divided by the pooled seed SD. It is computed only at 150M and 300M.
+- **Hindsight-best single eval:** a cheating upper bound.
+- **Per-task results:** reported for every single eval.
+
+**Metric.** Decision accuracy over all recipe pairs. The interval is a 95% percentile bootstrap that resamples recipes (2,000 draws, seed 221). The primary contrast is SNR-selected single eval minus aggregate, at k = 1.
+
+**Secondary: gate thresholds.** For confident calls, compare the accuracy and the share of pairs called under three thresholds:
+
+- the unpaired item-SE rule;
+- a fixed relative band;
+- the F2 ratio rule calibrated at 150M to 300M.
+
+**Delphi.** Marin's suite on the public 1e21 and 1e22 seed triples gives seed SD, item SE and their ratio for Marin's own metrics. It is checked first against Marin's published default-seed values in `delphi-blog-data`. Delphi has no recipe pairs, so it informs thresholds, not decision accuracy.
+
 ## Order
 
 1. Extract the data.

@@ -1,0 +1,16 @@
+task: logprob_humaneval_10shot
+tag:
+  - logprob_generative
+  - code
+dataset_path: openai/openai_humaneval
+output_type: loglikelihood
+test_split: test
+num_fewshot: 10
+doc_to_text: "{{prompt}}"
+doc_to_target: "{{canonical_solution}}"
+metric_list:
+  - metric: perplexity
+    aggregation: perplexity
+    higher_is_better: false
+metadata:
+  version: 1.0
