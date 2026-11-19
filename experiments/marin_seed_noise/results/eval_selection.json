@@ -1,0 +1,229 @@
+{
+ "recipes": [
+  "c4",
+  "dclm-baseline",
+  "dclm-baseline-25p-dolma1.7-75p",
+  "dclm-baseline-50p-dolma1.7-50p",
+  "dclm-baseline-75p-dolma1.7-25p",
+  "dclm-baseline-top-10p",
+  "dclm-baseline-top-20p",
+  "dclm-baseline-top-fw-10p",
+  "dclm-baseline-top-fw-3p",
+  "dclm-baseline-top-fw2-7p",
+  "dclm-baseline-top-fw3-7p",
+  "dolma1.6++",
+  "dolma1.7",
+  "dolma1.7-no-code",
+  "dolma1.7-no-flan",
+  "dolma1.7-no-reddit",
+  "falcon",
+  "falcon-with-cc",
+  "falcon-with-cc-top-10p",
+  "falcon-with-cc-top-20p",
+  "falcon-with-cc-top-orig-10p",
+  "falcon-with-cc-top-tulu-10p",
+  "fineweb-edu",
+  "fineweb-pro"
+ ],
+ "snr": {
+  "arc_challenge/acc": 3.017618284183423,
+  "arc_challenge/lpc": 5.70417509256897,
+  "arc_easy/acc": 8.045207338945763,
+  "arc_easy/lpc": 5.611102160601177,
+  "boolq/acc": 1.3177100455172717,
+  "boolq/lpc": 1.220679757472791,
+  "csqa/acc": 1.4077683388615265,
+  "csqa/lpc": 1.7455714471017527,
+  "hellaswag/acc": 2.8792441822445185,
+  "hellaswag/lpc": 8.830796662293064,
+  "mmlu/acc": 5.309693432183166,
+  "mmlu/lpc": 5.1154386729490815,
+  "openbookqa/acc": 1.4902902124165351,
+  "openbookqa/lpc": 3.3796892369506755,
+  "piqa/acc": 2.0559959428592767,
+  "piqa/lpc": 2.9523506928965073,
+  "socialiqa/acc": 0.9702403188848533,
+  "socialiqa/lpc": 1.6703915771754876,
+  "winogrande/acc": 0.6639957990547831,
+  "winogrande/lpc": 1.9462325641245164
+ },
+ "chosen": "hellaswag/lpc",
+ "by_eval": {
+  "300M/k1": {
+   "arc_challenge/acc": 0.7415458937198068,
+   "arc_challenge/lpc": 0.7886473429951691,
+   "arc_easy/acc": 0.782608695652174,
+   "arc_easy/lpc": 0.7826086956521738,
+   "boolq/acc": 0.6835748792270531,
+   "boolq/lpc": 0.71256038647343,
+   "csqa/acc": 0.8188405797101449,
+   "csqa/lpc": 0.7644927536231885,
+   "hellaswag/acc": 0.7113526570048311,
+   "hellaswag/lpc": 0.5700483091787439,
+   "macro/acc": 0.822463768115942,
+   "mmlu/acc": 0.75,
+   "mmlu/lpc": 0.7862318840579711,
+   "openbookqa/acc": 0.7258454106280193,
+   "openbookqa/lpc": 0.783816425120773,
+   "piqa/acc": 0.43961352657004826,
+   "piqa/lpc": 0.572463768115942,
+   "socialiqa/acc": 0.6497584541062802,
+   "socialiqa/lpc": 0.6896135265700484,
+   "winogrande/acc": 0.6328502415458938,
+   "winogrande/lpc": 0.5978260869565218
+  },
+  "300M/k3": {
+   "arc_challenge/acc": 0.7717391304347826,
+   "arc_challenge/lpc": 0.8007246376811594,
+   "arc_easy/acc": 0.7898550724637681,
+   "arc_easy/lpc": 0.782608695652174,
+   "boolq/acc": 0.7391304347826086,
+   "boolq/lpc": 0.7391304347826086,
+   "csqa/acc": 0.8478260869565217,
+   "csqa/lpc": 0.7862318840579711,
+   "hellaswag/acc": 0.717391304347826,
+   "hellaswag/lpc": 0.5688405797101449,
+   "macro/acc": 0.8478260869565217,
+   "mmlu/acc": 0.7608695652173914,
+   "mmlu/lpc": 0.7898550724637681,
+   "openbookqa/acc": 0.7789855072463768,
+   "openbookqa/lpc": 0.7934782608695652,
+   "piqa/acc": 0.42391304347826086,
+   "piqa/lpc": 0.6086956521739131,
+   "socialiqa/acc": 0.7282608695652174,
+   "socialiqa/lpc": 0.6884057971014492,
+   "winogrande/acc": 0.75,
+   "winogrande/lpc": 0.6413043478260869
+  },
+  "150M/k1": {
+   "arc_challenge/acc": 0.6968599033816426,
+   "arc_challenge/lpc": 0.782608695652174,
+   "arc_easy/acc": 0.7753623188405797,
+   "arc_easy/lpc": 0.7705314009661836,
+   "boolq/acc": 0.677536231884058,
+   "boolq/lpc": 0.6485507246376812,
+   "csqa/acc": 0.7282608695652174,
+   "csqa/lpc": 0.7765700483091788,
+   "hellaswag/acc": 0.7524154589371981,
+   "hellaswag/lpc": 0.6002415458937198,
+   "macro/acc": 0.7971014492753623,
+   "mmlu/acc": 0.7258454106280192,
+   "mmlu/lpc": 0.7741545893719808,
+   "openbookqa/acc": 0.6847826086956522,
+   "openbookqa/lpc": 0.7862318840579711,
+   "piqa/acc": 0.4275362318840579,
+   "piqa/lpc": 0.6449275362318841,
+   "socialiqa/acc": 0.572463768115942,
+   "socialiqa/lpc": 0.7101449275362319,
+   "winogrande/acc": 0.5277777777777778,
+   "winogrande/lpc": 0.7342995169082126
+  },
+  "150M/k3": {
+   "arc_challenge/acc": 0.7246376811594203,
+   "arc_challenge/lpc": 0.7862318840579711,
+   "arc_easy/acc": 0.7862318840579711,
+   "arc_easy/lpc": 0.7789855072463768,
+   "boolq/acc": 0.7355072463768116,
+   "boolq/lpc": 0.6702898550724637,
+   "csqa/acc": 0.8152173913043478,
+   "csqa/lpc": 0.782608695652174,
+   "hellaswag/acc": 0.7608695652173914,
+   "hellaswag/lpc": 0.605072463768116,
+   "macro/acc": 0.8079710144927537,
+   "mmlu/acc": 0.7427536231884058,
+   "mmlu/lpc": 0.7717391304347826,
+   "openbookqa/acc": 0.7644927536231884,
+   "openbookqa/lpc": 0.8007246376811594,
+   "piqa/acc": 0.4384057971014493,
+   "piqa/lpc": 0.644927536231884,
+   "socialiqa/acc": 0.5905797101449275,
+   "socialiqa/lpc": 0.7210144927536232,
+   "winogrande/acc": 0.5615942028985508,
+   "winogrande/lpc": 0.7681159420289855
+  }
+ },
+ "300M/k1": {
+  "aggregate": 0.822463768115942,
+  "snr_selected": 0.5700483091787439,
+  "hindsight_best": [
+   "csqa/acc",
+   0.8188405797101449
+  ],
+  "selected_minus_aggregate": -0.2524154589371981,
+  "ci95": [
+   -0.4473811217232271,
+   -0.04761904761904778
+  ]
+ },
+ "300M/k3": {
+  "aggregate": 0.8478260869565217,
+  "snr_selected": 0.5688405797101449,
+  "hindsight_best": [
+   "csqa/acc",
+   0.8478260869565217
+  ],
+  "selected_minus_aggregate": -0.27898550724637683,
+  "ci95": [
+   -0.47193928262748486,
+   -0.07190790628290655
+  ]
+ },
+ "150M/k1": {
+  "aggregate": 0.7971014492753623,
+  "snr_selected": 0.6002415458937198,
+  "hindsight_best": [
+   "openbookqa/lpc",
+   0.7862318840579711
+  ],
+  "selected_minus_aggregate": -0.1968599033816425,
+  "ci95": [
+   -0.398263358778626,
+   0.029979766670971502
+  ]
+ },
+ "150M/k3": {
+  "aggregate": 0.8079710144927537,
+  "snr_selected": 0.605072463768116,
+  "hindsight_best": [
+   "csqa/acc",
+   0.8152173913043478
+  ],
+  "selected_minus_aggregate": -0.2028985507246377,
+  "ci95": [
+   -0.40997880337397835,
+   0.019038428174878
+  ]
+ },
+ "gate_300M_k1": {
+  "macro/acc": {
+   "item_se": {
+    "called": 0.7536231884057971,
+    "accuracy_when_called": 0.8862179487179487
+   },
+   "band_1pct": {
+    "called": 0.8900966183574879,
+    "accuracy_when_called": 0.8521031207598372
+   },
+   "f2_ratio": {
+    "called": 0.6111111111111112,
+    "accuracy_when_called": 0.9189723320158103
+   },
+   "c2": 2.6853578070349435
+  },
+  "hellaswag/lpc": {
+   "item_se": {
+    "called": 0.8115942028985508,
+    "accuracy_when_called": 0.5714285714285714
+   },
+   "band_1pct": {
+    "called": 0.7270531400966184,
+    "accuracy_when_called": 0.5714285714285714
+   },
+   "f2_ratio": {
+    "called": 0.7898550724637681,
+    "accuracy_when_called": 0.5718654434250765
+   },
+   "c2": 1.290011990524473
+  }
+ }
+}

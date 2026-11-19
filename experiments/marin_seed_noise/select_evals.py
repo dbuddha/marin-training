@@ -71,6 +71,34 @@ def decide(r, ev, k, size):
     return [{rec: v[i][1] for rec, v in t.items()} for i in range(3)]
 
 
+def ratio(r, ev):
+    t = table(r, SNR_SIZES[0], ev)
+    s2 = np.array([np.var([y for _, y, _ in v], ddof=1) for v in t.values()])
+    se2 = np.array([np.mean([v2 for _, _, v2 in v]) for v in t.values()])
+    return float(s2.mean() / se2.mean())
+
+
+def gate(r, ev, truth, size):
+    t = table(r, size, ev)
+    c2 = ratio(r, ev)
+    rules = {"item_se": lambda a, b: 1.96 * math.hypot(math.sqrt(a[2]), math.sqrt(b[2])),
+             "band_1pct": lambda a, b: 0.01 * abs((a[1] + b[1]) / 2),
+             "f2_ratio": lambda a, b: 1.96 * math.sqrt(c2 * (a[2] + b[2]))}
+    out = {}
+    for name, thr in rules.items():
+        called = right = total = 0
+        for i in range(3):
+            for x, y in combinations(sorted(t), 2):
+                a, b = t[x][i], t[y][i]
+                total += 1
+                if abs(a[1] - b[1]) > thr(a, b):
+                    called += 1
+                    right += np.sign(a[1] - b[1]) == np.sign(truth[x] - truth[y])
+        out[name] = {"called": called / total, "accuracy_when_called": right / called if called else None}
+    out["c2"] = c2
+    return out
+
+
 def main():
     r = runs()
     evs = sorted(next(iter(r.values())).keys())
@@ -95,6 +123,11 @@ def main():
                         "ci95": [float(np.quantile(diff, 0.025)), float(np.quantile(diff, 0.975))]}
             print(f"{key:8s} recipes={len(recipes)} aggregate={acc['macro/acc']:.3f} selected {chosen}={acc[chosen]:.3f} "
                   f"hindsight {best}={acc[best]:.3f} diff 95% CI [{res[key]['ci95'][0]:+.3f}, {res[key]['ci95'][1]:+.3f}]")
+    res["gate_300M_k1"] = {ev: gate(r, ev, truth, "300M") for ev in ["macro/acc", chosen]}
+    for ev, g in res["gate_300M_k1"].items():
+        print(f"gate 300M k=1 {ev:16s} c2={g['c2']:.3g} " + " ".join(
+            f"{k}: called {v['called']:.2f} acc {v['accuracy_when_called'] if v['accuracy_when_called'] is None else round(v['accuracy_when_called'], 3)}"
+            for k, v in g.items() if k != "c2"))
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "eval_selection.json").write_text(json.dumps(res, indent=1))
     for ev, s in sorted(snrs.items(), key=lambda x: -x[1])[:8]:

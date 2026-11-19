@@ -66,6 +66,56 @@ Scored November 19 with `score.py delphi_gsm8k`, after commit `16de03c`. Each he
 
 Neither F1 nor F2 beats the best baseline at any held-out budget. F1 forecast rising noise. On the primary metric, observed seed SD instead fell from 2.8 points at 1e21 to 0.26 points at 1e22. As on DataDecide, no compute law is claimed. The ratio rule (F2) helps on DataDecide but not on Delphi GSM8K, which has nine rungs and one task.
 
+## Part 2: eval selection under seed noise (committed analysis)
+
+Protocol Part 2 and amendments were committed in `281ece5`, `440ad46` and `0ab0474` before any outcome. The run used 24 DataDecide recipes (276 pairs). Truth is the sign of the 3-seed mean macro accuracy at 1B. Decisions were made at 300M (step 45000, primary) and at 150M (step 37500). SNR was computed at 150M. Script: `select_evals.py`. Output: `results/eval_selection.json`.
+
+Decision accuracy over recipe pairs:
+
+| Decide at | Seeds per recipe | Aggregate of 10 tasks | SNR-selected single eval (HellaSwag gold log-prob, SNR 8.83) | Hindsight-best single eval | Selected - aggregate, 95% bootstrap CI |
+|---|---:|---:|---:|---|---|
+| 300M | 1 | 0.822 | 0.570 | CSQA accuracy, 0.819 | -0.447 to -0.048 |
+| 300M | 3 | 0.848 | 0.569 | CSQA accuracy, 0.848 | -0.472 to -0.072 |
+| 150M | 1 | 0.797 | 0.600 | OpenBookQA gold log-prob, 0.786 | -0.398 to +0.030 |
+| 150M | 3 | 0.808 | 0.605 | CSQA accuracy, 0.815 | -0.410 to +0.019 |
+
+Gate thresholds, aggregate at 300M with one seed per recipe:
+
+| Rule | Share of pairs called | Accuracy when called |
+|---|---:|---:|
+| Unpaired item-SE rule | 0.75 | 0.886 |
+| Fixed 1% relative band | 0.89 | 0.852 |
+| F2 ratio rule (seed variance = 2.69 x item variance, calibrated at 150M only) | 0.61 | 0.919 |
+
+What the committed analysis shows:
+
+1. **Selecting one eval by SNR fails.** The highest-SNR eval separates recipes reliably, but it ranks them differently from the target, and it picks the 1B winner only 57% of the time. At 300M the interval excludes zero.
+2. **The aggregate is the best rule here.** No single eval chosen in advance matches it. The best single eval in hindsight only ties it. On DataDecide, a single eval "that generalizes" has to be chosen by agreement with the target, not by its noise properties.
+3. **Item SE understates seed noise for the aggregate.** For the 10-task aggregate, seed variance is 2.7 times item variance at 150M. A gate calibrated with that ratio calls fewer pairs, and is right more often, than the item-SE rule.
+
+Exploratory, from the same runs:
+
+- Decision accuracy at 300M by single eval ranges from 0.82 (CSQA accuracy) down to 0.44 (PIQA accuracy, which ranks recipes against the 1B macro winner).
+- SNR at 150M does not order the evals by accuracy. ARC-Easy accuracy has SNR 8.05 and accuracy 0.78, while HellaSwag accuracy has SNR 2.88 and accuracy 0.71.
+
+What this means for Calvin's point: in these pretraining ladders, every eval reuses the same training runs. So an aggregate adds evaluation compute but no training runs. Where an eval needs its own repeated samples, such as generation-based evals, the cost argument differs and should be measured separately.
+
+## Delphi on Marin's suite (GPU, in progress)
+
+Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` with the HF backend in BF16, using Marin's task definitions.
+
+**Fidelity on the 1e21 default seed:**
+
+| Metric | This run | Marin published |
+|---|---:|---:|
+| MMLU 0-shot accuracy | 0.2700 (micro; group value) | 0.2710 |
+| MMLU 0-shot `choice_logprob` | -1.51430 (macro over subjects, the fork's group aggregation) | -1.51440 |
+| GSM8K 5-shot bits per byte | 0.5637 | 0.5631 |
+| HumanEval 10-shot bits per byte | 0.6147 | 0.5195 |
+
+- **HumanEval does not match** and is reported as this harness only. The cause is not truncation: the longest context is 2,669 tokens, under the 4,096 limit.
+- **A/A check:** scoring the 1e21 default weights twice gave zero difference on every per-question value.
+
 ## Limits
 
 - Only three fitting sizes.
