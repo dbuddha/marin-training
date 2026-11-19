@@ -116,6 +116,18 @@ Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` w
 - **HumanEval does not match** and is reported as this harness only. The cause is not truncation: the longest context is 2,669 tokens, under the 4,096 limit.
 - **A/A check:** scoring the 1e21 default weights twice gave zero difference on every per-question value.
 
+**1e21 seed triple** (default, 42, 62746), on this harness:
+
+| Metric | Seed means | Seed SD | Item SE (default seed) | Seed SD / item SE |
+|---|---|---:|---:|---:|
+| MMLU 0-shot accuracy | 0.2700, 0.2762, 0.2667 | 0.0048 | 0.0037 | 1.3 |
+| MMLU 0-shot gold-choice log-prob (micro) | -1.555, -1.574, -1.620 | 0.0334 | 0.0081 | 4.1 |
+| GSM8K 5-shot bits per byte | 0.5637, 0.5786, 0.5896 | 0.0130 | 0.0050 | 2.6 |
+| HumanEval 10-shot bits per byte | 0.6147, 0.6167, 0.6146 | 0.0012 | 0.0214 | 0.05 |
+
+- **Answers move a lot.** Between seed pairs, the MMLU answer changes on 55% to 60% of questions, and correctness flips on 28% to 31%. The model is near chance.
+- **Soft metrics are under-covered by item SE.** For the soft metrics Delphi uses to forecast, seed SD is 2.6 to 4.1 times the item SE. This matches the DataDecide pattern. The 1e22 triple and the 5-shot pass are still running.
+
 ## Limits
 
 - Only three fitting sizes.
