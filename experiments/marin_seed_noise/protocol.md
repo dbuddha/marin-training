@@ -80,6 +80,14 @@ Added November 19, before any decision outcome at 1B was computed.
 - a fixed relative band;
 - the F2 ratio rule calibrated at 150M to 300M.
 
+**Amendment, November 19, before any Part 2 outcome was computed.** The checkpoint listings show no step shared by all recipes and seeds at 530M or 750M. Some recipes' seeds stop at step 22500 (530M) or 11250 (750M). Comparing recipes at different training phases would be unfair, so:
+
+- **Decisions** are made at 300M, step 45000 (primary), and at 150M, step 37500 (secondary). Both steps are shared by every recipe and seed, at about 98% of training.
+- **SNR** is computed at 150M only.
+- **Truth** stays at 1B, step 69369.
+- **Data** is read by `extract.py --common` into `datadecide-extract-common/`.
+- **530M and 750M are not used in Part 2.**
+
 **Delphi.** Marin's suite on the public 1e21 and 1e22 seed triples gives seed SD, item SE and their ratio for Marin's own metrics. It is checked first against Marin's published default-seed values in `delphi-blog-data`. Delphi has no recipe pairs, so it informs thresholds, not decision accuracy.
 
 ## Order

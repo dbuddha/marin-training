@@ -46,9 +46,17 @@ def rows(inner, recipe, size, seed, step):
                    lpc[g], lpc[g] - max(x for i, x in enumerate(lpc) if i != g))
 
 
-def main(recipe):
+COMMON = {"150M": 37500, "300M": 45000, "1B": 69369}
+
+
+def main(recipe, common=False):
     path = SRC / f"{recipe}.tar.gz"
     want, shared, final = plan(path)
+    out = OUT
+    if common:
+        shared = COMMON
+        want = {f"{recipe}/{z}/{s}/step-{shared[z]}.tar.gz": (z, s) for (z, s) in set(want.values()) if z in shared}
+        out = DATA / "datadecide-extract-common"
     cols = [[] for _ in range(9)]
     with tarfile.open(path, "r|gz") as t:
         for m in t:
@@ -59,11 +67,11 @@ def main(recipe):
                     for c, v in zip(cols, r):
                         c.append(v)
     names = ["recipe", "size", "seed", "step", "task", "item", "correct", "gold_lpc", "margin_lpc"]
-    OUT.mkdir(exist_ok=True)
-    pq.write_table(pa.table(dict(zip(names, cols))), OUT / f"{recipe}.parquet")
-    (OUT / f"{recipe}.steps.json").write_text(json.dumps({"shared": shared, "final": final}, indent=1))
+    out.mkdir(exist_ok=True)
+    pq.write_table(pa.table(dict(zip(names, cols))), out / f"{recipe}.parquet")
+    (out / f"{recipe}.steps.json").write_text(json.dumps({"shared": shared, "final": final}, indent=1))
     print(recipe, len(cols[0]), shared)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], "--common" in sys.argv)
