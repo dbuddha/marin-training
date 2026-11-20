@@ -100,7 +100,33 @@ Exploratory, from the same runs:
 
 What this means for Calvin's point: in these pretraining ladders, every eval reuses the same training runs. So an aggregate adds evaluation compute but no training runs. Where an eval needs its own repeated samples, such as generation-based evals, the cost argument differs and should be measured separately.
 
-## Delphi on Marin's suite (GPU, in progress)
+## Delphi on Marin's suite (GPU, complete)
+
+All 13 runs finished on November 19 between 13:24 and 17:45 UTC: seven first-pass runs including the A/A repeat, and six 5-shot runs. The numbers are in `results/delphi_suite.json`.
+
+**Fidelity, averaged per subject as Marin does:** MMLU `choice_logprob` matches Marin's published values within 0.0006 at both scales and both shot counts, and accuracy within 0.33 points. GSM8K matches within 0.0008 bits per byte. HumanEval does not match, at 0.615 vs 0.519 (1e21) and 0.482 vs 0.414 (1e22).
+
+**Seed SD / item SE** (micro averages; item SE from the default seed):
+
+| Metric | 1e21 | 1e22 |
+|---|---:|---:|
+| MMLU 0-shot accuracy | 1.28 | 1.35 |
+| MMLU 0-shot gold-choice log-prob | 4.10 | 1.03 |
+| MMLU 5-shot accuracy | 0.71 | 0.69 |
+| MMLU 5-shot gold-choice log-prob | 1.99 | 1.83 |
+| GSM8K bits per byte | 2.61 | 0.56 |
+| HumanEval bits per byte | 0.05 | 1.02 |
+
+The ratio is not stable across scale for soft metrics. That matches the F2 result on Delphi GSM8K: a ratio calibrated at one scale may not transfer to another.
+
+**MMLU answers between seeds:** 39% to 65% of answers change. Correctness flips on 24% to 34% of questions.
+
+**Exploratory, all subjects, not the preregistered split:**
+
+- **The November 13 score-gap test.** The default seed's top-two gap catches 19% to 25% of the seed 42 versus 62746 correctness changes at a 20% review budget, against 20% for random review. That is -0.9 to +5.5 extra changes per 100 reviews against uniform random. So at Delphi scale the margin barely predicts seed flips at 0-shot and only modestly at 5-shot.
+- **Flip transfer across scale.** A question that flips among seeds at 1e21 flips at 1e22 with probability 0.49, against 0.40 for one that is stable at 1e21 (phi 0.10). Whether a question flips is mostly not a stable property of the question across scale.
+
+## Delphi on Marin's suite (GPU, first report)
 
 Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` with the HF backend in BF16, using Marin's task definitions.
 
