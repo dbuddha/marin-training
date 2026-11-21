@@ -98,6 +98,19 @@ Exploratory, from the same runs:
 - Decision accuracy at 300M by single eval ranges from 0.82 (CSQA accuracy) down to 0.44 (PIQA accuracy, which ranks recipes against the 1B macro winner).
 - SNR at 150M does not order the evals by accuracy. ARC-Easy accuracy has SNR 8.05 and accuracy 0.78, while HellaSwag accuracy has SNR 2.88 and accuracy 0.71.
 
+Exploratory, November 21: does the target explain the SNR failure? [#5247](https://github.com/marin-community/marin/issues/5247) ended on "accuracy is itself noise; just use the smooth proxy with the highest SNR". Same runs and functions as `select_evals.py`, decisions at 300M with one seed per recipe, 276 pairs. "Macro log-prob" is the mean gold log-prob per character over the 10 tasks.
+
+| Picker at 300M | 1B macro accuracy (primary truth) | 1B macro log-prob | 1B HellaSwag log-prob | 1B HellaSwag accuracy |
+|---|---:|---:|---:|---:|
+| Macro accuracy | 0.822 | 0.779 | 0.435 | 0.537 |
+| Macro log-prob | 0.844 | 0.844 | 0.466 | 0.542 |
+| HellaSwag log-prob (highest SNR) | 0.570 | 0.510 | 0.941 | 0.833 |
+| CSQA accuracy | 0.819 | 0.798 | 0.603 | 0.679 |
+
+- The 1B macro accuracy and macro log-prob rankings agree on 0.899 of pairs. A smooth target does not rescue the SNR pick (0.510).
+- HellaSwag log-prob tracks HellaSwag itself across scale (0.941). The failure is breadth, not smoothness.
+- The average of the smooth proxies is the best picker for both broad targets.
+
 What this means for Calvin's point: in these pretraining ladders, every eval reuses the same training runs. So an aggregate adds evaluation compute but no training runs. Where an eval needs its own repeated samples, such as generation-based evals, the cost argument differs and should be measured separately.
 
 ## Delphi on Marin's suite (GPU, complete)
