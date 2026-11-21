@@ -110,6 +110,8 @@ Exploratory, November 21: does the target explain the SNR failure? [#5247](https
 - The 1B macro accuracy and macro log-prob rankings agree on 0.899 of pairs. A smooth target does not rescue the SNR pick (0.510).
 - HellaSwag log-prob tracks HellaSwag itself across scale (0.941). The failure is breadth, not smoothness.
 - The average of the smooth proxies is the best picker for both broad targets.
+- Target noise does not explain the gap. Single-seed 1B macro-accuracy rankings agree with each other on 0.89 to 0.91 of pairs. On the 184 pairs where the 1B macro-accuracy gap exceeds 3 standard errors of the 3-seed mean difference, HellaSwag log-prob gets 0.611 and macro accuracy gets 0.893. Against macro log-prob on its 96 such pairs, HellaSwag log-prob gets 0.399.
+- The 0.899 agreement between the two 1B targets is weak evidence on its own, because both come from the same seeds.
 
 What this means for Calvin's point: in these pretraining ladders, every eval reuses the same training runs. So an aggregate adds evaluation compute but no training runs. Where an eval needs its own repeated samples, such as generation-based evals, the cost argument differs and should be measured separately.
 
