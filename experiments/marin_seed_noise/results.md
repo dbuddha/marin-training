@@ -156,7 +156,20 @@ Exploratory, November 22, from the same runs (not in the plan):
 - **The aggregate has a lower SNR than the pick.** OBE Easy SNR is 8.1 at 160M, against 22.8 for SciQ.
 - **Repeat SD.** OBE Easy BPB: 0.0054 at Llama 160M/1.2B, 0.0035 at Llama 200M/6B, 0.0038 at Qwen3 360M/1.6B. Uncheatable BPB: 0.0011, 0.0012, 0.0009. Median task SNR: 6.4, 5.4, 7.2.
 
-Limits of Part 3: one run per mixture; noise from the repeats of one mixture; Llama repeats vary the trainer seed with the data seed unset; a 6.4x compute step in 3A; 6 mixtures in 3B. The authors' own SNRs in `fits_reliability` were not compared.
+Limits of Part 3: one run per mixture; noise from the repeats of one mixture; Llama repeats vary the trainer seed with the data seed unset; a 6.4x compute step in 3A; 6 mixtures in 3B.
+
+**Verification, November 22** (`check_swarm.py`, separate code from `swarm_select.py`):
+
+- Run counts are 291, 290 and 290, each with 238 sampled designs and 10 repeats. `bpb__obe_easy` equals the mean of its 51 tasks to 1e-15. `bpb__uncheatable` equals the `aggregate_weight` mean of its 7 corpora to 3e-8.
+- Calvin Xu's Spearman correlations in his #11953 comment are reproduced exactly: 0.92 and 0.85 (160M with Qwen3 360M) and 0.62 and 0.55 (200M with Qwen3 360M), for Uncheatable and OBE Easy.
+- Decision accuracy from Kendall's tau, (1 + τ) / 2, gives 0.811 and 0.520 again. Bootstrap seeds 1 and 2 give R2 - R1 intervals of -0.337 to -0.244 and -0.341 to -0.243.
+- The Qwen3 swarm has the same 290 run labels. Its weights differ from the Llama swarms by at most 5e-4, so its `mixture_id` hashes differ. Part 3 matched only the two Llama swarms and is not affected.
+
+Exploratory, November 22, after the verification:
+
+- **Other rung pairs.** Matched by run label, 238 mixtures. Llama 160M to Qwen3 360M: aggregate 0.837, SciQ 0.612. Qwen3 360M to Llama 200M/6B: aggregate 0.697, SciQ 0.494.
+- **Calvin's own SNRs** (`fits_reliability`, Qwen3 swarm) use the same repeat SDs as ours, but a different design panel. Their top OBE Easy task is HellaSwag (SNR 16.3). As the single pick from 160M to 200M/6B, HellaSwag gets 0.518 (46th of 51 tasks); SciQ is 45th. The median single task gets 0.692.
+- **GDsuite** (`WillHeld/gdsuite-delphi-result`, revision `23a2556`, task summaries only; `gdsuite_noise.py`). On the same Delphi seed triples, two-choice `hard_acc` seed SD is a median 9.8 times the binomial item SE at 1e21 (17 tasks) and 9.1 times at 1e22 (21 tasks). Items are templated, so the binomial SE understates item noise and these ratios run high.
 
 ## Delphi on Marin's suite (GPU, complete)
 
