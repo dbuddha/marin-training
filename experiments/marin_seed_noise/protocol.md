@@ -139,6 +139,7 @@ Added November 22, 2026, before any metric value in the swarm data was read.
 - **Supports one eval.** The lower end is above -0.02.
 - **Inconclusive.** Anything else.
 - The same readings are secondary for R3 minus R1 on T1, and for R2 minus R1 on T2 and T3.
+- **Amendment, November 22, before any outcome.** The first two readings can both hold, when the interval lies inside (-0.02, 0). Then both are reported: the single eval is worse than the aggregate, but by less than 2 points.
 
 **Target noise.** σ is the SD of `bpb__obe_easy` over the 10 large-rung repeats. Clear pairs have a T1 gap above 3·√2·σ. Every rule is also scored on clear pairs. An approximate noise ceiling is the mean over pairs of Φ(|gap| / (√2·σ)).
 
