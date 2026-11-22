@@ -45,7 +45,7 @@ What the committed analysis shows:
 
 - **Seed noise depends on training phase.** Seed SD is largest where the shared checkpoint sits before the end of the learning-rate schedule: 530M at 89% of its schedule and 750M at 43%. It is smaller at 150M and 300M (98%) and at 1B (100%). For ARC-Easy log-probability the pooled seed SD runs 0.044, 0.016, 0.099, 0.076 and 0.062 from 150M to 1B. A law in compute alone cannot represent this. Checkpoints must be compared at the same schedule phase.
 - **The ratio depends on the metric.** For accuracy on large benchmarks (HellaSwag, MMLU) seed SD is 0.3 to 0.7 times the item SE, so an item-SE tie rule is conservative there. For gold log-probability it is 1.1 to 12 times the item SE, so an item-SE rule would call many seed differences real.
-- **The same holds on Delphi fitting rungs.** On hinted GSM8K (logit mixing at 0.7, fitting rungs only), seed SD ran 0.6 to 5.1 points, against item SEs of 1.0 to 2.0 points and rollout SDs of 0.3 to 0.4 points.
+- **The same holds on Delphi fitting rungs.** On hinted GSM8K (logit mixing at 0.7, fitting rungs only), seed SD ran 0.6 to 5.1 points, against item SEs of 1.0 to 2.0 points and rollout SDs of 0.3 to 0.4 points. The gain in the 3-seed mean between neighboring rungs is 0.7 to 7.3 points (November 22, from `forecasts/delphi_gsm8k.json`). The hinted-scaling-laws paper fits seed means; it reports a mean forecast error of 10.2 points with the original seed alone, against 3.3 with seed means.
 
 ## Delphi GSM8K, committed analysis
 
@@ -114,6 +114,49 @@ Exploratory, November 21: does the target explain the SNR failure? [#5247](https
 - The 0.899 agreement between the two 1B targets is weak evidence on its own, because both come from the same seeds.
 
 What this means for Calvin's point: in these pretraining ladders, every eval reuses the same training runs. So an aggregate adds evaluation compute but no training runs. Where an eval needs its own repeated samples, such as generation-based evals, the cost argument differs and should be measured separately.
+
+## Part 3: eval selection on Marin swarms (committed analysis)
+
+Protocol Part 3 was committed in `050610e` and amended in `4105486`, before any swarm metric was read. The script was committed in `bbb25a0` and run once on November 22. Data: `Calvin-Xu/mariner-data` revision `836a894`. Script: `swarm_select.py`. Output: `results/swarm_selection.json`. Every score is BPB.
+
+**3A.** Decisions on Llama 160M/1.2B tokens (1.1e18 FLOPs); truth on Llama 200M/6B tokens (7.2e18 FLOPs). One run per mixture, 238 sampled mixtures, 28,203 pairs. SNR at the small rung uses its 10 proportional repeats. No mixture was dropped.
+
+| Truth at 200M/6B | Aggregate (R1) | Highest-SNR single task (R2) | Top-5 SNR mean (R3) | Hindsight-best single task (R4) | R2 - R1, 95% CI |
+|---|---:|---:|---:|---|---|
+| T1: OBE Easy mean BPB | 0.811 | 0.520 (SciQ, SNR 22.8) | 0.599 | MT-MBPP R, 0.784 | -0.338 to -0.243 |
+| T2: Uncheatable BPB | 0.822 | 0.513 (BBC News, SNR 24.0) | not run | GitHub Python, 0.771 | -0.354 to -0.265 |
+| T3: half B at large, rules see half A | 0.776 | 0.529 (SciQ) | 0.665 | MT-MBPP JavaScript, 0.747 | -0.295 to -0.197 |
+
+- R3 - R1: -0.252 to -0.172 on T1, and -0.143 to -0.080 on T3.
+- All 280 shared mixtures (adding 3 baselines and 39 single-bucket removals): T1 0.780 against 0.439 (CI -0.385 to -0.299), T2 0.800 against 0.538, T3 0.764 against 0.446.
+- Target noise: the repeat SD of OBE Easy BPB at 200M/6B is 0.0035. On the 20,929 clear pairs, the aggregate gets 0.883, SciQ 0.523, the top-5 mean 0.625 and the hindsight-best task 0.856. The approximate noise ceiling is 0.965.
+
+What the committed analysis shows:
+
+1. **Part 2 replicates on Marin's mixtures.** Every fixed reading is "replicates Part 2". The SNR-selected single task is worse than the aggregate on all three targets and both mixture sets, and every interval excludes zero. On T1 it is near chance.
+2. **The aggregate beats the best single task in hindsight** on T1 and T3. On DataDecide the hindsight-best task tied it. On the task split, where the aggregate shares no task with the target, it still wins.
+3. **Five high-SNR tasks beat one**, but stay well short of the aggregate.
+4. **Target noise does not explain the gap.** On clear pairs the aggregate rises to 0.883 and SciQ stays at 0.523.
+
+**3B, the ladder (descriptive).** Decisions at 3e18 (Qwen3 358M, 1.58B tokens); truth at 1e21 (3.38B parameters, 46.3B tokens). SNR from the Qwen3 swarm. Correct pairs:
+
+| Truth at 1e21 | Aggregate | Highest-SNR single task | Top-5 SNR mean | Hindsight-best |
+|---|---:|---:|---:|---:|
+| OBE Easy BPB, seed-0 run at 3e18 | 15 of 15 | 7 of 15 (SciQ) | 12 of 15 | 15 of 15 |
+| OBE Easy BPB, mean of 3e18 runs | 15 of 15 | 9 of 15 | 13 of 15 | 15 of 15 |
+| Mean accuracy over 51 tasks, 4 runs, seed-0 run | 6 of 6 | 2 of 6 | 5 of 6 | 6 of 6 |
+| Uncheatable BPB, seed-0 run | 15 of 15 | 4 of 15 (Wikipedia) | not run | 13 of 15 |
+
+The MARINER and Olmix proposals were optimized for the small-scale aggregates, so the aggregate is favored at 3e18. Six mixtures cannot separate the rules on their own.
+
+Exploratory, November 22, from the same runs (not in the plan):
+
+- **SNR does not predict transfer.** Across the 51 OBE Easy tasks, the Spearman correlation of small-rung SNR with T1 decision accuracy is 0.06 (p 0.67). Per-task accuracy runs from 0.47 to 0.78.
+- **SciQ does not track itself.** SciQ at 160M picks the SciQ winner at 200M/6B in 0.571 of pairs. HellaSwag on DataDecide tracked itself at 0.941. BBC News does track itself (0.831) but not the Uncheatable aggregate (0.513). So here the failure is rung-to-rung instability as well as breadth. The larger rung repeats small buckets more, which may move single tasks.
+- **The aggregate has a lower SNR than the pick.** OBE Easy SNR is 8.1 at 160M, against 22.8 for SciQ.
+- **Repeat SD.** OBE Easy BPB: 0.0054 at Llama 160M/1.2B, 0.0035 at Llama 200M/6B, 0.0038 at Qwen3 360M/1.6B. Uncheatable BPB: 0.0011, 0.0012, 0.0009. Median task SNR: 6.4, 5.4, 7.2.
+
+Limits of Part 3: one run per mixture; noise from the repeats of one mixture; Llama repeats vary the trainer seed with the data seed unset; a 6.4x compute step in 3A; 6 mixtures in 3B. The authors' own SNRs in `fits_reliability` were not compared.
 
 ## Delphi on Marin's suite (GPU, complete)
 
