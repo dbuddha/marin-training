@@ -97,6 +97,69 @@ Added November 19, before any decision outcome at 1B was computed.
 
 **Delphi.** Marin's suite on the public 1e21 and 1e22 seed triples gives seed SD, item SE and their ratio for Marin's own metrics. It is checked first against Marin's published default-seed values in `delphi-blog-data`. Delphi has no recipe pairs, so it informs thresholds, not decision accuracy.
 
+## Part 3: eval selection on Marin swarms
+
+Added November 22, 2026, before any metric value in the swarm data was read.
+
+**What was read first.** The dataset card, `MANIFEST.json`, column names, and the design columns: run labels, mixture ids, seeds, sizes, tokens, FLOPs, methods, and which values are null. No `bpb__*` value, no `ladder_accuracy` value and no `fits_*` table was read. The `fits_*` tables include the authors' own task SNRs.
+
+**Question.** Calvin Xu's question from Part 2, on Marin's own mixtures: with the same training runs, does one eval chosen by small-run SNR rank mixtures at a larger run as well as the aggregate does?
+
+**Data.** `Calvin-Xu/mariner-data` revision `836a894` (Apache-2.0; tables built by code commit `e23a974`), sent by Calvin Xu on November 22. It is stored in the git-ignored `experiments/marin_mixture_research/data/mariner-data/`. Every metric is bits per byte (BPB); lower is better.
+
+### 3A (primary): the Llama swarm pair
+
+- **Small rung.** `swarm_llama_160m_1p2b`: 157M parameters, 1.20B tokens, 1.13e18 FLOPs, peak learning rate 0.02.
+- **Large rung.** `swarm_llama_200m_6b`: 201M parameters, 6.0B tokens, 7.24e18 FLOPs, peak learning rate 0.01.
+- **Mixtures.** The 238 `sampled` designs, `run_00002` to `run_00239`, matched by `run_label` and checked by `mixture_id`. 28,203 pairs. Secondary: all 280 shared mixtures, which add 3 baselines and 39 single-bucket removals.
+- **Noise.** The 10 `proportional_repeat` runs at each rung. They vary the trainer seed (10000 to 10009); the data seed is unset.
+- **Caveat.** The large rung trains 5 times more tokens, so small buckets repeat more. A ranking change between rungs can come from repetition as well as model size. That is part of which mixture wins at scale, and it is not corrected.
+
+**Truth.**
+
+- **T1 (primary).** The sign of the `bpb__obe_easy` difference at the large rung.
+- **T2.** The sign of the `bpb__uncheatable` difference at the large rung.
+- **T3 (task split).** The sorted ids of the 51 OBE Easy tasks are permuted once by `numpy.random.default_rng(221).permutation`. The first 26 are half A and the other 25 are half B. Truth is the mean BPB of half B at the large rung. The rules see only half A.
+
+**Rules.** Each rule decides at the small rung with one run per mixture.
+
+- **R1, aggregate.** The target's aggregate at the small rung: `bpb__obe_easy` for T1, `bpb__uncheatable` for T2, and the mean of half A for T3. Every task here is a BPB, so R1 is also the mean of log-probability scores.
+- **R2, SNR-selected single task.** The candidate with the highest SNR at the small rung. SNR is the SD of the task's BPB across the 238 sampled designs divided by its SD across the 10 repeats. Candidates are the target's components: the 51 OBE Easy tasks for T1, the 7 Uncheatable corpora for T2, and half A for T3.
+- **R3, top-5 SNR mean.** The mean BPB of the 5 highest-SNR candidates, for T1 and T3.
+- **R4, hindsight-best single task.** A cheating upper bound.
+- Decision accuracy is also reported for every candidate task.
+
+**Metric.** Decision accuracy over pairs, computed as in Part 2 (`accuracy` in `select_evals.py`). The interval is a 95% percentile bootstrap that resamples mixtures (2,000 draws, seed 221). Picks are fixed before the bootstrap.
+
+**Primary contrast.** R2 minus R1, on T1.
+
+**Readings, fixed now.**
+
+- **Replicates Part 2.** The upper end of the 95% interval is below 0.
+- **Supports one eval.** The lower end is above -0.02.
+- **Inconclusive.** Anything else.
+- The same readings are secondary for R3 minus R1 on T1, and for R2 minus R1 on T2 and T3.
+
+**Target noise.** σ is the SD of `bpb__obe_easy` over the 10 large-rung repeats. Clear pairs have a T1 gap above 3·√2·σ. Every rule is also scored on clear pairs. An approximate noise ceiling is the mean over pairs of Φ(|gap| / (√2·σ)).
+
+**Noise table, descriptive.** For each of the three swarms and each task: SD across repeats, SD across sampled designs, and their ratio (SNR). Also the repeat SD of both aggregates at each rung.
+
+### 3B (descriptive): the ladder
+
+- **Mixtures.** The 6 mixtures in `ladder`: proportional, UniMax-8, and the MARINER and Olmix proposals for each objective. 15 pairs.
+- **Decide at 3e18** (Qwen3, 358M parameters, 1.58B tokens). Use each mixture's own trainer-seed-0 run in `ladder`; for proportional that is data seed 660700, not a swarm repeat. Secondary: the mean over all of a mixture's 3e18 runs that have every task value.
+- **SNR** from `swarm_qwen3_360m_1p6b`: its 238 sampled designs and 10 repeats.
+- **Truth at 1e21** (3.38B parameters, 46.3B tokens), one run per mixture: T1 and T2 as in 3A. `ladder_accuracy` gives a third target for its 4 runs (6 pairs): mean accuracy over the 51 tasks.
+- **Rules.** R1 to R4 as in 3A.
+- **Caveat.** The MARINER and Olmix proposals were optimized for the small-scale aggregates, so R1 at 3e18 is biased toward them.
+- 15 pairs cannot separate the rules, so no reading is fixed. Report correct pairs out of 15.
+
+### Exclusions and outputs
+
+- A mixture is dropped from a rule if a value the rule needs is null. Counts are reported. Every swarm run has all 58 task values, so none is expected in 3A.
+- Script: `experiments/marin_seed_noise/swarm_select.py`. Output: `results/swarm_selection.json`. Results go in `results.md` under Part 3.
+- Order: commit this section, then write the script and run it once. Code fixes after the first run are listed as amendments with their commits.
+
 ## Order
 
 1. Extract the data.
