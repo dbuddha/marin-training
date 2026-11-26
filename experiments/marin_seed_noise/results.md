@@ -171,6 +171,14 @@ Exploratory, November 22, after the verification:
 - **Calvin's own SNRs** (`fits_reliability`, Qwen3 swarm) use the same repeat SDs as ours, but a different design panel. Their top OBE Easy task is HellaSwag (SNR 16.3). As the single pick from 160M to 200M/6B, HellaSwag gets 0.518 (46th of 51 tasks); SciQ is 45th. The median single task gets 0.692.
 - **Best-mixture view, November 26.** For each rule, take the mixture it ranks best at 160M (238 sampled mixtures). OBE Easy target: the aggregate's pick is 12th of 238 at 200M/6B (regret 0.018 BPB, 5 of its top 10 in the true top 10); SciQ's pick is 59th (regret 0.053, 1 of 10); HellaSwag's is 44th (0 of 10). Uncheatable target: the aggregate's pick is 2nd (regret 0.006, 7 of 10); BBC News's is 109th (regret 0.044, 3 of 10). Decision accuracy within the true top quarter: aggregate 0.692 against SciQ 0.456 (OBE Easy), 0.778 against 0.623 for BBC News (Uncheatable).
 - **SciQ's instability is not target noise.** SciQ's SNR is 9.1 at 200M/6B. On pairs clearly apart in SciQ at 200M/6B, SciQ at 160M agrees on 0.581, against a noise ceiling of 0.916. BBC News agrees with itself on 0.883 of its clear pairs.
+- **Audit, November 26** (independent recomputation of both public texts, then checked by hand):
+  - #5247 chose, for each task, the smooth proxy with the highest SNR. It did not adopt a single eval. The issue body and the progress report described it wrongly.
+  - Calvin's SNR-threshold subsets (from `fits_reliability`, Qwen3 swarm, 280 fit runs), decided at 160M against OBE Easy at 200M/6B: SNR≥2 (49 tasks) 0.809, SNR≥5 (32) 0.799, SNR≥8 (17) 0.773. The full aggregate gets 0.811.
+  - Breadth sets a ceiling. At the same rung, SciQ orders 0.601 (160M), 0.593 (200M/6B) and 0.664 (Qwen3) of pairs like the OBE Easy aggregate; HellaSwag 0.553, 0.571 and 0.643.
+  - SNR at 160M against each task's own 200M/6B ranking: Spearman 0.28 (p 0.049) over 51 tasks; median self-agreement 0.79. Against the aggregate it is 0.06.
+  - Ladder: 14 of 15 pairs are more than 2 SDs of a two-run difference apart at 3e18. HellaSwag at 3e18 gets 1 of 15.
+  - DataDecide: CSQA accuracy, the hindsight tie at 300M (0.819), gets 0.728 at 150M.
+  - With 3 seeds, the Delphi MMLU 0-shot log-prob ratio change (4.1 to 1.0) has p about 0.12, and the MMLU accuracy ratio of 1.28 is within noise of 1 (p about 0.19). SciQ's SNR of 22.8 has a 95% range of about 12.5 to 33 from 10 repeats.
 - **GDsuite** (`WillHeld/gdsuite-delphi-result`, revision `23a2556`, task summaries only; `gdsuite_noise.py`). On the same Delphi seed triples, two-choice `hard_acc` seed SD is a median 9.8 times the binomial item SE at 1e21 (17 tasks) and 9.1 times at 1e22 (21 tasks). Items are templated, so the binomial SE understates item noise and these ratios run high.
 
 ## Delphi on Marin's suite (GPU, complete)
