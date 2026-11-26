@@ -44,7 +44,7 @@ What the committed analysis shows:
 ## Exploratory observations (not part of the committed test)
 
 - **Seed noise depends on training phase.** Seed SD is largest where the shared checkpoint sits before the end of the learning-rate schedule: 530M at 89% of its schedule and 750M at 43%. It is smaller at 150M and 300M (98%) and at 1B (100%). For ARC-Easy log-probability the pooled seed SD runs 0.044, 0.016, 0.099, 0.076 and 0.062 from 150M to 1B. A law in compute alone cannot represent this. Checkpoints must be compared at the same schedule phase.
-- **The ratio depends on the metric.** For accuracy on large benchmarks (HellaSwag, MMLU) seed SD is 0.3 to 0.7 times the item SE, so an item-SE tie rule is conservative there. For gold log-probability it is 1.1 to 12 times the item SE, so an item-SE rule would call many seed differences real.
+- **The ratio depends on the metric.** For accuracy on large benchmarks (HellaSwag, MMLU) seed SD is 0.29 to 0.75 times the item SE, so an item-SE tie rule is conservative there. For gold log-probability it is 1.1 to 12 times the item SE, so an item-SE rule would call many seed differences real.
 - **The same holds on Delphi fitting rungs.** On hinted GSM8K (logit mixing at 0.7, fitting rungs only), seed SD ran 0.6 to 5.1 points, against item SEs of 1.0 to 2.0 points and rollout SDs of 0.3 to 0.4 points. The gain in the 3-seed mean between neighboring rungs is 0.7 to 7.3 points (November 22, from `forecasts/delphi_gsm8k.json`). The hinted-scaling-laws paper fits seed means; it reports a mean forecast error of 10.2 points with the original seed alone, against 3.3 with seed means.
 
 ## Delphi GSM8K, committed analysis
@@ -169,6 +169,8 @@ Exploratory, November 22, after the verification:
 
 - **Other rung pairs.** Matched by run label, 238 mixtures. Llama 160M to Qwen3 360M: aggregate 0.837, SciQ 0.612. Qwen3 360M to Llama 200M/6B: aggregate 0.697, SciQ 0.494.
 - **Calvin's own SNRs** (`fits_reliability`, Qwen3 swarm) use the same repeat SDs as ours, but a different design panel. Their top OBE Easy task is HellaSwag (SNR 16.3). As the single pick from 160M to 200M/6B, HellaSwag gets 0.518 (46th of 51 tasks); SciQ is 45th. The median single task gets 0.692.
+- **Best-mixture view, November 26.** For each rule, take the mixture it ranks best at 160M (238 sampled mixtures). OBE Easy target: the aggregate's pick is 12th of 238 at 200M/6B (regret 0.018 BPB, 5 of its top 10 in the true top 10); SciQ's pick is 59th (regret 0.053, 1 of 10); HellaSwag's is 44th (0 of 10). Uncheatable target: the aggregate's pick is 2nd (regret 0.006, 7 of 10); BBC News's is 109th (regret 0.044, 3 of 10). Decision accuracy within the true top quarter: aggregate 0.692 against SciQ 0.456 (OBE Easy), 0.778 against 0.623 for BBC News (Uncheatable).
+- **SciQ's instability is not target noise.** SciQ's SNR is 9.1 at 200M/6B. On pairs clearly apart in SciQ at 200M/6B, SciQ at 160M agrees on 0.581, against a noise ceiling of 0.916. BBC News agrees with itself on 0.883 of its clear pairs.
 - **GDsuite** (`WillHeld/gdsuite-delphi-result`, revision `23a2556`, task summaries only; `gdsuite_noise.py`). On the same Delphi seed triples, two-choice `hard_acc` seed SD is a median 9.8 times the binomial item SE at 1e21 (17 tasks) and 9.1 times at 1e22 (21 tasks). Items are templated, so the binomial SE understates item noise and these ratios run high.
 
 ## Delphi on Marin's suite (GPU, complete)
