@@ -116,9 +116,9 @@ def build_tokenized_suite(tok_dir, max_length, cache_path=None):
 
 
 @torch.no_grad()
-def score_model(ckpt_dir, items, pad_id, max_tokens_per_batch=65536, max_batch=256):
+def score_model(ckpt_dir, items, pad_id, max_tokens_per_batch=32768, max_batch=256):
     t0 = time.time()
-    model = AutoModelForCausalLM.from_pretrained(str(ckpt_dir), dtype=torch.bfloat16, device_map="cuda")
+    model = AutoModelForCausalLM.from_pretrained(str(ckpt_dir), dtype=torch.bfloat16).to("cuda")
     model.eval()
     n = len(items)
     bpbs = [0.0] * n
@@ -177,7 +177,13 @@ def run_swarm(swarm_tag, repo, sha, reps, keep_ckpt=False, suffix=""):
     cfg = json.loads((first_dir / "config.json").read_text())
     max_len = int(cfg.get("max_position_embeddings", 4096))
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id or 0)
-    cache_path = f"/tmp/calvin_items_maxlen{max_len}.pkl"
+    import hashlib
+    tok_json = first_dir / "tokenizer.json"
+    tok_hash = hashlib.sha256(tok_json.read_bytes()).hexdigest()[:8] if tok_json.exists() else swarm_tag
+    cache_path = f"/tmp/calvin_items_{tok_hash}_maxlen{max_len}.pkl"
+    legacy_cache = f"/tmp/calvin_items_maxlen{max_len}.pkl"
+    if not Path(cache_path).exists() and swarm_tag == "llama_160m_1p2b" and Path(legacy_cache).exists():
+        shutil.copy2(legacy_cache, cache_path)
     items = build_tokenized_suite(first_dir, max_len, cache_path=cache_path)
 
     for rep in reps:

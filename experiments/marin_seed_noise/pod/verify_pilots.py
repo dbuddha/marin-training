@@ -119,7 +119,7 @@ def check_calvin():
             macro_v = float(np.mean(sub_means))
             micro_v = float(np.mean(sub_all))
             print(f"  MMLU group {group_name:22s} n_sub={len(sub_means)} macro={macro_v:.6f} micro={micro_v:.6f} ref={ref[group_name]:.6f}")
-            mapped[group_name] = macro_v
+            mapped[group_name] = micro_v
 
     for spec, v in got_by_spec.items():
         base = spec.split(":")[0]

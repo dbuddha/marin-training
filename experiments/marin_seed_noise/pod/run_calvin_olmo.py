@@ -142,6 +142,7 @@ def eval_one(swarm_tag, repo, sha, rep_name, provider="vllm", suffix=""):
         "--harness", "default",
         "-o", f"provider.kind={provider}",
         "-o", "provider.dtype=bfloat16",
+        "-o", "batching.chunk_size=2048",
         "-m", str(ckpt_dir),
         "-O", str(raw_dir),
         "--no-save-requests",
