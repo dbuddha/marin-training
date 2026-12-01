@@ -1,0 +1,892 @@
+{
+ "datadecide": {
+  "150M": {
+   "macro_same_recipe_fpr": {
+    "acc": {
+     "unpaired_item_se_fpr": 0.2777777777777778,
+     "paired_item_se_fpr": 0.4166666666666667,
+     "n_pairs": 72
+    },
+    "lpc": {
+     "unpaired_item_se_fpr": 0.4583333333333333,
+     "paired_item_se_fpr": 0.9027777777777778,
+     "n_pairs": 72
+    }
+   },
+   "tasks": {
+    "arc_challenge": {
+     "acc": {
+      "N": 1172,
+      "sd_seed_global": 0.008368440750736622,
+      "sd_inter_over_sqrtN": 0.009978395370522792,
+      "sd_seed_total": 0.01302302479338268,
+      "global_share_of_seed_var": 0.41291946552186326,
+      "unpaired_se_single": 0.01331996347167885,
+      "paired_diff_se": 0.014111582063714236,
+      "true_diff_sd": 0.01841733828592286,
+      "unpaired_item_se_fpr": 0.027777777777777776,
+      "paired_item_se_fpr": 0.1111111111111111,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1172,
+      "sd_seed_global": 0.020101709601666618,
+      "sd_inter_over_sqrtN": 0.0024648639353084443,
+      "sd_seed_total": 0.020252266123308774,
+      "global_share_of_seed_var": 0.9851871491546301,
+      "unpaired_se_single": 0.01292830825514774,
+      "paired_diff_se": 0.0034858440067175207,
+      "true_diff_sd": 0.02864102942037245,
+      "unpaired_item_se_fpr": 0.08333333333333333,
+      "paired_item_se_fpr": 0.5833333333333334,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "arc_easy": {
+     "acc": {
+      "N": 2376,
+      "sd_seed_global": 0.006752394927838859,
+      "sd_inter_over_sqrtN": 0.005822696658309788,
+      "sd_seed_total": 0.008916200627856908,
+      "global_share_of_seed_var": 0.5735298227911241,
+      "unpaired_se_single": 0.010156551301042694,
+      "paired_diff_se": 0.008234536583766203,
+      "true_diff_sd": 0.012609411852754744,
+      "unpaired_item_se_fpr": 0.05555555555555555,
+      "paired_item_se_fpr": 0.1527777777777778,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 2376,
+      "sd_seed_global": 0.024787984728980157,
+      "sd_inter_over_sqrtN": 0.001841600305735816,
+      "sd_seed_total": 0.024856300581748675,
+      "global_share_of_seed_var": 0.994510689810412,
+      "unpaired_se_single": 0.006570017118875479,
+      "paired_diff_se": 0.0026044161288420295,
+      "true_diff_sd": 0.03515211739313123,
+      "unpaired_item_se_fpr": 0.2916666666666667,
+      "paired_item_se_fpr": 0.8055555555555556,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "boolq": {
+     "acc": {
+      "N": 3270,
+      "sd_seed_global": 0.05251473464069886,
+      "sd_inter_over_sqrtN": 0.007021320613688874,
+      "sd_seed_total": 0.05298203749897912,
+      "global_share_of_seed_var": 0.9824377442258184,
+      "unpaired_se_single": 0.008677429909152967,
+      "paired_diff_se": 0.009929646837648588,
+      "true_diff_sd": 0.07492791599321616,
+      "unpaired_item_se_fpr": 0.6527777777777778,
+      "paired_item_se_fpr": 0.8194444444444444,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 3270,
+      "sd_seed_global": 0.11465450387267266,
+      "sd_inter_over_sqrtN": 0.0018656564808268935,
+      "sd_seed_total": 0.11466968183610331,
+      "global_share_of_seed_var": 0.9997352925604885,
+      "unpaired_se_single": 0.0026169584408733252,
+      "paired_diff_se": 0.002638436697914653,
+      "true_diff_sd": 0.16216741924562506,
+      "unpaired_item_se_fpr": 0.9166666666666666,
+      "paired_item_se_fpr": 0.9444444444444444,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "csqa": {
+     "acc": {
+      "N": 1221,
+      "sd_seed_global": 0.0133918969811129,
+      "sd_inter_over_sqrtN": 0.009835469517240462,
+      "sd_seed_total": 0.016615636171308852,
+      "global_share_of_seed_var": 0.6496063351480097,
+      "unpaired_se_single": 0.014185280978148713,
+      "paired_diff_se": 0.013909454383588617,
+      "true_diff_sd": 0.023498058020921947,
+      "unpaired_item_se_fpr": 0.1111111111111111,
+      "paired_item_se_fpr": 0.20833333333333334,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1221,
+      "sd_seed_global": 0.061317732961373564,
+      "sd_inter_over_sqrtN": 0.003324269763003278,
+      "sd_seed_total": 0.061407777560986004,
+      "global_share_of_seed_var": 0.9970694727851592,
+      "unpaired_se_single": 0.011383471676752268,
+      "paired_diff_se": 0.00470122738382603,
+      "true_diff_sd": 0.08684371186193662,
+      "unpaired_item_se_fpr": 0.3055555555555556,
+      "paired_item_se_fpr": 0.7638888888888888,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "hellaswag": {
+     "acc": {
+      "N": 10042,
+      "sd_seed_global": 0.0022290523640240392,
+      "sd_inter_over_sqrtN": 0.0021076780900257,
+      "sd_seed_total": 0.003067732285049584,
+      "global_share_of_seed_var": 0.5279656015424549,
+      "unpaired_se_single": 0.004784475204296809,
+      "paired_diff_se": 0.002980706940030966,
+      "true_diff_sd": 0.004338428603246927,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.1388888888888889,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 10042,
+      "sd_seed_global": 0.0015934022461257552,
+      "sd_inter_over_sqrtN": 0.00025438652485866554,
+      "sd_seed_total": 0.001613580869367343,
+      "global_share_of_seed_var": 0.97514540261002,
+      "unpaired_se_single": 0.0014206721363195327,
+      "paired_diff_se": 0.0003597568735400853,
+      "true_diff_sd": 0.002281947949445066,
+      "unpaired_item_se_fpr": 0.05555555555555555,
+      "paired_item_se_fpr": 0.75,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "mmlu": {
+     "acc": {
+      "N": 14042,
+      "sd_seed_global": 0.0014621517237181892,
+      "sd_inter_over_sqrtN": 0.002164131935629871,
+      "sd_seed_total": 0.00261177232889568,
+      "global_share_of_seed_var": 0.3134110096640399,
+      "unpaired_se_single": 0.003788372721398865,
+      "paired_diff_se": 0.0030605447341325014,
+      "true_diff_sd": 0.0036936038493550344,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.06944444444444445,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 14042,
+      "sd_seed_global": 0.018281611561569124,
+      "sd_inter_over_sqrtN": 0.0008586300415066195,
+      "sd_seed_total": 0.018301764036187208,
+      "global_share_of_seed_var": 0.9977989685134282,
+      "unpaired_se_single": 0.0049632778601135285,
+      "paired_diff_se": 0.0012142862497596348,
+      "true_diff_sd": 0.025882602915328106,
+      "unpaired_item_se_fpr": 0.19444444444444445,
+      "paired_item_se_fpr": 0.7777777777777778,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "openbookqa": {
+     "acc": {
+      "N": 500,
+      "sd_seed_global": 0.013733150442063573,
+      "sd_inter_over_sqrtN": 0.015582853310651077,
+      "sd_seed_total": 0.020770766436644078,
+      "global_share_of_seed_var": 0.43715485991560893,
+      "unpaired_se_single": 0.0212916128244067,
+      "paired_diff_se": 0.022037482492393238,
+      "true_diff_sd": 0.029374299595585938,
+      "unpaired_item_se_fpr": 0.027777777777777776,
+      "paired_item_se_fpr": 0.1111111111111111,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 500,
+      "sd_seed_global": 0.030128889821698732,
+      "sd_inter_over_sqrtN": 0.005112573947453963,
+      "sd_seed_total": 0.030559587926806974,
+      "global_share_of_seed_var": 0.9720112039413169,
+      "unpaired_se_single": 0.021441880930466714,
+      "paired_diff_se": 0.007230271415124746,
+      "true_diff_sd": 0.04321778370662351,
+      "unpaired_item_se_fpr": 0.08333333333333333,
+      "paired_item_se_fpr": 0.5138888888888888,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "piqa": {
+     "acc": {
+      "N": 1838,
+      "sd_seed_global": 0.00357155467774801,
+      "sd_inter_over_sqrtN": 0.005427594109082987,
+      "sd_seed_total": 0.006497290252797395,
+      "global_share_of_seed_var": 0.3021691129516794,
+      "unpaired_se_single": 0.011121648319821917,
+      "paired_diff_se": 0.007675777200121477,
+      "true_diff_sd": 0.009188555994180591,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.05555555555555555,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1838,
+      "sd_seed_global": 0.004963032043841622,
+      "sd_inter_over_sqrtN": 0.001025067228209613,
+      "sd_seed_total": 0.005067785501631663,
+      "global_share_of_seed_var": 0.9590863478045352,
+      "unpaired_se_single": 0.00822169624748607,
+      "paired_diff_se": 0.0014496639764782313,
+      "true_diff_sd": 0.007166930987605237,
+      "unpaired_item_se_fpr": 0.013888888888888888,
+      "paired_item_se_fpr": 0.6805555555555556,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "socialiqa": {
+     "acc": {
+      "N": 1954,
+      "sd_seed_global": 0.004116045748022692,
+      "sd_inter_over_sqrtN": 0.005944531585147184,
+      "sd_seed_total": 0.007230441782258409,
+      "global_share_of_seed_var": 0.3240639482504947,
+      "unpaired_se_single": 0.011204729906077616,
+      "paired_diff_se": 0.00840683718967038,
+      "true_diff_sd": 0.010225388830418935,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.06944444444444445,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1954,
+      "sd_seed_global": 0.041983202405219355,
+      "sd_inter_over_sqrtN": 0.002058350983441421,
+      "sd_seed_total": 0.04203363049950183,
+      "global_share_of_seed_var": 0.9976020227526098,
+      "unpaired_se_single": 0.007313911294496282,
+      "paired_diff_se": 0.002910947876906856,
+      "true_diff_sd": 0.059444530328174865,
+      "unpaired_item_se_fpr": 0.1527777777777778,
+      "paired_item_se_fpr": 0.6944444444444444,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "winogrande": {
+     "acc": {
+      "N": 1267,
+      "sd_seed_global": 0.004894779934912636,
+      "sd_inter_over_sqrtN": 0.011603403948059194,
+      "sd_seed_total": 0.012593563982966021,
+      "global_share_of_seed_var": 0.1510668022184289,
+      "unpaired_se_single": 0.014045889068874771,
+      "paired_diff_se": 0.016409691233038825,
+      "true_diff_sd": 0.01780998898332388,
+      "unpaired_item_se_fpr": 0.013888888888888888,
+      "paired_item_se_fpr": 0.013888888888888888,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1267,
+      "sd_seed_global": 0.0061705576121460284,
+      "sd_inter_over_sqrtN": 0.0020276887450091726,
+      "sd_seed_total": 0.006495175354942325,
+      "global_share_of_seed_var": 0.902541253769742,
+      "unpaired_se_single": 0.017354715550803326,
+      "paired_diff_se": 0.002867584923463252,
+      "true_diff_sd": 0.009185565076950918,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.6388888888888888,
+      "n_same_recipe_pairs": 72
+     }
+    }
+   }
+  },
+  "300M": {
+   "macro_same_recipe_fpr": {
+    "acc": {
+     "unpaired_item_se_fpr": 0.3055555555555556,
+     "paired_item_se_fpr": 0.4722222222222222,
+     "n_pairs": 72
+    },
+    "lpc": {
+     "unpaired_item_se_fpr": 0.2777777777777778,
+     "paired_item_se_fpr": 0.8194444444444444,
+     "n_pairs": 72
+    }
+   },
+   "tasks": {
+    "arc_challenge": {
+     "acc": {
+      "N": 1172,
+      "sd_seed_global": 0.008224504054139464,
+      "sd_inter_over_sqrtN": 0.009906902304636414,
+      "sd_seed_total": 0.012875914732948754,
+      "global_share_of_seed_var": 0.40800290375287357,
+      "unpaired_se_single": 0.013758396429355061,
+      "paired_diff_se": 0.014010475600322089,
+      "true_diff_sd": 0.018209293243295677,
+      "unpaired_item_se_fpr": 0.013888888888888888,
+      "paired_item_se_fpr": 0.08333333333333333,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1172,
+      "sd_seed_global": 0.036069088135573905,
+      "sd_inter_over_sqrtN": 0.002764886974521156,
+      "sd_seed_total": 0.03617490454602022,
+      "global_share_of_seed_var": 0.9941582902163636,
+      "unpaired_se_single": 0.012496987000238192,
+      "paired_diff_se": 0.003910140657796533,
+      "true_diff_sd": 0.05115904062653393,
+      "unpaired_item_se_fpr": 0.08333333333333333,
+      "paired_item_se_fpr": 0.5833333333333334,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "arc_easy": {
+     "acc": {
+      "N": 2376,
+      "sd_seed_global": 0.006860156564185686,
+      "sd_inter_over_sqrtN": 0.005723555979065597,
+      "sd_seed_total": 0.008934251011172538,
+      "global_share_of_seed_var": 0.589592234540815,
+      "unpaired_se_single": 0.009962212461323597,
+      "paired_diff_se": 0.008094330490596185,
+      "true_diff_sd": 0.01263493894964574,
+      "unpaired_item_se_fpr": 0.027777777777777776,
+      "paired_item_se_fpr": 0.125,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 2376,
+      "sd_seed_global": 0.03188500381629049,
+      "sd_inter_over_sqrtN": 0.0018062085762659695,
+      "sd_seed_total": 0.03193612152071437,
+      "global_share_of_seed_var": 0.9968013151319569,
+      "unpaired_se_single": 0.006418174896837134,
+      "paired_diff_se": 0.002554364665029933,
+      "true_diff_sd": 0.04516449618418954,
+      "unpaired_item_se_fpr": 0.20833333333333334,
+      "paired_item_se_fpr": 0.75,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "boolq": {
+     "acc": {
+      "N": 3270,
+      "sd_seed_global": 0.05474924000205358,
+      "sd_inter_over_sqrtN": 0.0075148399370420305,
+      "sd_seed_total": 0.05526257413550174,
+      "global_share_of_seed_var": 0.9815082825700348,
+      "unpaired_se_single": 0.008707211171147875,
+      "paired_diff_se": 0.010627588558027815,
+      "true_diff_sd": 0.07815308183407517,
+      "unpaired_item_se_fpr": 0.7361111111111112,
+      "paired_item_se_fpr": 0.8194444444444444,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 3270,
+      "sd_seed_global": 0.13858342160654383,
+      "sd_inter_over_sqrtN": 0.0017886672584282353,
+      "sd_seed_total": 0.13859496410309594,
+      "global_share_of_seed_var": 0.9998334424921652,
+      "unpaired_se_single": 0.0022246879675081013,
+      "paired_diff_se": 0.0025295574954419123,
+      "true_diff_sd": 0.19600287791121054,
+      "unpaired_item_se_fpr": 0.9444444444444444,
+      "paired_item_se_fpr": 0.9444444444444444,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "csqa": {
+     "acc": {
+      "N": 1221,
+      "sd_seed_global": 0.011049655953243998,
+      "sd_inter_over_sqrtN": 0.00939918206697227,
+      "sd_seed_total": 0.014506533707717833,
+      "global_share_of_seed_var": 0.5801899593830613,
+      "unpaired_se_single": 0.014287303143107114,
+      "paired_diff_se": 0.013292450754326165,
+      "true_diff_sd": 0.020515336712477017,
+      "unpaired_item_se_fpr": 0.08333333333333333,
+      "paired_item_se_fpr": 0.16666666666666666,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1221,
+      "sd_seed_global": 0.06097631946744349,
+      "sd_inter_over_sqrtN": 0.003419989099142116,
+      "sd_seed_total": 0.06107215291140454,
+      "global_share_of_seed_var": 0.9968640943787433,
+      "unpaired_se_single": 0.011773504360509836,
+      "paired_diff_se": 0.004836594967174924,
+      "true_diff_sd": 0.0863690669306318,
+      "unpaired_item_se_fpr": 0.3888888888888889,
+      "paired_item_se_fpr": 0.75,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "hellaswag": {
+     "acc": {
+      "N": 10042,
+      "sd_seed_global": 0.0031996080104438624,
+      "sd_inter_over_sqrtN": 0.0021484909624939577,
+      "sd_seed_total": 0.003854024498678588,
+      "global_share_of_seed_var": 0.6892306922335509,
+      "unpaired_se_single": 0.004951863340566546,
+      "paired_diff_se": 0.0030384250577949793,
+      "true_diff_sd": 0.005450413715749428,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.2916666666666667,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 10042,
+      "sd_seed_global": 0.0017799679303771496,
+      "sd_inter_over_sqrtN": 0.0002404053723112074,
+      "sd_seed_total": 0.0017961293317039293,
+      "global_share_of_seed_var": 0.9820851520379452,
+      "unpaired_se_single": 0.0013713196272484589,
+      "paired_diff_se": 0.0003399845379898628,
+      "true_diff_sd": 0.00254011046067182,
+      "unpaired_item_se_fpr": 0.1388888888888889,
+      "paired_item_se_fpr": 0.7777777777777778,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "mmlu": {
+     "acc": {
+      "N": 14042,
+      "sd_seed_global": 0.0019178092651924283,
+      "sd_inter_over_sqrtN": 0.002157948240986425,
+      "sd_seed_total": 0.0028869937631443416,
+      "global_share_of_seed_var": 0.44128496770822523,
+      "unpaired_se_single": 0.003864998632499126,
+      "paired_diff_se": 0.003051799669302166,
+      "true_diff_sd": 0.004082825734325266,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.09722222222222222,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 14042,
+      "sd_seed_global": 0.018732436179657752,
+      "sd_inter_over_sqrtN": 0.0008396032816257608,
+      "sd_seed_total": 0.018751242596037932,
+      "global_share_of_seed_var": 0.9979951210798265,
+      "unpaired_se_single": 0.0047587196239737345,
+      "paired_diff_se": 0.001187378347888108,
+      "true_diff_sd": 0.026518261590664928,
+      "unpaired_item_se_fpr": 0.18055555555555555,
+      "paired_item_se_fpr": 0.8333333333333334,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "openbookqa": {
+     "acc": {
+      "N": 500,
+      "sd_seed_global": 0.012701285182633335,
+      "sd_inter_over_sqrtN": 0.01528344240240987,
+      "sd_seed_total": 0.019872248412254743,
+      "global_share_of_seed_var": 0.40850870921397164,
+      "unpaired_se_single": 0.021843421157719888,
+      "paired_diff_se": 0.02161405152523608,
+      "true_diff_sd": 0.028103603219457863,
+      "unpaired_item_se_fpr": 0.013888888888888888,
+      "paired_item_se_fpr": 0.09722222222222222,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 500,
+      "sd_seed_global": 0.03219982372108124,
+      "sd_inter_over_sqrtN": 0.0049351967329345665,
+      "sd_seed_total": 0.03257583175394719,
+      "global_share_of_seed_var": 0.9770481385891974,
+      "unpaired_se_single": 0.02073035376335327,
+      "paired_diff_se": 0.006979422152695454,
+      "true_diff_sd": 0.04606918307201624,
+      "unpaired_item_se_fpr": 0.09722222222222222,
+      "paired_item_se_fpr": 0.5138888888888888,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "piqa": {
+     "acc": {
+      "N": 1838,
+      "sd_seed_global": 0.00309654614912649,
+      "sd_inter_over_sqrtN": 0.005243191306463488,
+      "sd_seed_total": 0.006089306457212051,
+      "global_share_of_seed_var": 0.25859459957980296,
+      "unpaired_se_single": 0.010845755868279698,
+      "paired_diff_se": 0.0074149922557173705,
+      "true_diff_sd": 0.008611579777235347,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.05555555555555555,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1838,
+      "sd_seed_global": 0.009627194994254712,
+      "sd_inter_over_sqrtN": 0.0010011724878324988,
+      "sd_seed_total": 0.009679113069274254,
+      "global_share_of_seed_var": 0.9893009137891946,
+      "unpaired_se_single": 0.008372883822261245,
+      "paired_diff_se": 0.0014158717105675323,
+      "true_diff_sd": 0.013688332974310326,
+      "unpaired_item_se_fpr": 0.09722222222222222,
+      "paired_item_se_fpr": 0.7222222222222222,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "socialiqa": {
+     "acc": {
+      "N": 1954,
+      "sd_seed_global": 0.006398771645478769,
+      "sd_inter_over_sqrtN": 0.005954917621664736,
+      "sd_seed_total": 0.008741013811440653,
+      "global_share_of_seed_var": 0.5358825440048972,
+      "unpaired_se_single": 0.011268990887431208,
+      "paired_diff_se": 0.008421525263372805,
+      "true_diff_sd": 0.012361660281029911,
+      "unpaired_item_se_fpr": 0.027777777777777776,
+      "paired_item_se_fpr": 0.125,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1954,
+      "sd_seed_global": 0.05192160600719495,
+      "sd_inter_over_sqrtN": 0.0020153863613301356,
+      "sd_seed_total": 0.051960705851170054,
+      "global_share_of_seed_var": 0.9984955888400868,
+      "unpaired_se_single": 0.007586956230585831,
+      "paired_diff_se": 0.002850186725614841,
+      "true_diff_sd": 0.07348353492520372,
+      "unpaired_item_se_fpr": 0.2222222222222222,
+      "paired_item_se_fpr": 0.7638888888888888,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "winogrande": {
+     "acc": {
+      "N": 1267,
+      "sd_seed_global": 0.0056040547464616805,
+      "sd_inter_over_sqrtN": 0.011300156961922278,
+      "sd_seed_total": 0.012613444294300436,
+      "global_share_of_seed_var": 0.19739554710125873,
+      "unpaired_se_single": 0.01402332645267065,
+      "paired_diff_se": 0.015980835232495237,
+      "true_diff_sd": 0.01783810398923721,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.027777777777777776,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1267,
+      "sd_seed_global": 0.0058618798406122165,
+      "sd_inter_over_sqrtN": 0.0020441741678402883,
+      "sd_seed_total": 0.006208082094676377,
+      "global_share_of_seed_var": 0.8915771325144904,
+      "unpaired_se_single": 0.017198144715097726,
+      "paired_diff_se": 0.002890898832012471,
+      "true_diff_sd": 0.008779553894616906,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.5555555555555556,
+      "n_same_recipe_pairs": 72
+     }
+    }
+   }
+  },
+  "1B": {
+   "macro_same_recipe_fpr": {
+    "acc": {
+     "unpaired_item_se_fpr": 0.1527777777777778,
+     "paired_item_se_fpr": 0.25,
+     "n_pairs": 72
+    },
+    "lpc": {
+     "unpaired_item_se_fpr": 0.2777777777777778,
+     "paired_item_se_fpr": 0.6944444444444444,
+     "n_pairs": 72
+    }
+   },
+   "tasks": {
+    "arc_challenge": {
+     "acc": {
+      "N": 1172,
+      "sd_seed_global": 0.005464823037693002,
+      "sd_inter_over_sqrtN": 0.00974544528618639,
+      "sd_seed_total": 0.011173092439398893,
+      "global_share_of_seed_var": 0.23922437167299349,
+      "unpaired_se_single": 0.01436930104468403,
+      "paired_diff_se": 0.013782140895089742,
+      "true_diff_sd": 0.015801138861446205,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.06944444444444445,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1172,
+      "sd_seed_global": 0.02778206158627181,
+      "sd_inter_over_sqrtN": 0.002702166950842239,
+      "sd_seed_total": 0.027913162705319218,
+      "global_share_of_seed_var": 0.9906285614494315,
+      "unpaired_se_single": 0.011969049747282268,
+      "paired_diff_se": 0.0038214411496774463,
+      "true_diff_sd": 0.039475173266589315,
+      "unpaired_item_se_fpr": 0.16666666666666666,
+      "paired_item_se_fpr": 0.4305555555555556,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "arc_easy": {
+     "acc": {
+      "N": 2376,
+      "sd_seed_global": 0.010461471071806137,
+      "sd_inter_over_sqrtN": 0.005304703890928275,
+      "sd_seed_total": 0.011729546468498525,
+      "global_share_of_seed_var": 0.7954686650918501,
+      "unpaired_se_single": 0.00931687129974136,
+      "paired_diff_se": 0.007501984186924093,
+      "true_diff_sd": 0.016588083696236055,
+      "unpaired_item_se_fpr": 0.09722222222222222,
+      "paired_item_se_fpr": 0.25,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 2376,
+      "sd_seed_global": 0.04653318007067854,
+      "sd_inter_over_sqrtN": 0.0019198973144941604,
+      "sd_seed_total": 0.04657276943867947,
+      "global_share_of_seed_var": 0.9983006146326289,
+      "unpaired_se_single": 0.005990326205906058,
+      "paired_diff_se": 0.002715144820521325,
+      "true_diff_sd": 0.0658638421774557,
+      "unpaired_item_se_fpr": 0.18055555555555555,
+      "paired_item_se_fpr": 0.7222222222222222,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "boolq": {
+     "acc": {
+      "N": 3270,
+      "sd_seed_global": 0.03668857345853292,
+      "sd_inter_over_sqrtN": 0.006760289671590243,
+      "sd_seed_total": 0.03730620509869607,
+      "global_share_of_seed_var": 0.9671626226411649,
+      "unpaired_se_single": 0.008491765242120338,
+      "paired_diff_se": 0.009560493339133678,
+      "true_diff_sd": 0.052758941211248286,
+      "unpaired_item_se_fpr": 0.4861111111111111,
+      "paired_item_se_fpr": 0.7083333333333334,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 3270,
+      "sd_seed_global": 0.3909113374462462,
+      "sd_inter_over_sqrtN": 0.00310793406748666,
+      "sd_seed_total": 0.39092369203999494,
+      "global_share_of_seed_var": 0.9999367938102728,
+      "unpaired_se_single": 0.004237311620420013,
+      "paired_diff_se": 0.0043952825092010124,
+      "true_diff_sd": 0.5528495871359239,
+      "unpaired_item_se_fpr": 0.7777777777777778,
+      "paired_item_se_fpr": 0.9027777777777778,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "csqa": {
+     "acc": {
+      "N": 1221,
+      "sd_seed_global": 0.011345664552327469,
+      "sd_inter_over_sqrtN": 0.008620842029387246,
+      "sd_seed_total": 0.014249316524998301,
+      "global_share_of_seed_var": 0.6339745302626834,
+      "unpaired_se_single": 0.013818833480823963,
+      "paired_diff_se": 0.01219171171703544,
+      "true_diff_sd": 0.02015157668419966,
+      "unpaired_item_se_fpr": 0.041666666666666664,
+      "paired_item_se_fpr": 0.16666666666666666,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1221,
+      "sd_seed_global": 0.07903961633305678,
+      "sd_inter_over_sqrtN": 0.0039328830775955245,
+      "sd_seed_total": 0.07913740278388502,
+      "global_share_of_seed_var": 0.9975302187769794,
+      "unpaired_se_single": 0.01240028894598661,
+      "paired_diff_se": 0.005561936587563229,
+      "true_diff_sd": 0.11191718830795253,
+      "unpaired_item_se_fpr": 0.25,
+      "paired_item_se_fpr": 0.6527777777777778,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "hellaswag": {
+     "acc": {
+      "N": 10042,
+      "sd_seed_global": 0.002275138131253765,
+      "sd_inter_over_sqrtN": 0.0020457930886230917,
+      "sd_seed_total": 0.003059660582114115,
+      "global_share_of_seed_var": 0.5529285762460155,
+      "unpaired_se_single": 0.0048646321372010385,
+      "paired_diff_se": 0.002893188331739919,
+      "true_diff_sd": 0.00432701349148414,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.16666666666666666,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 10042,
+      "sd_seed_global": 0.0012722733974050828,
+      "sd_inter_over_sqrtN": 0.00022313472994507118,
+      "sd_seed_total": 0.0012916921868047092,
+      "global_share_of_seed_var": 0.9701588003748852,
+      "unpaired_se_single": 0.001288341558213008,
+      "paired_diff_se": 0.00031556016132477764,
+      "true_diff_sd": 0.001826728608990581,
+      "unpaired_item_se_fpr": 0.05555555555555555,
+      "paired_item_se_fpr": 0.7222222222222222,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "mmlu": {
+     "acc": {
+      "N": 14042,
+      "sd_seed_global": 0.0014223200865185498,
+      "sd_inter_over_sqrtN": 0.002186699402156145,
+      "sd_seed_total": 0.002608572158078855,
+      "global_share_of_seed_var": 0.29729593937060106,
+      "unpaired_se_single": 0.004021240572105611,
+      "paired_diff_se": 0.0030924599513623588,
+      "true_diff_sd": 0.0036890781243839703,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.05555555555555555,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 14042,
+      "sd_seed_global": 0.02012161396551597,
+      "sd_inter_over_sqrtN": 0.0008633380649483698,
+      "sd_seed_total": 0.020140126642889715,
+      "global_share_of_seed_var": 0.9981624575322975,
+      "unpaired_se_single": 0.0043377042651043494,
+      "paired_diff_se": 0.0012209444003629286,
+      "true_diff_sd": 0.028482440246286347,
+      "unpaired_item_se_fpr": 0.1388888888888889,
+      "paired_item_se_fpr": 0.6666666666666666,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "openbookqa": {
+     "acc": {
+      "N": 500,
+      "sd_seed_global": 0.011383870974763972,
+      "sd_inter_over_sqrtN": 0.01454470071400378,
+      "sd_seed_total": 0.018469998300758333,
+      "global_share_of_seed_var": 0.3798798156864911,
+      "unpaired_se_single": 0.022333166332040938,
+      "paired_diff_se": 0.020569313010401786,
+      "true_diff_sd": 0.026120522093940453,
+      "unpaired_item_se_fpr": 0.013888888888888888,
+      "paired_item_se_fpr": 0.06944444444444445,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 500,
+      "sd_seed_global": 0.04275405495902876,
+      "sd_inter_over_sqrtN": 0.005026108222618692,
+      "sd_seed_total": 0.04304847243869551,
+      "global_share_of_seed_var": 0.9863683577243653,
+      "unpaired_se_single": 0.019766078947879094,
+      "paired_diff_se": 0.007107990414382285,
+      "true_diff_sd": 0.060879733562247566,
+      "unpaired_item_se_fpr": 0.125,
+      "paired_item_se_fpr": 0.2638888888888889,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "piqa": {
+     "acc": {
+      "N": 1838,
+      "sd_seed_global": 0.0030021169661881833,
+      "sd_inter_over_sqrtN": 0.004939756001694811,
+      "sd_seed_total": 0.005780475381398561,
+      "global_share_of_seed_var": 0.26972928799258583,
+      "unpaired_se_single": 0.010169951172324927,
+      "paired_diff_se": 0.006985869932410695,
+      "true_diff_sd": 0.008174826681337635,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.08333333333333333,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1838,
+      "sd_seed_global": 0.003362509640544311,
+      "sd_inter_over_sqrtN": 0.0009458655900297318,
+      "sd_seed_total": 0.0034930119949916753,
+      "global_share_of_seed_var": 0.9266738810833325,
+      "unpaired_se_single": 0.008631237638461381,
+      "paired_diff_se": 0.0013376559456020766,
+      "true_diff_sd": 0.004939864936849128,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.5277777777777778,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "socialiqa": {
+     "acc": {
+      "N": 1954,
+      "sd_seed_global": 0.010143751853601895,
+      "sd_inter_over_sqrtN": 0.005841611810697561,
+      "sd_seed_total": 0.011705559799272017,
+      "global_share_of_seed_var": 0.7509531738621015,
+      "unpaired_se_single": 0.011305525484166485,
+      "paired_diff_se": 0.008261286648807344,
+      "true_diff_sd": 0.01655416142329977,
+      "unpaired_item_se_fpr": 0.041666666666666664,
+      "paired_item_se_fpr": 0.3333333333333333,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1954,
+      "sd_seed_global": 0.08980841222223156,
+      "sd_inter_over_sqrtN": 0.002339853995703997,
+      "sd_seed_total": 0.08983888814204839,
+      "global_share_of_seed_var": 0.9993216578856827,
+      "unpaired_se_single": 0.007790854378865993,
+      "paired_diff_se": 0.0033090532546974703,
+      "true_diff_sd": 0.12705137403900427,
+      "unpaired_item_se_fpr": 0.20833333333333334,
+      "paired_item_se_fpr": 0.6805555555555556,
+      "n_same_recipe_pairs": 72
+     }
+    },
+    "winogrande": {
+     "acc": {
+      "N": 1267,
+      "sd_seed_global": 0.003899337687745803,
+      "sd_inter_over_sqrtN": 0.010055264130103651,
+      "sd_seed_total": 0.010784858419526143,
+      "global_share_of_seed_var": 0.13072323843859623,
+      "unpaired_se_single": 0.01377235003301878,
+      "paired_diff_se": 0.014220290906036284,
+      "true_diff_sd": 0.015252093045167532,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.0,
+      "n_same_recipe_pairs": 72
+     },
+     "lpc": {
+      "N": 1267,
+      "sd_seed_global": 0.007137427395256349,
+      "sd_inter_over_sqrtN": 0.0019486369361835297,
+      "sd_seed_total": 0.0073986522915740925,
+      "global_share_of_seed_var": 0.9306324069585171,
+      "unpaired_se_single": 0.017925814665391036,
+      "paired_diff_se": 0.002755788783291903,
+      "true_diff_sd": 0.010463274414026861,
+      "unpaired_item_se_fpr": 0.0,
+      "paired_item_se_fpr": 0.5972222222222222,
+      "n_same_recipe_pairs": 72
+     }
+    }
+   }
+  }
+ }
+}

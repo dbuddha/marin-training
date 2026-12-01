@@ -242,13 +242,33 @@ All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.c
 ### 1. Delphi 11-rung Paloma and Uncheatable seed noise (3e18 to 1e22)
 
 - **Seed semantics confirmed at all 11 rungs:** `data_seed` is `None` on every run, including all three `1e22` runs (`trainer.seed` 0, 42, 62746).
-- **Codebase-drift audit (7 mixed rungs `3e18`..`3e20`):** Original `isoflop-*` seed-0 runs have systematically lower loss than `#10555` (`2026.09.22`) repeats on 7 of 7 mixed rungs for Paloma-14 (sign-test two-sided p = 0.016) and 7 of 7 for Uncheatable (p = 0.016). Same-seed control reruns at `3e18` and `9e18` shift Paloma-16 by +0.00268 and +0.00480. On those 7 mixed rungs, 50.6% of apparent 3-seed variance is codebase drift (`0.00343` mixed vs `0.00241` same-codebase `42 vs 62746`). Therefore same-codebase `42 vs 62746` pairs (plus clean 3-seed rungs `5e19`, `6e20`, `1e22`, and `3e18`/`9e18` control reruns) are the primary estimator.
-- **Paloma subset variance replicates `bethehand` (Oct 13, `marin#9514`) on clean same-codebase pairs:**
-  - Across all 11 rungs (same-codebase `42 vs 62746`, raw pooled): `ptb` carries 53.2% of Paloma-16 variance (`ptb + wikitext_103` = 49.4%), and dropping both cuts pooled SD from `0.00213` to `0.00158` (-25.7%).
-  - Per-rung normalized (so no small rung dominates): `ptb` carries 62.6% (`ptb + wikitext_103` = 67.7%), cutting normalized SD by 28.4%.
-  - Clean 5-rung 3-seed same-codebase (`3e18`/`9e18` control reruns + `5e19`, `6e20`, `1e22`): `ptb + wikitext_103` = 45.4%, cutting pooled SD from `0.00242` to `0.00185` (-23.6%).
-- **No clean scale trend on Paloma loss:** On same-codebase `42 vs 62746`, Paloma-16 SD vs log compute gives Spearman `-0.318` (p = 0.340) and Paloma-14 gives `0.000` (p = 1.000); Uncheatable gives `-0.600` (p = 0.051). The steeper mixed-codebase Paloma-16 slope (`-0.600`) was an artifact of small-rung codebase drift.
-- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (inconclusive, wide CIs):** With n = 11 rungs and 1-2 df per SD, correlations have wide 95% CIs (same-codebase Paloma-16 vs `logit_mix@0.7` Spearman `-0.582`, p = 0.060, CI `[-0.88, +0.03]`; `mask@0.5` `+0.082`, p = 0.811, CI `[-0.54, +0.65]`). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
+- **Codebase/run-to-run drift audit (7 mixed rungs `3e18`..`3e20`):** W&B configs for Feb 2026 `isoflop-*` seed-0 runs and Sept 2026 `#10555` reruns match apart from `hf_save_steps` and schema keys (7 months apart, code/environment). Original seed-0 runs have systematically lower loss than `#10555` repeats on 7 of 7 mixed rungs for Paloma-14 (sign-test two-sided p = 0.016) and 7 of 7 for Uncheatable (p = 0.016). Same-seed control reruns at `3e18` and `9e18` shift Paloma-16 by +0.00268 and +0.00480. On those 7 mixed rungs, 50.6% of apparent 3-seed variance is run-to-run drift (`0.00343` mixed vs `0.00241` same-codebase `42 vs 62746`). Same-codebase `42 vs 62746` pairs (plus clean 3-seed rungs `5e19`, `6e20`, `1e22`, and `3e18`/`9e18` control reruns) are therefore the primary estimator.
+- **Paloma subset variance is consistent with `bethehand` (Oct 13, `marin#9514`):**
+  - Across all 11 rungs (same-codebase `42 vs 62746`, raw pooled): `ptb` carries 53.2% of Paloma-16 variance (`ptb + wikitext_103` = 49.4%), cutting pooled SD from `0.00213` to `0.00158` (-25.7%). Per-rung normalized: `ptb` = 62.6% (`ptb + wikitext_103` = 67.7%, -28.4% SD). Clean 5-rung 3-seed same-codebase: `ptb + wikitext_103` = 45.4% (`0.00242` to `0.00185`, -23.6%). Individual per-rung shares vary widely with 2 df (from -0.16 at `5e19` to +1.00 at `3e19`; +0.11 at `1e22`).
+- **No clean scale trend on Paloma loss:** On same-codebase `42 vs 62746`, Paloma-16 SD vs log compute gives Spearman `-0.318` (p = 0.340) and Paloma-14 gives `0.000` (p = 1.000); Uncheatable gives `-0.600` (p = 0.051). The steeper mixed-codebase Paloma-16 slope (`-0.600`) was an artifact of small-rung drift.
+- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (underpowered):** With n = 11 rungs and 1-2 df per SD, even a perfectly rank-correlated truth has only ~31% power and median observed Spearman ~0.48 (Opus 5.5 simulation). Observed same-codebase Paloma-16 vs `logit_mix@0.7` gives Spearman `-0.582` (p = 0.060, CI `[-0.88, +0.03]`); `mask@0.5` gives `+0.082` (p = 0.811, CI `[-0.54, +0.65]`). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
+
+### 3. Crossed random-effects decomposition and paired vs unpaired FPR (`random_effects.py`, DataDecide)
+
+Model: $y_{s,i} = \mu + u_s + v_i + e_{s,i}$ (global seed shift $u_s$, item difficulty $v_i$, seed x item interaction $e_{s,i}$). Benchmark-mean seed variance is $\sigma_{\text{seed}}^2 + \sigma_{\text{inter}}^2 / N$; paired item SE estimates only $2\sigma_{\text{inter}}^2 / N$ and misses $2\sigma_{\text{seed}}^2$. Output: `results/random_effects.json`.
+
+- **Global seed shift dominates soft metrics (cannot be averaged away with more items $N$):** At 300M across all 10 tasks (24 recipes), global seed shift $\sigma_{\text{seed}}^2 / (\sigma_{\text{seed}}^2 + \sigma_{\text{inter}}^2 / N)$ is **0.89 to 1.00** on gold log-probability (`lpc`) and **0.20 to 0.98** on accuracy (`0.98` on `boolq`, `0.69` on `hellaswag`, `0.44` on `mmlu`).
+- **Switching from unpaired to paired item SEs makes recipe-level false promotions dramatically worse (72 same-recipe pairs per scale, nominal 5%):**
+  - 150M 10-task macro: `acc` unpaired `27.8%` -> paired **`41.7%`**; `lpc` unpaired `45.8%` -> paired **`90.3%`**.
+  - 300M 10-task macro: `acc` unpaired `30.6%` -> paired **`47.2%`**; `lpc` unpaired `27.8%` -> paired **`81.9%`**.
+  - 1B 10-task macro: `acc` unpaired `15.3%` -> paired **`25.0%`**; `lpc` unpaired `27.8%` -> paired **`69.4%`**.
+  - Direct answer to Marin [#10197](https://github.com/marin-community/marin/issues/10197): pairing removes the item-difficulty buffer that partially hid global seed shift $u_s$ (e.g., 300M MMLU `lpc` jumps from `18%` unpaired FPR to `83%` paired FPR; HellaSwag `acc` jumps from `0%` to `29%`).
+
+### 4. Bayesian optimal-stopping MDP (`stopping_mdp.py`, DataDecide 300M -> 1B)
+
+Exact backward DP over Normal-Normal posterior `(k, mu_k)` with prior gap SD and seed noise calibrated on `150M` only (zero leakage), evaluated across all 276 recipe pairs and all 6 seed orders at `300M -> 1B`. Output: `results/stopping_mdp.json`.
+
+- **Same-recipe FPR at 300M (72 pairs, nominal 5%):** unpaired item SE `22/72 = 30.6%` vs `150M`-calibrated seed rule `1/72 = 1.4%`.
+- **Adaptive stopping Pareto curve vs fixed seed counts:**
+  - Fixed `k = 1`: `1.00` seed pairs, `0.8225` 1B DA (`7.13%` 300M-mean error).
+  - Fixed `k = 2`: `2.00` seed pairs, `0.8321` 1B DA (`3.99%` 300M-mean error).
+  - Fixed `k = 3`: `3.00` seed pairs, `0.8478` 1B DA (`0.00%` 300M-mean error).
+  - Stopping MDP (`cost = 0.02`): **`1.34` avg seed pairs** (-55% compute vs `k = 3`, -33% vs `k = 2`) gets **`0.8454` 1B DA** (`1.09%` 300M-mean error). At `cost = 0.01`, **`1.41` avg seed pairs** gets **`0.8496` 1B DA**.
 
 ### 2. Noise vs transfer split and task weighting (exploratory, exact U-stat + empirical MC)
 

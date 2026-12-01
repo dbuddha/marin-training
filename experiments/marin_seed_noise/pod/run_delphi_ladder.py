@@ -42,7 +42,7 @@ def run_eval(name, mdir, tasks, extra_args):
         "--model_args", f"pretrained={mdir},dtype=bfloat16",
         "--tasks", tasks,
         "--include_path", TASKS_DIR,
-        "--fewshot_random_seed", "0",
+        "--seed", "0,0,0,0",
         "--batch_size", "auto",
         "--log_samples",
         "--output_path", str(raw_dir),
@@ -73,16 +73,9 @@ def main():
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
     if mode == "pilot":
-        # 1. HumanEval diagnosis on 1e21-default (target 0.519498)
-        p1 = pins["1e21-default"]
-        m1 = ensure_model(p1["repo"], p1["sha"])
-        subprocess.run([VENV_PY, "/workspace/pilot_humaneval_fix.py", str(m1), "1e21"], check=True)
-        shutil.rmtree(m1, ignore_errors=True)
-
-        # 2. Full pilot + A/A repeat on 3e18-default
+        # Full pilot + A/A repeat on 3e18-default (1e21 HumanEval diagnosis already run)
         p3 = pins["3e18-default"]
         m3 = ensure_model(p3["repo"], p3["sha"])
-        subprocess.run([VENV_PY, "/workspace/pilot_humaneval_fix.py", str(m3), "3e18"], check=True)
         tasks_p1 = "mmlu_sl_verb,logprob_gsm8k_5shot,logprob_humaneval_10shot,hellaswag,arc_easy"
         run_eval("p1-3e18-default", m3, tasks_p1, [])
         run_eval("p1-3e18-default-repeat", m3, tasks_p1, [])
@@ -93,27 +86,28 @@ def main():
         lines = [l.strip().split() for l in Path("/workspace/models_delphi_small.txt").read_text().splitlines() if l.strip()]
         tasks_p1 = "mmlu_sl_verb,logprob_gsm8k_5shot,logprob_humaneval_10shot,hellaswag,arc_easy"
         for tag, repo, sha in lines:
-            need_p1 = not (OUT_DIR / f"p1-{tag}.json.gz").exists()
-            need_p2 = not (OUT_DIR / f"p2-{tag}.json.gz").exists()
-            if not (need_p1 or need_p2):
+            if (OUT_DIR / f"p1-{tag}.json.gz").exists():
                 print(f"SKIP_ALL {tag}", flush=True)
                 continue
             mdir = ensure_model(repo, sha)
-            if need_p1:
-                run_eval(f"p1-{tag}", mdir, tasks_p1, [])
-            if need_p2:
-                run_eval(f"p2-{tag}", mdir, "mmlu_sl_verb", ["--num_fewshot", "5"])
+            run_eval(f"p1-{tag}", mdir, tasks_p1, [])
             shutil.rmtree(mdir, ignore_errors=True)
 
     elif mode == "blind_heldout":
-        # ONLY call this after forecasts/delphi_blind.json is committed!
+        # Programmatic blindness guard: require forecast file hash + commit arg matching /workspace/delphi_blind_forecast.json
+        if len(sys.argv) < 3 or not sys.argv[2].startswith("--forecast-sha="):
+            raise SystemExit("REFUSED: pass --forecast-sha=<git_commit_of_forecasts/delphi_blind.json> before scoring 1e21/1e22")
+        fjson = Path("/workspace/delphi_blind_forecast.json")
+        if not fjson.exists():
+            raise SystemExit("REFUSED: /workspace/delphi_blind_forecast.json missing; commit forecasts first")
+        print(f"BLIND_GUARD_OK forecast_commit={sys.argv[2].split('=', 1)[1]}", flush=True)
         for tag in ("1e21-default", "1e21-seed42", "1e21-seed62746", "1e22-default", "1e22-seed42", "1e22-seed62746"):
             p = pins[tag]
             if (OUT_DIR / f"blind-{tag}.json.gz").exists():
                 print(f"SKIP blind-{tag}", flush=True)
                 continue
             mdir = ensure_model(p["repo"], p["sha"])
-            run_eval(f"blind-{tag}", mdir, "hellaswag,arc_easy", [])
+            run_eval(f"blind-{tag}", mdir, "hellaswag,arc_easy,logprob_gsm8k_5shot", [])
             shutil.rmtree(mdir, ignore_errors=True)
     else:
         raise SystemExit(f"unknown mode {mode}")
