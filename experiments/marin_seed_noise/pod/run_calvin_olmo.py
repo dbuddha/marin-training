@@ -43,34 +43,76 @@ SWARMS = [
 ]
 
 
+def extract_bpb(inst_metrics):
+    if not isinstance(inst_metrics, dict):
+        return None, {}
+    flat = {}
+    bpb = None
+    for k, v in inst_metrics.items():
+        if isinstance(v, (int, float)):
+            flat[k] = float(v)
+            if bpb is None and ("bits_per_byte" in k or "bpb" in k):
+                bpb = float(v)
+        elif isinstance(v, dict):
+            for sk, sv in v.items():
+                if isinstance(sv, (int, float)):
+                    fk = k if sk == k else f"{k}/{sk}"
+                    flat[fk] = float(sv)
+                    if bpb is None and ("bits_per_byte" in k or "bits_per_byte" in sk or "bpb" in k or "bpb" in sk):
+                        bpb = float(sv)
+    return bpb, flat
+
+
 def compact_run(raw_dir, dest_gz):
-    out = {"metrics": {}, "instances": {}}
-    # Collect task summary json files and prediction jsonl files
-    for mf in sorted(glob.glob(f"{raw_dir}/**/metrics.json", recursive=True)):
-        d = json.load(open(mf))
-        task = d.get("task_name") or Path(mf).parent.name
-        out["metrics"][task] = d
-    for pf in sorted(glob.glob(f"{raw_dir}/**/predictions.jsonl", recursive=True)):
-        task = Path(pf).parent.name
+    from olmo_eval.runners.processing.utils import sanitize_spec_for_filename
+
+    raw = Path(raw_dir)
+    mfile = raw / "metrics.json"
+    if not mfile.exists():
+        cands = list(raw.rglob("metrics.json"))
+        if not cands:
+            raise RuntimeError(f"no metrics.json under {raw_dir}")
+        mfile = cands[0]
+    mdata = json.loads(mfile.read_text())
+
+    # Build exact filename -> canonical task spec map from metrics.json
+    fname_to_spec = {}
+    metrics_by_spec = {}
+    for entry in mdata.get("tasks", []):
+        spec = entry.get("task") or entry.get("spec") or entry.get("task_name")
+        th = entry.get("task_hash")
+        if spec:
+            metrics_by_spec[spec] = entry
+            san = sanitize_spec_for_filename(spec)
+            fname_to_spec[f"{san}-predictions.jsonl"] = spec
+            if th:
+                fname_to_spec[f"{san}_{th[-6:]}-predictions.jsonl"] = spec
+
+    out = {"metrics": metrics_by_spec, "summary": mdata.get("summary", {}), "errors": mdata.get("errors", []), "instances": {}}
+    pred_files = sorted(glob.glob(f"{raw_dir}/**/*-predictions.jsonl", recursive=True))
+    for pf in pred_files:
+        fname = Path(pf).name
+        spec = fname_to_spec.get(fname, fname.removesuffix("-predictions.jsonl"))
         rows = []
         for line in open(pf):
             if not line.strip():
                 continue
             d = json.loads(line)
-            m = d.get("metrics") or {}
-            # Preserve per-instance id and bpb / logprob metrics cleanly
-            bpb = m.get("bpb")
-            if bpb is None:
-                for k, v in m.items():
-                    if "bpb" in k and isinstance(v, (int, float)):
-                        bpb = v
-                        break
+            bpb, flat = extract_bpb(d.get("instance_metrics") or d.get("metrics") or {})
             rows.append({
-                "id": d.get("doc_id", d.get("instance_id", d.get("id"))),
+                "id": d.get("doc_id"),
+                "native_id": d.get("native_id"),
                 "bpb": bpb,
-                "metrics": {k: v for k, v in m.items() if isinstance(v, (int, float))},
+                "metrics": flat,
             })
-        out["instances"][task] = rows
+        out["instances"][spec] = rows
+
+    non_null_tasks = sum(1 for rows in out["instances"].values() if any(r["bpb"] is not None for r in rows))
+    if len(out["instances"]) < 100 or non_null_tasks < 100:
+        raise RuntimeError(
+            f"compact_run validation failed: pred_files={len(pred_files)} instances={len(out['instances'])} non_null_tasks={non_null_tasks}; keeping {raw_dir}"
+        )
+
     Path(dest_gz).parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(dest_gz, "wt") as g:
         json.dump(out, g)
@@ -110,6 +152,8 @@ def eval_one(swarm_tag, repo, sha, rep_name, provider="vllm", suffix=""):
     print(f"RUN {swarm_tag}/{rep_name}{suffix} provider={provider}", flush=True)
     env = os.environ.copy()
     env["HF_HOME"] = "/root/hf"
+    env["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
+    env["HF_HUB_DISABLE_XET"] = "1"
     env["TOKENIZERS_PARALLELISM"] = "false"
     log_path = Path(f"/workspace/logs/calvin_{swarm_tag}_{rep_name}{suffix}.log")
     with open(log_path, "w") as lf:

@@ -48,16 +48,18 @@ def delphi_metrics(path, phase):
             out[f"{name}/bpb"] = float(np.mean(vals))
     for task in ("hellaswag", "arc_easy"):
         if task in s:
-            accs, lps = [], []
+            accs, acc_norms, lps = [], [], []
             for r in s[task]:
                 ll = np.array(r["ll"])
                 g = r["gold"]
-                accs.append(float(r.get("acc_norm", r.get("acc", float(ll.argmax() == g)))))
-                ch = r.get("choice_chars")
+                accs.append(float(r.get("acc", float(ll.argmax() == g))))
+                acc_norms.append(float(r.get("acc_norm", float(ll.argmax() == g))))
+                ch = r.get("arg_cont_chars") or r.get("choice_chars")
                 lpc = ll[g] / max(1, ch[g]) if ch else ll[g]
                 lps.append(float(lpc))
                 q[(f"{task}/lpc", task, r["id"])] = float(lpc)
             out[f"{task}/acc"] = float(np.mean(accs))
+            out[f"{task}/acc_norm"] = float(np.mean(acc_norms))
             out[f"{task}/gold_lpc"] = float(np.mean(lps))
     return out, q
 
@@ -74,46 +76,56 @@ def check_delphi():
     for k, pub in PUBLISHED_3E18.items():
         got = m.get(k, float("nan"))
         print(f"  {k:22s} got={got:+.6f}  published={pub:+.6f}  diff={got - pub:+.6f}")
-    for k in ("hellaswag/acc", "hellaswag/gold_lpc", "arc_easy/acc", "arc_easy/gold_lpc"):
+    for k in ("hellaswag/acc", "hellaswag/acc_norm", "hellaswag/gold_lpc", "arc_easy/acc", "arc_easy/acc_norm", "arc_easy/gold_lpc"):
         print(f"  {k:22s} got={m.get(k, float('nan')):+.6f}")
     diffs = [abs(q1[k] - q1r[k]) for k in q1 if k in q1r]
     print(f"A/A check over {len(diffs)} per-question values: max_abs_diff={max(diffs):.6g}")
 
 
 def check_calvin():
+    from olmo_eval.evals.tasks.mmlu import _HUMANITIES, _OTHER, _SOCIAL_SCIENCES, _STEM
+
     ref = json.loads(Path("/workspace/calvin_ref_160m_rep00.json").read_text())
     p1 = json.load(gzip.open("/workspace/out_calvin/llama_160m_1p2b/proportional_repeat_00_p1.json.gz", "rt"))
     p2 = json.load(gzip.open("/workspace/out_calvin/llama_160m_1p2b/proportional_repeat_00_p2.json.gz", "rt"))
     print("=== CALVIN 160M repeat_00 FIDELITY ===")
     print("metrics keys:", len(p1["metrics"]), "instance keys:", len(p1["instances"]))
-    # Print raw metric keys to see exact naming from OLMo-Eval
-    sample_m = sorted(p1["metrics"].items())[:5]
-    for k, v in sample_m:
-        print("  sample:", k, "->", {mk: mv for mk, mv in v.items() if isinstance(mv, (int, float, dict))})
-    # Compute mean bpb per instance-task
-    got_by_task = {}
-    for tk, rows in p1["instances"].items():
-        vals = [r["bpb"] for r in rows if r["bpb"] is not None]
-        if vals:
-            got_by_task[tk] = float(np.mean(vals))
-    # Map OLMo-Eval task names to Calvin's 51 task_ids
-    # MMLU subjects aggregate into mmlu_stem / humanities / social_sciences / other
-    from olmo_eval.evals.tasks.mmlu import _HUMANITIES, _OTHER, _SOCIAL_SCIENCES, _STEM
+
+    got_by_spec = {}
+    vals_by_spec = {}
+    for spec, rows in p1["instances"].items():
+        vs = [r["bpb"] for r in rows if r["bpb"] is not None]
+        if vs:
+            got_by_spec[spec] = float(np.mean(vs))
+            vals_by_spec[spec] = vs
+
+    # Map canonical specs to Calvin's 51 task_ids; check BOTH macro and micro MMLU group aggregation
     mapped = {}
-    for group_name, subs in [("mmlu_stem", _STEM), ("mmlu_humanities", _HUMANITIES),
-                             ("mmlu_social_sciences", _SOCIAL_SCIENCES), ("mmlu_other", _OTHER)]:
-        sub_vals = []
+    for group_name, subs in [
+        ("mmlu_stem", _STEM),
+        ("mmlu_humanities", _HUMANITIES),
+        ("mmlu_social_sciences", _SOCIAL_SCIENCES),
+        ("mmlu_other", _OTHER),
+    ]:
+        sub_means = []
+        sub_all = []
         for s in subs:
-            for k, v in got_by_task.items():
-                if k.startswith(f"mmlu_{s}:") or k == f"mmlu_{s}":
-                    sub_vals.append(v)
+            for spec, v in got_by_spec.items():
+                if spec.startswith(f"mmlu_{s}:") or spec == f"mmlu_{s}":
+                    sub_means.append(v)
+                    sub_all.extend(vals_by_spec[spec])
                     break
-        if sub_vals:
-            mapped[group_name] = float(np.mean(sub_vals))
-    for k, v in got_by_task.items():
-        base = k.split(":")[0]
+        if sub_means:
+            macro_v = float(np.mean(sub_means))
+            micro_v = float(np.mean(sub_all))
+            print(f"  MMLU group {group_name:22s} n_sub={len(sub_means)} macro={macro_v:.6f} micro={micro_v:.6f} ref={ref[group_name]:.6f}")
+            mapped[group_name] = macro_v
+
+    for spec, v in got_by_spec.items():
+        base = spec.split(":")[0]
         if base in ref:
             mapped[base] = v
+
     errs = []
     xs, ys = [], []
     for tid in sorted(ref):
@@ -135,14 +147,17 @@ def check_calvin():
         print("Worst 8 tasks:")
         for _, tid, g, r, d in sorted(errs, reverse=True)[:8]:
             print(f"  {tid:38s} got={g:.6f} ref={r:.6f} diff={d:+.6f}")
-    # A/A check
+
+    # A/A check matched strictly by instance id
     aa = []
-    for tk, r1 in p1["instances"].items():
-        r2 = p2["instances"].get(tk, [])
-        for a, b in zip(r1, r2):
-            if a["bpb"] is not None and b["bpb"] is not None:
-                aa.append(abs(a["bpb"] - b["bpb"]))
-    print(f"A/A check over {len(aa)} items: max_abs_diff={max(aa) if aa else float('nan'):.6g}")
+    for spec, r1 in p1["instances"].items():
+        r2_map = {(r["id"], r.get("native_id")): r["bpb"] for r in p2["instances"].get(spec, [])}
+        for a in r1:
+            k = (a["id"], a.get("native_id"))
+            b = r2_map.get(k)
+            if a["bpb"] is not None and b is not None:
+                aa.append(abs(a["bpb"] - b))
+    print(f"A/A check over {len(aa)} id-matched items: max_abs_diff={max(aa) if aa else float('nan'):.6g}")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,20 @@ def lls(resps):
     return out
 
 
+def arg_cont_chars(args_obj):
+    if isinstance(args_obj, dict):
+        conts = []
+        for k in sorted(args_obj, key=lambda x: int(x.split("_")[-1]) if x.split("_")[-1].isdigit() else 0):
+            v = args_obj[k]
+            if isinstance(v, list) and len(v) >= 2 and isinstance(v[1], str):
+                conts.append(len(v[1]))
+        return conts if conts else None
+    if isinstance(args_obj, list):
+        conts = [len(v[1]) for v in args_obj if isinstance(v, list) and len(v) >= 2 and isinstance(v[1], str)]
+        return conts if conts else None
+    return None
+
+
 def choice_lengths(doc, task):
     if "endings" in doc and isinstance(doc["endings"], list):
         return [len(str(x)) for x in doc["endings"]]
@@ -54,6 +68,9 @@ def main(path, dest):
                 "task_id": doc.get("task_id"),
                 "target_bytes": len(target.encode()) if isinstance(target, str) else None,
             }
+            ac = arg_cont_chars(d.get("arguments"))
+            if ac is not None:
+                row["arg_cont_chars"] = ac
             cl = choice_lengths(doc, task)
             if cl is not None:
                 row["choice_chars"] = cl

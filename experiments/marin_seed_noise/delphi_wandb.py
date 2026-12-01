@@ -26,6 +26,7 @@ SLUGS = [
     ("3e20", 3e20, "isoflop-3e+20-d2304-L23-B128-adamh_scaling_v6"),
     ("6e20", 5.5e20, None),
 ]
+MIXED_SLUGS = [s for s, _, orig in SLUGS if orig is not None]
 
 
 def gql(query, variables):
@@ -48,7 +49,6 @@ def parse_run(node):
         "state": node["state"],
         "seed": tr.get("seed"),
         "data_seed": ds,
-        "git_commit": (cfg.get("_wandb") or {}).get("value", {}).get("e"),
         "eval": evals,
     }
 
@@ -71,24 +71,82 @@ def fetch_optimal_1e21_1e22():
             continue
         r = parse_run(n)
         dn = r["display_name"] or r["name"]
-        if "1e+21" in dn:
-            budget = "1e21"
-        elif "1e+22" in dn:
-            budget = "1e22"
-        else:
-            continue
-        seed = r["seed"]
-        if seed in (0, 42, 62746):
-            key = "0" if seed == 0 else str(seed)
-            out[budget][key] = r
+        budget = "1e21" if "1e+21" in dn else ("1e22" if "1e+22" in dn else None)
+        if budget and r["seed"] in (0, 42, 62746):
+            out[budget]["0" if r["seed"] == 0 else str(r["seed"])] = r
     return out
+
+
+def subset_cov_decomp(rungs, slugs, seed_keys, paloma_subs, normalize_per_rung=False):
+    cov_sum = np.zeros((len(paloma_subs), len(paloma_subs)))
+    used = []
+    per_rung_macro_var = {}
+    for slug in slugs:
+        seeds = rungs[slug]["seeds"]
+        if not all(sk in seeds for sk in seed_keys):
+            continue
+        if not all(all(k in seeds[sk]["eval"] for k in paloma_subs) for sk in seed_keys):
+            continue
+        mat = np.array([[seeds[sk]["eval"][k] for sk in seed_keys] for k in paloma_subs])  # (16, k)
+        c = np.cov(mat, ddof=1)
+        mv = float(c.sum() / (len(paloma_subs) ** 2))
+        per_rung_macro_var[slug] = mv
+        if normalize_per_rung and mv > 0:
+            c = c / mv
+        cov_sum += c
+        used.append(slug)
+    cov = cov_sum / len(used)
+    macro_var = float(cov.sum() / (len(paloma_subs) ** 2))
+    keep_idx = [i for i, k in enumerate(paloma_subs) if "/ptb/" not in k and "/wikitext_103/" not in k]
+    var_14 = float(cov[np.ix_(keep_idx, keep_idx)].sum() / (len(keep_idx) ** 2))
+    by_sub = {
+        k.replace("eval/paloma/", "").replace("/loss", ""): {
+            "sd": float(math.sqrt(max(cov[i, i], 0.0))),
+            "cov_share_of_macro_var": float(cov[i].sum() / cov.sum()),
+        }
+        for i, k in enumerate(paloma_subs)
+    }
+    return {
+        "n_rungs": len(used),
+        "rungs": used,
+        "seed_keys": list(seed_keys),
+        "normalized_per_rung": normalize_per_rung,
+        "pooled_macro_16_sd": float(math.sqrt(max(macro_var, 0.0))),
+        "pooled_macro_14_sd": float(math.sqrt(max(var_14, 0.0))),
+        "sd_reduction_pct": float(100.0 * (1.0 - math.sqrt(var_14 / macro_var))),
+        "ptb_share": by_sub["ptb"]["cov_share_of_macro_var"],
+        "ptb_plus_wikitext103_share": by_sub["ptb"]["cov_share_of_macro_var"] + by_sub["wikitext_103"]["cov_share_of_macro_var"],
+        "per_rung_var_share": {s: float(v / sum(per_rung_macro_var.values())) for s, v in per_rung_macro_var.items()},
+        "top_5_subsets": dict(sorted(by_sub.items(), key=lambda kv: -kv[1]["cov_share_of_macro_var"])[:5]),
+    }
+
+
+def corr_with_ci(x, y):
+    rho, pv = stats.spearmanr(x, y)
+    r, pvr = stats.pearsonr(x, y)
+    n = len(x)
+    # Fisher-z 95% CI on Pearson r (and approximate on Spearman rho)
+    def fz_ci(val):
+        val = max(-0.999, min(0.999, float(val)))
+        z = math.atanh(val)
+        se = 1.0 / math.sqrt(max(1, n - 3))
+        return [float(math.tanh(z - 1.96 * se)), float(math.tanh(z + 1.96 * se))]
+    return {
+        "n": n,
+        "spearman": float(rho),
+        "spearman_p": float(pv),
+        "spearman_ci95_approx": fz_ci(rho),
+        "pearson": float(r),
+        "pearson_p": float(pvr),
+        "pearson_ci95": fz_ci(r),
+    }
 
 
 def main():
     rungs = {}
     controls = {}
     for slug, flops, orig_id in SLUGS:
-        rungs[slug] = {"flops": flops, "seeds": {}}
+        rungs[slug] = {"flops": flops, "mixed_codebase": orig_id is not None, "seeds": {}}
         if orig_id:
             rungs[slug]["seeds"]["0"] = fetch_run(orig_id)
         else:
@@ -99,78 +157,47 @@ def main():
         controls[slug] = fetch_run(f"delphi-seed-repeats-{slug}-seed0-2026.09.22")
 
     opt = fetch_optimal_1e21_1e22()
-    rungs["1e21"] = {"flops": 9.39e20, "seeds": opt["1e21"]}
-    rungs["1e22"] = {"flops": 9.35e21, "seeds": opt["1e22"]}
+    rungs["1e21"] = {"flops": 9.39e20, "mixed_codebase": True, "seeds": opt["1e21"]}
+    rungs["1e22"] = {"flops": 9.35e21, "mixed_codebase": False, "seeds": opt["1e22"]}
 
-    # Verify all 11 rungs have 3 seeds
-    for slug, info in rungs.items():
-        got = sorted(info["seeds"])
-        print(f"{slug:5s} seeds={got} data_seeds={[info['seeds'][s]['data_seed'] for s in got]} paloma={[round(info['seeds'][s]['eval'].get('eval/paloma/macro_loss', float('nan')), 5) for s in got]}")
-
-    # Compute seed SD across all 11 rungs for Paloma macro, Paloma-14 (no ptb/wikitext_103), Uncheatable macro
-    paloma_subs = sorted(
-        k for k in rungs["6e20"]["seeds"]["0"]["eval"]
-        if k.startswith("eval/paloma/") and k.endswith("/loss")
-    )
+    paloma_subs = sorted(k for k in rungs["6e20"]["seeds"]["0"]["eval"] if k.startswith("eval/paloma/") and k.endswith("/loss"))
     paloma_14 = [k for k in paloma_subs if "/ptb/" not in k and "/wikitext_103/" not in k]
-    unch_subs = sorted(
-        k for k in rungs["6e20"]["seeds"]["0"]["eval"]
-        if k.startswith("eval/uncheatable_eval/") and k.endswith("/bpb")
-    )
 
-    # Load hinted GSM8K seed SDs (9 fit rungs from forecasts/delphi_gsm8k.json + 1e21/1e22 from results/delphi_gsm8k.json)
+    # Hinted GSM8K seed SDs (committed files)
     f_gsm = json.loads((HERE / "forecasts" / "delphi_gsm8k.json").read_text())
     r_gsm = json.loads((HERE / "results" / "delphi_gsm8k.json").read_text())
-
     gsm_sd = {}
-    gsm_mean = {}
     for metric in ("logit_mix@0.7", "mask@0.5", "logit_mix@0.5", "logit_mix@1", "no_hint"):
-        gsm_sd[metric] = {}
-        gsm_mean[metric] = {}
-        for row in f_gsm[metric]["fit_rows"]:
-            sd = math.sqrt(max(row["s2"] - row["v"], 0.0))
-            gsm_sd[metric][row["rung"]] = sd
-            gsm_mean[metric][row["rung"]] = row["mean"]
+        gsm_sd[metric] = {row["rung"]: math.sqrt(max(row["s2"] - row["v"], 0.0)) for row in f_gsm[metric]["fit_rows"]}
         for b in ("1e21", "1e22"):
             gsm_sd[metric][b] = r_gsm[metric][b]["obs_seed_sd"][0]
-            gsm_mean[metric][b] = r_gsm[metric][b]["mean"][0]
 
-    # Per-rung summary
+    # Per-rung stats: BOTH same-codebase (42 vs 62746) AND mixed 3-seed (0, 42, 62746)
+    all_slugs = [s for s, _, _ in SLUGS] + ["1e21", "1e22"]
     summary = {}
-    for slug, info in rungs.items():
+    mixed_bias = {"paloma_16": [], "paloma_14": [], "uncheatable": []}
+    for slug in all_slugs:
+        info = rungs[slug]
         seeds = info["seeds"]
-        if len(seeds) != 3:
-            continue
-        def vals(key):
-            return [seeds[s]["eval"].get(key) for s in ("0", "42", "62746")]
-        def mean_of(keys):
-            out = []
-            for s in ("0", "42", "62746"):
-                vs = [seeds[s]["eval"][k] for k in keys if k in seeds[s]["eval"]]
-                out.append(float(np.mean(vs)) if len(vs) == len(keys) else math.nan)
-            return out
-
-        p_macro = vals("eval/paloma/macro_loss")
-        p_14 = mean_of(paloma_14)
-        p_ptb = vals("eval/paloma/ptb/loss")
-        p_wt = vals("eval/paloma/wikitext_103/loss")
-        u_macro = vals("eval/uncheatable_eval/macro_bpb")
-
-        def sd_of(xs):
-            return float(np.std(xs, ddof=1)) if all(x is not None and math.isfinite(x) for x in xs) else None
-
+        def mval(sk, keys):
+            return float(np.mean([seeds[sk]["eval"][k] for k in keys]))
+        p16 = [seeds[s]["eval"]["eval/paloma/macro_loss"] for s in ("0", "42", "62746")]
+        p14 = [mval(s, paloma_14) for s in ("0", "42", "62746")]
+        unch = [seeds[s]["eval"]["eval/uncheatable_eval/macro_bpb"] for s in ("0", "42", "62746")]
+        if slug in MIXED_SLUGS:
+            mixed_bias["paloma_16"].append(p16[0] - 0.5 * (p16[1] + p16[2]))
+            mixed_bias["paloma_14"].append(p14[0] - 0.5 * (p14[1] + p14[2]))
+            mixed_bias["uncheatable"].append(unch[0] - 0.5 * (unch[1] + unch[2]))
         summary[slug] = {
             "flops": info["flops"],
-            "paloma_macro_loss": {"values": p_macro, "mean": float(np.mean(p_macro)), "sd": sd_of(p_macro)},
-            "paloma_14_loss": {"values": p_14, "mean": float(np.mean(p_14)), "sd": sd_of(p_14)},
-            "paloma_ptb_loss": {"values": p_ptb, "sd": sd_of(p_ptb)},
-            "paloma_wikitext103_loss": {"values": p_wt, "sd": sd_of(p_wt)},
-            "uncheatable_macro_bpb": {"values": u_macro, "sd": sd_of(u_macro)},
-            "hinted_gsm8k_sd": {m: gsm_sd[m].get(slug) for m in gsm_sd},
-            "hinted_gsm8k_mean": {m: gsm_mean[m].get(slug) for m in gsm_mean},
+            "mixed_codebase": info["mixed_codebase"],
+            "paloma_16": {"values": p16, "sd_3seed": float(np.std(p16, ddof=1)), "sd_42_62746": float(np.std(p16[1:], ddof=1))},
+            "paloma_14": {"values": p14, "sd_3seed": float(np.std(p14, ddof=1)), "sd_42_62746": float(np.std(p14[1:], ddof=1))},
+            "uncheatable": {"values": unch, "sd_3seed": float(np.std(unch, ddof=1)), "sd_42_62746": float(np.std(unch[1:], ddof=1))},
+            "hinted_gsm8k_sd": {m: gsm_sd[m][slug] for m in gsm_sd},
         }
 
-    # Same-seed control drift at 3e18 and 9e18 (and 3-seed SD using the control rerun as seed 0)
+    # Same-seed control drift at 3e18 and 9e18
     drift = {}
     for slug in ("3e18", "9e18"):
         orig = rungs[slug]["seeds"]["0"]["eval"]
@@ -179,116 +206,89 @@ def main():
         s62 = rungs[slug]["seeds"]["62746"]["eval"]
         drift[slug] = {}
         for k, label in [
-            ("eval/paloma/macro_loss", "paloma_macro_loss"),
-            ("eval/uncheatable_eval/macro_bpb", "uncheatable_macro_bpb"),
-            ("eval/paloma/ptb/loss", "paloma_ptb_loss"),
+            ("eval/paloma/macro_loss", "paloma_16"),
+            ("eval/uncheatable_eval/macro_bpb", "uncheatable"),
+            ("eval/paloma/ptb/loss", "paloma_ptb"),
         ]:
-            o, c, a, b = orig.get(k), ctrl.get(k), s42.get(k), s62.get(k)
-            if all(v is not None for v in (o, c, a, b)):
-                drift[slug][label] = {
-                    "orig_seed0": o,
-                    "rerun_seed0": c,
-                    "drift_rerun_minus_orig": c - o,
-                    "sd_with_orig_seed0": float(np.std([o, a, b], ddof=1)),
-                    "sd_with_rerun_seed0": float(np.std([c, a, b], ddof=1)),
-                    "sd_seeds_42_62746": float(np.std([a, b], ddof=1)),
-                }
+            o, c, a, b = orig[k], ctrl[k], s42[k], s62[k]
+            drift[slug][label] = {
+                "orig_seed0": o,
+                "rerun_seed0": c,
+                "drift_rerun_minus_orig": c - o,
+                "sd_with_orig_seed0": float(np.std([o, a, b], ddof=1)),
+                "sd_with_rerun_seed0": float(np.std([c, a, b], ddof=1)),
+                "sd_42_62746": float(np.std([a, b], ddof=1)),
+            }
 
-    # Paloma subset covariance share across all 11 rungs (pooled within-rung centered variances & covariances)
-    sub_centered = {k: [] for k in paloma_subs}
-    valid_rungs_all_subs = []
-    for slug, info in rungs.items():
-        if len(info["seeds"]) != 3:
-            continue
-        if all(all(k in info["seeds"][s]["eval"] for k in paloma_subs) for s in ("0", "42", "62746")):
-            valid_rungs_all_subs.append(slug)
-            for k in paloma_subs:
-                xs = np.array([info["seeds"][s]["eval"][k] for s in ("0", "42", "62746")])
-                sub_centered[k].extend((xs - xs.mean()).tolist())
-
-    mat = np.array([sub_centered[k] for k in paloma_subs])  # (16, 3*R)
-    # Using ddof adjustment: each rung has 2 df, so divide sum of products by 2*R
-    dof = 2 * len(valid_rungs_all_subs)
-    cov = (mat @ mat.T) / dof
-    macro_var = cov.sum() / (len(paloma_subs) ** 2)
-    # Contribution of each subset i to Var(mean) = sum_j cov[i, j] / M^2
-    contrib = {
-        k.replace("eval/paloma/", "").replace("/loss", ""): {
-            "sd": float(math.sqrt(cov[i, i])),
-            "cov_share_of_macro_var": float(cov[i].sum() / cov.sum()),
-        }
-        for i, k in enumerate(paloma_subs)
+    # Codebase drift summary on the 7 mixed rungs
+    v_mixed_3 = float(np.mean([summary[s]["paloma_16"]["sd_3seed"] ** 2 for s in MIXED_SLUGS]))
+    v_mixed_2 = float(np.mean([summary[s]["paloma_16"]["sd_42_62746"] ** 2 for s in MIXED_SLUGS]))
+    codebase_drift_audit = {
+        "mixed_rungs": MIXED_SLUGS,
+        "mixed_7rung_pooled_sd_3seed": math.sqrt(v_mixed_3),
+        "mixed_7rung_pooled_sd_same_codebase_42_62746": math.sqrt(v_mixed_2),
+        "drift_share_of_mixed_variance": float(1.0 - v_mixed_2 / v_mixed_3),
+        "orig_seed0_minus_mean_42_62746": {
+            k: {
+                "values": vals,
+                "n_negative": int(sum(v < 0 for v in vals)),
+                "sign_test_p_two_sided": float(stats.binomtest(sum(v < 0 for v in vals), len(vals), 0.5).pvalue),
+            }
+            for k, vals in mixed_bias.items()
+        },
     }
-    keep_idx = [i for i, k in enumerate(paloma_subs) if "/ptb/" not in k and "/wikitext_103/" not in k]
-    var_14 = cov[np.ix_(keep_idx, keep_idx)].sum() / (len(keep_idx) ** 2)
 
-    # Also compute pooled SD using ONLY same-codebase pairs (42 vs 62746 on all 9 #10555 rungs + 1e21/1e22)
-    # to check if seed-0 code drift inflated the 11-rung Paloma SD
-    pair_42_62 = {}
-    for slug, info in rungs.items():
-        if "42" in info["seeds"] and "62746" in info["seeds"]:
-            a = info["seeds"]["42"]["eval"].get("eval/paloma/macro_loss")
-            b = info["seeds"]["62746"]["eval"].get("eval/paloma/macro_loss")
-            if a is not None and b is not None:
-                pair_42_62[slug] = abs(a - b) / math.sqrt(2)
+    # Build clean same-codebase 3-seed subset (3e18/9e18 using rerun seed0, plus 5e19, 6e20, 1e22)
+    clean_rungs_copy = {s: {"seeds": dict(rungs[s]["seeds"])} for s in all_slugs}
+    for s in ("3e18", "9e18"):
+        clean_rungs_copy[s]["seeds"]["0"] = controls[s]
 
-    # Fit Paloma macro loss SD across 3e18..6e20 (9 rungs) and check 1e21, 1e22 + correlate with hinted GSM8K SD
-    fit_slugs = [s for s, _, _ in SLUGS]
-    all_slugs = [s for s in (*fit_slugs, "1e21", "1e22") if s in summary]
-    p_sds_all = [summary[s]["paloma_macro_loss"]["sd"] for s in all_slugs]
-    p14_sds_all = [summary[s]["paloma_14_loss"]["sd"] for s in all_slugs]
-    u_sds_all = [summary[s]["uncheatable_macro_bpb"]["sd"] for s in all_slugs]
-    logc_all = [math.log10(summary[s]["flops"]) for s in all_slugs]
+    decomp = {
+        "primary_same_codebase_42_62746_raw": subset_cov_decomp(rungs, all_slugs, ("42", "62746"), paloma_subs, normalize_per_rung=False),
+        "primary_same_codebase_42_62746_per_rung_norm": subset_cov_decomp(rungs, all_slugs, ("42", "62746"), paloma_subs, normalize_per_rung=True),
+        "clean_5rung_3seed_same_codebase_raw": subset_cov_decomp(clean_rungs_copy, ["3e18", "9e18", "5e19", "6e20", "1e22"], ("0", "42", "62746"), paloma_subs, normalize_per_rung=False),
+        "mixed_11rung_3seed_contaminated_raw": subset_cov_decomp(rungs, all_slugs, ("0", "42", "62746"), paloma_subs, normalize_per_rung=False),
+        "mixed_11rung_3seed_per_rung_norm": subset_cov_decomp(rungs, all_slugs, ("0", "42", "62746"), paloma_subs, normalize_per_rung=True),
+    }
 
-    corr_loss_vs_gsm = {}
+    # Scale trends: primary same-codebase (42 vs 62746) vs contaminated 3-seed
+    logc = [math.log10(summary[s]["flops"]) for s in all_slugs]
+    scale_trends = {
+        "primary_same_codebase_42_62746": {
+            "paloma_16_vs_logC": corr_with_ci(logc, [summary[s]["paloma_16"]["sd_42_62746"] for s in all_slugs]),
+            "paloma_14_vs_logC": corr_with_ci(logc, [summary[s]["paloma_14"]["sd_42_62746"] for s in all_slugs]),
+            "uncheatable_vs_logC": corr_with_ci(logc, [summary[s]["uncheatable"]["sd_42_62746"] for s in all_slugs]),
+        },
+        "mixed_3seed_contaminated": {
+            "paloma_16_vs_logC": corr_with_ci(logc, [summary[s]["paloma_16"]["sd_3seed"] for s in all_slugs]),
+            "paloma_14_vs_logC": corr_with_ci(logc, [summary[s]["paloma_14"]["sd_3seed"] for s in all_slugs]),
+            "uncheatable_vs_logC": corr_with_ci(logc, [summary[s]["uncheatable"]["sd_3seed"] for s in all_slugs]),
+        },
+    }
+
+    # Loss SD vs Hinted GSM8K SD (report BOTH same-codebase 42-vs-62746 and mixed 3-seed, with CIs)
+    p16_2 = [summary[s]["paloma_16"]["sd_42_62746"] for s in all_slugs]
+    p14_2 = [summary[s]["paloma_14"]["sd_42_62746"] for s in all_slugs]
+    u_2 = [summary[s]["uncheatable"]["sd_42_62746"] for s in all_slugs]
+    p16_3 = [summary[s]["paloma_16"]["sd_3seed"] for s in all_slugs]
+    loss_vs_gsm = {}
     for m in ("logit_mix@0.7", "mask@0.5", "logit_mix@0.5", "logit_mix@1", "no_hint"):
         gs = [summary[s]["hinted_gsm8k_sd"][m] for s in all_slugs]
-        rho_p, pv_p = stats.spearmanr(p_sds_all, gs)
-        r_p, pvr_p = stats.pearsonr(p_sds_all, gs)
-        rho_u, pv_u = stats.spearmanr(u_sds_all, gs)
-        rho_c, pv_c = stats.spearmanr(logc_all, gs)
-        corr_loss_vs_gsm[m] = {
-            "spearman_paloma_sd_vs_gsm_sd": [float(rho_p), float(pv_p)],
-            "pearson_paloma_sd_vs_gsm_sd": [float(r_p), float(pvr_p)],
-            "spearman_unch_sd_vs_gsm_sd": [float(rho_u), float(pv_u)],
-            "spearman_logC_vs_gsm_sd": [float(rho_c), float(pv_c)],
+        loss_vs_gsm[m] = {
+            "same_codebase_paloma16_vs_gsm": corr_with_ci(p16_2, gs),
+            "same_codebase_paloma14_vs_gsm": corr_with_ci(p14_2, gs),
+            "same_codebase_unch_vs_gsm": corr_with_ci(u_2, gs),
+            "mixed_3seed_paloma16_vs_gsm": corr_with_ci(p16_3, gs),
+            "logC_vs_gsm": corr_with_ci(logc, gs),
         }
-
-    # Check Paloma SD trend across compute (3e18..1e22)
-    rho_pc, pv_pc = stats.spearmanr(logc_all, p_sds_all)
-    rho_p14c, pv_p14c = stats.spearmanr(logc_all, p14_sds_all)
-    rho_uc, pv_uc = stats.spearmanr(logc_all, u_sds_all)
-
-    # Pooled SDs (fit 9 rungs vs held-out 1e21, 1e22)
-    fit_p_vars = [summary[s]["paloma_macro_loss"]["sd"] ** 2 for s in fit_slugs]
-    fit_p14_vars = [summary[s]["paloma_14_loss"]["sd"] ** 2 for s in fit_slugs]
-    fit_u_vars = [summary[s]["uncheatable_macro_bpb"]["sd"] ** 2 for s in fit_slugs]
 
     res = {
         "rungs": summary,
         "same_seed_control_drift": drift,
-        "pair_42_62746_paloma_sd": pair_42_62,
-        "paloma_subset_decomposition": {
-            "n_rungs": len(valid_rungs_all_subs),
-            "rungs_used": valid_rungs_all_subs,
-            "pooled_macro_16_sd": float(math.sqrt(macro_var)),
-            "pooled_macro_14_sd": float(math.sqrt(var_14)),
-            "sd_reduction_pct": float(100 * (1 - math.sqrt(var_14 / macro_var))),
-            "ptb_plus_wikitext103_cov_share": float(
-                contrib["ptb"]["cov_share_of_macro_var"] + contrib["wikitext_103"]["cov_share_of_macro_var"]
-            ),
-            "by_subset": dict(sorted(contrib.items(), key=lambda kv: -kv[1]["cov_share_of_macro_var"])),
-        },
-        "scale_trends": {
-            "paloma_16_sd_vs_logC": [float(rho_pc), float(pv_pc)],
-            "paloma_14_sd_vs_logC": [float(rho_p14c), float(pv_p14c)],
-            "uncheatable_sd_vs_logC": [float(rho_uc), float(pv_uc)],
-            "fit_9rung_pooled_paloma_16_sd": float(math.sqrt(np.mean(fit_p_vars))),
-            "fit_9rung_pooled_paloma_14_sd": float(math.sqrt(np.mean(fit_p14_vars))),
-            "fit_9rung_pooled_uncheatable_sd": float(math.sqrt(np.mean(fit_u_vars))),
-            "pooled_42_vs_62746_paloma_16_sd": float(math.sqrt(np.mean([v ** 2 for v in pair_42_62.values()]))),
-        },
-        "loss_sd_vs_hinted_gsm8k_sd": corr_loss_vs_gsm,
+        "codebase_drift_audit": codebase_drift_audit,
+        "paloma_subset_decomposition": decomp,
+        "scale_trends": scale_trends,
+        "loss_sd_vs_hinted_gsm8k_sd": loss_vs_gsm,
         "raw_configs": {
             slug: {
                 s: {
@@ -303,21 +303,21 @@ def main():
             for slug, info in rungs.items()
         },
     }
+    (HERE / "results" / "delphi_wandb.json").write_text(json.dumps(res, indent=1))
 
-    out_path = HERE / "results" / "delphi_wandb.json"
-    out_path.write_text(json.dumps(res, indent=1))
-    print("\n=== SUMMARY ===")
-    print("Pooled 11-rung Paloma-16 SD:", round(res["paloma_subset_decomposition"]["pooled_macro_16_sd"], 5),
-          "Paloma-14 SD:", round(res["paloma_subset_decomposition"]["pooled_macro_14_sd"], 5),
-          f"(-{res['paloma_subset_decomposition']['sd_reduction_pct']:.1f}%)")
-    print("ptb + wikitext_103 share of Paloma-16 variance:", round(res["paloma_subset_decomposition"]["ptb_plus_wikitext103_cov_share"], 3))
-    print("Top 5 Paloma variance contributors:", list(res["paloma_subset_decomposition"]["by_subset"].items())[:5])
-    print("Pooled 42-vs-62746 (same codebase) Paloma-16 SD:", round(res["scale_trends"]["pooled_42_vs_62746_paloma_16_sd"], 5))
-    print("Scale trends (Spearman vs logC):", res["scale_trends"]["paloma_16_sd_vs_logC"],
-          "14-sub:", res["scale_trends"]["paloma_14_sd_vs_logC"],
-          "unch:", res["scale_trends"]["uncheatable_sd_vs_logC"])
-    print("Control drift:", json.dumps(drift, indent=2))
-    print("Loss SD vs Hinted GSM8K SD:", json.dumps(corr_loss_vs_gsm, indent=2))
+    print("=== CODEBASE DRIFT AUDIT (7 mixed rungs) ===")
+    print(json.dumps(codebase_drift_audit, indent=1))
+    print("=== PALOMA SUBSET DECOMPOSITION (same-codebase 42 vs 62746) ===")
+    for k in ("primary_same_codebase_42_62746_raw", "primary_same_codebase_42_62746_per_rung_norm", "clean_5rung_3seed_same_codebase_raw"):
+        d = decomp[k]
+        print(f"  {k:46s} pal16={d['pooled_macro_16_sd']:.5f} pal14={d['pooled_macro_14_sd']:.5f} (-{d['sd_reduction_pct']:.1f}%) ptb={d['ptb_share']:.3f} ptb+wt={d['ptb_plus_wikitext103_share']:.3f}")
+    print("=== SCALE TRENDS (same-codebase 42 vs 62746) ===")
+    for k, v in scale_trends["primary_same_codebase_42_62746"].items():
+        print(f"  {k:22s} rho={v['spearman']:+.3f} (p={v['spearman_p']:.3f}, CI95={v['spearman_ci95_approx']})")
+    print("=== LOSS SD vs HINTED GSM8K (same-codebase 42 vs 62746, note n=11 wide CIs) ===")
+    for m in ("logit_mix@0.7", "mask@0.5", "logit_mix@0.5"):
+        v = loss_vs_gsm[m]["same_codebase_paloma16_vs_gsm"]
+        print(f"  {m:15s} rho={v['spearman']:+.3f} (p={v['spearman_p']:.3f}, CI95={v['spearman_ci95_approx']})")
 
 
 if __name__ == "__main__":

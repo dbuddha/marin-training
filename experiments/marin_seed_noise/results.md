@@ -235,24 +235,34 @@ Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` w
 - **Answers move a lot.** Between seed pairs, the MMLU answer changes on 55% to 60% of questions, and correctness flips on 28% to 31%. The model is near chance.
 - **Soft metrics are under-covered by item SE.** For the soft metrics Delphi uses to forecast, seed SD is 2.6 to 4.1 times the item SE. This matches the DataDecide pattern. The 1e22 triple and the 5-shot pass are still running.
 
-## Option C: 11-rung Delphi W&B loss vs hinted GSM8K, and error analysis (December 1, CPU)
+## Option C: 11-rung Delphi W&B loss vs hinted GSM8K, and error analysis (December 1, CPU, audited)
 
-All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.com/marin-community/marin/pull/10555) and [#10758](https://github.com/marin-community/marin/issues/10758) were found public under `rohithck/delphi-*` (Apache-2.0, uploaded October 29), and all 35 training runs (22 `#10555` repeats/controls, 7 original `isoflop-*`, 6 `1e21`/`1e22` optimal runs) were pulled from public W&B `marin-community/marin`. Scripts: `delphi_wandb.py`, `error_analysis.py`. Outputs: `results/delphi_wandb.json`, `results/error_analysis.json` (committed in `29b7f30`).
+All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.com/marin-community/marin/pull/10555) and [#10758](https://github.com/marin-community/marin/issues/10758) were found public under `rohithck/delphi-*` (Apache-2.0, uploaded October 29), and all 35 training runs (22 `#10555` repeats/controls, 7 original `isoflop-*`, 6 `1e21`/`1e22` optimal runs) were pulled from public W&B `marin-community/marin`. Scripts: `delphi_wandb.py`, `error_analysis.py` (fixed after independent Neon xhigh red-team audit). Outputs: `results/delphi_wandb.json`, `results/error_analysis.json`.
 
 ### 1. Delphi 11-rung Paloma and Uncheatable seed noise (3e18 to 1e22)
 
 - **Seed semantics confirmed at all 11 rungs:** `data_seed` is `None` on every run, including all three `1e22` runs (`trainer.seed` 0, 42, 62746).
-- **Paloma subset variance concentration replicates `bethehand` (Oct 13, `marin#9514`):** Across all 11 Delphi rungs (22 df), `ptb` alone carries 34.4% of Paloma-16 macro variance and `ptb + wikitext_103` carry 39.9%. Dropping both cuts pooled Paloma macro seed SD from 0.00285 to 0.00228 (-20.1%).
-- **Same-seed code/commit drift equals or exceeds seed noise:** Re-running seed 0 on the newer `#10555` commit shifted Paloma macro loss by +0.0027 at `3e18` (3.5924 vs 3.5897) and +0.0048 at `9e18` (3.3888 vs 3.3840). Same-codebase pairs (seed 42 vs 62746 across all 11 rungs) pool to Paloma-16 SD 0.00213 (vs 0.00285 when mixing original seed-0 with rerun seeds).
-- **Pretraining loss seed noise does not predict hinted GSM8K seed noise across rungs:** Across all 11 rungs, Paloma macro SD vs hinted GSM8K seed SD gives Spearman -0.11 (p=0.75) on `logit_mix@0.7`, +0.05 (p=0.87) on `mask@0.5`, and -0.36 (p=0.27) on `logit_mix@0.5`. Uncheatable BPB SD falls with compute (Spearman -0.68, p=0.021), whereas `logit_mix@0.5` GSM8K SD rises with compute (Spearman +0.69, p=0.019).
+- **Codebase-drift audit (7 mixed rungs `3e18`..`3e20`):** Original `isoflop-*` seed-0 runs have systematically lower loss than `#10555` (`2026.09.22`) repeats on 7 of 7 mixed rungs for Paloma-14 (sign-test two-sided p = 0.016) and 7 of 7 for Uncheatable (p = 0.016). Same-seed control reruns at `3e18` and `9e18` shift Paloma-16 by +0.00268 and +0.00480. On those 7 mixed rungs, 50.6% of apparent 3-seed variance is codebase drift (`0.00343` mixed vs `0.00241` same-codebase `42 vs 62746`). Therefore same-codebase `42 vs 62746` pairs (plus clean 3-seed rungs `5e19`, `6e20`, `1e22`, and `3e18`/`9e18` control reruns) are the primary estimator.
+- **Paloma subset variance replicates `bethehand` (Oct 13, `marin#9514`) on clean same-codebase pairs:**
+  - Across all 11 rungs (same-codebase `42 vs 62746`, raw pooled): `ptb` carries 53.2% of Paloma-16 variance (`ptb + wikitext_103` = 49.4%), and dropping both cuts pooled SD from `0.00213` to `0.00158` (-25.7%).
+  - Per-rung normalized (so no small rung dominates): `ptb` carries 62.6% (`ptb + wikitext_103` = 67.7%), cutting normalized SD by 28.4%.
+  - Clean 5-rung 3-seed same-codebase (`3e18`/`9e18` control reruns + `5e19`, `6e20`, `1e22`): `ptb + wikitext_103` = 45.4%, cutting pooled SD from `0.00242` to `0.00185` (-23.6%).
+- **No clean scale trend on Paloma loss:** On same-codebase `42 vs 62746`, Paloma-16 SD vs log compute gives Spearman `-0.318` (p = 0.340) and Paloma-14 gives `0.000` (p = 1.000); Uncheatable gives `-0.600` (p = 0.051). The steeper mixed-codebase Paloma-16 slope (`-0.600`) was an artifact of small-rung codebase drift.
+- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (inconclusive, wide CIs):** With n = 11 rungs and 1-2 df per SD, correlations have wide 95% CIs (same-codebase Paloma-16 vs `logit_mix@0.7` Spearman `-0.582`, p = 0.060, CI `[-0.88, +0.03]`; `mask@0.5` `+0.082`, p = 0.811, CI `[-0.54, +0.65]`). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
 
-### 2. Noise vs transfer split and task weighting (exploratory)
+### 2. Noise vs transfer split and task weighting (exploratory, exact U-stat + empirical MC)
 
-- **Swarm noise vs transfer (`160M/1.2B -> 200M/6B`, 238 mixtures, 28,203 pairs):** On OBE Easy BPB, total observed error is 18.9% (DA 0.811). Under a Gaussian attenuation model, combined small+large seed noise accounts for ~5.2% error (small 4.0%, large 3.4%), while pure rung transfer accounts for ~20.9% (de-attenuated r = 0.792 vs observed r = 0.781). On 15,779 mutually clear pairs (>3 sqrt(2) sigma at both rungs), error is 5.9% (vs 3.6% for `160M -> Qwen3 360M` and 21.1% for `Qwen3 360M -> Llama 200M/6B`, where 5x token repetition dominates).
-- **Per-task macro variance concentration on DataDecide (300M, 24 recipes):** `boolq` alone carries 67.7% of the 10-task macro accuracy seed variance (`openbookqa` adds 12.0%; 2 of 10 tasks = 79.6%).
-- **Out-of-sample inverse-variance / inverse-SD weighting beats equal weight, while SNR weighting hurts:**
-  - DataDecide (weights from 150M, scored at 300M k=1 -> 1B): equal acc 0.822, inv-var acc 0.827, inv-SD acc 0.832, SNR-weighted acc 0.801, equal gold log-prob 0.844 (inv-var log-prob drops to 0.638 because raw log-prob scales differ across tasks).
-  - Marin swarms (weights from 160M repeats, scored at 160M -> 200M/6B OBE Easy): equal 51-task mean 0.811, inv-var 0.825, inv-SD 0.819, SNR-weighted 0.768.
+- **Swarm repeat seed semantics:** Llama `160M/1.2B` and `200M/6B` repeats vary `trainer_seed` (`10000..10009`) with `data_seed` unset (init + data order); Qwen3 `360M/1.6B` repeats fix `trainer_seed = 0` and vary `data_seed` only (`669400..669409`).
+- **Swarm noise vs transfer (238 mixtures, 28,203 pairs, exact Pearson attenuation + 200-draw empirical MC noise floor on non-Gaussian empirical scores):**
+  - `160M/1.2B -> 200M/6B` OBE Easy: observed error `18.9%` = empirical MC noise-only floor `5.3%` + `+13.6%` excess rung/repetition transfer error (exact `r_obs = 0.768`, de-attenuated `r_true = 0.778`; target-clear error `11.7%`).
+  - `160M/1.2B -> 200M/6B` Uncheatable: observed error `17.8%` = `2.8%` noise + `+15.0%` excess transfer (target-clear error `12.4%`).
+  - `160M/1.2B -> Qwen3 360M/1.6B` OBE Easy: observed error `16.3%` = `5.4%` noise + `+10.9%` excess transfer (target-clear `10.2%`).
+  - `Qwen3 360M/1.6B -> Llama 200M/6B` OBE Easy (5x token repetition jump): observed error `30.3%` = `4.2%` noise + `+26.0%` excess transfer (target-clear `25.1%`).
+- **Per-task macro variance concentration on DataDecide (300M, 24 recipes):** `boolq` carries 67.7% of 10-task macro accuracy seed variance (`openbookqa` adds 12.0%; 2 of 10 tasks = 79.6%).
+- **Task weighting with 2,000-draw bootstrap 95% CIs (no scheme beats equal weight robustly across targets):**
+  - DataDecide (300M k=1 -> 1B): equal acc `0.822`, inv-SD raw `0.832` (CI `[-0.039, +0.053]`), z-score SNR acc `0.832` (CI `[-0.039, +0.053]`), equal gold log-prob `0.844` (raw inv-var log-prob collapses to `0.638` because 84.3% of weight concentrates on HellaSwag).
+  - Marin swarms (`160M -> 200M/6B`): equal-51 `0.811`, inv-var raw `0.825` (CI `[-0.001, +0.028]`, 46% weight in 5 tasks), z-score equal `0.831` (CI `[+0.012, +0.030]`), SNR-weighted raw `0.768` (CI `[-0.060, -0.027]`).
+  - Cross-architecture check (`160M -> Qwen3 360M`): equal-51 `0.837` beats raw inv-var (`0.798`, CI `[-0.054, -0.024]`) and z-score equal (`0.828`, CI `[-0.017, +0.000]`). Aggressive precision weighting over-concentrates on a few tasks and hurts cross-family transfer.
 
 ## Limits
 
