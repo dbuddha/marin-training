@@ -284,6 +284,25 @@ Exact backward DP over Normal-Normal posterior `(k, mu_k)` with prior gap SD and
   - Marin swarms (`160M -> 200M/6B`): equal-51 `0.811`, inv-var raw `0.825` (CI `[-0.001, +0.028]`, 46% weight in 5 tasks), z-score equal `0.831` (CI `[+0.012, +0.030]`), SNR-weighted raw `0.768` (CI `[-0.060, -0.027]`).
   - Cross-architecture check (`160M -> Qwen3 360M`): equal-51 `0.837` beats raw inv-var (`0.798`, CI `[-0.054, -0.024]`) and z-score equal (`0.828`, CI `[-0.017, +0.000]`). Aggressive precision weighting over-concentrates on a few tasks and hurts cross-family transfer.
 
+## Part 4: 10-seed per-question evaluation on Marin swarms (committed, GPU complete)
+
+Protocol Part 4 was committed in `29b7f30` and amended in `49bc6c5` before running. All 30 repeat checkpoints (`proportional_repeat_00`..`09` across `Llama 160M/1.2B`, `Llama 200M/6B`, and `Qwen3 360M/1.6B`) were evaluated on H100 pod `yxygdjz1y8mm7a` (now terminated) using exact `allenai/OLMo-Eval@b0cb464f` tasks, `encode_context_and_continuation`, and `BitsPerByteScorer` (`pod/score_calvin_fast.py`, 51/51 OBE Easy tasks, 88,592 gold continuations per checkpoint). Compact per-question outputs are archived at [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) (`part4_calvin_10seed`), and all 30 repeat checkpoints (`29.2 GB`, Apache-2.0) are mirrored at [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats). Script: `analyze_part4_calvin.py`. Output: `results/part4_calvin_10seed.json`.
+
+- **Pilot Gate 1 (determinism):** A/A repeat on `llama_160m_1p2b/proportional_repeat_00` over all 88,592 ID-matched items gave `max_abs_diff = 0`.
+- **Pilot Gate 2 (mean fidelity):** 51/51 tasks matched (`obe_easy` mean `1.249581` vs Calvin `1.249373`, diff `+0.000209`, Spearman `0.999910`, median abs error `0.000214`, max `0.001839`).
+- **Post-sweep Gate 3 (10-seed SD fidelity vs `mariner-data`):** Median task SD ratio (ours/ref) is `0.9996` (`Llama 160M`), `0.9987` (`Llama 200M/6B`), and `0.9988` (`Qwen3 360M`); median task mean diff `0.00010` to `0.00024` BPB.
+
+| Swarm (10 repeats = 9 df, 45 same-recipe pairs) | Repeat semantics | OBE Easy SD (ref) | Item SE | SD / item SE | Med. global seed share | Agg. Unpaired FPR | Agg. Paired FPR | Med. Task Paired FPR |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Llama 160M/1.2B | `trainer_seed` (init+data) | 0.00537 (0.00540) | 0.00240 | 2.24x | 0.972 | 0.422 | 0.867 | 0.756 |
+| Llama 200M/6B | `trainer_seed` (init+data) | 0.00346 (0.00351) | 0.00226 | 1.53x | 0.965 | 0.222 | 0.867 | 0.756 |
+| Qwen3 360M/1.6B | `data_seed` only (init fixed) | 0.00376 (0.00377) | 0.00232 | 1.62x | 0.967 | 0.178 | 0.778 | 0.733 |
+
+What Part 4 shows:
+
+1. **Crossed random-effects and the paired-SE trap replicate at 9 df on Marin's own swarm models (Llama and Qwen3):** Across all 51 OBE Easy BPB tasks, a median **96.5% to 97.2%** of seed variance is global seed shift $u_s$ shared across items. Switching from unpaired to paired item SEs pushes 51-task aggregate false-positive rate (nominal 5%) from `17.8%–42.2%` up to **`77.8%–86.7%`** (35 to 39 of 45 same-recipe pairs!).
+2. **Pure data order alone creates a global benchmark shift:** On `Qwen3 360M/1.6B`, where weight initialization is identical (`trainer_seed = 0`) and only `data_seed` varies, median global seed share is still **96.7%** and aggregate paired FPR is **77.8%** (e.g., `hellaswag` with 10,000 items jumps from `0.00` unpaired FPR to `0.56` paired FPR).
+
 ## Limits
 
 - Only three fitting sizes.
