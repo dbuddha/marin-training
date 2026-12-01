@@ -235,6 +235,25 @@ Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` w
 - **Answers move a lot.** Between seed pairs, the MMLU answer changes on 55% to 60% of questions, and correctness flips on 28% to 31%. The model is near chance.
 - **Soft metrics are under-covered by item SE.** For the soft metrics Delphi uses to forecast, seed SD is 2.6 to 4.1 times the item SE. This matches the DataDecide pattern. The 1e22 triple and the 5-shot pass are still running.
 
+## Option C: 11-rung Delphi W&B loss vs hinted GSM8K, and error analysis (December 1, CPU)
+
+All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.com/marin-community/marin/pull/10555) and [#10758](https://github.com/marin-community/marin/issues/10758) were found public under `rohithck/delphi-*` (Apache-2.0, uploaded October 29), and all 35 training runs (22 `#10555` repeats/controls, 7 original `isoflop-*`, 6 `1e21`/`1e22` optimal runs) were pulled from public W&B `marin-community/marin`. Scripts: `delphi_wandb.py`, `error_analysis.py`. Outputs: `results/delphi_wandb.json`, `results/error_analysis.json` (committed in `29b7f30`).
+
+### 1. Delphi 11-rung Paloma and Uncheatable seed noise (3e18 to 1e22)
+
+- **Seed semantics confirmed at all 11 rungs:** `data_seed` is `None` on every run, including all three `1e22` runs (`trainer.seed` 0, 42, 62746).
+- **Paloma subset variance concentration replicates `bethehand` (Oct 13, `marin#9514`):** Across all 11 Delphi rungs (22 df), `ptb` alone carries 34.4% of Paloma-16 macro variance and `ptb + wikitext_103` carry 39.9%. Dropping both cuts pooled Paloma macro seed SD from 0.00285 to 0.00228 (-20.1%).
+- **Same-seed code/commit drift equals or exceeds seed noise:** Re-running seed 0 on the newer `#10555` commit shifted Paloma macro loss by +0.0027 at `3e18` (3.5924 vs 3.5897) and +0.0048 at `9e18` (3.3888 vs 3.3840). Same-codebase pairs (seed 42 vs 62746 across all 11 rungs) pool to Paloma-16 SD 0.00213 (vs 0.00285 when mixing original seed-0 with rerun seeds).
+- **Pretraining loss seed noise does not predict hinted GSM8K seed noise across rungs:** Across all 11 rungs, Paloma macro SD vs hinted GSM8K seed SD gives Spearman -0.11 (p=0.75) on `logit_mix@0.7`, +0.05 (p=0.87) on `mask@0.5`, and -0.36 (p=0.27) on `logit_mix@0.5`. Uncheatable BPB SD falls with compute (Spearman -0.68, p=0.021), whereas `logit_mix@0.5` GSM8K SD rises with compute (Spearman +0.69, p=0.019).
+
+### 2. Noise vs transfer split and task weighting (exploratory)
+
+- **Swarm noise vs transfer (`160M/1.2B -> 200M/6B`, 238 mixtures, 28,203 pairs):** On OBE Easy BPB, total observed error is 18.9% (DA 0.811). Under a Gaussian attenuation model, combined small+large seed noise accounts for ~5.2% error (small 4.0%, large 3.4%), while pure rung transfer accounts for ~20.9% (de-attenuated r = 0.792 vs observed r = 0.781). On 15,779 mutually clear pairs (>3 sqrt(2) sigma at both rungs), error is 5.9% (vs 3.6% for `160M -> Qwen3 360M` and 21.1% for `Qwen3 360M -> Llama 200M/6B`, where 5x token repetition dominates).
+- **Per-task macro variance concentration on DataDecide (300M, 24 recipes):** `boolq` alone carries 67.7% of the 10-task macro accuracy seed variance (`openbookqa` adds 12.0%; 2 of 10 tasks = 79.6%).
+- **Out-of-sample inverse-variance / inverse-SD weighting beats equal weight, while SNR weighting hurts:**
+  - DataDecide (weights from 150M, scored at 300M k=1 -> 1B): equal acc 0.822, inv-var acc 0.827, inv-SD acc 0.832, SNR-weighted acc 0.801, equal gold log-prob 0.844 (inv-var log-prob drops to 0.638 because raw log-prob scales differ across tasks).
+  - Marin swarms (weights from 160M repeats, scored at 160M -> 200M/6B OBE Easy): equal 51-task mean 0.811, inv-var 0.825, inv-SD 0.819, SNR-weighted 0.768.
+
 ## Limits
 
 - Only three fitting sizes.
