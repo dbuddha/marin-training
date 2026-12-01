@@ -161,11 +161,46 @@ Added November 22, 2026, before any metric value in the swarm data was read.
 - Script: `experiments/marin_seed_noise/swarm_select.py`. Output: `results/swarm_selection.json`. Results go in `results.md` under Part 3.
 - Order: commit this section, then write the script and run it once. Code fixes after the first run are listed as amendments with their commits.
 
+## Part 4: 10-seed per-question evaluation on Marin swarms (Calvin's repeats)
+
+Added December 1, 2026, before any GPU run on Calvin's repeat checkpoints.
+
+**Question.** With 10 training seeds (9 degrees of freedom instead of 2) on Marin's own swarm models (`Llama 160M/1.2B`, `Llama 200M/6B`, `Qwen3 360M/1.6B`), how does true seed SD compare with per-question item-sampling SE across all 51 OlmoBaseEval Easy tasks and their aggregate?
+
+**Checkpoints.** The 10 `proportional_repeat_00` through `proportional_repeat_09` folders in `Calvin-Xu/mariner-swarm-llama-160m-1p2b`, `Calvin-Xu/mariner-swarm-llama-200m-6b`, and `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b` (30 checkpoints total, exact commit SHAs pinned in `pod/manifest_pins.json`).
+
+**Exact evaluator.** `allenai/OLMo-Eval` pinned at commit `b0cb464f19dbe0cbcfddd8d19afab9cc8257d99c` (matching `mariner-data/data/tasks/tasks.csv`), evaluating the exact 51 OlmoBaseEval Easy BPB tasks listed in `tasks.csv`, using each checkpoint's own tokenizer, BF16 inference, and saving per-instance continuation BPB.
+
+**Pilot and fidelity gate (before the full 30-checkpoint sweep).**
+- Run `proportional_repeat_00` of `llama-160m-1p2b` twice (A/A repeat).
+- Gate 1 (determinism): max absolute per-question BPB difference across identical weights <= 1e-4.
+- Gate 2 (fidelity to Calvin's published table): compare our 51 task mean BPBs against row `proportional_repeat_00` of `swarm_llama_160m_1p2b.csv`. Require Spearman rank correlation >= 0.999 and median absolute task BPB error <= 0.005 before scaling to all 30 checkpoints (any systematic offset is diagnosed and fixed before the full sweep).
+
+**Primary outputs.**
+- For each of the 3 swarms and each of the 51 tasks plus the 51-task aggregate: 10-seed SD (95% chi-square interval 0.69x to 1.83x), per-question item SE from `proportional_repeat_00`, and their ratio (seed SD / item SE).
+- Per-question seed variance share vs item variance share on SciQ, HellaSwag, and the 51-task aggregate.
+
+## Part 5: Full 11-rung Delphi seed ladder (Marin suite + two blind tasks)
+
+Added December 1, 2026, before any GPU run on the 27 checkpoints from `3e18` to `6e20` or on the two new blind tasks.
+
+**Data.** All 27 checkpoints from `3e18` to `6e20` (20 `rohithck/delphi-*` + 7 `marin-community/delphi-*`, exact commit SHAs pinned in `pod/manifest_pins.json`), combined with the 6 already-evaluated `1e21` and `1e22` checkpoints (`33` checkpoints = `11` rungs x `3` seeds).
+
+**Exact evaluator.** Marin's pinned `stanford-crfm/lm-evaluation-harness` (`d5e3391f`), BF16 weights, matching Levanter's `fewshot_random_seed=0`.
+
+**Pilot and fidelity gate (before the full sweep).**
+- Diagnose and test the HumanEval BPB mismatch on `1e21-default` (target published value: `0.51950`), testing exact Levanter tokenization (`_iterate_tokenized_requests` without `context.rstrip()`) and `fewshot_random_seed=0`.
+- Evaluate `3e18-default` twice (A/A repeat) and check fidelity against `delphi-blog-data/mmlu-emergence.parquet` (`mmlu0 acc 0.2421`, `mmlu0 choice_logprob -2.3872`, `mmlu5 choice_logprob -2.4327`, `gsm8k bpb 1.2497`, `humaneval bpb 1.0316`).
+
+**Two evaluation tracks (blind vs out-of-sample kept strictly separate).**
+1. **Marin's Delphi suite (`mmlu_sl_verb` 0-shot and 5-shot, `logprob_gsm8k_5shot`, `logprob_humaneval_10shot`)** on all 27 checkpoints `3e18`..`6e20`. Because `1e21` and `1e22` were already scored on November 19, fits on `3e18`..`6e20` evaluated against `1e21`..`1e22` are labeled out-of-sample checks, not blind forecasts. Fidelity is checked against published default-seed values on all 7 `3e18`..`3e20` rungs.
+2. **Blind preregistered forecast (`hellaswag` 0-shot and `arc_easy` 0-shot, accuracy and gold-choice log-probability per character).** Never evaluated on Delphi `1e21` or `1e22` before. Run ONLY `3e18`..`6e20` first, fit `F1`, `F2`, and `B1`..`B3` on those 9 rungs, commit `forecasts/delphi_blind.json`, and only then evaluate `1e21` and `1e22` on `hellaswag` and `arc_easy` and score blindly under the same chi-square log-likelihood rule as Part 1.
+
 ## Order
 
 1. Extract the data.
 2. Fit on fitting rungs only.
 3. Write `forecasts/*.json` and commit them.
 4. Read held-out rungs and score.
-
+   
 A failed forecast is reported as committed. Refits are labeled as refits.
