@@ -1,0 +1,330 @@
+{
+ "rows": [
+  {
+   "source": "Belay d512 (bethehand #9514)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 305,
+   "seed_sd": 0.0016,
+   "sd_ci95": [
+    0.0014824795701416124,
+    0.0017379134065743141
+   ],
+   "diff_sd_1v1": 0.002262741699796952,
+   "mde_1v1_alpha05": 0.004434973731602026,
+   "chance_win_under_bar": 0.01356269308953322,
+   "two_sided_false_call_under_bar": 0.02712538617906644,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 11,
+    "delta_0.005": 2,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Belay d512 (bethehand #9514)",
+   "metric": "Paloma-14 (no ptb/wt103)",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 305,
+   "seed_sd": 0.0013,
+   "sd_ci95": [
+    0.00120451465074006,
+    0.0014120546428416302
+   ],
+   "diff_sd_1v1": 0.0018384776310850237,
+   "mde_1v1_alpha05": 0.0036034161569266465,
+   "chance_win_under_bar": 0.0032676366853311343,
+   "two_sided_false_call_under_bar": 0.0065352733706622685,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 7,
+    "delta_0.005": 2,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Delphi 11-rung pooled (42 vs 62746)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 11,
+   "seed_sd": 0.0021310684622061994,
+   "sd_ci95": [
+    0.0015096385647823775,
+    0.0036182942962448075
+   ],
+   "diff_sd_1v1": 0.0030137859215975827,
+   "mde_1v1_alpha05": 0.005907020406331262,
+   "chance_win_under_bar": 0.04855357850734974,
+   "two_sided_false_call_under_bar": 0.09710715701469948,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 18,
+    "delta_0.005": 3,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Delphi 11-rung pooled (42 vs 62746)",
+   "metric": "Paloma-14 (no ptb/wt103)",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 11,
+   "seed_sd": 0.0015843294192866178,
+   "sd_ci95": [
+    0.0011223312779910697,
+    0.002689998093840188
+   ],
+   "diff_sd_1v1": 0.0022405801520218246,
+   "mde_1v1_alpha05": 0.004391537097962776,
+   "chance_win_under_bar": 0.012821867163138425,
+   "two_sided_false_call_under_bar": 0.02564373432627685,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 10,
+    "delta_0.005": 2,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Delphi 3e18 (clean 3-seed rerun)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 2,
+   "seed_sd": 0.0036553869799916595,
+   "sd_ci95": [
+    0.001903207449115882,
+    0.022973137382234502
+   ],
+   "diff_sd_1v1": 0.0051694978428262345,
+   "mde_1v1_alpha05": 0.010132215771939419,
+   "chance_win_under_bar": 0.16671904906338603,
+   "two_sided_false_call_under_bar": 0.33343809812677205,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 53,
+    "delta_0.005": 9,
+    "delta_0.01": 3
+   }
+  },
+  {
+   "source": "Delphi 9e18 (clean 3-seed rerun)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 2,
+   "seed_sd": 0.0031781904538695817,
+   "sd_ci95": [
+    0.0016547511329504639,
+    0.019974083817472784
+   ],
+   "diff_sd_1v1": 0.004494640043667065,
+   "mde_1v1_alpha05": 0.008809494485587448,
+   "chance_win_under_bar": 0.13297533754946428,
+   "two_sided_false_call_under_bar": 0.26595067509892856,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 40,
+    "delta_0.005": 7,
+    "delta_0.01": 2
+   }
+  },
+  {
+   "source": "Delphi 5e19 (clean 3-seed)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 2,
+   "seed_sd": 0.001126757586552909,
+   "sd_ci95": [
+    0.0005866556520043802,
+    0.007081372498737199
+   ],
+   "diff_sd_1v1": 0.0015934758604099007,
+   "mde_1v1_alpha05": 0.0031232126864034052,
+   "chance_win_under_bar": 0.0008511204938767961,
+   "two_sided_false_call_under_bar": 0.0017022409877535923,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 5,
+    "delta_0.005": 1,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Delphi 6e20 (clean 3-seed)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 2,
+   "seed_sd": 0.0009449893648378799,
+   "sd_ci95": [
+    0.0004920165247453068,
+    0.0059390074490063074
+   ],
+   "diff_sd_1v1": 0.0013364167760520666,
+   "mde_1v1_alpha05": 0.0026193768810620502,
+   "chance_win_under_bar": 9.151799623362875e-05,
+   "two_sided_false_call_under_bar": 0.0001830359924672575,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 4,
+    "delta_0.005": 1,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Delphi 1e22 (clean 3-seed)",
+   "metric": "Paloma-16 macro loss",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 2,
+   "seed_sd": 0.001903653086360246,
+   "sd_ci95": [
+    0.0009911527163401796,
+    0.011963954601919721
+   ],
+   "diff_sd_1v1": 0.0026921720127840608,
+   "mde_1v1_alpha05": 0.005276657145056759,
+   "chance_win_under_bar": 0.031638760432035444,
+   "two_sided_false_call_under_bar": 0.06327752086407089,
+   "bar": 0.005,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 15,
+    "delta_0.005": 3,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Marin Llama 160M/1.2B",
+   "metric": "OBE Easy BPB",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 9,
+   "seed_sd": 0.0053988778748193435,
+   "sd_ci95": [
+    0.0037135382792389633,
+    0.009856246422449831
+   ],
+   "diff_sd_1v1": 0.007635166312165549,
+   "mde_1v1_alpha05": 0.014964925971844477,
+   "chance_win_under_bar": 0.39668160163784594,
+   "two_sided_false_call_under_bar": 0.7933632032756919,
+   "bar": 0.002,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 115,
+    "delta_0.005": 19,
+    "delta_0.01": 5
+   }
+  },
+  {
+   "source": "Marin Llama 200M/6B",
+   "metric": "OBE Easy BPB",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 9,
+   "seed_sd": 0.0035056453786445957,
+   "sd_ci95": [
+    0.0024113063138086806,
+    0.006399941899556261
+   ],
+   "diff_sd_1v1": 0.004957731239349752,
+   "mde_1v1_alpha05": 0.009717153229125513,
+   "chance_win_under_bar": 0.34332319399950967,
+   "two_sided_false_call_under_bar": 0.6866463879990193,
+   "bar": 0.002,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 49,
+    "delta_0.005": 8,
+    "delta_0.01": 2
+   }
+  },
+  {
+   "source": "Marin Qwen3 360M/1.6B",
+   "metric": "OBE Easy BPB",
+   "seed_type": "data_seed only (init fixed)",
+   "df": 9,
+   "seed_sd": 0.003771768091801102,
+   "sd_ci95": [
+    0.002594354885233291,
+    0.0068857782344945145
+   ],
+   "diff_sd_1v1": 0.005334085589551208,
+   "mde_1v1_alpha05": 0.010454807755520367,
+   "chance_win_under_bar": 0.35384989928563404,
+   "two_sided_false_call_under_bar": 0.7076997985712681,
+   "bar": 0.002,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 56,
+    "delta_0.005": 9,
+    "delta_0.01": 3
+   }
+  },
+  {
+   "source": "Marin Llama 160M/1.2B",
+   "metric": "Uncheatable BPB",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 9,
+   "seed_sd": 0.001140980645493531,
+   "sd_ci95": [
+    0.00078480665818965,
+    0.0020829858844707465
+   ],
+   "diff_sd_1v1": 0.00161359030326216,
+   "mde_1v1_alpha05": 0.0031626369943938337,
+   "chance_win_under_bar": 0.10758537596891343,
+   "two_sided_false_call_under_bar": 0.21517075193782687,
+   "bar": 0.002,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 6,
+    "delta_0.005": 1,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Marin Llama 200M/6B",
+   "metric": "Uncheatable BPB",
+   "seed_type": "trainer_seed (init+data)",
+   "df": 9,
+   "seed_sd": 0.0011884616766294675,
+   "sd_ci95": [
+    0.0008174657830576927,
+    0.002169667738389041
+   ],
+   "diff_sd_1v1": 0.0016807386214500607,
+   "mde_1v1_alpha05": 0.003294247698042119,
+   "chance_win_under_bar": 0.11703242863007324,
+   "two_sided_false_call_under_bar": 0.23406485726014647,
+   "bar": 0.002,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 6,
+    "delta_0.005": 1,
+    "delta_0.01": 1
+   }
+  },
+  {
+   "source": "Marin Qwen3 360M/1.6B",
+   "metric": "Uncheatable BPB",
+   "seed_type": "data_seed only (init fixed)",
+   "df": 9,
+   "seed_sd": 0.0009130145442915335,
+   "sd_ci95": [
+    0.0006280035478376107,
+    0.001666808648847092
+   ],
+   "diff_sd_1v1": 0.0012911975511809776,
+   "mde_1v1_alpha05": 0.002530747200314716,
+   "chance_win_under_bar": 0.060696911629910276,
+   "two_sided_false_call_under_bar": 0.12139382325982055,
+   "bar": 0.002,
+   "seeds_per_arm_power80": {
+    "delta_0.002": 4,
+    "delta_0.005": 1,
+    "delta_0.01": 1
+   }
+  }
+ ],
+ "belay_ladder_projection_noise": {
+  "weights_l2_norm": 1.2025265069843576,
+  "at_sigma_0.0016_bethehand_d512": {
+   "diff_sd_1v1_hero": 0.0027210068724646767,
+   "mde_alpha05": 0.005333173470030767
+  },
+  "at_sigma_0.00213_delphi_same_code": {
+   "diff_sd_1v1_hero": 0.003624157457097374,
+   "mde_alpha05": 0.007103348615910853
+  }
+ }
+}
