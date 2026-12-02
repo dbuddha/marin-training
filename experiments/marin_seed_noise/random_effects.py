@@ -14,19 +14,11 @@ DD = DATA / "datadecide-extract-common"
 
 
 def crossed_anova_two_way(Y):
-    """Exact balanced two-way crossed random-effects decomposition on Y of shape (S, N).
+    """Exact balanced two-way crossed random-effects ANOVA on Y of shape (S, N).
 
     Model: y_{s,i} = mu + u_s + v_i + e_{s,i}
-      Var(u_s) = sigma_seed^2      (global shift shared across all items in seed s)
-      Var(v_i) = sigma_item^2      (item difficulty shared across all seeds)
-      Var(e_{s,i}) = sigma_inter^2 (seed x item interaction / per-item flip noise)
-
-    Then for the benchmark mean y_bar_s = (1/N) sum_i y_{s,i}:
-      Var(y_bar_s) = sigma_seed^2 + sigma_inter^2 / N
-    while single-run item SE^2 estimates:
-      E[SE^2] = (sigma_item^2 + sigma_inter^2) / N
-    and paired item SE^2 of (y_bar_s1 - y_bar_s2) estimates:
-      E[SE_paired^2] = 2 * sigma_inter^2 / N  (MISSING 2 * sigma_seed^2!).
+    Returns raw mean squares (for unbiased pooling across recipes BEFORE truncating at 0)
+    as well as single-table truncated variance components.
     """
     S, N = Y.shape
     grand = Y.mean()
@@ -43,22 +35,26 @@ def crossed_anova_two_way(Y):
     ms_inter = ss_inter / ((S - 1) * (N - 1))
 
     var_inter = max(ms_inter, 0.0)
-    var_seed = max((ms_seed - ms_inter) / N, 0.0)
+    var_seed_raw = (ms_seed - ms_inter) / N
+    var_seed = max(var_seed_raw, 0.0)
     var_item = max((ms_item - ms_inter) / S, 0.0)
 
-    # Observed seed variance of benchmark mean = ms_seed / N = var_seed + var_inter / N
     mean_var_total = ms_seed / N
-    global_share_of_seed_var = (var_seed / mean_var_total) if mean_var_total > 0 else 0.0
+    global_share = (var_seed / mean_var_total) if mean_var_total > 0 else 0.0
     return {
         "S": int(S),
         "N": int(N),
+        "ms_seed": ms_seed,
+        "ms_item": ms_item,
+        "ms_inter": ms_inter,
+        "var_seed_raw": var_seed_raw,
         "var_seed_global": var_seed,
         "var_item": var_item,
         "var_seed_x_item": var_inter,
         "sd_seed_global": math.sqrt(var_seed),
         "sd_seed_total_mean": math.sqrt(mean_var_total),
         "sd_inter_over_sqrtN": math.sqrt(var_inter / N),
-        "global_share_of_seed_var": global_share_of_seed_var,
+        "global_share_of_seed_var": global_share,
         "item_se_single": math.sqrt((var_item + var_inter) / N),
         "paired_diff_se": math.sqrt(2.0 * var_inter / N),
         "true_diff_sd": math.sqrt(2.0 * mean_var_total),
@@ -69,8 +65,10 @@ def analyze_datadecide():
     out = {}
     for size in ("150M", "300M", "1B"):
         per_task = {t: {"acc": [], "lpc": []} for t in DD_TASKS}
-        fpr_task = {t: {"acc": [0, 0, 0], "lpc": [0, 0, 0]} for t in DD_TASKS}  # [unpaired_fp, paired_fp, n_pairs]
+        fpr_task = {t: {"acc": [0, 0, 0], "lpc": [0, 0, 0]} for t in DD_TASKS}
         macro_fpr = {"acc": [0, 0, 0], "lpc": [0, 0, 0]}
+        # Centered per-recipe task means (S=3 per recipe) for cross-task seed-shift correlation
+        task_centered = {"acc": {t: [] for t in DD_TASKS}, "lpc": {t: [] for t in DD_TASKS}}
 
         for path in sorted(DD.glob("*.parquet")):
             rec = path.stem
@@ -78,12 +76,10 @@ def analyze_datadecide():
                 continue
             tab = pq.read_table(path, filters=[("size", "=", size)])
             rows = tab.to_pylist()
-            # Group by task -> seed -> ordered question list
             by_ts = {}
             for r in rows:
                 by_ts.setdefault((r["task"], r["seed"]), []).append((r["item"], float(r["correct"]), float(r["gold_lpc"])))
 
-            # For macro paired/unpaired FPR across all 10 tasks (equal weight per task)
             seeds = sorted({r["seed"] for r in rows})
             if len(seeds) != 3:
                 continue
@@ -92,11 +88,8 @@ def analyze_datadecide():
             task_mats_lpc = {}
             for task in DD_TASKS:
                 vecs_acc, vecs_lpc = [], []
-                qids_ref = None
                 for s in seeds:
                     items = sorted(by_ts[(task, s)], key=lambda x: x[0])
-                    if qids_ref is None:
-                        qids_ref = [x[0] for x in items]
                     vecs_acc.append([x[1] for x in items])
                     vecs_lpc.append([x[2] for x in items])
                 Ya = np.array(vecs_acc, dtype=float)
@@ -105,6 +98,11 @@ def analyze_datadecide():
                 task_mats_lpc[task] = Yl
                 per_task[task]["acc"].append(crossed_anova_two_way(Ya))
                 per_task[task]["lpc"].append(crossed_anova_two_way(Yl))
+
+                ma = Ya.mean(axis=1)
+                ml = Yl.mean(axis=1)
+                task_centered["acc"][task].extend((ma - ma.mean()).tolist())
+                task_centered["lpc"][task].extend((ml - ml.mean()).tolist())
 
                 for metric, Y in (("acc", Ya), ("lpc", Yl)):
                     N = Y.shape[1]
@@ -116,7 +114,7 @@ def analyze_datadecide():
                         fpr_task[task][metric][1] += int(d > 1.96 * se_pair)
                         fpr_task[task][metric][2] += 1
 
-            # Macro 10-task unpaired vs paired FPR (variance of mean of 10 independent tasks = sum(var_t)/100)
+            # Macro 10-task unpaired vs paired FPR (disjoint item sets across all 10 DataDecide tasks)
             for metric, mats in (("acc", task_mats_acc), ("lpc", task_mats_lpc)):
                 for i, j in combinations(range(3), 2):
                     diff_m = abs(float(np.mean([mats[t][i].mean() - mats[t][j].mean() for t in DD_TASKS])))
@@ -132,24 +130,42 @@ def analyze_datadecide():
                     macro_fpr[metric][1] += int(diff_m > 1.96 * math.sqrt(var_pair))
                     macro_fpr[metric][2] += 1
 
-        # Pool variance components across the 24 recipes
+        # Cross-task seed-shift correlation (tests whether seed shift is per-task vs benchmark-wide)
+        cross_task = {}
+        for metric in ("acc", "lpc"):
+            M = np.array([task_centered[metric][t] for t in DD_TASKS])  # (10, 3*24)
+            cov = (M @ M.T) / (2 * 24)
+            sds = np.sqrt(np.diag(cov))
+            corr = cov / np.outer(sds, sds)
+            off = corr[~np.eye(len(DD_TASKS), dtype=bool)]
+            cross_task[metric] = {
+                "mean_offdiag_task_seed_corr": float(np.mean(off)),
+                "macro_var_over_indep_sum_ratio": float(cov.sum() / np.trace(cov)),
+            }
+
+        # Pool mean squares across the 24 recipes FIRST, then truncate ONCE (no upward per-recipe truncation bias!)
         pooled = {}
         for task in DD_TASKS:
             pooled[task] = {}
             for metric in ("acc", "lpc"):
                 ms = per_task[task][metric]
-                v_seed = float(np.mean([m["var_seed_global"] for m in ms]))
-                v_item = float(np.mean([m["var_item"] for m in ms]))
-                v_inter = float(np.mean([m["var_seed_x_item"] for m in ms]))
                 N = ms[0]["N"]
-                tot_v = v_seed + v_inter / N
+                ms_seed_p = float(np.mean([m["ms_seed"] for m in ms]))
+                ms_item_p = float(np.mean([m["ms_item"] for m in ms]))
+                ms_inter_p = float(np.mean([m["ms_inter"] for m in ms]))
+                v_inter = max(ms_inter_p, 0.0)
+                v_seed_raw = (ms_seed_p - ms_inter_p) / N
+                v_seed = max(v_seed_raw, 0.0)
+                v_item = max((ms_item_p - ms_inter_p) / 3.0, 0.0)
+                tot_v = ms_seed_p / N
                 uf, pf, npairs = fpr_task[task][metric]
                 pooled[task][metric] = {
                     "N": N,
-                    "sd_seed_global": math.sqrt(v_seed),
+                    "sd_seed_task_shift": math.sqrt(v_seed),
                     "sd_inter_over_sqrtN": math.sqrt(v_inter / N),
                     "sd_seed_total": math.sqrt(tot_v),
-                    "global_share_of_seed_var": v_seed / tot_v if tot_v > 0 else 0.0,
+                    "task_seed_share_untruncated": v_seed_raw / tot_v if tot_v > 0 else 0.0,
+                    "task_seed_share_pooled": v_seed / tot_v if tot_v > 0 else 0.0,
                     "unpaired_se_single": math.sqrt((v_item + v_inter) / N),
                     "paired_diff_se": math.sqrt(2.0 * v_inter / N),
                     "true_diff_sd": math.sqrt(2.0 * tot_v),
@@ -158,6 +174,7 @@ def analyze_datadecide():
                     "n_same_recipe_pairs": npairs,
                 }
         out[size] = {
+            "cross_task_seed_correlation": cross_task,
             "macro_same_recipe_fpr": {
                 m: {
                     "unpaired_item_se_fpr": macro_fpr[m][0] / macro_fpr[m][2],
@@ -177,15 +194,19 @@ def main():
     out.write_text(json.dumps(res, indent=1))
     for size in ("150M", "300M", "1B"):
         mf = res["datadecide"][size]["macro_same_recipe_fpr"]
-        print(f"=== DataDecide {size} MACRO same-recipe FPR (72 pairs, nominal 0.05) ===")
+        ct = res["datadecide"][size]["cross_task_seed_correlation"]
+        print(f"=== DataDecide {size} MACRO FPR (72p) & cross-task corr ===")
         for m in ("acc", "lpc"):
-            print(f"  {m:4s} unpaired_FPR={mf[m]['unpaired_item_se_fpr']:.3f}  paired_FPR={mf[m]['paired_item_se_fpr']:.3f}")
-    print("=== DataDecide 300M per-task crossed random effects (global seed share & paired FPR) ===")
+            print(
+                f"  {m:4s} unp_FPR={mf[m]['unpaired_item_se_fpr']:.3f} pair_FPR={mf[m]['paired_item_se_fpr']:.3f} "
+                f"| cross_task_corr={ct[m]['mean_offdiag_task_seed_corr']:.3f} var/indep={ct[m]['macro_var_over_indep_sum_ratio']:.2f}x"
+            )
+    print("=== DataDecide 300M pooled-MS task seed shares (no truncation bias) ===")
     for task, d in res["datadecide"]["300M"]["tasks"].items():
         a, l = d["acc"], d["lpc"]
         print(
-            f"  {task:14s} N={a['N']:5d} | acc: global_share={a['global_share_of_seed_var']:.2f} unp_FPR={a['unpaired_item_se_fpr']:.2f} pair_FPR={a['paired_item_se_fpr']:.2f} "
-            f"| lpc: global_share={l['global_share_of_seed_var']:.2f} unp_FPR={l['unpaired_item_se_fpr']:.2f} pair_FPR={l['paired_item_se_fpr']:.2f}"
+            f"  {task:14s} N={a['N']:5d} | acc: share={a['task_seed_share_pooled']:.3f} (raw {a['task_seed_share_untruncated']:+.3f}) unp={a['unpaired_item_se_fpr']:.2f} pair={a['paired_item_se_fpr']:.2f} "
+            f"| lpc: share={l['task_seed_share_pooled']:.3f} unp={l['unpaired_item_se_fpr']:.2f} pair={l['paired_item_se_fpr']:.2f}"
         )
 
 

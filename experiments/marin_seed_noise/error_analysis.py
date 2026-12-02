@@ -84,6 +84,7 @@ def datadecide_error_analysis():
     rules_spec = [
         ("equal_acc", "acc", {t: 1.0 for t in DD_TASKS}, False),
         ("equal_lpc", "lpc", {t: 1.0 for t in DD_TASKS}, False),
+        ("inv_var_lpc_raw", "lpc", {t: 1.0 / s2_150["lpc"][t] for t in DD_TASKS}, False),
         ("zscore_equal_lpc", "lpc", {t: 1.0 for t in DD_TASKS}, True),
         ("inv_var_acc_raw", "acc", {t: 1.0 / s2_150["acc"][t] for t in DD_TASKS}, False),
         ("inv_sd_acc_raw", "acc", {t: 1.0 / math.sqrt(s2_150["acc"][t]) for t in DD_TASKS}, False),
@@ -314,11 +315,31 @@ def swarm_error_analysis():
         "160m_to_qwen360m": eval_weighting_target(qd),
     }
 
+    # Concrete worst failures of SciQ vs OBE Easy aggregate (160M -> 200M/6B)
+    t_large = np.array([float(ld[x]["bpb__obe_easy"]) for x in labels])
+    xs_agg = np.array([float(sd[x]["bpb__obe_easy"]) for x in labels])
+    xs_sciq = np.array([float(sd[x]["bpb__sciq"]) for x in labels])
+    xl_sciq = np.array([float(ld[x]["bpb__sciq"]) for x in labels])
+    bad = []
+    for k in range(len(i_idx)):
+        a, b = i_idx[k], j_idx[k]
+        g_t = t_large[a] - t_large[b]
+        g_agg = xs_agg[a] - xs_agg[b]
+        g_sciq = xs_sciq[a] - xs_sciq[b]
+        if np.sign(g_sciq) != np.sign(g_t) and np.sign(g_agg) == np.sign(g_t):
+            bad.append((abs(g_t), labels[a], labels[b], float(g_t), float(g_agg), float(g_sciq), float(xl_sciq[a] - xl_sciq[b])))
+    bad.sort(reverse=True)
+    top_bad = [
+        {"pair": [a, b], "200m_obe_gap": gt, "160m_obe_gap": ga, "160m_sciq_gap": gs, "200m_sciq_gap": gls}
+        for _, a, b, gt, ga, gs, gls in bad[:10]
+    ]
+
     return {
         "seed_semantics": seed_semantics,
         "repeat_variance_decomposition": rep_decomp,
         "noise_vs_transfer": decomp,
         "weighting_with_ci": sw_weighting,
+        "top_10_sciq_failure_pairs": top_bad,
     }
 
 

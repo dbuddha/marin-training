@@ -113,6 +113,13 @@ def score_blind_forecasts(data_dir):
                     # Exact chi2 log density of s2 where (df * s2 / vp) ~ chi2_df
                     ll[name] = float(stats.chi2.logpdf(df * s2 / vp, df) + math.log(df / vp))
                 best_base = max(ll["B1"], ll["B2"], ll["B3"])
+                # Plug-in 90% predictive interval coverage for s2 under (df * s2 / vp) ~ chi2_df
+                lo_q, hi_q = stats.chi2.ppf(0.05, df), stats.chi2.ppf(0.95, df)
+                cov90 = {
+                    name: bool((lo_q * vp / df) <= s2 <= (hi_q * vp / df))
+                    for name, vp in preds.items()
+                    if name != "oracle"
+                }
                 scored[track][m][b] = {
                     "obs_seed_sd": math.sqrt(s2),
                     "item_se": math.sqrt(se2),
@@ -120,6 +127,7 @@ def score_blind_forecasts(data_dir):
                     "f1_pred_sd": math.sqrt(preds["F1"]),
                     "f2_pred_sd": math.sqrt(preds["F2"]),
                     "loglik": ll,
+                    "cover90_plugin": cov90,
                     "f1_minus_best_base": ll["F1"] - best_base,
                     "f2_minus_best_base": ll["F2"] - best_base,
                 }

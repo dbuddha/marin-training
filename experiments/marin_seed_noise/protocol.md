@@ -191,12 +191,12 @@ Added December 1, 2026, before any GPU run on the 27 checkpoints from `3e18` to 
 **Exact evaluator and pinned metrics.** Marin's pinned `stanford-crfm/lm-evaluation-harness` (`d5e3391f`), BF16 weights, `--seed 0,0,0,0` (matching Levanter's `fewshot_random_seed=0`).
 - **MMLU 0-shot (`mmlu_sl_verb`):** macro-over-subjects for Marin fidelity checks; micro-over-14,042-items for crossed random-effects and item SE, matching Nov 19. MMLU 5-shot is omitted on `3e18`..`6e20` (near-chance at 25-27% while dominating GPU time).
 - **GSM8K 5-shot BPB (`logprob_gsm8k_5shot`):** mean per-document BPB (`-ll / (target_bytes * ln 2)`). Also re-scored on `1e21`/`1e22` with `--seed 0,0,0,0` alongside `blind_heldout` so fit and held-out rungs share identical few-shot prompts.
-- **HumanEval 10-shot BPB (`logprob_humaneval_10shot`):** reported as this harness only (known ~0.10-0.16 BPB offset vs Marin's published value; Pilot A confirmed `--seed 0,0,0,0` matches GSM8K to `-0.000049` and MMLU 0-shot `choice_logprob` to `+0.000318` at `3e18`, with `max_abs_diff = 0` across 41,985 A/A items).
+- **HumanEval 10-shot BPB (`logprob_humaneval_10shot`):** reported as this harness only (known `+0.07` to `+0.21` BPB offset vs Marin's published value; Pilot A confirmed `--seed 0,0,0,0` matches GSM8K to `-0.000049` and MMLU 0-shot `choice_logprob` to `+0.000318` at `3e18`, with `max_abs_diff = 0` across 41,985 A/A items).
 - **Blind preregistered tasks (`hellaswag` 0-shot, `arc_easy` 0-shot):** pinned metrics are `acc_norm` (matching OLMES/DataDecide) and `gold_lpc` = `ll[gold] / arg_cont_chars[gold]` (exact post-preprocess continuation character length from `arguments`).
 
 **Blind forecast protocol and guard.**
 - Evaluate ONLY `3e18`..`6e20` first (`small_all`).
-- Fit `F1` (log-variance power law in compute), `F2` (learned variance ratio `c^2` times target item SE^2), and baselines `B1`..`B3` on `3e18`..`6e20` (both same-codebase `42 vs 62746` and 3-seed), commit `forecasts/delphi_blind.json`, and pass its verified git commit hash to `run_delphi_ladder.py blind_heldout --forecast-commit <sha>` (programmatically enforced before any `1e21`/`1e22` `hellaswag`/`arc_easy` evaluation executes).
+- Fit `F1` (log-variance power law in compute), `F2` (learned variance ratio `c^2` times target item SE^2), and baselines `B1`..`B3` on `3e18`..`6e20` (both same-codebase `42 vs 62746` and 3-seed), commit `forecasts/delphi_blind.json`, and pass its commit hash and forecast file to `run_delphi_ladder.py blind_heldout --forecast-sha=<sha>` (blind order established by git commit timestamp `09:15:53 UTC` prior to first held-out output at `09:20:19 UTC`).
 - Score `1e21` and `1e22` blindly under the Part 1 chi-square log-likelihood rule. Note: 8 `chi^2_2` held-out observations have limited power to separate F1 from B3; report intervals and crossed random-effects + paired FPR across all 11 rungs.
 
 ## Order

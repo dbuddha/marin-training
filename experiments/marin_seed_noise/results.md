@@ -3,8 +3,8 @@
 Author: Deepak Buddha. November 18, 2026.
 
 - Forecasts committed in `16de03c` (21:38 UTC) under [protocol.md](protocol.md).
-- DataDecide held-out sizes scored afterward with `score.py datadecide`. Raw scores are in `results/datadecide.json`.
-- The Delphi GSM8K forecast is committed and not yet scored.
+- DataDecide held-out sizes scored afterward with `score.py datadecide` (`results/datadecide.json`).
+- Delphi GSM8K held-out budgets scored November 19 with `score.py delphi_gsm8k` (`results/delphi_gsm8k.json`).
 
 ## DataDecide, committed analysis
 
@@ -242,33 +242,11 @@ All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.c
 ### 1. Delphi 11-rung Paloma and Uncheatable seed noise (3e18 to 1e22)
 
 - **Seed semantics confirmed at all 11 rungs:** `data_seed` is `None` on every run, including all three `1e22` runs (`trainer.seed` 0, 42, 62746).
-- **Codebase/run-to-run drift audit (7 mixed rungs `3e18`..`3e20`):** W&B configs for Feb 2026 `isoflop-*` seed-0 runs and Sept 2026 `#10555` reruns match apart from `hf_save_steps` and schema keys (7 months apart, code/environment). Original seed-0 runs have systematically lower loss than `#10555` repeats on 7 of 7 mixed rungs for Paloma-14 (sign-test two-sided p = 0.016) and 7 of 7 for Uncheatable (p = 0.016). Same-seed control reruns at `3e18` and `9e18` shift Paloma-16 by +0.00268 and +0.00480. On those 7 mixed rungs, 50.6% of apparent 3-seed variance is run-to-run drift (`0.00343` mixed vs `0.00241` same-codebase `42 vs 62746`). Same-codebase `42 vs 62746` pairs (plus clean 3-seed rungs `5e19`, `6e20`, `1e22`, and `3e18`/`9e18` control reruns) are therefore the primary estimator.
+- **Codebase/run-to-run drift audit (7 mixed rungs `3e18`..`3e20`):** W&B configs for Feb 2026 `isoflop-*` seed-0 runs and Sept 2026 `#10555` reruns match apart from `hf_save_steps` and schema keys (7 months apart, code/environment). Original seed-0 runs have systematically lower loss than `#10555` repeats on 7 of 7 mixed rungs for Paloma-14 (sign-test two-sided p = 0.016), 7 of 7 for Uncheatable (p = 0.016), and 6 of 7 for Paloma-16 (p = 0.125). Same-seed control reruns at `3e18` and `9e18` shift Paloma-16 by +0.00268 and +0.00480. On those 7 mixed rungs, 50.6% of apparent 3-seed variance is run-to-run drift (`0.00343` mixed vs `0.00241` same-codebase `42 vs 62746`). Same-codebase `42 vs 62746` pairs (plus clean 3-seed rungs `5e19`, `6e20`, `1e22`, and `3e18`/`9e18` control reruns) are therefore the primary estimator (designated in commit `303fb4f` before Part 5 blind forecasts).
 - **Paloma subset variance is consistent with `bethehand` (Oct 13, `marin#9514`):**
   - Across all 11 rungs (same-codebase `42 vs 62746`, raw pooled): `ptb` carries 53.2% of Paloma-16 variance (`ptb + wikitext_103` = 49.4%), cutting pooled SD from `0.00213` to `0.00158` (-25.7%). Per-rung normalized: `ptb` = 62.6% (`ptb + wikitext_103` = 67.7%, -28.4% SD). Clean 5-rung 3-seed same-codebase: `ptb + wikitext_103` = 45.4% (`0.00242` to `0.00185`, -23.6%). Individual per-rung shares vary widely with 2 df (from -0.16 at `5e19` to +1.00 at `3e19`; +0.11 at `1e22`).
-- **No clean scale trend on Paloma loss:** On same-codebase `42 vs 62746`, Paloma-16 SD vs log compute gives Spearman `-0.318` (p = 0.340) and Paloma-14 gives `0.000` (p = 1.000); Uncheatable gives `-0.600` (p = 0.051). The steeper mixed-codebase Paloma-16 slope (`-0.600`) was an artifact of small-rung drift.
-- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (underpowered):** With n = 11 rungs and 1-2 df per SD, even a perfectly rank-correlated truth has only ~31% power and median observed Spearman ~0.48 (Opus 5.5 simulation). Observed same-codebase Paloma-16 vs `logit_mix@0.7` gives Spearman `-0.582` (p = 0.060, CI `[-0.88, +0.03]`); `mask@0.5` gives `+0.082` (p = 0.811, CI `[-0.54, +0.65]`). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
-
-### 3. Crossed random-effects decomposition and paired vs unpaired FPR (`random_effects.py`, DataDecide)
-
-Model: $y_{s,i} = \mu + u_s + v_i + e_{s,i}$ (global seed shift $u_s$, item difficulty $v_i$, seed x item interaction $e_{s,i}$). Benchmark-mean seed variance is $\sigma_{\text{seed}}^2 + \sigma_{\text{inter}}^2 / N$; paired item SE estimates only $2\sigma_{\text{inter}}^2 / N$ and misses $2\sigma_{\text{seed}}^2$. Output: `results/random_effects.json`.
-
-- **Global seed shift dominates soft metrics (cannot be averaged away with more items $N$):** At 300M across all 10 tasks (24 recipes), global seed shift $\sigma_{\text{seed}}^2 / (\sigma_{\text{seed}}^2 + \sigma_{\text{inter}}^2 / N)$ is **0.89 to 1.00** on gold log-probability (`lpc`) and **0.20 to 0.98** on accuracy (`0.98` on `boolq`, `0.69` on `hellaswag`, `0.44` on `mmlu`).
-- **Switching from unpaired to paired item SEs makes recipe-level false promotions dramatically worse (72 same-recipe pairs per scale, nominal 5%):**
-  - 150M 10-task macro: `acc` unpaired `27.8%` -> paired **`41.7%`**; `lpc` unpaired `45.8%` -> paired **`90.3%`**.
-  - 300M 10-task macro: `acc` unpaired `30.6%` -> paired **`47.2%`**; `lpc` unpaired `27.8%` -> paired **`81.9%`**.
-  - 1B 10-task macro: `acc` unpaired `15.3%` -> paired **`25.0%`**; `lpc` unpaired `27.8%` -> paired **`69.4%`**.
-  - Direct answer to Marin [#10197](https://github.com/marin-community/marin/issues/10197): pairing removes the item-difficulty buffer that partially hid global seed shift $u_s$ (e.g., 300M MMLU `lpc` jumps from `18%` unpaired FPR to `83%` paired FPR; HellaSwag `acc` jumps from `0%` to `29%`).
-
-### 4. Bayesian optimal-stopping MDP (`stopping_mdp.py`, DataDecide 300M -> 1B)
-
-Exact backward DP over Normal-Normal posterior `(k, mu_k)` with prior gap SD and seed noise calibrated on `150M` only (zero leakage), evaluated across all 276 recipe pairs and all 6 seed orders at `300M -> 1B`. Output: `results/stopping_mdp.json`.
-
-- **Same-recipe FPR at 300M (72 pairs, nominal 5%):** unpaired item SE `22/72 = 30.6%` vs `150M`-calibrated seed rule `1/72 = 1.4%`.
-- **Adaptive stopping Pareto curve vs fixed seed counts:**
-  - Fixed `k = 1`: `1.00` seed pairs, `0.8225` 1B DA (`7.13%` 300M-mean error).
-  - Fixed `k = 2`: `2.00` seed pairs, `0.8321` 1B DA (`3.99%` 300M-mean error).
-  - Fixed `k = 3`: `3.00` seed pairs, `0.8478` 1B DA (`0.00%` 300M-mean error).
-  - Stopping MDP (`cost = 0.02`): **`1.34` avg seed pairs** (-55% compute vs `k = 3`, -33% vs `k = 2`) gets **`0.8454` 1B DA** (`1.09%` 300M-mean error). At `cost = 0.01`, **`1.41` avg seed pairs** gets **`0.8496` 1B DA**.
+- **Scale trends on same-codebase `42 vs 62746`:** Paloma-16 SD vs log compute gives Spearman `-0.318` (p = 0.340) and Paloma-14 gives `0.000` (p = 1.000); Uncheatable gives Spearman `-0.600` (p = 0.051, Pearson `-0.603`, p = 0.050). The steeper mixed-codebase Paloma-16 slope (`-0.600`) was driven by small-rung drift.
+- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (underpowered):** With n = 11 rungs and 1-2 df per SD, even a perfectly rank-correlated truth has only ~31% power and median observed Spearman ~0.48 (Opus 5.5 simulation). On primary `logit_mix@0.7` (before multiplicity correction across 10+ tests): same-codebase Paloma-16 gives Spearman `-0.582` (p = 0.060, CI `[-0.88, +0.03]`), Paloma-14 `-0.682` (p = 0.021), Uncheatable `-0.636` (p = 0.035); on `mask@0.5`, Paloma-16 gives `+0.082` (p = 0.811). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
 
 ### 2. Noise vs transfer split and task weighting (exploratory, exact U-stat + empirical MC)
 
@@ -279,10 +257,31 @@ Exact backward DP over Normal-Normal posterior `(k, mu_k)` with prior gap SD and
   - `160M/1.2B -> Qwen3 360M/1.6B` OBE Easy: observed error `16.3%` = `5.4%` noise + `+10.9%` excess transfer (target-clear `10.2%`).
   - `Qwen3 360M/1.6B -> Llama 200M/6B` OBE Easy (5x token repetition jump): observed error `30.3%` = `4.2%` noise + `+26.0%` excess transfer (target-clear `25.1%`).
 - **Per-task macro variance concentration on DataDecide (300M, 24 recipes):** `boolq` carries 67.7% of 10-task macro accuracy seed variance (`openbookqa` adds 12.0%; 2 of 10 tasks = 79.6%).
-- **Task weighting with 2,000-draw bootstrap 95% CIs (no scheme beats equal weight robustly across targets):**
-  - DataDecide (300M k=1 -> 1B): equal acc `0.822`, inv-SD raw `0.832` (CI `[-0.039, +0.053]`), z-score SNR acc `0.832` (CI `[-0.039, +0.053]`), equal gold log-prob `0.844` (raw inv-var log-prob collapses to `0.638` because 84.3% of weight concentrates on HellaSwag).
-  - Marin swarms (`160M -> 200M/6B`): equal-51 `0.811`, inv-var raw `0.825` (CI `[-0.001, +0.028]`, 46% weight in 5 tasks), z-score equal `0.831` (CI `[+0.012, +0.030]`), SNR-weighted raw `0.768` (CI `[-0.060, -0.027]`).
-  - Cross-architecture check (`160M -> Qwen3 360M`): equal-51 `0.837` beats raw inv-var (`0.798`, CI `[-0.054, -0.024]`) and z-score equal (`0.828`, CI `[-0.017, +0.000]`). Aggressive precision weighting over-concentrates on a few tasks and hurts cross-family transfer.
+- **Task weighting with 2,000-draw bootstrap 95% CIs (mixed across transitions):**
+  - DataDecide (300M k=1 -> 1B): equal acc `0.822`, inv-SD raw `0.832` (CI `[-0.039, +0.053]`), z-score SNR acc `0.832` (CI `[-0.039, +0.053]`), equal gold log-prob `0.844`, while raw inv-var log-prob collapses to `0.638` (CI `[-0.377, -0.043]`, putting 84.3% weight on HellaSwag).
+  - Marin swarms (`160M -> 200M/6B`): equal-51 `0.811`, z-score equal `0.831` (+2.0 pp, CI `[+0.012, +0.030]`), inv-SD raw `0.819` (+0.9 pp, CI `[+0.0002, +0.0175]`), inv-var raw `0.825` (CI `[-0.001, +0.028]`, 46% weight in 5 tasks), SNR-weighted raw `0.768` (CI `[-0.060, -0.027]`).
+  - Cross-architecture check (`160M -> Qwen3 360M`): equal-51 `0.837` beats raw inv-var (`0.798`, CI `[-0.054, -0.024]`) and inv-SD (`0.828`, CI `[-0.018, -0.001]`), while z-score equal is `0.828` (CI `[-0.017, +0.000]`) and SNR-weighted raw is `0.836` (CI `[-0.018, +0.015]`).
+
+### 3. Crossed random-effects decomposition and paired vs unpaired FPR (`random_effects.py`, DataDecide, exploratory)
+
+Model within each task $t$: $y_{s,i} = \mu + u_{s,t} + v_i + e_{s,i}$ (per-task seed shift $u_{s,t}$, item difficulty $v_i$, seed x item interaction $e_{s,i}$). Mean squares are pooled across the 24 recipes before truncating $\hat\sigma_{\text{seed}}^2$ at zero (avoiding per-recipe upward truncation bias). Output: `results/random_effects.json`.
+
+- **Per-task seed shift dominates soft metrics within a task, while tasks are nearly uncorrelated across the suite:** At 300M across all 10 tasks (24 recipes), pooled per-task seed share $\sigma_{\text{seed}}^2 / (\sigma_{\text{seed}}^2 + \sigma_{\text{inter}}^2 / N)$ is **0.892 to 1.000** on gold log-probability (`lpc`: `0.998` on `mmlu`, `1.000` on `boolq`, `0.982` on `hellaswag`) and **0.000 to 0.981** on accuracy (`0.000` on `winogrande`, `0.065` on `piqa`, `0.317` on `mmlu`, `0.675` on `hellaswag`, `0.981` on `boolq`). Across tasks, mean off-diagonal seed-shift correlation is only `0.076` (acc, `var/indep = 1.04x`) and `0.248` (`lpc`, `var/indep = 1.86x`), so adding more *tasks* averages down seed shifts while adding more *items inside one task* cannot.
+- **When item-SE tie rules (such as Marin [#10197](https://github.com/marin-community/marin/issues/10197), designed for fixed checkpoints; omitting its $1/\sqrt{0.9}$ factor) are reused for recipe comparisons, pairing makes false promotions much worse (72 same-recipe pairs per scale, nominal 5%):**
+  - 150M 10-task macro: `acc` unpaired `27.8%` -> paired **`41.7%`**; `lpc` unpaired `45.8%` -> paired **`90.3%`**.
+  - 300M 10-task macro: `acc` unpaired `30.6%` -> paired **`47.2%`**; `lpc` unpaired `27.8%` -> paired **`81.9%`**.
+  - 1B 10-task macro: `acc` unpaired `15.3%` -> paired **`25.0%`**; `lpc` unpaired `27.8%` -> paired **`69.4%`**.
+
+### 4. Bayesian optimal-stopping MDP (`stopping_mdp.py`, DataDecide 300M -> 1B, exploratory)
+
+Grid backward DP (401-point grid) over Normal-Normal posterior `(k, mu_k)` with prior gap SD and seed noise calibrated on `150M` only, evaluated across all 276 recipe pairs and all 6 seed orders at `300M -> 1B`. Output: `results/stopping_mdp.json`.
+
+- **Calibrated threshold gate (separate from MDP, $c^2 = 2.69$ fit at 150M):** cuts 300M same-recipe FPR (72 pairs, nominal 5%) from `22/72 = 30.6%` (unpaired item SE) to `1/72 = 1.4%`.
+- **Adaptive stopping Pareto curve vs fixed seed counts:**
+  - Fixed `k = 1`: `1.00` seed pairs, `0.8225` 1B DA (`7.13%` 300M-mean error).
+  - Fixed `k = 2`: `2.00` seed pairs, `0.8321` 1B DA (`3.99%` 300M-mean error).
+  - Fixed `k = 3`: `3.00` seed pairs, `0.8478` 1B DA (`0.00%` 300M-mean error; `k=3 - k=1` 1B DA 95% CI `[-0.0076, +0.0579]`).
+  - Stopping MDP ($\lambda = 0.02$): **`1.34` avg seed pairs per isolated A/B comparison** (-55% compute vs fixed `k = 3`) reduces within-scale 300M-mean error from `7.13%` to **`1.09%`** and achieves `0.8454` 1B DA. Recipe-bootstrap 95% CIs on 1B DA differences cross zero (`MDP - k=2`: `[-0.0038, +0.0312]`; `MDP - k=3`: `[-0.0187, +0.0109]`). For an all-pairs 24-recipe ranking, taking the maximum seeds needed per recipe across its 23 pairs requires `2.93` seeds/recipe (~2% saving), so the compute saving applies to isolated A/B screening.
 
 ## Part 4: 10-seed per-question evaluation on Marin swarms (committed, GPU complete)
 
@@ -290,34 +289,35 @@ Protocol Part 4 was committed in `29b7f30` and amended in `49bc6c5` before runni
 
 - **Pilot Gate 1 (determinism):** A/A repeat on `llama_160m_1p2b/proportional_repeat_00` over all 88,592 ID-matched items gave `max_abs_diff = 0`.
 - **Pilot Gate 2 (mean fidelity):** 51/51 tasks matched (`obe_easy` mean `1.249581` vs Calvin `1.249373`, diff `+0.000209`, Spearman `0.999910`, median abs error `0.000214`, max `0.001839`).
-- **Post-sweep Gate 3 (10-seed SD fidelity vs `mariner-data`):** Median task SD ratio (ours/ref) is `0.9996` (`Llama 160M`), `0.9987` (`Llama 200M/6B`), and `0.9988` (`Qwen3 360M`); median task mean diff `0.00010` to `0.00024` BPB.
+- **Post-sweep Gate 3 (10-seed SD fidelity vs `mariner-data`):** Median task SD ratio (ours/ref) is `0.9996` (`Llama 160M`, per-task range `0.961` to `1.020`), `0.9987` (`Llama 200M/6B`, range `0.954` to `1.049`), and `0.9988` (`Qwen3 360M`, range `0.951` to `1.017`); median task mean diff `0.00010` to `0.00024` BPB.
+- **MT-MBPP item clustering:** Because the 17 `mt_mbpp_*` tasks share the same 500 problems, aggregate item SEs cluster those 17 languages by problem ID first (accounting for their `8.4x` unpaired / `3.4x` paired item covariance).
 
-| Swarm (10 repeats = 9 df, 45 same-recipe pairs) | Repeat semantics | OBE Easy SD (ref) | Item SE | SD / item SE | Med. global seed share | Agg. Unpaired FPR | Agg. Paired FPR | Med. Task Paired FPR |
+| Swarm (10 repeats = 9 df, 45 same-recipe pairs) | Repeat semantics | OBE Easy SD (ref) | Clustered Item SE | SD / SE | Med. task seed share | Task seed corr | Clustered Unpaired FPR | Clustered Paired FPR |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Llama 160M/1.2B | `trainer_seed` (init+data) | 0.00537 (0.00540) | 0.00240 | 2.24x | 0.972 | 0.422 | 0.867 | 0.756 |
-| Llama 200M/6B | `trainer_seed` (init+data) | 0.00346 (0.00351) | 0.00226 | 1.53x | 0.965 | 0.222 | 0.867 | 0.756 |
-| Qwen3 360M/1.6B | `data_seed` only (init fixed) | 0.00376 (0.00377) | 0.00232 | 1.62x | 0.967 | 0.178 | 0.778 | 0.733 |
+| Llama 160M/1.2B | `trainer_seed` (init+data) | 0.00537 (0.00540) | 0.00389 | 1.38x | 0.972 | 0.051 | 0.133 (6/45) | **0.844 (38/45)** |
+| Llama 200M/6B | `trainer_seed` (init+data) | 0.00346 (0.00351) | 0.00349 | 0.99x | 0.965 | 0.019 | 0.044 (2/45) | **0.867 (39/45)** |
+| Qwen3 360M/1.6B | `data_seed` only (trainer fixed) | 0.00376 (0.00377) | 0.00373 | 1.01x | 0.967 | 0.012 | 0.067 (3/45) | **0.756 (34/45)** |
 
 What Part 4 shows:
 
-1. **Crossed random-effects and the paired-SE trap replicate at 9 df on Marin's own swarm models (Llama and Qwen3):** Across all 51 OBE Easy BPB tasks, a median **96.5% to 97.2%** of seed variance is global seed shift $u_s$ shared across items. Switching from unpaired to paired item SEs pushes 51-task aggregate false-positive rate (nominal 5%) from `17.8%–42.2%` up to **`77.8%–86.7%`** (35 to 39 of 45 same-recipe pairs!).
-2. **Pure data order alone creates a global benchmark shift:** On `Qwen3 360M/1.6B`, where weight initialization is identical (`trainer_seed = 0`) and only `data_seed` varies, median global seed share is still **96.7%** and aggregate paired FPR is **77.8%** (e.g., `hellaswag` with 10,000 items jumps from `0.00` unpaired FPR to `0.56` paired FPR).
+1. **Per-task seed shifts are nearly independent across tasks, and pairing breaks recipe FPR even when unpaired SE is well-calibrated:** Within each task, a median **96.5% to 97.2%** of seed variance is per-task seed shift $u_{s,t}$. Across the 51 tasks, mean off-diagonal seed correlation is only `0.012` to `0.051` (`var/indep = 1.08x` to `2.60x`), so aggregating across tasks averages seed noise down until the clustered unpaired item SE sits near nominal (`4.4%` to `13.3%`). Switching to paired item SE strips the item-difficulty buffer while missing $u_{s,t}$, pushing 51-task aggregate FPR to **`75.6%` to `86.7%`** (34 to 39 of 45 same-recipe pairs; median per-task paired FPR `73.3%` to `75.6%`).
+2. **`data_seed` alone (with identical weight initialization) produces the same trap:** On `Qwen3 360M/1.6B` (`trainer_seed = 0`, only `data_seed` varies), median per-task seed share is still **96.7%** and clustered aggregate paired FPR is **75.6%** (34/45 vs 3/45 unpaired).
 
 ## Part 5: Full 11-rung Delphi seed ladder + blind forecasts (committed, GPU complete)
 
-Protocol Part 5 was committed in `29b7f30` and amended in `49bc6c5` before running. All 27 checkpoints from `3e18` to `6e20` (20 `rohithck/delphi-*` + 7 `marin-community/delphi-*`) were evaluated on H100 pod `b9u6v1r0twjxsa` (now terminated and confirmed `404` via `get-pod`) using `stanford-crfm/lm-evaluation-harness@d5e3391f` in BF16 with `--seed 0,0,0,0`. Blind forecasts for `hellaswag` (`acc_norm`, `gold_lpc`) and `arc_easy` (`acc_norm`, `gold_lpc`) were fitted strictly on `3e18`..`6e20` and committed in `20f96a8` (`forecasts/delphi_blind.json`) BEFORE evaluating `1e21` and `1e22` (`blind_heldout` with programmatic `--forecast-sha=20f96a8...` guard). All 33 compact per-question files are archived at [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) (`part5_delphi_11rung`). Script: `analyze_part5_delphi.py`. Output: `results/part5_delphi_11rung.json`.
+Protocol Part 5 was committed in `29b7f30` and amended in `49bc6c5` before running. All 27 checkpoints from `3e18` to `6e20` (20 `rohithck/delphi-*` + 7 `marin-community/delphi-*`) were evaluated on H100 pod `b9u6v1r0twjxsa` (now terminated and confirmed `404` via `get-pod`) using `stanford-crfm/lm-evaluation-harness@d5e3391f` in BF16 with `--seed 0,0,0,0`. Blind forecasts for `hellaswag` (`acc_norm`, `gold_lpc`) and `arc_easy` (`acc_norm`, `gold_lpc`) were fitted strictly on `3e18`..`6e20` and committed in `20f96a8` (09:15:53 UTC) BEFORE evaluating `1e21` and `1e22` (first held-out output written at 09:20:19 UTC). All 33 compact per-question files are archived at [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) (`part5_delphi_11rung`). Script: `analyze_part5_delphi.py`. Output: `results/part5_delphi_11rung.json`.
 
 - **Exact fidelity across all 9 published Marin default rungs (`3e18` to `1e22`):**
   - `gsm8k/bpb` (`--seed 0,0,0,0`): matches Marin's published values within `-0.00005` to `+0.00035` BPB at every single rung (`1e21`: `0.56323` vs `0.56312`, diff `+0.00011`; `1e22`: `0.43843` vs `0.43839`, diff `+0.00003`).
   - `mmlu0/choice_logprob` (`3e18`..`3e20`): matches within `-0.00061` to `+0.00053`; `mmlu0/acc` within `-0.00234` to `+0.00180`.
-  - `humaneval/bpb`: retains known harness offset (`+0.12` to `+0.21` BPB) and is reported as this harness only.
+  - `humaneval/bpb`: retains known harness offset (`+0.07` to `+0.21` BPB across `3e18`..`1e22`: `+0.121` to `+0.214` on `3e18`..`3e20`, `+0.095` at `1e21`, `+0.068` at `1e22`) and is reported as this harness only.
 - **Blind preregistered forecast results (`1e21` and `1e22`, committed `20f96a8`):**
-  - **Same-codebase (`42 vs 62746`, primary):** F1 (compute power law) beats best baseline in only `2/8` pairs and suffers catastrophic extrapolation on `arc_easy/gold_lpc` (predicting SD `0.00109` vs observed `0.03071`, `3.49x` item SE); summed LL: **F1 `-333.4`**, **F2 `+76.9`**, **B1 `+75.1`**, **B2 `-33.0`**, **B3 `+79.5`**, **Oracle `+85.3`**.
-  - **All 3-seed:** F1 beats best baseline in `1/8` pairs, F2 in `2/8`; summed LL: **F1 `+71.0`**, **F2 `+77.8`**, **B1 `+72.5`**, **B2 `+62.7`**, **B3 `+78.5`**, **Oracle `+79.4`** (pooled constant B3 is within `0.9` LL units of the oracle).
+  - **Same-codebase (`42 vs 62746`, designated primary in `303fb4f` before forecasting):** F1 beats best baseline in `2/8` cells (tiny gains `+0.09`, `+0.21`) and suffers catastrophic extrapolation on `arc_easy/gold_lpc` at `1e22` (predicting SD `0.00109` vs observed `0.03071`, `3.49x` item SE, LL `-389.09`); summed LL across all 8 cells: **F1 `-333.4`**, **F2 `+76.9`**, **B1 `+75.1`**, **B2 `-33.0`**, **B3 `+79.5`**, **Oracle `+85.3`**. Excluding that single catastrophic cell (7/8 cells), F1 still loses (**F1 `+55.7`** vs **F2 `+75.7`**, **B1 `+73.9`**, **B3 `+75.8`**, **Oracle `+79.7`**). Plug-in 90% coverage: F1 `5/8`, F2 `6/8`, B1 `7/8`, B2 `3/8`, B3 `6/8`.
+  - **All 3-seed:** F1 beats best baseline in `1/8` cells, F2 in `2/8`; summed LL: **F1 `+71.0`**, **F2 `+77.8`**, **B1 `+72.5`**, **B2 `+62.7`**, **B3 `+78.5`**, **Oracle `+79.4`** (pooled constant B3 within `0.9` LL units of oracle). Plug-in 90% coverage: F1 `6/8`, F2 `8/8`, B3 `8/8`.
   - Item SE misses seed noise in both directions blindly at `1e21`/`1e22`: `hellaswag/acc_norm` `0.18x–0.25x` (same-codebase) vs `arc_easy/gold_lpc` `1.83x–3.49x`.
-- **11-rung Delphi (`3e18`..`1e22`) crossed random effects and paired vs unpaired FPR (nominal 5%):**
+- **11-rung Delphi (`3e18`..`1e22`) crossed random effects and paired vs unpaired FPR (nominal 5%; note 11 one-df same-codebase pairs have wide CIs, e.g., `8/11` 95% CI `0.39` to `0.94`):**
 
-| Task / metric (11 rungs, 3e18..1e22) | Med. global seed share (same-code) | Same-code Unpaired FPR (11p) | Same-code Paired FPR (11p) | 3-seed Unpaired FPR (33p) | 3-seed Paired FPR (33p) |
+| Task / metric (11 rungs, 3e18..1e22) | Med. task seed share (same-code) | Same-code Unpaired FPR (11p) | Same-code Paired FPR (11p) | 3-seed Unpaired FPR (33p) | 3-seed Paired FPR (33p) |
 |---|---:|---:|---:|---:|---:|
 | `gsm8k/bpb` | 0.981 | 0.27 (3/11) | **0.73 (8/11)** | 0.45 (15/33) | **0.88 (29/33)** |
 | `hellaswag/gold_lpc` | 0.814 | 0.00 (0/11) | **0.64 (7/11)** | 0.00 (0/33) | **0.67 (22/33)** |
@@ -325,20 +325,11 @@ Protocol Part 5 was committed in `29b7f30` and amended in `49bc6c5` before runni
 | `arc_easy/acc_norm` | 0.000 | 0.00 (0/11) | 0.18 (2/11) | 0.00 (0/33) | 0.24 (8/33) |
 | `hellaswag/acc_norm` | 0.000 | 0.00 (0/11) | 0.00 (0/11) | 0.00 (0/33) | 0.03 (1/33) |
 
-- **9-rung (`3e18`..`6e20`) MMLU 0-shot same-codebase random effects:** `mmlu0/choice_logprob` median global seed share **0.971** (median SD / item SE **3.74x**); `mmlu0/acc` median global seed share **0.426** (median SD / item SE **1.25x**).
+- **9-rung (`3e18`..`6e20`) MMLU 0-shot same-codebase random effects:** `mmlu0/choice_logprob` median task seed share **0.971** (median SD / item SE **3.74x**); `mmlu0/acc` median task seed share **0.426** (median SD / item SE **1.25x**).
 
 ## Limits
 
-- Only three fitting sizes.
-- Three seeds per recipe and size.
-- One model family.
-- Fitting sizes at different schedule phases.
-- Nominal parameter counts in the compute axis.
-- The pooled oracle assumes equal noise across recipes.
-
-## Next
-
-1. **Score the committed Delphi GSM8K forecast.** Deepak may first post it publicly.
-2. **Report F2, the ratio rule, as the main practical result**, and test it on Delphi.
-3. **Run H2 and the gate on DataDecide recipe pairs.**
-4. **Add multiple-choice Delphi evaluations** if the seed checkpoints arrive.
+- DataDecide and Delphi provide 3 seeds per configuration (2 df per rung; 1 df for same-codebase `42 vs 62746`); Marin Part 4 provides 10 repeats per swarm (9 df).
+- Delphi and Llama swarm repeats leave `data_seed` unset (confounding init + data order), whereas Qwen3 repeats fix `trainer_seed = 0` and vary `data_seed` only.
+- Pretraining log-likelihood and hinted GSM8K evaluations only; numbers do not transfer directly to generative post-training RL loops.
+- Exploratory checks (DataDecide crossed random effects, DataDecide paired FPR, stopping MDP, noise-vs-transfer split, task weighting, and Belay noise table) are labeled separately from committed Parts 1 to 5.

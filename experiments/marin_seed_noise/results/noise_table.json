@@ -1,14 +1,14 @@
 {
  "rows": [
   {
-   "source": "Belay d512 (bethehand #9514)",
+   "source": "Belay d512 (bethehand #9514, same-seed arms)",
    "metric": "Paloma-16 macro loss",
-   "seed_type": "trainer_seed (init+data)",
-   "df": 305,
+   "seed_type": "per-seed SD (shared seed shift cancels)",
+   "df": 234,
    "seed_sd": 0.0016,
    "sd_ci95": [
-    0.0014824795701416124,
-    0.0017379134065743141
+    0.0014672395920712024,
+    0.0017593817148054793
    ],
    "diff_sd_1v1": 0.002262741699796952,
    "mde_1v1_alpha05": 0.004434973731602026,
@@ -22,14 +22,14 @@
    }
   },
   {
-   "source": "Belay d512 (bethehand #9514)",
+   "source": "Belay d512 (bethehand #9514, same-seed arms)",
    "metric": "Paloma-14 (no ptb/wt103)",
-   "seed_type": "trainer_seed (init+data)",
-   "df": 305,
+   "seed_type": "per-seed SD (shared seed shift cancels)",
+   "df": 234,
    "seed_sd": 0.0013,
    "sd_ci95": [
-    0.00120451465074006,
-    0.0014120546428416302
+    0.0011921321685578517,
+    0.001429497643279452
    ],
    "diff_sd_1v1": 0.0018384776310850237,
    "mde_1v1_alpha05": 0.0036034161569266465,
@@ -320,11 +320,13 @@
   "weights_l2_norm": 1.2025265069843576,
   "at_sigma_0.0016_bethehand_d512": {
    "diff_sd_1v1_hero": 0.0027210068724646767,
-   "mde_alpha05": 0.005333173470030767
+   "crit95_alpha05": 0.005333173470030767,
+   "mde_power80_alpha05": 0.007623132632280837
   },
   "at_sigma_0.00213_delphi_same_code": {
    "diff_sd_1v1_hero": 0.003624157457097374,
-   "mde_alpha05": 0.007103348615910853
+   "crit95_alpha05": 0.007103348615910853,
+   "mde_power80_alpha05": 0.010153385959917887
   }
  }
 }

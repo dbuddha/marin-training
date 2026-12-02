@@ -87,21 +87,21 @@ def fig2_random_effects_and_fpr():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.8, 3.3))
 
-    # Left panel: global seed shift share across DataDecide 300M (10 tasks) + Marin 10-seed + Delphi 11-rung
-    tasks = sorted(re_data["300M"]["tasks"].keys(), key=lambda t: re_data["300M"]["tasks"][t]["acc"]["global_share_of_seed_var"])
+    # Left panel: unbiased pooled-MS per-task seed shift share (DataDecide 300M)
+    tasks = sorted(re_data["300M"]["tasks"].keys(), key=lambda t: re_data["300M"]["tasks"][t]["acc"]["task_seed_share_pooled"])
     y = np.arange(len(tasks))
-    g_acc = [re_data["300M"]["tasks"][t]["acc"]["global_share_of_seed_var"] for t in tasks]
-    g_lpc = [re_data["300M"]["tasks"][t]["lpc"]["global_share_of_seed_var"] for t in tasks]
+    g_acc = [re_data["300M"]["tasks"][t]["acc"]["task_seed_share_pooled"] for t in tasks]
+    g_lpc = [re_data["300M"]["tasks"][t]["lpc"]["task_seed_share_pooled"] for t in tasks]
     ax1.barh(y - 0.18, g_acc, 0.35, label="Accuracy", color="#2e86c1")
     ax1.barh(y + 0.18, g_lpc, 0.35, label="Gold log-prob/char", color="#d35400")
     ax1.set_yticks(y)
     ax1.set_yticklabels(tasks)
     ax1.set_xlim(0, 1.08)
-    ax1.set_xlabel("Global seed share of total seed variance")
-    ax1.set_title("A. Crossed random effects (DataDecide 300M)")
+    ax1.set_xlabel("Per-task seed-shift share of seed variance")
+    ax1.set_title("A. Pooled crossed random effects (300M)")
     ax1.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
 
-    # Right panel: empirical same-recipe FPR across ALL THREE FAMILIES (DataDecide, Marin 10-seed, Delphi 11-rung)
+    # Right panel: empirical same-recipe FPR across ALL THREE FAMILIES (MT-MBPP clustered for Marin)
     labels = [
         "DD 300M Acc",
         "DD 300M LPC",
@@ -114,32 +114,32 @@ def fig2_random_effects_and_fpr():
     unp = [
         re_data["300M"]["macro_same_recipe_fpr"]["acc"]["unpaired_item_se_fpr"],
         re_data["300M"]["macro_same_recipe_fpr"]["lpc"]["unpaired_item_se_fpr"],
-        p4["llama_160m_1p2b"]["obe_easy_aggregate"]["unpaired_item_se_fpr_45pairs"],
-        p4["llama_200m_6b"]["obe_easy_aggregate"]["unpaired_item_se_fpr_45pairs"],
-        p4["qwen3_360m_1p6b"]["obe_easy_aggregate"]["unpaired_item_se_fpr_45pairs"],
+        p4["llama_160m_1p2b"]["obe_easy_aggregate"]["unpaired_item_se_fpr_clustered"],
+        p4["llama_200m_6b"]["obe_easy_aggregate"]["unpaired_item_se_fpr_clustered"],
+        p4["qwen3_360m_1p6b"]["obe_easy_aggregate"]["unpaired_item_se_fpr_clustered"],
         p5["gsm8k/bpb"]["same_code_unpaired_fpr"],
         p5["hellaswag/gold_lpc"]["same_code_unpaired_fpr"],
     ]
     pair = [
         re_data["300M"]["macro_same_recipe_fpr"]["acc"]["paired_item_se_fpr"],
         re_data["300M"]["macro_same_recipe_fpr"]["lpc"]["paired_item_se_fpr"],
-        p4["llama_160m_1p2b"]["obe_easy_aggregate"]["paired_item_se_fpr_45pairs"],
-        p4["llama_200m_6b"]["obe_easy_aggregate"]["paired_item_se_fpr_45pairs"],
-        p4["qwen3_360m_1p6b"]["obe_easy_aggregate"]["paired_item_se_fpr_45pairs"],
+        p4["llama_160m_1p2b"]["obe_easy_aggregate"]["paired_item_se_fpr_clustered"],
+        p4["llama_200m_6b"]["obe_easy_aggregate"]["paired_item_se_fpr_clustered"],
+        p4["qwen3_360m_1p6b"]["obe_easy_aggregate"]["paired_item_se_fpr_clustered"],
         p5["gsm8k/bpb"]["same_code_paired_fpr"],
         p5["hellaswag/gold_lpc"]["same_code_paired_fpr"],
     ]
     x2 = np.arange(len(labels))
     w2 = 0.36
-    ax2.bar(x2 - w2 / 2, unp, w2, label="Unpaired item SE (#10197)", color="#5d6d7e")
-    ax2.bar(x2 + w2 / 2, pair, w2, label="Paired item SE", color="#c0392b")
-    ax2.axhline(0.05, color="#1e8449", ls="--", lw=1.1, label="Nominal 5% (Calibrated F2: 1.4%)")
+    ax2.bar(x2 - w2 / 2, unp, w2, label="Unpaired item SE (clustered)", color="#5d6d7e")
+    ax2.bar(x2 + w2 / 2, pair, w2, label="Paired item SE (clustered)", color="#c0392b")
+    ax2.axhline(0.05, color="#1e8449", ls="--", lw=1.1, label="Nominal 5% (Calibrated gate: 1.4%)")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(labels, fontsize=7.6, rotation=28, ha="right")
     ax2.set_ylim(0, 1.18)
     ax2.set_ylabel("Same-recipe false-positive rate")
-    ax2.set_title("B. Pairing worsens FPR across all 3 families")
-    ax2.legend(frameon=False, loc="upper left", fontsize=7.4)
+    ax2.set_title("B. Pairing breaks recipe FPR (3 families)")
+    ax2.legend(frameon=False, loc="upper left", fontsize=7.3)
 
     fig.tight_layout()
     fig.savefig(OUT / "fig2_paired_fpr_random_effects.pdf")
@@ -150,7 +150,7 @@ def fig2_random_effects_and_fpr():
 def fig3_stopping_mdp():
     mdp = json.loads((RES / "stopping_mdp.json").read_text())
     fixed = mdp["fixed_seed_baselines"]
-    curve = sorted(mdp["mdp_pareto_curve"], key=lambda r: r["avg_seed_pairs"])
+    curve = sorted(mdp["mdp_pareto_curve"], key=lambda r: r["avg_seed_pairs_isolated_ab"])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.0))
 
@@ -158,26 +158,28 @@ def fig3_stopping_mdp():
     fda = [fixed[f"k={k}"]["da_vs_1b"] for k in (1, 2, 3)]
     ferr = [fixed[f"k={k}"]["error_vs_300m_mean"] for k in (1, 2, 3)]
 
-    mk = [r["avg_seed_pairs"] for r in curve]
+    mk = [r["avg_seed_pairs_isolated_ab"] for r in curve]
     mda = [r["da_vs_1b"] for r in curve]
     merr = [r["error_vs_300m_mean"] for r in curve]
 
     ax1.plot(fk, fda, "o--", color="#5d6d7e", label="Fixed k seeds")
-    ax1.plot(mk, mda, "s-", color="#1b4f72", label="Bayesian stopping MDP")
-    ax1.annotate("1.34 seeds\n(DA 0.845,\n-55% compute)", xy=(1.34, 0.8454), xytext=(1.85, 0.838),
-                 arrowprops=dict(arrowstyle="->", lw=0.8), fontsize=7.8)
-    ax1.set_xlabel("Average seed pairs per comparison")
+    ax1.plot(mk, mda, "s-", color="#1b4f72", label="Grid-DP stopping MDP")
+    ax1.annotate("1.34 pairs/A-B\n(1B DA 0.845;\nCIs cross 0)", xy=(1.34, 0.8454), xytext=(1.85, 0.838),
+                 arrowprops=dict(arrowstyle="->", lw=0.8), fontsize=7.6)
+    ax1.set_xlabel("Avg seed pairs (isolated A/B comparison)")
     ax1.set_ylabel("1B decision accuracy")
     ax1.set_ylim(0.818, 0.854)
-    ax1.set_title("A. 1B transfer accuracy vs seed compute")
+    ax1.set_title("A. 1B transfer (differences within CI)")
     ax1.legend(frameon=False, loc="lower right")
 
     ax2.plot(fk, ferr, "o--", color="#5d6d7e", label="Fixed k seeds")
-    ax2.plot(mk, merr, "s-", color="#c0392b", label="Bayesian stopping MDP")
-    ax2.set_xlabel("Average seed pairs per comparison")
+    ax2.plot(mk, merr, "s-", color="#c0392b", label="Grid-DP stopping MDP")
+    ax2.annotate("1.34 pairs:\n1.09% error\n(-55% vs k=3)", xy=(1.34, 0.0109), xytext=(1.70, 0.009),
+                 arrowprops=dict(arrowstyle="->", lw=0.8), fontsize=7.6)
+    ax2.set_xlabel("Avg seed pairs (isolated A/B comparison)")
     ax2.set_ylabel("Error vs 300M 3-seed mean")
     ax2.set_ylim(-0.003, 0.078)
-    ax2.set_title("B. Within-scale seed error eliminated")
+    ax2.set_title("B. Within-scale 300M seed error cut")
     ax2.legend(frameon=False, loc="upper right")
 
     fig.tight_layout()
