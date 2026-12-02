@@ -277,13 +277,14 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
     }
 
 
-def score_checkpoint(repo_id: str, revision: str, out_path: Path, cache_dir: Path, token: str, batch_size: int, reset_doc_attn: bool = True, subsets=None):
+def score_checkpoint(repo_id: str, revision: str, out_path: Path, cache_dir: Path, token: str, batch_size: int, reset_doc_attn: bool = True, subsets=None, subfolder: str = ""):
     t0 = time.time()
-    print(f"Loading {repo_id}@{revision}...", flush=True)
-    tok = AutoTokenizer.from_pretrained(repo_id, revision=revision, token=token)
+    print(f"Loading {repo_id}@{revision} subfolder={subfolder or '-'}...", flush=True)
+    kw = {"subfolder": subfolder} if subfolder else {}
+    tok = AutoTokenizer.from_pretrained(repo_id, revision=revision, token=token, **kw)
     model = AutoModelForCausalLM.from_pretrained(
-        repo_id, revision=revision, torch_dtype=torch.bfloat16, device_map="cuda", token=token,
-        attn_implementation="sdpa",
+        repo_id, revision=revision, dtype=torch.bfloat16, device_map="cuda", token=token,
+        attn_implementation="sdpa", **kw,
     )
     model.eval()
     max_pos = getattr(model.config, "max_position_embeddings", 2048)
@@ -344,10 +345,10 @@ def main():
 
     if args.mode == "pilot":
         jobs = [
-            ("delphi-3e18-default", "marin-community/delphi-3e18-447Mparams-1.2Btokens", "main"),
-            ("delphi-1e22-default", "marin-community/delphi-1e22-11.2Bparams-150Btokens", "main"),
-            ("delphi-1e22-seed42", "marin-community/delphi-1e22-11.2Bparams-150Btokens-seed42", "main"),
-            ("delphi-1e22-seed62746", "marin-community/delphi-1e22-11.2Bparams-150Btokens-seed62746", "main"),
+            ("delphi-3e18-default", "marin-community/delphi-3e18-447Mparams-1.2Btokens", "main", ""),
+            ("delphi-1e22-default", "marin-community/delphi-1e22-9.7Bparams-160Btokens", "main", ""),
+            ("delphi-1e22-seed42", "marin-community/delphi-1e22-9.7Bparams-160Btokens-seed42", "main", ""),
+            ("delphi-1e22-seed62746", "marin-community/delphi-1e22-9.7Bparams-160Btokens-seed62746", "main", ""),
         ]
     elif args.mode == "calvin":
         jobs = []
@@ -357,35 +358,35 @@ def main():
             ("qwen3_360m_1p6b", "Calvin-Xu/mariner-swarm-qwen3-360m-1p6b"),
         ]:
             for i in range(10):
-                rev = f"proportional_repeat_{i:02d}"
-                jobs.append((f"calvin-{sw}-rep{i:02d}", repo, rev))
+                sub = f"proportional_repeat_{i:02d}"
+                jobs.append((f"calvin-{sw}-rep{i:02d}", repo, "main", sub))
     else:
-        # Clean Delphi rungs: 3e18, 5e19, 6e20, 1e21, 1e22 (all 3 seeds = 15 ckpts)
+        # Clean Delphi rungs: 3e18, 5e19, 6e20, 1e21, 1e22 (all 3 seeds = 15 ckpts, exact manifest_pins.json names)
         jobs = [
-            ("delphi-3e18-default", "marin-community/delphi-3e18-447Mparams-1.2Btokens", "main"),
-            ("delphi-3e18-seed42", "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed42", "main"),
-            ("delphi-3e18-seed62746", "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed62746", "main"),
-            ("delphi-5e19-default", "rohithck/delphi-5e19-1.2Bparams-7.4Btokens", "main"),
-            ("delphi-5e19-seed42", "rohithck/delphi-5e19-1.2Bparams-7.4Btokens-seed42", "main"),
-            ("delphi-5e19-seed62746", "rohithck/delphi-5e19-1.2Bparams-7.4Btokens-seed62746", "main"),
-            ("delphi-6e20-default", "rohithck/delphi-6e20-2.9Bparams-29.9Btokens", "main"),
-            ("delphi-6e20-seed42", "rohithck/delphi-6e20-2.9Bparams-29.9Btokens-seed42", "main"),
-            ("delphi-6e20-seed62746", "rohithck/delphi-6e20-2.9Bparams-29.9Btokens-seed62746", "main"),
-            ("delphi-1e21-default", "marin-community/delphi-1e21-3.6Bparams-44.7Btokens", "main"),
-            ("delphi-1e21-seed42", "marin-community/delphi-1e21-3.6Bparams-44.7Btokens-seed42", "main"),
-            ("delphi-1e21-seed62746", "marin-community/delphi-1e21-3.6Bparams-44.7Btokens-seed62746", "main"),
-            ("delphi-1e22-default", "marin-community/delphi-1e22-11.2Bparams-150Btokens", "main"),
-            ("delphi-1e22-seed42", "marin-community/delphi-1e22-11.2Bparams-150Btokens-seed42", "main"),
-            ("delphi-1e22-seed62746", "marin-community/delphi-1e22-11.2Bparams-150Btokens-seed62746", "main"),
+            ("delphi-3e18-default", "marin-community/delphi-3e18-447Mparams-1.2Btokens", "main", ""),
+            ("delphi-3e18-seed42", "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed42", "main", ""),
+            ("delphi-3e18-seed62746", "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed62746", "main", ""),
+            ("delphi-5e19-default", "rohithck/delphi-5e19-1.2Bparams-7.4Btokens", "main", ""),
+            ("delphi-5e19-seed42", "rohithck/delphi-5e19-1.2Bparams-7.4Btokens-seed42", "main", ""),
+            ("delphi-5e19-seed62746", "rohithck/delphi-5e19-1.2Bparams-7.4Btokens-seed62746", "main", ""),
+            ("delphi-6e20-default", "rohithck/delphi-6e20-2.9Bparams-29.9Btokens", "main", ""),
+            ("delphi-6e20-seed42", "rohithck/delphi-6e20-2.9Bparams-29.9Btokens-seed42", "main", ""),
+            ("delphi-6e20-seed62746", "rohithck/delphi-6e20-2.9Bparams-29.9Btokens-seed62746", "main", ""),
+            ("delphi-1e21-default", "marin-community/delphi-1e21-3.4Bparams-46.3Btokens", "main", ""),
+            ("delphi-1e21-seed42", "marin-community/delphi-1e21-3.4Bparams-46.3Btokens-seed42", "main", ""),
+            ("delphi-1e21-seed62746", "marin-community/delphi-1e21-3.4Bparams-46.3Btokens-seed62746", "main", ""),
+            ("delphi-1e22-default", "marin-community/delphi-1e22-9.7Bparams-160Btokens", "main", ""),
+            ("delphi-1e22-seed42", "marin-community/delphi-1e22-9.7Bparams-160Btokens-seed42", "main", ""),
+            ("delphi-1e22-seed62746", "marin-community/delphi-1e22-9.7Bparams-160Btokens-seed62746", "main", ""),
         ]
 
     my_jobs = [j for idx, j in enumerate(jobs) if idx % shard_tot == shard_idx]
-    for name, repo, rev in my_jobs:
+    for name, repo, rev, sub in my_jobs:
         out_path = out_dir / f"{name}.json.gz"
         if out_path.exists():
             print(f"SKIP existing {out_path}", flush=True)
             continue
-        score_checkpoint(repo, rev, out_path, cache_dir, token, batch_size=args.batch_size, reset_doc_attn=not args.no_reset_doc_attn)
+        score_checkpoint(repo, rev, out_path, cache_dir, token, batch_size=args.batch_size, reset_doc_attn=not args.no_reset_doc_attn, subfolder=sub)
         if api:
             api.upload_file(
                 path_or_fileobj=str(out_path),
