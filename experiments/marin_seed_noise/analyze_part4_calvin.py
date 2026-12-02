@@ -22,7 +22,7 @@ SWARM_META = [
 
 def load_mmlu_groups():
     stem = (
-        "abstract_algebra", "anatomy", "astronomy", "college_biology", "college_chemistry",
+        "abstract_algebra", "astronomy", "college_biology", "college_chemistry",
         "college_computer_science", "college_mathematics", "college_physics", "computer_security",
         "conceptual_physics", "electrical_engineering", "elementary_mathematics", "high_school_biology",
         "high_school_chemistry", "high_school_computer_science", "high_school_mathematics",
@@ -41,7 +41,7 @@ def load_mmlu_groups():
         "sociology", "us_foreign_policy",
     )
     other = (
-        "business_ethics", "clinical_knowledge", "college_medicine", "global_facts",
+        "anatomy", "business_ethics", "clinical_knowledge", "college_medicine", "global_facts",
         "human_aging", "management", "marketing", "medical_genetics", "miscellaneous",
         "nutrition", "professional_accounting", "professional_medicine", "virology",
     )

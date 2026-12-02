@@ -2880,6 +2880,7 @@
   "gsm8k/bpb": {
    "n_rungs": 11,
    "median_global_seed_share_same_code": 0.9810486097373614,
+   "pooled_ms_seed_share_same_code": 0.989707429134423,
    "same_code_unpaired_fpr": 0.2727272727272727,
    "same_code_paired_fpr": 0.7272727272727273,
    "same_code_counts": [
@@ -2898,6 +2899,7 @@
   "hellaswag/acc_norm": {
    "n_rungs": 11,
    "median_global_seed_share_same_code": 0.0,
+   "pooled_ms_seed_share_same_code": 0.0,
    "same_code_unpaired_fpr": 0.0,
    "same_code_paired_fpr": 0.0,
    "same_code_counts": [
@@ -2916,6 +2918,7 @@
   "hellaswag/gold_lpc": {
    "n_rungs": 11,
    "median_global_seed_share_same_code": 0.813805455646126,
+   "pooled_ms_seed_share_same_code": 0.9382628892283454,
    "same_code_unpaired_fpr": 0.0,
    "same_code_paired_fpr": 0.6363636363636364,
    "same_code_counts": [
@@ -2934,6 +2937,7 @@
   "arc_easy/acc_norm": {
    "n_rungs": 11,
    "median_global_seed_share_same_code": 0.0,
+   "pooled_ms_seed_share_same_code": 0.1959706751285705,
    "same_code_unpaired_fpr": 0.0,
    "same_code_paired_fpr": 0.18181818181818182,
    "same_code_counts": [
@@ -2952,6 +2956,7 @@
   "arc_easy/gold_lpc": {
    "n_rungs": 11,
    "median_global_seed_share_same_code": 0.6544146790754081,
+   "pooled_ms_seed_share_same_code": 0.9722570183232653,
    "same_code_unpaired_fpr": 0.18181818181818182,
    "same_code_paired_fpr": 0.45454545454545453,
    "same_code_counts": [

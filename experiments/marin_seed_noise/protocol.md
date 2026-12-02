@@ -197,7 +197,7 @@ Added December 1, 2026, before any GPU run on the 27 checkpoints from `3e18` to 
 **Blind forecast protocol and guard.**
 - Evaluate ONLY `3e18`..`6e20` first (`small_all`).
 - Fit `F1` (log-variance power law in compute), `F2` (learned variance ratio `c^2` times target item SE^2), and baselines `B1`..`B3` on `3e18`..`6e20` (both same-codebase `42 vs 62746` and 3-seed), commit `forecasts/delphi_blind.json`, and pass its commit hash and forecast file to `run_delphi_ladder.py blind_heldout --forecast-sha=<sha>` (blind order established by git commit timestamp `09:15:53 UTC` prior to first held-out output at `09:20:19 UTC`).
-- Score `1e21` and `1e22` blindly under the Part 1 chi-square log-likelihood rule. Note: 8 `chi^2_2` held-out observations have limited power to separate F1 from B3; report intervals and crossed random-effects + paired FPR across all 11 rungs.
+- Score `1e21` and `1e22` blindly under the Part 1 chi-square log-likelihood rule. Note: 8 held-out cells ($\chi^2_1$ on same-codebase `42 vs 62746`, $\chi^2_2$ on all 3-seed) have limited power to separate F1 from B3; report plug-in 90% coverage and crossed random-effects + paired FPR across all 11 rungs.
 
 ## Order
 

@@ -179,6 +179,7 @@ def main(data_dir):
     for mv in ("gsm8k/bpb_vec", "hellaswag/acc_norm_vec", "hellaswag/gold_lpc_vec", "arc_easy/acc_norm_vec", "arc_easy/gold_lpc_vec"):
         u2 = p2 = u3 = p3 = 0
         gshares = []
+        ms_s_list, ms_i_list = [], []
         n_rungs_ok = 0
         for slug in all_rungs:
             prefix = "blind" if slug in ("1e21", "1e22") else "p1"
@@ -188,7 +189,10 @@ def main(data_dir):
             n_rungs_ok += 1
             vecs = [extract_all_p1(x)[mv] for x in ps]
             N = len(vecs[0])
-            gshares.append(crossed_anova_two_way(np.stack(vecs[1:]))["global_share_of_seed_var"])
+            an = crossed_anova_two_way(np.stack(vecs[1:]))
+            gshares.append(an["global_share_of_seed_var"])
+            ms_s_list.append(an["ms_seed"])
+            ms_i_list.append(an["ms_inter"])
             d = abs(float(vecs[1].mean() - vecs[2].mean()))
             seu = math.hypot(float(vecs[1].std(ddof=1) / math.sqrt(N)), float(vecs[2].std(ddof=1) / math.sqrt(N)))
             sep = float((vecs[1] - vecs[2]).std(ddof=1) / math.sqrt(N))
@@ -201,9 +205,13 @@ def main(data_dir):
                 u3 += int(d3 > 1.96 * seu3)
                 p3 += int(d3 > 1.96 * sep3)
         label = mv.replace("_vec", "")
+        ms_s_p = float(np.mean(ms_s_list)) if ms_s_list else 0.0
+        ms_i_p = float(np.mean(ms_i_list)) if ms_i_list else 0.0
+        pooled_share = max(0.0, (ms_s_p - ms_i_p) / ms_s_p) if ms_s_p > 0 else 0.0
         fpr_11rung[label] = {
             "n_rungs": n_rungs_ok,
             "median_global_seed_share_same_code": float(np.median(gshares)) if gshares else None,
+            "pooled_ms_seed_share_same_code": pooled_share,
             "same_code_unpaired_fpr": u2 / n_rungs_ok if n_rungs_ok else None,
             "same_code_paired_fpr": p2 / n_rungs_ok if n_rungs_ok else None,
             "same_code_counts": [u2, p2, n_rungs_ok],

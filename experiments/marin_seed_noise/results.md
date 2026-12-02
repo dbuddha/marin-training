@@ -289,13 +289,13 @@ Protocol Part 4 was committed in `29b7f30` and amended in `49bc6c5` before runni
 
 - **Pilot Gate 1 (determinism):** A/A repeat on `llama_160m_1p2b/proportional_repeat_00` over all 88,592 ID-matched items gave `max_abs_diff = 0`.
 - **Pilot Gate 2 (mean fidelity):** 51/51 tasks matched (`obe_easy` mean `1.249581` vs Calvin `1.249373`, diff `+0.000209`, Spearman `0.999910`, median abs error `0.000214`, max `0.001839`).
-- **Post-sweep Gate 3 (10-seed SD fidelity vs `mariner-data`):** Median task SD ratio (ours/ref) is `0.9996` (`Llama 160M`, per-task range `0.961` to `1.020`), `0.9987` (`Llama 200M/6B`, range `0.954` to `1.049`), and `0.9988` (`Qwen3 360M`, range `0.951` to `1.017`); median task mean diff `0.00010` to `0.00024` BPB.
+- **Post-sweep Gate 3 (10-seed SD fidelity vs `mariner-data`):** All 51 tasks match `mariner-data` means within `0.0016` BPB (`0.00158` Llama 160M, `0.00145` Llama 200M/6B, `0.00068` Qwen3 360M); median task SD ratio (ours/ref) is `0.9990` (`Llama 160M`, per-task range `0.981` to `1.020`), `0.9986` (`Llama 200M/6B`, range `0.962` to `1.049`), and `0.9987` (`Qwen3 360M`, range `0.983` to `1.017`).
 - **MT-MBPP item clustering:** Because the 17 `mt_mbpp_*` tasks share the same 500 problems, aggregate item SEs cluster those 17 languages by problem ID first (accounting for their `8.4x` unpaired / `3.4x` paired item covariance).
 
-| Swarm (10 repeats = 9 df, 45 same-recipe pairs) | Repeat semantics | OBE Easy SD (ref) | Clustered Item SE | SD / SE | Med. task seed share | Task seed corr | Clustered Unpaired FPR | Clustered Paired FPR |
+| Swarm (10 repeats = 9 df, 45 correlated pairs) | Repeat semantics | OBE Easy SD (ref) | Clustered Item SE | SD / SE | Med. task seed share | Task seed corr | Clustered Unpaired FPR | Clustered Paired FPR |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Llama 160M/1.2B | `trainer_seed` (init+data) | 0.00537 (0.00540) | 0.00389 | 1.38x | 0.972 | 0.051 | 0.133 (6/45) | **0.844 (38/45)** |
-| Llama 200M/6B | `trainer_seed` (init+data) | 0.00346 (0.00351) | 0.00349 | 0.99x | 0.965 | 0.019 | 0.044 (2/45) | **0.867 (39/45)** |
+| Llama 200M/6B | `trainer_seed` (init+data) | 0.00345 (0.00351) | 0.00349 | 0.99x | 0.965 | 0.018 | 0.044 (2/45) | **0.867 (39/45)** |
 | Qwen3 360M/1.6B | `data_seed` only (trainer fixed) | 0.00376 (0.00377) | 0.00373 | 1.01x | 0.967 | 0.012 | 0.067 (3/45) | **0.756 (34/45)** |
 
 What Part 4 shows:
@@ -314,16 +314,16 @@ Protocol Part 5 was committed in `29b7f30` and amended in `49bc6c5` before runni
 - **Blind preregistered forecast results (`1e21` and `1e22`, committed `20f96a8`):**
   - **Same-codebase (`42 vs 62746`, designated primary in `303fb4f` before forecasting):** F1 beats best baseline in `2/8` cells (tiny gains `+0.09`, `+0.21`) and suffers catastrophic extrapolation on `arc_easy/gold_lpc` at `1e22` (predicting SD `0.00109` vs observed `0.03071`, `3.49x` item SE, LL `-389.09`); summed LL across all 8 cells: **F1 `-333.4`**, **F2 `+76.9`**, **B1 `+75.1`**, **B2 `-33.0`**, **B3 `+79.5`**, **Oracle `+85.3`**. Excluding that single catastrophic cell (7/8 cells), F1 still loses (**F1 `+55.7`** vs **F2 `+75.7`**, **B1 `+73.9`**, **B3 `+75.8`**, **Oracle `+79.7`**). Plug-in 90% coverage: F1 `5/8`, F2 `6/8`, B1 `7/8`, B2 `3/8`, B3 `6/8`.
   - **All 3-seed:** F1 beats best baseline in `1/8` cells, F2 in `2/8`; summed LL: **F1 `+71.0`**, **F2 `+77.8`**, **B1 `+72.5`**, **B2 `+62.7`**, **B3 `+78.5`**, **Oracle `+79.4`** (pooled constant B3 within `0.9` LL units of oracle). Plug-in 90% coverage: F1 `6/8`, F2 `8/8`, B3 `8/8`.
-  - Item SE misses seed noise in both directions blindly at `1e21`/`1e22`: `hellaswag/acc_norm` `0.18x–0.25x` (same-codebase) vs `arc_easy/gold_lpc` `1.83x–3.49x`.
-- **11-rung Delphi (`3e18`..`1e22`) crossed random effects and paired vs unpaired FPR (nominal 5%; note 11 one-df same-codebase pairs have wide CIs, e.g., `8/11` 95% CI `0.39` to `0.94`):**
+  - Item SE misses seed noise in both directions blindly at `1e21`/`1e22`: `hellaswag/acc_norm` `0.18x to 0.25x` (same-codebase) vs `arc_easy/gold_lpc` `1.83x to 3.49x`.
+- **11-rung Delphi (`3e18`..`1e22`) crossed random effects and paired vs unpaired FPR (nominal 5%; note 11 one-df same-codebase pairs have wide CIs, e.g., `8/11` 95% CI `0.39` to `0.94`; pooled-MS share avoids 1-df $\chi^2_1$ median downward bias):**
 
-| Task / metric (11 rungs, 3e18..1e22) | Med. task seed share (same-code) | Same-code Unpaired FPR (11p) | Same-code Paired FPR (11p) | 3-seed Unpaired FPR (33p) | 3-seed Paired FPR (33p) |
+| Task / metric (11 rungs, 3e18..1e22) | Pooled-MS share (med. 1-df) | Same-code Unpaired FPR (11p) | Same-code Paired FPR (11p) | 3-seed Unpaired FPR (33p) | 3-seed Paired FPR (33p) |
 |---|---:|---:|---:|---:|---:|
-| `gsm8k/bpb` | 0.981 | 0.27 (3/11) | **0.73 (8/11)** | 0.45 (15/33) | **0.88 (29/33)** |
-| `hellaswag/gold_lpc` | 0.814 | 0.00 (0/11) | **0.64 (7/11)** | 0.00 (0/33) | **0.67 (22/33)** |
-| `arc_easy/gold_lpc` | 0.654 | 0.18 (2/11) | **0.45 (5/11)** | 0.36 (12/33) | **0.67 (22/33)** |
-| `arc_easy/acc_norm` | 0.000 | 0.00 (0/11) | 0.18 (2/11) | 0.00 (0/33) | 0.24 (8/33) |
-| `hellaswag/acc_norm` | 0.000 | 0.00 (0/11) | 0.00 (0/11) | 0.00 (0/33) | 0.03 (1/33) |
+| `gsm8k/bpb` | 0.990 (0.981) | 0.27 (3/11) | **0.73 (8/11)** | 0.45 (15/33) | **0.88 (29/33)** |
+| `hellaswag/gold_lpc` | 0.938 (0.814) | 0.00 (0/11) | **0.64 (7/11)** | 0.00 (0/33) | **0.67 (22/33)** |
+| `arc_easy/gold_lpc` | 0.972 (0.654) | 0.18 (2/11) | **0.45 (5/11)** | 0.36 (12/33) | **0.67 (22/33)** |
+| `arc_easy/acc_norm` | 0.196 (0.000) | 0.00 (0/11) | 0.18 (2/11) | 0.00 (0/33) | 0.24 (8/33) |
+| `hellaswag/acc_norm` | 0.000 (0.000) | 0.00 (0/11) | 0.00 (0/11) | 0.00 (0/33) | 0.03 (1/33) |
 
 - **9-rung (`3e18`..`6e20`) MMLU 0-shot same-codebase random effects:** `mmlu0/choice_logprob` median task seed share **0.971** (median SD / item SE **3.74x**); `mmlu0/acc` median task seed share **0.426** (median SD / item SE **1.25x**).
 
