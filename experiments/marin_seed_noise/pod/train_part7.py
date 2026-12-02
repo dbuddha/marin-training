@@ -284,28 +284,47 @@ def prepare_pools(data_dir: Path, tok_name: str, seq_len: int, fwe_chunks: int, 
         ds = load_dataset(ds_name, ds_cfg, split="train", streaming=True, token=token)
         buf = []
         written = 0
-        mm = np.memmap(out_bin, dtype=np.uint32, mode="w+", shape=(n_chunks, chunk_len))
+        tmp_bin = out_bin.with_suffix(".bin.tmp")
+        mm = np.memmap(tmp_bin, dtype=np.uint32, mode="w+", shape=(n_chunks, chunk_len))
+        text_batch = []
+
+        def flush_texts():
+            nonlocal buf, written
+            if not text_batch or written >= n_chunks:
+                return
+            enc = tok(text_batch, add_special_tokens=False)["input_ids"]
+            text_batch.clear()
+            for ids in enc:
+                if not ids:
+                    continue
+                if bos_id is not None and bos_id != eos_id:
+                    buf.append(bos_id)
+                buf.extend(ids)
+                if eos_id is not None:
+                    buf.append(eos_id)
+            n_avail = min(len(buf) // chunk_len, n_chunks - written)
+            if n_avail > 0:
+                arr = np.asarray(buf[: n_avail * chunk_len], dtype=np.uint32).reshape(n_avail, chunk_len)
+                mm[written : written + n_avail] = arr
+                buf = buf[n_avail * chunk_len :]
+                old_w = written
+                written += n_avail
+                if (written // 25000) > (old_w // 25000):
+                    print(f"  {out_bin.name}: {written}/{n_chunks} chunks ({time.time()-t0:.1f}s)", flush=True)
+
         for row in ds:
             txt = row.get("text", "")
-            if not txt:
-                continue
-            ids = tok.encode(txt, add_special_tokens=False)
-            if not ids:
-                continue
-            if bos_id is not None and bos_id != eos_id:
-                buf.append(bos_id)
-            buf.extend(ids)
-            if eos_id is not None:
-                buf.append(eos_id)
-            while len(buf) >= chunk_len and written < n_chunks:
-                mm[written] = buf[:chunk_len]
-                buf = buf[chunk_len:]
-                written += 1
-                if written % 25000 == 0:
-                    print(f"  {out_bin.name}: {written}/{n_chunks} chunks ({time.time()-t0:.1f}s)", flush=True)
-            if written >= n_chunks:
-                break
+            if txt:
+                text_batch.append(txt)
+                if len(text_batch) >= 2048:
+                    flush_texts()
+                    if written >= n_chunks:
+                        break
+        flush_texts()
         mm.flush()
+        del mm
+        assert written == n_chunks, f"Short pool {out_bin.name}: {written} < {n_chunks}"
+        os.replace(tmp_bin, out_bin)
         print(f"DONE {out_bin.name}: {written} chunks in {time.time()-t0:.1f}s", flush=True)
 
     build_pool(data_dir / "fwe_pool.bin", "HuggingFaceFW/fineweb-edu", "sample-10BT", fwe_chunks)
@@ -320,15 +339,15 @@ def prepare_pools(data_dir: Path, tok_name: str, seq_len: int, fwe_chunks: int, 
         for s in PALOMA_SUBSETS:
             docs = load_subset_docs(paloma_dir, s)
             buf = []
-            for txt in docs:
-                ids = tok.encode(txt, add_special_tokens=False)
-                if not ids:
-                    continue
-                if bos_id is not None and bos_id != eos_id:
-                    buf.append(bos_id)
-                buf.extend(ids)
-                if eos_id is not None:
-                    buf.append(eos_id)
+            for i in range(0, len(docs), 2048):
+                for ids in tok(docs[i : i + 2048], add_special_tokens=False)["input_ids"]:
+                    if not ids:
+                        continue
+                    if bos_id is not None and bos_id != eos_id:
+                        buf.append(bos_id)
+                    buf.extend(ids)
+                    if eos_id is not None:
+                        buf.append(eos_id)
             n_c = len(buf) // chunk_len
             packed[s] = np.array(buf[: n_c * chunk_len], dtype=np.uint32).reshape(n_c, chunk_len)
             print(f"  paloma {s:32s}: {n_c} chunks ({n_c*seq_len:,} tok)", flush=True)
@@ -431,10 +450,10 @@ def run_single(args):
 
     model.train()
     dclm_ptr = 0
-    sdpa_ctx = (
-        torch.nn.attention.sdpa_kernel([torch.nn.attention.SDPBackend.MATH])
+    sdpa_backends = (
+        [torch.nn.attention.SDPBackend.MATH]
         if args.force_math_sdpa
-        else torch.nn.attention.sdpa_kernel([torch.nn.attention.SDPBackend.FLASH_ATTENTION, torch.nn.attention.SDPBackend.EFFICIENT_ATTENTION, torch.nn.attention.SDPBackend.MATH])
+        else [torch.nn.attention.SDPBackend.FLASH_ATTENTION, torch.nn.attention.SDPBackend.EFFICIENT_ATTENTION, torch.nn.attention.SDPBackend.MATH]
     )
 
     for step in range(1, total_steps + 1):
@@ -468,7 +487,7 @@ def run_single(args):
         for acc in range(grad_accum):
             mb = torch.from_numpy(batch_np[acc * mbatch : (acc + 1) * mbatch].astype(np.int64)).cuda(non_blocking=True)
             inp, tgt = mb[:, :-1], mb[:, 1:]
-            with sdpa_ctx, torch.amp.autocast("cuda", dtype=torch.bfloat16):
+            with torch.nn.attention.sdpa_kernel(sdpa_backends), torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 h = model.forward_hidden(inp, cos, sin)
                 loss = chunked_ce_loss(h, model.lm_head.weight, tgt) / grad_accum
             loss.backward()

@@ -47,24 +47,57 @@ ARTIFACT_RE = re.compile(r"(<unk>|@-@|@,@|@\.@|\bN\b|^[\s\W_]+$)")
 
 
 def download_paloma_raw(cache_dir: Path, token: str):
+    import tarfile
     cache_dir.mkdir(parents=True, exist_ok=True)
     marker = cache_dir / ".done"
     if marker.exists():
         return
-    files = list_repo_files("allenai/paloma", repo_type="dataset", token=token)
-    wanted = [f for f in files if any(f.startswith(f"{s}/val/") and f.endswith(".jsonl.gz") for s in PALOMA_SUBSETS)]
-    print(f"Downloading {len(wanted)} allenai/paloma val shards...", flush=True)
-    for f in wanted:
-        local = cache_dir / f
-        if not local.exists():
-            hf_hub_download(
-                repo_id="allenai/paloma",
-                repo_type="dataset",
-                filename=f,
-                local_dir=str(cache_dir),
-                token=token,
-            )
-    marker.write_text(f"ok {len(wanted)}\n")
+    # Try direct raw allenai/paloma first; if gated 403, byte-losslessly detokenize mlfoundations/paloma_validation
+    try:
+        files = list_repo_files("allenai/paloma", repo_type="dataset", token=token)
+        wanted = [f for f in files if any(f.startswith(f"{s}/val/") and f.endswith(".jsonl.gz") for s in PALOMA_SUBSETS)]
+        print(f"Downloading {len(wanted)} allenai/paloma val shards...", flush=True)
+        for f in wanted:
+            local = cache_dir / f
+            if not local.exists():
+                hf_hub_download(repo_id="allenai/paloma", repo_type="dataset", filename=f, local_dir=str(cache_dir), token=token)
+        marker.write_text(f"ok allenai/paloma {len(wanted)}\n")
+        return
+    except Exception as e:
+        print(f"allenai/paloma unavailable ({type(e).__name__}); using byte-lossless NeoX detok from mlfoundations/paloma_validation...", flush=True)
+
+    neox = AutoTokenizer.from_pretrained("EleutherAI/gpt-neox-20b")
+    files = list_repo_files("mlfoundations/paloma_validation", repo_type="dataset", token=token)
+    for sub in PALOMA_SUBSETS:
+        tars = sorted(f for f in files if f.startswith(f"coarse_domains/{sub}/val/") and f.endswith(".tar"))
+        docs = []
+        cur = []
+        for tf_name in tars:
+            p = hf_hub_download("mlfoundations/paloma_validation", repo_type="dataset", filename=tf_name, token=token)
+            with tarfile.open(p, "r") as tf:
+                # Preserve exact tar archive order (DO NOT sort random MD5 filenames, which scrambles multi-chunk docs!)
+                for m in tf.getmembers():
+                    if not m.name.endswith(".json.gz"):
+                        continue
+                    arr = json.loads(gzip.decompress(tf.extractfile(m).read()))
+                    for tid in arr:
+                        if tid == 50256:
+                            continue  # trailing open_lm padding
+                        if tid == 0:
+                            if cur:
+                                docs.append(neox.decode(cur, clean_up_tokenization_spaces=False))
+                                cur = []
+                        else:
+                            cur.append(tid)
+        if cur:
+            docs.append(neox.decode(cur, clean_up_tokenization_spaces=False))
+        sub_dir = cache_dir / sub / "val"
+        sub_dir.mkdir(parents=True, exist_ok=True)
+        with gzip.open(sub_dir / "val-00000.jsonl.gz", "wt", encoding="utf-8") as gz:
+            for d in docs:
+                gz.write(json.dumps({"text": d}) + "\n")
+        print(f"  detok {sub:32s}: tars={len(tars)} docs={len(docs)}", flush=True)
+    marker.write_text("ok mlfoundations/paloma_validation neox-detok\n")
 
 
 def load_subset_docs(cache_dir: Path, subset: str):
