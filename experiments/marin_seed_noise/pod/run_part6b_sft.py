@@ -97,7 +97,7 @@ def format_prompt(q: str) -> str:
     return f"System: {SYS_PROMPT}\nUser: {q}\nAssistant:\n"
 
 
-def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, batch_size: int = 32, micro_batch: int = 4, lr: float = 2e-5):
+def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, batch_size: int = 32, micro_batch: int = 2, lr: float = 1e-5):
     t0 = time.time()
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -106,7 +106,7 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
         tok.pad_token_id = tok.eos_token_id
 
     exs = load_train_examples()
-    # Pre-tokenize all examples with loss masked on prompt
+    # Pre-tokenize all examples with loss masked on prompt; require >= 4 valid shifted target tokens
     encoded = []
     max_len = 1024
     for q, a in exs:
@@ -114,14 +114,14 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
         a_ids = tok.encode(a, add_special_tokens=False) + [tok.eos_token_id]
         ids = (p_ids + a_ids)[:max_len]
         labels = ([-100] * len(p_ids) + a_ids)[:max_len]
-        if any(x != -100 for x in labels):
+        if sum(x != -100 for x in labels[1:]) >= 4:
             encoded.append((ids, labels))
 
-    model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch.bfloat16, device_map="cuda", attn_implementation="sdpa")
-    model.gradient_checkpointing_enable()
+    # Keep FP32 master weights on 80GB H100 (autocast BF16 for matmuls) to avoid BF16 AdamW NaN/underflow
+    model = AutoModelForCausalLM.from_pretrained(base_model, dtype=torch.float32, device_map="cuda", attn_implementation="sdpa")
     model.train()
 
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9, 0.95), weight_decay=0.01)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9, 0.999), weight_decay=0.01, fused=True)
     grad_accum = batch_size // micro_batch
     n = len(encoded)
     steps_per_ep = n // batch_size
@@ -160,14 +160,17 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
                     out = model(input_ids=inp, attention_mask=msk, labels=lbl, use_cache=False)
                     loss = out.loss / grad_accum
                 loss.backward()
-                loss_val += float(loss.item())
+                lv = float(loss.item())
+                if not np.isfinite(lv):
+                    raise RuntimeError(f"Non-finite loss {lv} at step {step} acc {acc}")
+                loss_val += lv
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            if step % 100 == 0 or step == total_steps:
+            if step in (1, 10, 50) or step % 100 == 0 or step == total_steps:
                 print(f"[SFT seed={seed}] step {step}/{total_steps} loss={loss_val:.4f} ({time.time()-t0:.0f}s)", flush=True)
 
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    model.save_pretrained(ckpt_dir)
+    model.to(torch.bfloat16).save_pretrained(ckpt_dir)
     tok.save_pretrained(ckpt_dir)
     del model, opt
     torch.cuda.empty_cache()

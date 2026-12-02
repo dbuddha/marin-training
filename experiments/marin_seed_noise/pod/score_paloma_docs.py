@@ -134,21 +134,26 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
     bos_id = tok.bos_token_id
     # Tokenize each document with BOS (if model uses BOS like Llama-3) or EOS separator
     # Match Levanter: concatenate documents with EOS between documents (and BOS if tokenizer adds it)
-    add_bos = bos_id is not None and bos_id != eos_id
+    add_bos = False  # Verified against Delphi W&B: bos=False matches ptb (+0.00046) and wikitext_103 (-0.0088)
     all_ids = []
     all_doc_ids = []
     doc_bytes = []
-    for d_idx, txt in enumerate(docs):
-        ids = tok.encode(txt, add_special_tokens=False)
-        if not ids:
-            continue
-        if add_bos:
-            ids = [bos_id] + ids
-        if eos_id is not None:
-            ids = ids + [eos_id]
-        all_ids.extend(ids)
-        all_doc_ids.extend([d_idx] * len(ids))
-        doc_bytes.append(len(txt.encode("utf-8")))
+    # Fast batched Rust tokenization
+    for i in range(0, len(docs), 2048):
+        chunk_docs = docs[i : i + 2048]
+        encs = tok(chunk_docs, add_special_tokens=False)["input_ids"]
+        for offset, (txt, ids) in enumerate(zip(chunk_docs, encs)):
+            d_idx = i + offset
+            if not ids:
+                doc_bytes.append(0)
+                continue
+            if add_bos:
+                ids = [bos_id] + ids
+            if eos_id is not None:
+                ids = ids + [eos_id]
+            all_ids.extend(ids)
+            all_doc_ids.extend([d_idx] * len(ids))
+            doc_bytes.append(len(txt.encode("utf-8")))
 
     # Pack into fixed seq_len chunks (dropping trailing partial chunk < 2 tokens, or keeping as last chunk)
     n_tot = len(all_ids)
@@ -210,33 +215,39 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
         logits = out.logits[:, :-1, :].float()
         targets = inp[:, 1:]
         loss_tok = F.cross_entropy(logits.reshape(-1, logits.size(-1)), targets.reshape(-1), reduction="none").reshape(B, T - 1)
-        loss_np = loss_tok.cpu().numpy()
+        loss_np = loss_tok.cpu().numpy().astype(np.float64)
         tgt_np = targets.cpu().numpy()
+        ds_arr = np.asarray([d for _, d in batch_pairs], dtype=np.int64)
+        valid_mask = np.ones((B, T - 1), dtype=np.bool_)
+        if reset_doc_attn:
+            valid_mask = ds_arr[:, 1:] == ds_arr[:, :-1]
+        d_flat = ds_arr[:, 1:][valid_mask]
+        l_flat = loss_np[valid_mask]
+        t_flat = tgt_np[valid_mask]
 
-        for b in range(B):
-            ds = batch_pairs[b][1]
-            # Exclude cross-document boundary prediction (where ds[t+1] != ds[t]) when reset_doc_attn=True
-            for t_i in range(T - 1):
-                if reset_doc_attn and ds[t_i + 1] != ds[t_i]:
-                    continue
-                d_id = ds[t_i + 1]
-                lv = float(loss_np[b, t_i])
-                tid = int(tgt_np[b, t_i])
-                doc_nll[d_id] += lv
-                doc_tok[d_id] += 1
-                cur_win_nll += lv
-                cur_win_tok += 1
-                if cur_win_tok == 1024:
-                    win_nll.append(cur_win_nll)
-                    win_tok.append(1024)
-                    cur_win_nll = 0.0
-                    cur_win_tok = 0
-                if tid < len(artifact_mask) and artifact_mask[tid]:
-                    art_nll += lv
-                    art_tok += 1
-                else:
-                    nat_nll += lv
-                    nat_tok += 1
+        np.add.at(doc_nll, d_flat, l_flat)
+        np.add.at(doc_tok, d_flat, 1)
+
+        is_art = (t_flat < len(artifact_mask)) & artifact_mask[np.minimum(t_flat, len(artifact_mask) - 1)]
+        art_nll += float(l_flat[is_art].sum())
+        art_tok += int(is_art.sum())
+        nat_nll += float(l_flat[~is_art].sum())
+        nat_tok += int((~is_art).sum())
+
+        # Vectorized 1024-token windowing
+        idx_pos = 0
+        n_f = len(l_flat)
+        while idx_pos < n_f:
+            need = 1024 - cur_win_tok
+            take = min(need, n_f - idx_pos)
+            cur_win_nll += float(l_flat[idx_pos : idx_pos + take].sum())
+            cur_win_tok += take
+            idx_pos += take
+            if cur_win_tok == 1024:
+                win_nll.append(cur_win_nll)
+                win_tok.append(1024)
+                cur_win_nll = 0.0
+                cur_win_tok = 0
 
     for i in range(0, len(full_chunks), batch_size):
         run_batch(full_chunks[i : i + batch_size])
