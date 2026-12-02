@@ -303,6 +303,30 @@ What Part 4 shows:
 1. **Crossed random-effects and the paired-SE trap replicate at 9 df on Marin's own swarm models (Llama and Qwen3):** Across all 51 OBE Easy BPB tasks, a median **96.5% to 97.2%** of seed variance is global seed shift $u_s$ shared across items. Switching from unpaired to paired item SEs pushes 51-task aggregate false-positive rate (nominal 5%) from `17.8%–42.2%` up to **`77.8%–86.7%`** (35 to 39 of 45 same-recipe pairs!).
 2. **Pure data order alone creates a global benchmark shift:** On `Qwen3 360M/1.6B`, where weight initialization is identical (`trainer_seed = 0`) and only `data_seed` varies, median global seed share is still **96.7%** and aggregate paired FPR is **77.8%** (e.g., `hellaswag` with 10,000 items jumps from `0.00` unpaired FPR to `0.56` paired FPR).
 
+## Part 5: Full 11-rung Delphi seed ladder + blind forecasts (committed, GPU complete)
+
+Protocol Part 5 was committed in `29b7f30` and amended in `49bc6c5` before running. All 27 checkpoints from `3e18` to `6e20` (20 `rohithck/delphi-*` + 7 `marin-community/delphi-*`) were evaluated on H100 pod `b9u6v1r0twjxsa` (now terminated and confirmed `404` via `get-pod`) using `stanford-crfm/lm-evaluation-harness@d5e3391f` in BF16 with `--seed 0,0,0,0`. Blind forecasts for `hellaswag` (`acc_norm`, `gold_lpc`) and `arc_easy` (`acc_norm`, `gold_lpc`) were fitted strictly on `3e18`..`6e20` and committed in `20f96a8` (`forecasts/delphi_blind.json`) BEFORE evaluating `1e21` and `1e22` (`blind_heldout` with programmatic `--forecast-sha=20f96a8...` guard). All 33 compact per-question files are archived at [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) (`part5_delphi_11rung`). Script: `analyze_part5_delphi.py`. Output: `results/part5_delphi_11rung.json`.
+
+- **Exact fidelity across all 9 published Marin default rungs (`3e18` to `1e22`):**
+  - `gsm8k/bpb` (`--seed 0,0,0,0`): matches Marin's published values within `-0.00005` to `+0.00035` BPB at every single rung (`1e21`: `0.56323` vs `0.56312`, diff `+0.00011`; `1e22`: `0.43843` vs `0.43839`, diff `+0.00003`).
+  - `mmlu0/choice_logprob` (`3e18`..`3e20`): matches within `-0.00061` to `+0.00053`; `mmlu0/acc` within `-0.00234` to `+0.00180`.
+  - `humaneval/bpb`: retains known harness offset (`+0.12` to `+0.21` BPB) and is reported as this harness only.
+- **Blind preregistered forecast results (`1e21` and `1e22`, committed `20f96a8`):**
+  - **Same-codebase (`42 vs 62746`, primary):** F1 (compute power law) beats best baseline in only `2/8` pairs and suffers catastrophic extrapolation on `arc_easy/gold_lpc` (predicting SD `0.00109` vs observed `0.03071`, `3.49x` item SE); summed LL: **F1 `-333.4`**, **F2 `+76.9`**, **B1 `+75.1`**, **B2 `-33.0`**, **B3 `+79.5`**, **Oracle `+85.3`**.
+  - **All 3-seed:** F1 beats best baseline in `1/8` pairs, F2 in `2/8`; summed LL: **F1 `+71.0`**, **F2 `+77.8`**, **B1 `+72.5`**, **B2 `+62.7`**, **B3 `+78.5`**, **Oracle `+79.4`** (pooled constant B3 is within `0.9` LL units of the oracle).
+  - Item SE misses seed noise in both directions blindly at `1e21`/`1e22`: `hellaswag/acc_norm` `0.18x–0.25x` (same-codebase) vs `arc_easy/gold_lpc` `1.83x–3.49x`.
+- **11-rung Delphi (`3e18`..`1e22`) crossed random effects and paired vs unpaired FPR (nominal 5%):**
+
+| Task / metric (11 rungs, 3e18..1e22) | Med. global seed share (same-code) | Same-code Unpaired FPR (11p) | Same-code Paired FPR (11p) | 3-seed Unpaired FPR (33p) | 3-seed Paired FPR (33p) |
+|---|---:|---:|---:|---:|---:|
+| `gsm8k/bpb` | 0.981 | 0.27 (3/11) | **0.73 (8/11)** | 0.45 (15/33) | **0.88 (29/33)** |
+| `hellaswag/gold_lpc` | 0.814 | 0.00 (0/11) | **0.64 (7/11)** | 0.00 (0/33) | **0.67 (22/33)** |
+| `arc_easy/gold_lpc` | 0.654 | 0.18 (2/11) | **0.45 (5/11)** | 0.36 (12/33) | **0.67 (22/33)** |
+| `arc_easy/acc_norm` | 0.000 | 0.00 (0/11) | 0.18 (2/11) | 0.00 (0/33) | 0.24 (8/33) |
+| `hellaswag/acc_norm` | 0.000 | 0.00 (0/11) | 0.00 (0/11) | 0.00 (0/33) | 0.03 (1/33) |
+
+- **9-rung (`3e18`..`6e20`) MMLU 0-shot same-codebase random effects:** `mmlu0/choice_logprob` median global seed share **0.971** (median SD / item SE **3.74x**); `mmlu0/acc` median global seed share **0.426** (median SD / item SE **1.25x**).
+
 ## Limits
 
 - Only three fitting sizes.

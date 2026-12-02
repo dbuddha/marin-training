@@ -157,10 +157,70 @@ def main(data_dir):
                 rungs_summary[slug]["same_code_42_62746"][label] = crossed_anova_two_way(Y2)
 
     blind_scores = score_blind_forecasts(data_dir)
-    out = {"fidelity_default_3e18_to_3e20": fidelity, "rungs_3e18_to_6e20": rungs_summary, "blind_forecast_scores": blind_scores}
+
+    # 11-rung paired vs unpaired FPR + 1e21/1e22 --seed 0,0,0,0 GSM8K fidelity
+    gsm_1e21_22_fid = {}
+    for b in ("1e21", "1e22"):
+        p = root / f"blind-{b}-default.json.gz"
+        if p.exists() and b in pub:
+            d = extract_all_p1(p)
+            gsm_1e21_22_fid[b] = [float(d["gsm8k/bpb_vec"].mean()), pub[b]["gsm8k/bpb"]]
+
+    all_rungs = [s for s, _ in FIT_RUNGS] + ["1e21", "1e22"]
+    fpr_11rung = {}
+    for mv in ("gsm8k/bpb_vec", "hellaswag/acc_norm_vec", "hellaswag/gold_lpc_vec", "arc_easy/acc_norm_vec", "arc_easy/gold_lpc_vec"):
+        u2 = p2 = u3 = p3 = 0
+        gshares = []
+        n_rungs_ok = 0
+        for slug in all_rungs:
+            prefix = "blind" if slug in ("1e21", "1e22") else "p1"
+            ps = [root / f"{prefix}-{slug}-{s}.json.gz" for s in ("default", "seed42", "seed62746")]
+            if not all(x.exists() for x in ps):
+                continue
+            n_rungs_ok += 1
+            vecs = [extract_all_p1(x)[mv] for x in ps]
+            N = len(vecs[0])
+            gshares.append(crossed_anova_two_way(np.stack(vecs[1:]))["global_share_of_seed_var"])
+            d = abs(float(vecs[1].mean() - vecs[2].mean()))
+            seu = math.hypot(float(vecs[1].std(ddof=1) / math.sqrt(N)), float(vecs[2].std(ddof=1) / math.sqrt(N)))
+            sep = float((vecs[1] - vecs[2]).std(ddof=1) / math.sqrt(N))
+            u2 += int(d > 1.96 * seu)
+            p2 += int(d > 1.96 * sep)
+            for i, j in combinations(range(3), 2):
+                d3 = abs(float(vecs[i].mean() - vecs[j].mean()))
+                seu3 = math.hypot(float(vecs[i].std(ddof=1) / math.sqrt(N)), float(vecs[j].std(ddof=1) / math.sqrt(N)))
+                sep3 = float((vecs[i] - vecs[j]).std(ddof=1) / math.sqrt(N))
+                u3 += int(d3 > 1.96 * seu3)
+                p3 += int(d3 > 1.96 * sep3)
+        label = mv.replace("_vec", "")
+        fpr_11rung[label] = {
+            "n_rungs": n_rungs_ok,
+            "median_global_seed_share_same_code": float(np.median(gshares)) if gshares else None,
+            "same_code_unpaired_fpr": u2 / n_rungs_ok if n_rungs_ok else None,
+            "same_code_paired_fpr": p2 / n_rungs_ok if n_rungs_ok else None,
+            "same_code_counts": [u2, p2, n_rungs_ok],
+            "all_3seed_unpaired_fpr": u3 / (3 * n_rungs_ok) if n_rungs_ok else None,
+            "all_3seed_paired_fpr": p3 / (3 * n_rungs_ok) if n_rungs_ok else None,
+            "all_3seed_counts": [u3, p3, 3 * n_rungs_ok],
+        }
+
+    out = {
+        "fidelity_default_3e18_to_3e20": fidelity,
+        "fidelity_gsm8k_1e21_1e22_seed0": gsm_1e21_22_fid,
+        "rungs_3e18_to_6e20": rungs_summary,
+        "blind_forecast_scores": blind_scores,
+        "fpr_11rung_3e18_to_1e22": fpr_11rung,
+    }
     dest = HERE / "results" / "part5_delphi_11rung.json"
     dest.write_text(json.dumps(out, indent=1))
     print(f"Wrote {dest}: fidelity rungs={len(fidelity)}, full 3-seed rungs={len(rungs_summary)}, blind_scored={blind_scores is not None}")
+    for b, pair in gsm_1e21_22_fid.items():
+        print(f"  GSM8K {b} (--seed 0,0,0,0): got={pair[0]:.6f} pub={pair[1]:.6f} diff={pair[0]-pair[1]:+.6f}")
+    print("=== 11-RUNG DELPHI PAIRED vs UNPAIRED FPR ===")
+    for k, v in fpr_11rung.items():
+        u2, p2, n2 = v["same_code_counts"]
+        u3, p3, n3 = v["all_3seed_counts"]
+        print(f"  {k:20s} med_global={v['median_global_seed_share_same_code']:.3f} | same-code unp={u2:2d}/{n2} ({u2/n2:.2f}) pair={p2:2d}/{n2} ({p2/n2:.2f}) | 3-seed unp={u3:2d}/{n3} ({u3/n3:.2f}) pair={p3:2d}/{n3} ({p3/n3:.2f})")
 
 
 if __name__ == "__main__":
