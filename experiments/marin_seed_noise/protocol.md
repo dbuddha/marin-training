@@ -207,3 +207,64 @@ Added December 1, 2026, before any GPU run on the 27 checkpoints from `3e18` to 
 4. Read held-out rungs and score.
    
 A failed forecast is reported as committed. Refits are labeled as refits.
+
+## Part 6: Document/Window Paloma-16 Decomposition & Controlled Post-Training Generative Variance
+
+Added December 2, 2026, before any Part 6 GPU run, incorporating dual Opus 5.5 and Neon xhigh red-team audits. CS221 report `notes/marin/final/final.pdf` remains frozen at `e9c34e2` (zero risk to the December 4 submission).
+
+### Part 6A: Paloma-16 per-document and per-window decomposition on official Marin checkpoints
+
+- **Data:** Raw-text `allenai/paloma` `val` splits across all 16 Marin subsets (101.4 MB total, tokenized with each checkpoint's own tokenizer; NOT `mlfoundations/paloma_validation`, which stores GPT-NeoX token IDs).
+- **Checkpoints:** All 30 Calvin MARINER repeat checkpoints (3 swarms x 10 seeds = 27 df total) plus clean same-codebase Delphi triples (`3e18`, `5e19`, `6e20`, `1e21`, `1e22`, or all 33 Delphi checkpoints if Pilot Gate 6A shows full 16-subset scoring takes under 12 GPU-hours total).
+- **Pilot Gate 6A (before full sweep):** Score `delphi-3e18-default` and `delphi-1e22-default` (and `1e22-seed42` vs `1e22-seed62746`) using exact Levanter fixed-chunk packing (`max_seq_len=4096`, `block_cross_document_attention=True`, EOS appended per document). Verify per-subset loss against `pod/paloma_wandb_ref.json` (specifically `ptb` and `wikitext_103`) within `<= 0.01` nats/token (target `<= 0.005`) and check `seed42 - seed62746` subset differences match W&B direction and scale.
+- **Statistical decomposition:** Because `ptb` validation is 1 document (90k tokens) and `wikitext_103` is ~60 documents, report BOTH:
+  1. Document-level token-weighted ratio-estimator variance ($w_d = L_d / \sum L_j$, $N_{\text{eff}} = (\sum L_d)^2 / \sum L_d^2$, sandwich unpaired and paired SEs) in both nats/token and BPB (`S_{s,d} / (bytes_d * ln 2)`).
+  2. Non-overlapping 1,024-token window crossed random effects with lag-1 autocorrelation / block-bootstrap correction across all 16 subsets.
+  3. **Token-class split (mechanism test for `ptb` and `wikitext_103`):** Split per-token NLL into formatting/markup artifacts (`<unk>`, ` N `, `@-@`, `@,@`, `@.@`, numeric/punctuation templates) vs natural text to test whether artifact-copying instability drives the 42% to 68% variance share.
+  4. Same-recipe false-positive rates under BOTH unpaired/paired item SEs AND Belay's actual fixed `+-0.005` band rule.
+
+### Part 6B: Four-way generative variance decomposition (CPU + 12-seed controlled SFT)
+
+- **6B-CPU ($0, complete in `results/part6b_cpu_hinted_3way.json`):** Three-way `(seed x item x rollout)` ANOVA on local `tatsu-lab/hinted-scaling-laws` (256 GSM8K items x 64 rollouts x 33 Delphi checkpoints) plus `(N, K)` MDE80 grid for fixed-checkpoint (`marin#12657`) vs 1v1 recipe comparisons. Confirmed unhinted Delphi GSM8K sits at floor (1.8% to 7.4%), so no GPU rollouts are wasted on under-trained Delphi base checkpoints.
+- **6B-GPU (controlled 12-seed post-training SFT):**
+  - Base model: `Qwen/Qwen2.5-1.5B` (public, ungated, Apache-2.0) fine-tuned with full SFT on `openai/gsm8k` train + `hendrycks/math` (or `DigitalLearningGmbH/MATH-lighteval` train) across **12 independent training seeds** (`11 df`, **66 correlated same-recipe pairs**).
+  - **Pilot Gate 6B:** Verify 1 seed lands cleanly in the 45% to 75% non-floor accuracy regime on GSM8K test (1,319 items) and >= 15% on MATH-500 (500 items), and measure exact training + vLLM wall-time before launching all 12 seeds.
+  - **Evaluation (all 12 checkpoints via vLLM):** (a) **Two shuffled-batch greedy (`T=0`) A/A passes** per checkpoint (isolating vLLM continuous-batching serving nondeterminism, `marin#10740`); (b) **`K = 16` stochastic rollouts (`T=0.6, top_p=0.95`)** per item on GSM8K (1,319) and MATH-500 (500).
+  - **Primary outputs:** Exact 4-way variance decomposition of `avg@K` into training-seed shift $u_s$ (`11 df`), vLLM serving noise, rollout sampling noise vs $K \in \{1, 2, 4, 8, 16, \infty\}$, and item/interaction noise; exact hypergeometric `pass@k` curves; and paired vs unpaired item-SE FPR across all 66 same-recipe generative pairs.
+
+## Part 7: Controlled Multi-GPU Pretraining (5-Component Causal Factorial, Common Random Numbers, and Scale Check)
+
+Added December 2, 2026, before any Part 7 GPU run, incorporating dual Opus 5.5 and Neon xhigh red-team audits. All runs execute on a single pinned PyTorch/CUDA container and identical GPU SKU (zero codebase/hardware drift), using locally pretokenized mmap pools from ungated `HuggingFaceFW/fineweb-edu` and `mlfoundations/dclm-baseline-1.0` with the Llama-3 128k tokenizer and Liger fused linear cross-entropy.
+
+- **Primary metric:** Final-step Paloma-16 macro loss (in Llama-3 nats/token, matching Belay's `+-0.005` band and `bethehand`'s `0.0016` SD), with Paloma-14 macro loss and 51-task OBE Easy BPB (`score_calvin_fast.py`) as secondary metrics.
+- **Model shape (Belay `d512`-matched dense Llama):** `d_model=512`, `n_layers=8`, `n_heads=8` (`head_dim=64`), `ffn=1536` (SwiGLU), RMSNorm, RoPE, `dropout=0.0`, tied 128k Llama-3 embeddings (`~25.2M` non-emb + `65.7M` tied emb = `~90.9M` active params), global batch size `128` x `2048` = `262,144` tok/step via gradient accumulation, cosine LR decay to 10%, trained for `0.40B` to `0.50B` tokens (~1,526 to 1,907 steps; exact token count locked by Pilot Gate 7A so each run takes `0.40` to `0.75` GPU-hours).
+- **Strict RNG isolation and determinism:** Every deterministic arm sets `torch.use_deterministic_algorithms(True)`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, `cudnn.benchmark=False`, no `max-autotune`, and deterministic SDPA/attention. Initial weights `init_s{i}.pt` are generated on CPU per parameter name `(init_seed, param_name)` so adding QK-Norm cannot shift shared-layer RNG (`max|W_diff| == 0` asserted). Packed sequence orders `order_d{j}.npy` are pre-built on CPU from isolated generators; step-0 weight hashes and batch token hashes are logged and verified on every run.
+- **Pilot Gate 7A (<= $8 on 1 GPU before multi-GPU launch):**
+  1. Verify deterministic kernels work cleanly without FlashAttention errors and measure exact sustained tok/s and GPU-hr/run on the target GPU SKU (comparing H100 SXM vs RTX PRO 6000 $/TFLOP if needed).
+  2. Run two 200-step deterministic controls and verify **SHA-256 bit-exact weight equality** (`diff == 0`).
+  3. Verify `QK-Norm` loads `init_s{0}.pt` with `max|W_diff| == 0` on all shared tensors, and verify 1 pilot pair (`seed 999`, outside all test seeds) of each Part 7B variant finishes without NaN/divergence.
+  4. Lock exact token budget $D$ and cut rules before multi-GPU launch so total remaining GPU spend stays strictly inside Deepak's `$1,000` project ceiling (`<= $850` new spend) and finishes before Dec 3, 18:00 UTC.
+
+### Part 7A: 5-Component Causal Decomposition of Pretraining Seed Noise (72 runs at `d512`, seeds `0..5` and `50..61`)
+
+1. **Crossed `6 x 6` `(init, data)` deterministic grid (36 runs, `init 0..5` x `data 0..5`):** Exact unbiased two-way ANOVA separating weight initialization main effect $\sigma^2_{\text{init}}$, data-order main effect $\sigma^2_{\text{data}}$, and chaotic interaction $\sigma^2_{\text{init}\times\text{data}}$ (30 conditional df per axis; pooled across 16 Paloma subsets + 51 OBE Easy tasks for tight bootstrap CIs).
+2. **Fresh 12-pair Deterministic No-Op Null A/B (24 runs, fresh seeds `50..61`):** Baseline (fused QKV projection) vs mathematically identical No-Op twin (split Q, K, V projections initialized bit-identically from the fused matrix, identical data order, deterministic kernels). Directly measures Belay's exact `+-0.005` false-win rate under true zero effect, how fast bit-level refactoring reaches full seed divergence ($\|\theta_A(t)-\theta_B(t)\|/\|\theta_A(t)\|$), and whether same-seed pairing cancels noise under a no-op code refactor.
+3. **Standard Non-Deterministic BF16 Hardware Repeats (12 runs):** 2 standard non-deterministic BF16 runs on each of the 6 diagonal grid cells `(0,0)..(5,5)` (12 df across 6 distinct trajectories), measuring the single-GPU CUDA `atomicAdd` lower bound $\sigma^2_{\text{hw}}$ and the theoretical ceiling $1 - \sigma^2_{\text{hw}} / \sigma^2_{\text{total}}$ on CRN under standard GPU kernels.
+
+### Part 7B: Common Random Numbers (CRN), Slot-Replacement Coupling, and Prospective Stopping Demo (90 runs at `d512`, fresh disjoint seeds `100..119`)
+
+Strictly disjoint seeds (`100..119`) from Part 7A (zero leakage). Four deterministic arms at `n = 20` matched `(init_seed, data_seed)` pairs (80 runs, >82% power at $\rho_{\text{CRN}} = 0.60$) plus 10 naive uncoupled mixture runs = 90 runs:
+1. **Fresh Baseline (`n = 20`, 100% FineWeb-Edu).**
+2. **Belay Arch (QK-Norm, `n = 20`):** Bit-identical shared initial weights + bit-identical data order.
+3. **Belay Optim (AdamW `beta2 = 0.95` vs `0.99`, `n = 20`):** 100% bit-identical initial weights + 100% bit-identical data order.
+4. **Data Belay (Slot-Replacement Coupled 90% FWE + 10% DCLM, `n = 20`):** At every step $t$, 90% of sequence slots in the batch are bit-identical to Baseline and only the last 10% are replaced by DCLM sequences (eliminating stream phase-slip).
+5. **Naive Uncoupled 90% FWE + 10% DCLM (`n = 10`, seeds `100..109`):** Same `init_seed` as Baseline, independent shuffled 90/10 stream, directly testing whether Slot-Replacement Coupling beats naive mixing on $\rho_{\text{CRN}}$ (`marin#11582`).
+
+- **In-loop trajectories:** Evaluate a fixed 2M-token stratified Paloma-16 slice in-memory at 5 checkpoints (10%, 25%, 50%, 75%, 90% of steps, logging current LR $\eta(t)$) to measure state correlation $\rho_{\text{CRN}}(t)$ and relative parameter divergence $\|\theta_A(t)-\theta_B(t)\|/\|\theta_A(t)\|$ without saving intermediate checkpoints to disk. Run full Paloma-16 + 51-task OBE Easy BPB at step 100%.
+- **Prospective stopping demonstration:** Fit $\sigma_{\text{seed}}$ strictly from Part 7A; report resampled stopping time, variance reduction $1/(1-\rho_{\text{CRN}})$ with bootstrap CI, and sign-error rate across all three real A/B regimes.
+- **Divergence exclusion rule:** Pre-register excluding any run whose final Paloma-16 loss exceeds its arm median by `> 0.15` nats (broken/diverged run); always report results both with and without excluded runs.
+
+### Part 7C: Scale-Check Bridge at Calvin's Exact `Llama-160M / 1.2B` Shape (24 runs, conditional on budget/time cut rules)
+
+- **Arms (fresh seeds `200..207`):** `n = 8` Baseline + `n = 8` matched Deterministic No-Op Null A/B + `n = 8` matched QK-Norm (`24` runs total), full Paloma-16 + 51-task OBE Easy BPB (`score_calvin_fast.py`).
+- **Pre-registered cut rules:** If measured `d512` run time exceeds `1.0` GPU-hr/run, trim Part 7C to `n = 6` per arm (`18` runs); if measured `160M/1.2B` run time exceeds `3.5` H100-hr/run (or total remaining budget is `< $200`), reduce `160M` token budget to `0.8B` or `n = 6` so all pods finish cleanly and terminate with `>= $40` buffer before December 3, 18:00 UTC.
