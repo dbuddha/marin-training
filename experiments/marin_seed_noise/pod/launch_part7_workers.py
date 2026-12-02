@@ -53,6 +53,16 @@ def build_manifest(phase: str, d512_steps: int, m160_steps: int, d512_mb: int, m
             for r in range(2):
                 add(f"p7a_hw_i{i}_d{i}_r{r}", "d512", i, i, det=False)
 
+    if phase == "7b_5050":
+        # Amended Part 7B (before run 1 started): realistic 50/50 FWE+DCLM baseline vs subtle 45/55 mix + QK-Norm + beta2
+        for s in range(100, 120):
+            add(f"p7b50_base_s{s}", "d512", s, s, det=True, dclm_frac=0.50)
+            add(f"p7b50_qknorm_s{s}", "d512", s, s, det=True, qk_norm=True, dclm_frac=0.50)
+            add(f"p7b50_beta2_99_s{s}", "d512", s, s, det=True, beta2=0.99, dclm_frac=0.50)
+            add(f"p7b50_slot4555_s{s}", "d512", s, s, det=True, dclm_frac=0.55, mix_mode="slot_coupled")
+        for s in range(100, 110):
+            add(f"p7b50_naive4555_s{s}", "d512", s, s, det=True, dclm_frac=0.55, mix_mode="naive_uncoupled")
+
     if phase in ("7b", "7a_7b", "all"):
         # 7B: Fresh disjoint seeds 100..119 (n=20 pairs x 4 arms = 80 runs + 10 naive uncoupled = 90 runs)
         for s in range(100, 120):
@@ -113,7 +123,7 @@ def worker(gpu_id: int, jobs: list, data_dir: str, out_dir: Path, lock_dir: Path
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["7a", "7b", "7a_7b", "7c", "all"], required=True)
+    ap.add_argument("--phase", choices=["7a", "7b", "7b_5050", "7a_7b", "7c", "all"], required=True)
     ap.add_argument("--n-gpus", type=int, required=True)
     ap.add_argument("--data-dir", default="/workspace/part7_data")
     ap.add_argument("--out-dir", default="/workspace/part7_out")

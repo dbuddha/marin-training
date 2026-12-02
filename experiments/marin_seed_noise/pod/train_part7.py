@@ -434,12 +434,24 @@ def run_single(args):
 
     dclm_slots = int(round(gbatch * args.dclm_frac))
     rng_dclm = np.random.default_rng(500000 + args.data_seed)
-    dclm_order = rng_dclm.permutation(len(dclm_mm))
+    dclm_perm = rng_dclm.permutation(len(dclm_mm))
+    if total_seqs_needed > len(dclm_perm):
+        dreps = [dclm_perm]
+        ep = 1
+        while sum(len(r) for r in dreps) < total_seqs_needed:
+            dreps.append(np.random.default_rng(500000 + args.data_seed + ep * 10000).permutation(len(dclm_mm)))
+            ep += 1
+        dclm_order = np.concatenate(dreps)[:total_seqs_needed]
+    else:
+        dclm_order = dclm_perm[:total_seqs_needed]
     if args.mix_mode == "naive_uncoupled" and dclm_slots > 0:
         # Independent shuffled stream (same init_seed, completely independent data_seed stream!)
         rng_u = np.random.default_rng(900000 + args.data_seed)
         fwe_order = rng_u.permutation(len(fwe_mm))[:total_seqs_needed]
-        dclm_order = rng_u.permutation(len(dclm_mm))
+        d_perm_u = rng_u.permutation(len(dclm_mm))
+        if total_seqs_needed > len(d_perm_u):
+            d_perm_u = np.tile(d_perm_u, (total_seqs_needed // len(d_perm_u)) + 1)
+        dclm_order = d_perm_u[:total_seqs_needed]
 
     batch_hash = hashlib.sha256()
     warmup_steps = max(20, int(0.05 * total_steps))
@@ -449,7 +461,6 @@ def run_single(args):
     sketches = {}
 
     model.train()
-    dclm_ptr = 0
     sdpa_backends = (
         [torch.nn.attention.SDPBackend.MATH]
         if args.force_math_sdpa
@@ -466,17 +477,16 @@ def run_single(args):
         for pg in opt.param_groups:
             pg["lr"] = lr
 
-        # Assemble exact global batch sequences (Slot-Replacement Coupling: slots 0..gbatch-dclm_slots-1 bit-identical to baseline!)
-        base_idx = fwe_order[(step - 1) * gbatch : step * gbatch]
+        # Fixed-stride Slot-Replacement Coupling: zero stream phase-slip across ANY dclm_frac pair (e.g. 50/50 vs 45/55)!
+        # Slots 0..keep-1 come from fwe_order[step_start..step_start+keep], slots keep..gbatch-1 from dclm_order[step_start+keep..step_end].
+        s0 = (step - 1) * gbatch
+        s1 = step * gbatch
+        base_idx = fwe_order[s0:s1]
         if dclm_slots == 0:
             batch_np = fwe_mm[base_idx]
         else:
             keep = gbatch - dclm_slots
-            d_idx = dclm_order[dclm_ptr : dclm_ptr + dclm_slots]
-            if len(d_idx) < dclm_slots:
-                dclm_ptr = 0
-                d_idx = dclm_order[:dclm_slots]
-            dclm_ptr += dclm_slots
+            d_idx = dclm_order[s0 + keep : s1]
             batch_np = np.concatenate([fwe_mm[base_idx[:keep]], dclm_mm[d_idx]], axis=0)
 
         if step <= 5 or step == total_steps:
