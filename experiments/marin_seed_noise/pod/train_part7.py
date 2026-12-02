@@ -531,8 +531,6 @@ def run_single(args):
     elapsed = time.time() - t0
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    if args.save_ckpt:
-        torch.save(model.state_dict(), out_dir / f"{args.run_name}.pt")
     np.savez_compressed(out_dir / f"{args.run_name}_sketches.npz", **sketches)
     payload = {
         "run_name": args.run_name,
@@ -569,11 +567,53 @@ def run_single(args):
         f"final={final_hash[:12]} elapsed={elapsed:.1f}s ({payload['tok_per_sec']:,.0f} tok/s)",
         flush=True,
     )
+    tok_hf = os.environ.get("HF_TOKEN") or Path.home().joinpath(".cache/huggingface/token").read_text().strip()
     if args.upload_repo:
-        tok = os.environ.get("HF_TOKEN") or Path.home().joinpath(".cache/huggingface/token").read_text().strip()
-        api = HfApi(token=tok)
+        api = HfApi(token=tok_hf)
         api.upload_file(path_or_fileobj=str(out_json), path_in_repo=f"part7_pretrain/{out_json.name}", repo_id=args.upload_repo, repo_type="dataset")
         api.upload_file(path_or_fileobj=str(out_dir / f"{args.run_name}_sketches.npz"), path_in_repo=f"part7_pretrain/{args.run_name}_sketches.npz", repo_id=args.upload_repo, repo_type="dataset")
+    if args.save_ckpt and args.ckpt_repo and not args.skip_final_eval:
+        from safetensors.torch import save_file
+        ckpt_dir = out_dir / "ckpts" / args.run_name
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        sd_bf16 = {k: v.detach().to(torch.bfloat16).cpu().contiguous() for k, v in model.state_dict().items() if k != "lm_head.weight"}
+        sf_path = ckpt_dir / "model.safetensors"
+        save_file(sd_bf16, str(sf_path))
+        cfg_meta = {
+            "model_type": "marin_seed_noise_llama",
+            "preset": args.preset,
+            "vocab_size": vocab_size,
+            "hidden_size": d_model,
+            "num_hidden_layers": n_layers,
+            "num_attention_heads": n_heads,
+            "intermediate_size": ffn_dim,
+            "tie_word_embeddings": True,
+            "rope_theta": 500000.0,
+            "rms_norm_eps": 1e-6,
+            "tokenizer": FALLBACK_TOK,
+            "split_qkv": args.split_qkv,
+            "qk_norm": args.qk_norm,
+            "init_seed": args.init_seed,
+            "data_seed": args.data_seed,
+            "deterministic": args.deterministic,
+            "beta2": args.beta2,
+            "dclm_frac": args.dclm_frac,
+            "mix_mode": args.mix_mode,
+            "steps": total_steps,
+            "total_tokens": total_steps * gbatch * seq_len,
+            "step0_weight_hash": step0_hash,
+            "final_weight_hash": final_hash,
+            "batch_token_hash": batch_hash.hexdigest(),
+            "paloma16_final": p16_f,
+            "paloma14_final": p14_f,
+        }
+        cfg_path = ckpt_dir / "config.json"
+        cfg_path.write_text(json.dumps(cfg_meta, indent=2))
+        api = HfApi(token=tok_hf)
+        api.upload_file(path_or_fileobj=str(cfg_path), path_in_repo=f"{args.run_name}/config.json", repo_id=args.ckpt_repo, repo_type="model")
+        api.upload_file(path_or_fileobj=str(sf_path), path_in_repo=f"{args.run_name}/model.safetensors", repo_id=args.ckpt_repo, repo_type="model")
+        sf_path.unlink(missing_ok=True)
+        print(f"UPLOADED CKPT {args.run_name} -> hf://{args.ckpt_repo}/{args.run_name}/model.safetensors", flush=True)
 
 
 def main():
@@ -607,7 +647,9 @@ def main():
     p_run.add_argument("--mix-mode", choices=["slot_coupled", "naive_uncoupled"], default="slot_coupled")
     p_run.add_argument("--skip-traj", action="store_true")
     p_run.add_argument("--skip-final-eval", action="store_true")
-    p_run.add_argument("--save-ckpt", action="store_true")
+    p_run.add_argument("--save-ckpt", action="store_true", default=True)
+    p_run.add_argument("--no-save-ckpt", dest="save_ckpt", action="store_false")
+    p_run.add_argument("--ckpt-repo", default="dbuddha/marin-seed-noise-part7-ckpts")
     p_run.add_argument("--upload-repo", default="dbuddha/marin-seed-noise-evals")
 
     args = ap.parse_args()
