@@ -97,7 +97,7 @@ def format_prompt(q: str) -> str:
     return f"System: {SYS_PROMPT}\nUser: {q}\nAssistant:\n"
 
 
-def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, batch_size: int = 32, micro_batch: int = 2, lr: float = 1e-5):
+def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, batch_size: int = 32, micro_batch: int = 1, lr: float = 1e-5):
     t0 = time.time()
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -117,12 +117,12 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
         if sum(x != -100 for x in labels[1:]) >= 4:
             encoded.append((ids, labels))
 
-    # Keep FP32 master weights on 80GB H100 (autocast BF16 for matmuls) to avoid BF16 AdamW NaN/underflow
+    # Keep FP32 master weights on 80GB H100 (autocast BF16 for matmuls); micro_batch=1 avoids right-padding SDPA backward NaN
     model = AutoModelForCausalLM.from_pretrained(base_model, dtype=torch.float32, device_map="cuda", attn_implementation="sdpa")
     model.train()
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9, 0.999), weight_decay=0.01, fused=True)
-    grad_accum = batch_size // micro_batch
+    grad_accum = batch_size
     n = len(encoded)
     steps_per_ep = n // batch_size
     total_steps = steps_per_ep * epochs
@@ -145,29 +145,23 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
             opt.zero_grad(set_to_none=True)
             loss_val = 0.0
             for acc in range(grad_accum):
-                idxs = order[s_i * batch_size + acc * micro_batch : s_i * batch_size + (acc + 1) * micro_batch]
-                batch_items = [encoded[i] for i in idxs]
-                ml = max(len(x[0]) for x in batch_items)
-                inp = torch.full((micro_batch, ml), tok.pad_token_id, dtype=torch.long, device="cuda")
-                lbl = torch.full((micro_batch, ml), -100, dtype=torch.long, device="cuda")
-                msk = torch.zeros((micro_batch, ml), dtype=torch.long, device="cuda")
-                for b, (ids, labs) in enumerate(batch_items):
-                    L = len(ids)
-                    inp[b, :L] = torch.tensor(ids, dtype=torch.long)
-                    lbl[b, :L] = torch.tensor(labs, dtype=torch.long)
-                    msk[b, :L] = 1
+                ids, labs = encoded[order[s_i * batch_size + acc]]
+                inp = torch.tensor([ids], dtype=torch.long, device="cuda")
+                lbl = torch.tensor([labs], dtype=torch.long, device="cuda")
                 with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                    out = model(input_ids=inp, attention_mask=msk, labels=lbl, use_cache=False)
+                    out = model(input_ids=inp, labels=lbl, use_cache=False)
                     loss = out.loss / grad_accum
                 loss.backward()
                 lv = float(loss.item())
                 if not np.isfinite(lv):
                     raise RuntimeError(f"Non-finite loss {lv} at step {step} acc {acc}")
                 loss_val += lv
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0).item())
+            if not np.isfinite(gn):
+                raise RuntimeError(f"Non-finite grad_norm {gn} at step {step}")
             opt.step()
             if step in (1, 10, 50) or step % 100 == 0 or step == total_steps:
-                print(f"[SFT seed={seed}] step {step}/{total_steps} loss={loss_val:.4f} ({time.time()-t0:.0f}s)", flush=True)
+                print(f"[SFT seed={seed}] step {step}/{total_steps} loss={loss_val:.4f} gnorm={gn:.2f} ({time.time()-t0:.0f}s)", flush=True)
 
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     model.to(torch.bfloat16).save_pretrained(ckpt_dir)
