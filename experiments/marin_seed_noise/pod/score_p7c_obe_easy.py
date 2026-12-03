@@ -19,9 +19,33 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 import numpy as np
 import torch
 import torch.nn.functional as F
+import datasets as _ds
 from huggingface_hub import HfApi, hf_hub_download, list_repo_files
 from safetensors.torch import load_file
 from transformers import AutoTokenizer
+
+_CANONICAL_DS = {
+    "openai_humaneval": "openai/openai_humaneval",
+    "gsm8k": "openai/gsm8k",
+    "commonsense_qa": "tau/commonsense_qa",
+    "piqa": "ybisk/piqa",
+    "social_i_qa": "allenai/social_i_qa",
+    "winogrande": "allenai/winogrande",
+}
+_orig_load_dataset = _ds.load_dataset
+_orig_load_builder = _ds.load_dataset_builder
+
+
+def _patched_load_dataset(path, *a, **kw):
+    return _orig_load_dataset(_CANONICAL_DS.get(path, path), *a, **kw)
+
+
+def _patched_load_builder(path, *a, **kw):
+    return _orig_load_builder(_CANONICAL_DS.get(path, path), *a, **kw)
+
+
+_ds.load_dataset = _patched_load_dataset
+_ds.load_dataset_builder = _patched_load_builder
 
 from score_calvin_fast import build_tokenized_suite
 from train_part7 import FALLBACK_TOK, LlamaLM, build_rope_cache
