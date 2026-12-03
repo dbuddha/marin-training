@@ -1,0 +1,13 @@
+run_name,base_model,seed,k_rollouts,train_sec,eval_sec,gsm8k_n,gsm8k_greedy_a,gsm8k_greedy_b,gsm8k_greedy_aa_flips,gsm8k_avg_at_16,math500_n,math500_greedy_a,math500_greedy_b,math500_greedy_aa_flips,math500_avg_at_16,hf_eval_path
+qwen25_1p5b_sft_seed00,Qwen/Qwen2.5-1.5B,0,16,2127.2,139.6,1319,0.586808,0.587566,1,0.556198,500,0.274,0.272,1,0.245,part6b_sft_gen/qwen25_1p5b_sft_seed00.json.gz
+qwen25_1p5b_sft_seed01,Qwen/Qwen2.5-1.5B,1,16,1979.0,162.9,1319,0.570129,0.570129,2,0.550701,500,0.23,0.23,4,0.2495,part6b_sft_gen/qwen25_1p5b_sft_seed01.json.gz
+qwen25_1p5b_sft_seed02,Qwen/Qwen2.5-1.5B,2,16,1989.8,157.3,1319,0.570129,0.570129,0,0.554871,500,0.264,0.264,4,0.24975,part6b_sft_gen/qwen25_1p5b_sft_seed02.json.gz
+qwen25_1p5b_sft_seed03,Qwen/Qwen2.5-1.5B,3,16,1979.2,161.3,1319,0.576952,0.576952,0,0.555108,500,0.27,0.27,6,0.247,part6b_sft_gen/qwen25_1p5b_sft_seed03.json.gz
+qwen25_1p5b_sft_seed04,Qwen/Qwen2.5-1.5B,4,16,1987.5,165.2,1319,0.568613,0.568613,0,0.546958,500,0.252,0.254,3,0.254875,part6b_sft_gen/qwen25_1p5b_sft_seed04.json.gz
+qwen25_1p5b_sft_seed05,Qwen/Qwen2.5-1.5B,5,16,1998.9,161.3,1319,0.58605,0.58605,0,0.555203,500,0.248,0.25,7,0.2435,part6b_sft_gen/qwen25_1p5b_sft_seed05.json.gz
+qwen25_1p5b_sft_seed06,Qwen/Qwen2.5-1.5B,6,16,1994.5,159.6,1319,0.585292,0.585292,0,0.552075,500,0.264,0.266,5,0.24325,part6b_sft_gen/qwen25_1p5b_sft_seed06.json.gz
+qwen25_1p5b_sft_seed07,Qwen/Qwen2.5-1.5B,7,16,1977.2,160.0,1319,0.588324,0.587566,1,0.55108,500,0.252,0.252,4,0.23925,part6b_sft_gen/qwen25_1p5b_sft_seed07.json.gz
+qwen25_1p5b_sft_seed08,Qwen/Qwen2.5-1.5B,8,16,2031.7,160.1,1319,0.558757,0.559515,1,0.539187,500,0.27,0.27,4,0.244875,part6b_sft_gen/qwen25_1p5b_sft_seed08.json.gz
+qwen25_1p5b_sft_seed09,Qwen/Qwen2.5-1.5B,9,16,2007.9,159.8,1319,0.589083,0.589841,1,0.552265,500,0.256,0.258,3,0.243,part6b_sft_gen/qwen25_1p5b_sft_seed09.json.gz
+qwen25_1p5b_sft_seed10,Qwen/Qwen2.5-1.5B,10,16,2003.3,155.4,1319,0.583017,0.583017,2,0.552644,500,0.28,0.278,3,0.252875,part6b_sft_gen/qwen25_1p5b_sft_seed10.json.gz
+qwen25_1p5b_sft_seed11,Qwen/Qwen2.5-1.5B,11,16,1979.5,156.4,1319,0.589083,0.589841,1,0.552312,500,0.28,0.282,1,0.256375,part6b_sft_gen/qwen25_1p5b_sft_seed11.json.gz
