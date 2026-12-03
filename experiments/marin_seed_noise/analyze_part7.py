@@ -6,10 +6,55 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+from analyze_part4_calvin import load_mmlu_groups
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "marin_mixture_research" / "data" / "marin-seed-noise-evals"
 OUT = HERE / "results" / "part7_controlled_pretrain.json"
 INDOMAIN_SUBS = ("c4_en", "falcon-refinedweb", "m2d2_wikipedia_unsplit")
+MMLU_GROUPS = load_mmlu_groups()
+
+
+def true_51task_obe_bpb(d):
+    # Exact Calvin 51-task OBE Easy macro BPB: 4 micro-averaged MMLU groups + 47 non-MMLU tasks
+    metrics = d["metrics"]
+    vals = []
+    used_mmlu = set()
+    for gname, subs in MMLU_GROUPS.items():
+        num = den = 0.0
+        for sp, m in metrics.items():
+            if any(sp.startswith(f"mmlu_{s}:") or sp == f"mmlu_{s}" for s in subs):
+                num += m["bpb"] * m["n"]
+                den += m["n"]
+                used_mmlu.add(sp)
+        if den > 0:
+            vals.append(num / den)
+    for sp, m in sorted(metrics.items()):
+        if sp not in used_mmlu and not sp.startswith("mmlu_"):
+            vals.append(m["bpb"])
+    assert len(vals) == 51, f"Expected 51 OBE Easy tasks, got {len(vals)}"
+    return float(np.mean(vals))
+
+
+def fisher_z_ci(r, n):
+    if n <= 3 or r is None or abs(r) >= 0.999999:
+        return None
+    z = 0.5 * math.log((1.0 + r) / (1.0 - r))
+    se = 1.0 / math.sqrt(n - 3)
+    lo, hi = z - 1.96 * se, z + 1.96 * se
+    return [math.tanh(lo), math.tanh(hi)]
+
+
+def pitman_morgan_var_ratio_test(x, y):
+    # Paired test of H0: Var(x) == Var(y) via correlation of (x+y) and (x-y)
+    n = len(x)
+    if n < 4:
+        return {"ratio": float(np.var(x, ddof=1) / np.var(y, ddof=1)), "p": None}
+    s, d = x + y, x - y
+    r = float(np.corrcoef(s, d)[0, 1])
+    t = r * math.sqrt((n - 2) / max(1e-12, 1.0 - r * r))
+    p = float(2.0 * (1.0 - stats.t.cdf(abs(t), df=n - 2)))
+    return {"var_ratio": float(np.var(x, ddof=1) / np.var(y, ddof=1)), "t": t, "p": p, "n": n}
 
 
 def boot_crn(b, v, n_boot=2000, seed=42):
@@ -37,9 +82,10 @@ def boot_crn(b, v, n_boot=2000, seed=42):
         "diff_sd": float(diff.std(ddof=1)),
         "unpaired_diff_sd": math.sqrt(unp_var),
         "r": r_obs,
-        "r_ci95": [float(np.quantile(rs, 0.025)), float(np.quantile(rs, 0.975))] if rs else None,
+        "r_fisher_ci95": fisher_z_ci(r_obs, n),
+        "r_boot_ci95": [float(np.quantile(rs, 0.025)), float(np.quantile(rs, 0.975))] if rs else None,
         "var_reduction_factor": vrf_obs,
-        "vrf_ci95": [float(np.quantile(vrfs, 0.025)), float(np.quantile(vrfs, 0.975))] if vrfs else None,
+        "vrf_boot_ci95": [float(np.quantile(vrfs, 0.025)), float(np.quantile(vrfs, 0.975))] if vrfs else None,
         "bar005_rate": float(np.mean(np.abs(diff) >= 0.005)),
         "sign_consistency_vs_mean": float(np.mean(np.sign(diff) == np.sign(diff.mean()))) if diff.mean() != 0 else None,
     }
@@ -47,11 +93,7 @@ def boot_crn(b, v, n_boot=2000, seed=42):
 
 def load_p7_runs(prefix):
     root = DATA / "part7_pretrain"
-    runs = {}
-    for p in sorted(root.glob(f"{prefix}*.json.gz")):
-        d = json.load(gzip.open(p))
-        runs[d["run_name"]] = d
-    return runs
+    return {json.load(gzip.open(p))["run_name"]: json.load(gzip.open(p)) for p in sorted(root.glob(f"{prefix}*.json.gz"))}
 
 
 def indomain_mean(d):
@@ -61,29 +103,44 @@ def indomain_mean(d):
 
 def load_obe_runs(prefix):
     root = DATA / "part7c_obe_easy"
-    runs = {}
+    out = {}
     for p in sorted(root.glob(f"{prefix}*.json.gz")):
         d = json.load(gzip.open(p))
-        runs[d["run_name"]] = d
-    return runs
+        d["obe51_bpb"] = true_51task_obe_bpb(d)
+        out[d["run_name"]] = d
+    return out
 
 
-def jl_rel_dist(name_a, name_b, key="final"):
-    root = DATA / "part7_pretrain"
-    pa, pb = root / f"{name_a}_sketches.npz", root / f"{name_b}_sketches.npz"
-    if not pa.exists() or not pb.exists():
-        return None
-    sa, sb = np.load(pa), np.load(pb)
-    if key not in sa or key not in sb:
-        return None
-    va, vb = sa[key].astype(np.float64), sb[key].astype(np.float64)
-    na = float(np.linalg.norm(va))
-    return float(np.linalg.norm(va - vb) / na) if na > 0 else None
+def prospective_stopping_demo(diffs_paired, sigma_single_7a, r_crn_est=0.0, n_perm=2000, seed=42):
+    # Sequential stopping demonstration calibrated strictly from Part 7A sigma_single_7a (k_max=3)
+    # Stop at k=1 if |bar_d_1| >= z*sigma_pair, at k=2 if |bar_d_2| >= z*sigma_pair/sqrt(2), else k=3
+    rng = np.random.default_rng(seed)
+    sigma_pair = math.sqrt(2.0 * max(0.05, 1.0 - r_crn_est)) * sigma_single_7a
+    true_sign = 1 if np.mean(diffs_paired) > 0 else -1
+    ks, errs = [], []
+    z_thr = 1.96
+    for _ in range(n_perm):
+        draw = rng.choice(diffs_paired, size=3, replace=False)
+        if abs(draw[0]) >= z_thr * sigma_pair:
+            k_used, est = 1, draw[0]
+        elif abs(draw[:2].mean()) >= z_thr * sigma_pair / math.sqrt(2.0):
+            k_used, est = 2, draw[:2].mean()
+        else:
+            k_used, est = 3, draw.mean()
+        ks.append(k_used)
+        errs.append(int((1 if est > 0 else -1) != true_sign))
+    k1_err = float(np.mean([(1 if x > 0 else -1) != true_sign for x in diffs_paired]))
+    return {
+        "sigma_pair_used": sigma_pair,
+        "avg_k": float(np.mean(ks)),
+        "sign_error_seq": float(np.mean(errs)),
+        "sign_error_k1": k1_err,
+    }
 
 
 def analyze_part7a():
     runs = load_p7_runs("p7a_")
-    # 1) Crossed 6x6 (init, data) ANOVA on Paloma-16, Paloma-14, in-domain, and pooled across 16 subsets
+
     def anova_6x6(extract_fn):
         g = np.array([[extract_fn(runs[f"p7a_grid_i{i}_d{j}"]) for j in range(6)] for i in range(6)], dtype=np.float64)
         gm = g.mean()
@@ -108,7 +165,6 @@ def analyze_part7a():
     p14_6x6 = anova_6x6(lambda d: d["paloma14_final"])
     ind_6x6 = anova_6x6(indomain_mean)
 
-    # Pooled across all 16 Paloma subsets (normalized by each subset's total var)
     subs = sorted(next(iter(runs.values()))["paloma16_subsets_final"].keys())
     sub_shares = {s: anova_6x6(lambda d, s_=s: d["paloma16_subsets_final"][s_]["loss"]) for s in subs}
     pooled_16 = {
@@ -117,7 +173,6 @@ def analyze_part7a():
         "median_share_inter": float(np.median([v["share_inter"] for v in sub_shares.values()])),
     }
 
-    # 2) Deterministic No-Op Null A/B (12 fresh pairs s50..s61)
     b_p16 = np.array([runs[f"p7a_null_base_s{s}"]["paloma16_final"] for s in range(50, 62)])
     n_p16 = np.array([runs[f"p7a_null_noop_s{s}"]["paloma16_final"] for s in range(50, 62)])
     b_ind = np.array([indomain_mean(runs[f"p7a_null_base_s{s}"]) for s in range(50, 62)])
@@ -125,27 +180,20 @@ def analyze_part7a():
     noop_p16 = boot_crn(b_p16, n_p16)
     noop_ind = boot_crn(b_ind, n_ind)
 
-    # Trajectory divergence curve across 5 checkpoints + final for No-Op pairs
+    # Trajectory correlation rho(t) across 5 checkpoints + final (note: CountSketch JL weight distance omitted due to period-8192 hash cancellation bug in train_part7.py)
     traj_curve = []
     sample_tr = runs["p7a_null_base_s50"]["trajectories"]
     for idx, tinfo in enumerate(sample_tr):
-        step = tinfo["step"]
         bs = np.array([runs[f"p7a_null_base_s{s}"]["trajectories"][idx]["paloma16_slice"] for s in range(50, 62)])
         ns = np.array([runs[f"p7a_null_noop_s{s}"]["trajectories"][idx]["paloma16_slice"] for s in range(50, 62)])
-        jd = [jl_rel_dist(f"p7a_null_base_s{s}", f"p7a_null_noop_s{s}", f"step_{step}") for s in range(50, 62)]
-        jd = [x for x in jd if x is not None]
         traj_curve.append({
-            "step": step, "frac": tinfo["frac"], "lr": tinfo["lr"],
+            "step": tinfo["step"], "frac": tinfo["frac"], "lr": tinfo["lr"],
             "r_slice": float(np.corrcoef(bs, ns)[0, 1]),
             "diff_sd_slice": float((ns - bs).std(ddof=1)),
-            "jl_rel_weight_dist": float(np.mean(jd)) if jd else None,
         })
-    jd_f = [jl_rel_dist(f"p7a_null_base_s{s}", f"p7a_null_noop_s{s}", "final") for s in range(50, 62)]
-    traj_curve.append({"step": 1526, "frac": 1.0, "r_slice": noop_p16["r"], "diff_sd_slice": noop_p16["diff_sd"], "jl_rel_weight_dist": float(np.mean([x for x in jd_f if x is not None]))})
+    traj_curve.append({"step": 1526, "frac": 1.0, "r_slice": noop_p16["r"], "diff_sd_slice": noop_p16["diff_sd"]})
 
-    # 3) Non-deterministic BF16 single-GPU hardware noise (6 diagonal cells x 2 repeats + deterministic anchor)
     hw_vars_p16, hw_vars_ind = [], []
-    hw_jl = []
     for i in range(6):
         v0 = runs[f"p7a_hw_i{i}_d{i}_r0"]["paloma16_final"]
         v1 = runs[f"p7a_hw_i{i}_d{i}_r1"]["paloma16_final"]
@@ -153,47 +201,50 @@ def analyze_part7a():
         i0 = indomain_mean(runs[f"p7a_hw_i{i}_d{i}_r0"])
         i1 = indomain_mean(runs[f"p7a_hw_i{i}_d{i}_r1"])
         hw_vars_ind.append(((i0 - i1) ** 2) / 2.0)
-        d_jl = jl_rel_dist(f"p7a_hw_i{i}_d{i}_r0", f"p7a_hw_i{i}_d{i}_r1", "final")
-        if d_jl is not None:
-            hw_jl.append(d_jl)
     hw_sd_p16 = math.sqrt(float(np.mean(hw_vars_p16)))
     hw_sd_ind = math.sqrt(float(np.mean(hw_vars_ind)))
+    # Exact 6-df chi-square 95% CI on pooled_sd_paloma16
+    ci_hw_p16 = [
+        float(hw_sd_p16 * math.sqrt(6.0 / stats.chi2.ppf(0.975, 6))),
+        float(hw_sd_p16 * math.sqrt(6.0 / stats.chi2.ppf(0.025, 6))),
+    ]
 
-    # 4) OBE Easy BPB on uploaded Part 7A No-Op & HW checkpoints
     obe = load_obe_runs("p7a_")
     obe_noop_s = [s for s in range(50, 62) if f"p7a_null_base_s{s}" in obe and f"p7a_null_noop_s{s}" in obe]
     obe_noop = boot_crn(
-        np.array([obe[f"p7a_null_base_s{s}"]["macro_leaf_bpb"] for s in obe_noop_s]),
-        np.array([obe[f"p7a_null_noop_s{s}"]["macro_leaf_bpb"] for s in obe_noop_s]),
+        np.array([obe[f"p7a_null_base_s{s}"]["obe51_bpb"] for s in obe_noop_s]),
+        np.array([obe[f"p7a_null_noop_s{s}"]["obe51_bpb"] for s in obe_noop_s]),
     ) if len(obe_noop_s) >= 3 else None
 
     return {
         "n_runs": len(runs),
+        "note_jl_sketch": "CountSketch JL weight distances omitted because train_part7.py bucket/sign hash has exact period-8192 cancellation across embedding rows; exact weight distances can be computed directly from published HF safetensors.",
         "crossed_6x6_paloma16": p16_6x6,
         "crossed_6x6_paloma14": p14_6x6,
         "crossed_6x6_indomain": ind_6x6,
         "crossed_6x6_pooled16_medians": pooled_16,
         "noop_null_ab_paloma16": noop_p16,
         "noop_null_ab_indomain": noop_ind,
-        "noop_null_ab_obe_easy": obe_noop,
+        "noop_null_ab_obe51": obe_noop,
         "noop_trajectory_divergence": traj_curve,
         "hw_nondet_bf16": {
             "n_cells": 6, "df": 6,
+            "note_fused_adam": "Non-deterministic arm uses fused=True AdamW whereas deterministic arm uses fused=False; mean shift vs det anchor is +0.00155 (p > 0.5).",
             "pooled_sd_paloma16": hw_sd_p16,
+            "sd_ci95_chi2_6df": ci_hw_p16,
             "ratio_to_total_seed_sd_p16": hw_sd_p16 / p16_6x6["total_sd"],
             "var_share_of_total_p16": (hw_sd_p16 / p16_6x6["total_sd"]) ** 2,
             "pooled_sd_indomain": hw_sd_ind,
             "ratio_to_total_seed_sd_indomain": hw_sd_ind / ind_6x6["total_sd"],
-            "mean_jl_rel_weight_dist": float(np.mean(hw_jl)) if hw_jl else None,
         },
     }
 
 
-def analyze_part7b50():
+def analyze_part7b50(sigma_7a):
     runs = load_p7_runs("p7b50_")
     obe = load_obe_runs("p7b50_")
     arms = ["p7b50_qknorm", "p7b50_beta2_99", "p7b50_slot4555", "p7b50_naive4555"]
-    res_p16, res_ind, res_obe, traj = {}, {}, {}, {}
+    res_p16, res_ind, res_obe, traj, stopping = {}, {}, {}, {}, {}
 
     for arm in arms:
         seeds = sorted(int(k.rsplit("_s", 1)[1]) for k in runs if k.startswith(arm + "_s"))
@@ -205,45 +256,64 @@ def analyze_part7b50():
         v_ind = np.array([indomain_mean(runs[f"{arm}_s{s}"]) for s in seeds])
         res_ind[arm] = boot_crn(b_ind, v_ind)
 
-        # Matched s100..s109 head-to-head subset for slot4555 vs naive4555
-        if arm == "p7b50_slot4555":
-            b10 = np.array([runs[f"p7b50_base_s{s}"]["paloma16_final"] for s in range(100, 110)])
-            v10 = np.array([runs[f"{arm}_s{s}"]["paloma16_final"] for s in range(100, 110)])
-            res_p16["p7b50_slot4555_matched_s100_109"] = boot_crn(b10, v10)
+        # Prospective stopping demo calibrated from Part 7A sigma_7a (unpaired assumption vs r=0.5 CRN assumption)
+        if arm in ("p7b50_qknorm", "p7b50_beta2_99", "p7b50_slot4555"):
+            stopping[arm] = {
+                "unpaired_sigma_gate": prospective_stopping_demo(v_p16 - b_p16, sigma_7a, r_crn_est=0.0),
+                "crn_r05_gate": prospective_stopping_demo(v_p16 - b_p16, sigma_7a, r_crn_est=0.5),
+            }
 
-        # OBE Easy BPB
+        # Split-half diagnostics for slot4555 (s100..109 vs s110..119)
+        if arm == "p7b50_slot4555":
+            for lbl, rng_s in (("matched_s100_109", range(100, 110)), ("second_half_s110_119", range(110, 120))):
+                res_p16[f"p7b50_slot4555_{lbl}"] = boot_crn(
+                    np.array([runs[f"p7b50_base_s{s}"]["paloma16_final"] for s in rng_s]),
+                    np.array([runs[f"{arm}_s{s}"]["paloma16_final"] for s in rng_s]),
+                )
+                res_obe[f"p7b50_slot4555_{lbl}"] = boot_crn(
+                    np.array([obe[f"p7b50_base_s{s}"]["obe51_bpb"] for s in rng_s]),
+                    np.array([obe[f"{arm}_s{s}"]["obe51_bpb"] for s in rng_s]),
+                )
+
         o_seeds = [s for s in seeds if f"p7b50_base_s{s}" in obe and f"{arm}_s{s}" in obe]
         if len(o_seeds) >= 3:
             res_obe[arm] = boot_crn(
-                np.array([obe[f"p7b50_base_s{s}"]["macro_leaf_bpb"] for s in o_seeds]),
-                np.array([obe[f"{arm}_s{s}"]["macro_leaf_bpb"] for s in o_seeds]),
+                np.array([obe[f"p7b50_base_s{s}"]["obe51_bpb"] for s in o_seeds]),
+                np.array([obe[f"{arm}_s{s}"]["obe51_bpb"] for s in o_seeds]),
             )
 
-        # Trajectory correlation rho_CRN(t) + JL weight distance
         tlist = []
         sample_tr = runs[f"p7b50_base_s{seeds[0]}"]["trajectories"]
         for idx, tinfo in enumerate(sample_tr):
-            step = tinfo["step"]
             bs = np.array([runs[f"p7b50_base_s{s}"]["trajectories"][idx]["paloma16_slice"] for s in seeds])
             vs = np.array([runs[f"{arm}_s{s}"]["trajectories"][idx]["paloma16_slice"] for s in seeds])
-            jds = [jl_rel_dist(f"p7b50_base_s{s}", f"{arm}_s{s}", f"step_{step}") for s in seeds]
-            jds = [x for x in jds if x is not None]
-            tlist.append({
-                "step": step, "frac": tinfo["frac"], "lr": tinfo["lr"],
-                "r_slice": float(np.corrcoef(bs, vs)[0, 1]),
-                "diff_sd_slice": float((vs - bs).std(ddof=1)),
-                "jl_rel_weight_dist": float(np.mean(jds)) if jds else None,
-            })
-        jdf = [jl_rel_dist(f"p7b50_base_s{s}", f"{arm}_s{s}", "final") for s in seeds]
-        tlist.append({"step": 1526, "frac": 1.0, "r_slice": res_p16[arm]["r"], "diff_sd_slice": res_p16[arm]["diff_sd"], "jl_rel_weight_dist": float(np.mean([x for x in jdf if x is not None]))})
+            tlist.append({"step": tinfo["step"], "frac": tinfo["frac"], "lr": tinfo["lr"], "r_slice": float(np.corrcoef(bs, vs)[0, 1]), "diff_sd_slice": float((vs - bs).std(ddof=1))})
+        tlist.append({"step": 1526, "frac": 1.0, "r_slice": res_p16[arm]["r"], "diff_sd_slice": res_p16[arm]["diff_sd"]})
         traj[arm] = tlist
+
+    # Formal Pitman-Morgan paired-variance test: naive4555 vs slot4555 on matched s100..109 (n=10)
+    s10 = list(range(100, 110))
+    d_naive_p16 = np.array([runs[f"p7b50_naive4555_s{s}"]["paloma16_final"] - runs[f"p7b50_base_s{s}"]["paloma16_final"] for s in s10])
+    d_slot_p16 = np.array([runs[f"p7b50_slot4555_s{s}"]["paloma16_final"] - runs[f"p7b50_base_s{s}"]["paloma16_final"] for s in s10])
+    d_naive_ind = np.array([indomain_mean(runs[f"p7b50_naive4555_s{s}"]) - indomain_mean(runs[f"p7b50_base_s{s}"]) for s in s10])
+    d_slot_ind = np.array([indomain_mean(runs[f"p7b50_slot4555_s{s}"]) - indomain_mean(runs[f"p7b50_base_s{s}"]) for s in s10])
+    d_naive_obe = np.array([obe[f"p7b50_naive4555_s{s}"]["obe51_bpb"] - obe[f"p7b50_base_s{s}"]["obe51_bpb"] for s in s10])
+    d_slot_obe = np.array([obe[f"p7b50_slot4555_s{s}"]["obe51_bpb"] - obe[f"p7b50_base_s{s}"]["obe51_bpb"] for s in s10])
+
+    head_to_head = {
+        "paloma16_naive_vs_slot_s100_109": pitman_morgan_var_ratio_test(d_naive_p16, d_slot_p16),
+        "indomain_naive_vs_slot_s100_109": pitman_morgan_var_ratio_test(d_naive_ind, d_slot_ind),
+        "obe51_naive_vs_slot_s100_109": pitman_morgan_var_ratio_test(d_naive_obe, d_slot_obe),
+    }
 
     return {
         "n_runs": len(runs),
-        "n_obe_scored": len(obe),
+        "n_obe51_scored": len(obe),
         "paloma16_crn": res_p16,
         "indomain_paloma_crn": res_ind,
-        "obe_easy_crn": res_obe,
+        "obe51_crn": res_obe,
+        "head_to_head_slot_vs_naive_pitman_morgan": head_to_head,
+        "prospective_stopping_demo": stopping,
         "trajectories": traj,
     }
 
@@ -267,69 +337,48 @@ def analyze_part7c():
         o_seeds = [s for s in seeds if f"p7c_160m_base_s{s}" in obe and f"{arm}_s{s}" in obe]
         if len(o_seeds) >= 3:
             res_obe[arm] = boot_crn(
-                np.array([obe[f"p7c_160m_base_s{s}"]["macro_leaf_bpb"] for s in o_seeds]),
-                np.array([obe[f"{arm}_s{s}"]["macro_leaf_bpb"] for s in o_seeds]),
+                np.array([obe[f"p7c_160m_base_s{s}"]["obe51_bpb"] for s in o_seeds]),
+                np.array([obe[f"{arm}_s{s}"]["obe51_bpb"] for s in o_seeds]),
             )
 
         tlist = []
         sample_tr = runs[f"p7c_160m_base_s{seeds[0]}"]["trajectories"]
         for idx, tinfo in enumerate(sample_tr):
-            step = tinfo["step"]
             bs = np.array([runs[f"p7c_160m_base_s{s}"]["trajectories"][idx]["paloma16_slice"] for s in seeds])
             vs = np.array([runs[f"{arm}_s{s}"]["trajectories"][idx]["paloma16_slice"] for s in seeds])
-            jds = [jl_rel_dist(f"p7c_160m_base_s{s}", f"{arm}_s{s}", f"step_{step}") for s in seeds]
-            jds = [x for x in jds if x is not None]
-            tlist.append({
-                "step": step, "frac": tinfo["frac"], "lr": tinfo["lr"],
-                "r_slice": float(np.corrcoef(bs, vs)[0, 1]),
-                "diff_sd_slice": float((vs - bs).std(ddof=1)),
-                "jl_rel_weight_dist": float(np.mean(jds)) if jds else None,
-            })
-        jdf = [jl_rel_dist(f"p7c_160m_base_s{s}", f"{arm}_s{s}", "final") for s in seeds]
-        tlist.append({"step": 4578, "frac": 1.0, "r_slice": res_p16[arm]["r"], "diff_sd_slice": res_p16[arm]["diff_sd"], "jl_rel_weight_dist": float(np.mean([x for x in jdf if x is not None]))})
+            tlist.append({"step": tinfo["step"], "frac": tinfo["frac"], "lr": tinfo["lr"], "r_slice": float(np.corrcoef(bs, vs)[0, 1]), "diff_sd_slice": float((vs - bs).std(ddof=1))})
+        tlist.append({"step": 4578, "frac": 1.0, "r_slice": res_p16[arm]["r"], "diff_sd_slice": res_p16[arm]["diff_sd"]})
         traj[arm] = tlist
 
     return {
         "n_runs": len(runs),
-        "n_obe_scored": len(obe),
+        "n_obe51_scored": len(obe),
+        "note_scale_and_lr": "Part 7C increases model scale (160M vs d512), tokens (1.2B vs 400M), and lowers peak LR (6e-4 vs 1e-3); CRN gains reflect scale + LR regime jointly.",
+        "note_obe51_missing": "27/40 checkpoints scored on OBE Easy (s200, s201 predated checkpoint hot-deploy; s209 and qknorm_s208 finished after Pod 0 terminated).",
         "paloma16_crn": res_p16,
         "indomain_paloma_crn": res_ind,
-        "obe_easy_crn": res_obe,
+        "obe51_crn": res_obe,
         "trajectories": traj,
     }
 
 
 def main():
     p7a = analyze_part7a()
-    p7b = analyze_part7b50()
+    p7b = analyze_part7b50(p7a["crossed_6x6_paloma16"]["total_sd"])
     p7c = analyze_part7c()
     res = {"part7a_d512_5component": p7a, "part7b50_d512_crn": p7b, "part7c_160m_scale_bridge": p7c}
     OUT.write_text(json.dumps(res, indent=1))
     print(f"Wrote {OUT}")
 
-    g = p7a["crossed_6x6_paloma16"]
-    print(f"\n=== PART 7A (72 d512 runs) ===")
-    print(f"  6x6 Paloma-16: mean={g['mean']:.5f} tot_SD={g['total_sd']:.5f} | init={g['share_init']*100:.1f}%(p={g['p_init']:.3f}) data={g['share_data']*100:.1f}%(p={g['p_data']:.4f}) inter={g['share_inter']*100:.1f}%")
-    gi = p7a["crossed_6x6_indomain"]
-    print(f"  6x6 In-domain: mean={gi['mean']:.5f} tot_SD={gi['total_sd']:.5f} | init={gi['share_init']*100:.1f}% data={gi['share_data']*100:.1f}%(p={gi['p_data']:.4f}) inter={gi['share_inter']*100:.1f}%")
-    nn = p7a["noop_null_ab_paloma16"]
-    print(f"  No-Op (n=12):  mean_diff={nn['mean_diff']:+.5f} diff_SD={nn['diff_sd']:.5f} r={nn['r']:+.3f} CI={nn['r_ci95']} VRF={nn['var_reduction_factor']:.2f}x |>=0.005|={nn['bar005_rate']*100:.1f}%")
-    hw = p7a["hw_nondet_bf16"]
-    print(f"  HW nondet(6c): pooled_SD={hw['pooled_sd_paloma16']:.5f} ({hw['ratio_to_total_seed_sd_p16']*100:.1f}% of full seed SD, var_share={hw['var_share_of_total_p16']*100:.1f}%) JL_dist={hw['mean_jl_rel_weight_dist']:.3f}")
+    print("\n=== PART 7B50 TRUE 51-TASK OBE EASY (n=20) ===")
+    for arm, d in p7b["obe51_crn"].items():
+        print(f"  OBE51 {arm:32s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} (Fz={[round(x,2) for x in (d['r_fisher_ci95'] or [])]}) VRF={d['var_reduction_factor']:.2f}x CI={[round(x,2) for x in d['vrf_boot_ci95']]}")
+    print("  Pitman-Morgan (naive vs slot s100..109):", p7b["head_to_head_slot_vs_naive_pitman_morgan"])
+    print("  Prospective stopping demo:", p7b["prospective_stopping_demo"])
 
-    print(f"\n=== PART 7B50 (90 d512 runs: 50/50 vs 45/55, 90 OBE Easy scored) ===")
-    for arm, d in p7b["paloma16_crn"].items():
-        print(f"  P16 {arm:30s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} VRF={d['var_reduction_factor']:.2f}x CI={[round(x,2) for x in d['vrf_ci95']]}")
-    for arm, d in p7b["obe_easy_crn"].items():
-        print(f"  OBE {arm:30s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} VRF={d['var_reduction_factor']:.2f}x CI={[round(x,2) for x in d['vrf_ci95']]}")
-
-    print(f"\n=== PART 7C (40 Llama-160M/1.2B runs, {p7c['n_obe_scored']} OBE Easy scored) ===")
-    for arm, d in p7c["paloma16_crn"].items():
-        print(f"  P16 {arm:22s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} VRF={d['var_reduction_factor']:.2f}x CI={[round(x,2) for x in d['vrf_ci95']]}")
-    for arm, d in p7c["indomain_paloma_crn"].items():
-        print(f"  IND {arm:22s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} VRF={d['var_reduction_factor']:.2f}x")
-    for arm, d in p7c["obe_easy_crn"].items():
-        print(f"  OBE {arm:22s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} VRF={d['var_reduction_factor']:.2f}x")
+    print("\n=== PART 7C TRUE 51-TASK OBE EASY ===")
+    for arm, d in p7c["obe51_crn"].items():
+        print(f"  OBE51 {arm:22s} n={d['n']:2d}: diff={d['mean_diff']:+.5f} sd={d['diff_sd']:.5f} r={d['r']:+.3f} VRF={d['var_reduction_factor']:.2f}x CI={[round(x,2) for x in d['vrf_boot_ci95']]}")
 
 
 if __name__ == "__main__":

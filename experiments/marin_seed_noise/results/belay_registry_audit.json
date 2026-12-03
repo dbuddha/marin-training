@@ -1,4 +1,6 @@
 {
+ "source_branch": "marin-community/marin@marin_belay_v1_registry",
+ "pinned_sha": "cbdb40d7eb935a5bff791254d09adf61504ba15a",
  "n_yaml_files": 290,
  "statuses": {
   "closed": 106,
@@ -9,176 +11,326 @@
   "report": 3,
   "approved": 2
  },
- "multi_seed_d512": {
-  "n_trials": 382,
-  "df": 388,
-  "pooled_delta_sd": 0.0020225633382034477,
-  "implied_single_run_sd": 0.0014301682518229582
+ "multi_seed_d512_crn_paired_delta": {
+  "note": "Belay delta lists are same-seed paired (variant[s] - baseline[s]), so pooled SD measures CRN-paired delta SD sqrt(2*(1-rho))*sigma, NOT unpaired sqrt(2)*sigma.",
+  "unfiltered_all": {
+   "n_trials": 387,
+   "df": 393,
+   "pooled_crn_delta_sd": 0.0038661678738562298
+  },
+  "trimmed_sd_lt_001": {
+   "n_trials": 382,
+   "df": 388,
+   "pooled_crn_delta_sd": 0.0020225633382034477,
+   "excluded_trials": [
+    {
+     "id": "X0045",
+     "sd": 0.01315,
+     "df": 1
+    },
+    {
+     "id": "X0085",
+     "sd": 0.02157,
+     "df": 1
+    },
+    {
+     "id": "X0126",
+     "sd": 0.04052,
+     "df": 1
+    },
+    {
+     "id": "X0126",
+     "sd": 0.04172,
+     "df": 1
+    },
+    {
+     "id": "X0173",
+     "sd": 0.01633,
+     "df": 1
+    }
+   ]
+  },
+  "trial_sd_quantiles": {
+   "median": 0.001202081528017131,
+   "p75": 0.0021213203435596424,
+   "p90": 0.003422396820942892
+  }
  },
  "d512_to_d768": {
+  "note_min_bias": "Ideas often have multiple unmatched trials per stage; both best-of-trials (min, subject to winner's curse) and per-idea median across trials are reported.",
   "n_ideas": 26,
-  "n_wins_at_d512_bar005": 19,
-  "retain_bar005_at_d768": 12,
-  "retain_neg_sign_at_d768": 17,
-  "mean_best_d512": -0.017764035087719298,
-  "mean_best_d768": -0.011057894736842105,
-  "attenuation_ratio": 0.6224877783813145,
+  "best_of_trials": {
+   "n_wins_at_d512_bar005": 19,
+   "retain_bar005_at_d768": 12,
+   "retain_neg_sign_at_d768": 17,
+   "attenuation_ratio": 0.6224877783813145
+  },
+  "median_of_trials": {
+   "n_wins_at_d512_bar005": 10,
+   "retain_bar005_at_d768": 6,
+   "retain_neg_sign_at_d768": 9,
+   "attenuation_ratio": 0.9511595596879341
+  },
   "rows": [
    {
     "id": "X0008",
     "status": "adopted",
+    "n_d512": 3,
+    "n_d768": 1,
     "best_d512": 0.0005,
-    "best_d768": 0.0049
+    "best_d768": 0.0049,
+    "median_d512": 0.0026,
+    "median_d768": 0.0049
    },
    {
     "id": "X0009",
     "status": "done",
+    "n_d512": 26,
+    "n_d768": 6,
     "best_d512": -0.025599999999999998,
-    "best_d768": -0.014
+    "best_d768": -0.014,
+    "median_d512": -0.00385,
+    "median_d768": -0.00805
    },
    {
     "id": "X0010",
     "status": "adopted",
+    "n_d512": 3,
+    "n_d768": 1,
     "best_d512": -0.02335,
-    "best_d768": -0.0071
+    "best_d768": -0.0071,
+    "median_d512": -0.0182,
+    "median_d768": -0.0071
    },
    {
     "id": "X0021",
     "status": "done",
+    "n_d512": 14,
+    "n_d768": 4,
     "best_d512": -0.0132,
-    "best_d768": -0.0085
+    "best_d768": -0.0085,
+    "median_d512": -0.0060875,
+    "median_d768": -0.00235
    },
    {
     "id": "X0024",
     "status": "done",
+    "n_d512": 22,
+    "n_d768": 11,
     "best_d512": -0.0351,
-    "best_d768": -0.0277
+    "best_d768": -0.0277,
+    "median_d512": -0.012225,
+    "median_d768": -0.0178
    },
    {
     "id": "X0061",
     "status": "closed",
+    "n_d512": 6,
+    "n_d768": 5,
     "best_d512": -0.0115,
-    "best_d768": -0.0011
+    "best_d768": -0.0011,
+    "median_d512": -0.0017000000000000001,
+    "median_d768": 0.0001
    },
    {
     "id": "X0069",
     "status": "removed",
+    "n_d512": 5,
+    "n_d768": 1,
     "best_d512": -0.0329,
-    "best_d768": -0.0035
+    "best_d768": -0.0035,
+    "median_d512": -0.0226,
+    "median_d768": -0.0035
    },
    {
     "id": "X0070",
     "status": "adopted",
+    "n_d512": 12,
+    "n_d768": 4,
     "best_d512": -0.011,
-    "best_d768": -0.0072
+    "best_d768": -0.0072,
+    "median_d512": -0.0053,
+    "median_d768": -0.0039
    },
    {
     "id": "X0071",
     "status": "removed",
+    "n_d512": 18,
+    "n_d768": 2,
     "best_d512": -0.0284,
-    "best_d768": -0.022
+    "best_d768": -0.022,
+    "median_d512": -0.00019999999999999998,
+    "median_d768": -0.013099999999999999
    },
    {
     "id": "X0073",
     "status": "done",
+    "n_d512": 18,
+    "n_d768": 2,
     "best_d512": -0.0259,
-    "best_d768": -0.019
+    "best_d768": -0.019,
+    "median_d512": 0.0007,
+    "median_d768": -0.017349999999999997
    },
    {
     "id": "X0075",
     "status": "closed",
+    "n_d512": 13,
+    "n_d768": 1,
     "best_d512": -0.0049,
-    "best_d768": -0.0019
+    "best_d768": -0.0019,
+    "median_d512": 0.0006,
+    "median_d768": -0.0019
    },
    {
     "id": "X0084",
     "status": "done",
+    "n_d512": 2,
+    "n_d768": 1,
     "best_d512": -0.00885,
-    "best_d768": -0.0039
+    "best_d768": -0.0039,
+    "median_d512": -0.004625,
+    "median_d768": -0.0039
    },
    {
     "id": "X0087",
     "status": "done",
+    "n_d512": 3,
+    "n_d768": 1,
     "best_d512": -0.00295,
-    "best_d768": -0.0017
+    "best_d768": -0.0017,
+    "median_d512": -0.0018,
+    "median_d768": -0.0017
    },
    {
     "id": "X0098",
     "status": "closed",
+    "n_d512": 1,
+    "n_d768": 1,
     "best_d512": -0.0206,
-    "best_d768": -0.0319
+    "best_d768": -0.0319,
+    "median_d512": -0.0206,
+    "median_d768": -0.0319
    },
    {
     "id": "X0104",
     "status": "removed",
+    "n_d512": 13,
+    "n_d768": 1,
     "best_d512": -0.0105,
-    "best_d768": -0.0054
+    "best_d768": -0.0054,
+    "median_d512": 0.00039999999999999996,
+    "median_d768": -0.0054
    },
    {
     "id": "X0114",
     "status": "adopted",
+    "n_d512": 3,
+    "n_d768": 1,
     "best_d512": -0.005566666666666667,
-    "best_d768": -0.0034
+    "best_d768": -0.0034,
+    "median_d512": -0.0047,
+    "median_d768": -0.0034
    },
    {
     "id": "X0116",
     "status": "removed",
+    "n_d512": 7,
+    "n_d768": 2,
     "best_d512": -0.00355,
-    "best_d768": 0.0003
+    "best_d768": 0.0003,
+    "median_d512": -0.0027,
+    "median_d768": 0.0012499999999999998
    },
    {
     "id": "X0119",
     "status": "adopted",
+    "n_d512": 3,
+    "n_d768": 1,
     "best_d512": -0.0026,
-    "best_d768": -0.0011
+    "best_d768": -0.0011,
+    "median_d512": -0.0009499999999999999,
+    "median_d768": -0.0011
    },
    {
     "id": "X0120",
     "status": "done",
+    "n_d512": 6,
+    "n_d768": 4,
     "best_d512": -0.0041,
-    "best_d768": -0.0021
+    "best_d768": -0.0021,
+    "median_d512": -0.003175,
+    "median_d768": 0.001225
    },
    {
     "id": "X0129",
     "status": "done",
+    "n_d512": 12,
+    "n_d768": 1,
     "best_d512": -0.0142,
-    "best_d768": 0.0127
+    "best_d768": 0.0127,
+    "median_d512": -0.006425,
+    "median_d768": 0.0127
    },
    {
     "id": "X0135",
     "status": "done",
+    "n_d512": 6,
+    "n_d768": 2,
     "best_d512": -0.012750000000000001,
-    "best_d768": -0.0502
+    "best_d768": -0.0502,
+    "median_d512": -0.011025,
+    "median_d768": -0.0439
    },
    {
     "id": "X0136",
     "status": "removed",
+    "n_d512": 4,
+    "n_d768": 1,
     "best_d512": -0.00515,
-    "best_d768": 0.00035
+    "best_d768": 0.00035,
+    "median_d512": -0.003425,
+    "median_d768": 0.00035
    },
    {
     "id": "X0144",
     "status": "done",
+    "n_d512": 8,
+    "n_d768": 1,
     "best_d512": -0.0029,
-    "best_d768": -0.0008
+    "best_d768": -0.0008,
+    "median_d512": 0.0018249999999999998,
+    "median_d768": -0.0008
    },
    {
     "id": "X0167",
     "status": "closed",
+    "n_d512": 12,
+    "n_d768": 3,
     "best_d512": -0.021249999999999998,
-    "best_d768": -0.00255
+    "best_d768": -0.00255,
+    "median_d512": 0.005350000000000001,
+    "median_d768": 9.999999999999994e-05
    },
    {
     "id": "X0190",
     "status": "removed",
+    "n_d512": 11,
+    "n_d768": 2,
     "best_d512": -0.0171,
-    "best_d768": -0.0093
+    "best_d768": -0.0093,
+    "median_d512": -0.0075,
+    "median_d768": -0.0070999999999999995
    },
    {
     "id": "X0213",
     "status": "done",
+    "n_d512": 15,
+    "n_d768": 1,
     "best_d512": -0.0146,
-    "best_d768": -0.0064
+    "best_d768": -0.0064,
+    "median_d512": -0.007,
+    "median_d768": -0.0064
    }
   ]
  },
@@ -187,8 +339,6 @@
   "n_wins_at_d512_bar005": 15,
   "retain_bar005_at_d1280": 10,
   "retain_neg_sign_at_d1280": 12,
-  "mean_d512_wins": -0.015286666666666667,
-  "mean_d1280_wins": -0.006566666666666666,
   "attenuation_ratio": 0.42956825119930214,
   "rows": [
    {

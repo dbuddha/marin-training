@@ -119,43 +119,50 @@ def main():
         series = load_series(path, hf)
         res[name] = {}
         ms_s_all, ms_si_all, ms_k_all = [], [], []
+        ms_s_clean, ms_si_clean, ms_k_clean = [], [], []
         for m, obj in series.items():
             if not m.startswith("delphi_"):
                 continue
             d = three_way_decomp(obj["arr"])
-            # Also clean same-codebase 42 vs 62746 if both present
             idx_clean = [i for i, s in enumerate(obj["seeds"]) if s in ("42", "62746")]
             if len(idx_clean) == 2:
                 d_clean = three_way_decomp(obj["arr"][idx_clean])
                 d["same_codebase_42_62746"] = d_clean
+                if d_clean["grand_mean"] >= 0.10:
+                    ms_s_clean.append(d_clean["ms_s"])
+                    ms_si_clean.append(d_clean["ms_si"])
+                    ms_k_clean.append(d_clean["ms_k"])
             res[name][m] = d
             if d["grand_mean"] >= 0.10:
                 ms_s_all.append(d["ms_s"])
                 ms_si_all.append(d["ms_si"])
                 ms_k_all.append(d["ms_k"])
-        if ms_s_all:
-            # Pooled across non-floor rungs (grand_mean >= 0.10)
-            ms_s_p = float(np.mean(ms_s_all))
-            ms_si_p = float(np.mean(ms_si_all))
-            ms_k_p = float(np.mean(ms_k_all))
+
+        def _pool_block(ms_s_l, ms_si_l, ms_k_l):
+            ms_s_p, ms_si_p, ms_k_p = float(np.mean(ms_s_l)), float(np.mean(ms_si_l)), float(np.mean(ms_k_l))
             sample_m = next(iter(res[name].values()))
             N, K = sample_m["N"], sample_m["K"]
             vs = max(0.0, (ms_s_p - ms_si_p) / (N * K))
             vsi = max(0.0, (ms_si_p - ms_k_p) / K)
             vk = ms_k_p
-            # (N, K) MDE80 grid for marin#12657 fixed-checkpoint paired eval AND recipe 1v1
             nk_table = {}
             for N_grid in (128, 256, 512, 1000):
                 for K_grid in (1, 4, 8, 16, 64):
                     mde_fixed = 2.8016 * math.sqrt(2.0 * (vsi / N_grid + vk / (N_grid * K_grid)))
                     mde_recipe = 2.8016 * math.sqrt(2.0 * (vs + vsi / N_grid + vk / (N_grid * K_grid)))
                     nk_table[f"N={N_grid},K={K_grid}"] = {"fixed_ckpt_paired_mde80": mde_fixed, "recipe_1v1_mde80": mde_recipe}
-            res[name]["pooled_nonfloor_summary"] = {
-                "n_rungs_ge_10pct": len(ms_s_all),
+            return {
+                "n_rungs_ge_10pct": len(ms_s_l),
                 "var_s": vs, "var_si": vsi, "var_k": vk,
                 "sd_s": math.sqrt(vs), "sd_si_over_sqrtN": math.sqrt(vsi / N), "sd_k_over_sqrtN_K1": math.sqrt(vk / N),
+                "k8_rollout_share_of_recipe_var": (vk / (N * 8)) / (vs + vsi / N + vk / (N * 8)) if (vs + vsi / N + vk / (N * 8)) > 0 else 0.0,
                 "nk_mde80_table": nk_table,
             }
+
+        if ms_s_all:
+            res[name]["pooled_nonfloor_summary"] = _pool_block(ms_s_all, ms_si_all, ms_k_all)
+        if ms_s_clean:
+            res[name]["pooled_nonfloor_same_codebase_42_62746"] = _pool_block(ms_s_clean, ms_si_clean, ms_k_clean)
     OUT.write_text(json.dumps(res, indent=1))
     print(f"Wrote {OUT}")
     for name in ("no_hint", "logit_mix@0.7", "mask@0.5"):
