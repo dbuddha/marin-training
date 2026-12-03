@@ -239,6 +239,16 @@ def analyze_part6b():
             "avg16_seed_sd": avgk_sd,
             "greedy_to_avg16_sd_ratio": greedy_sd / avgk_sd if avgk_sd > 0 else None,
             "greedy_to_avg16_var_ratio": (greedy_sd / avgk_sd) ** 2 if avgk_sd > 0 else None,
+            "greedy_to_avg16_sd_ratio_ci95": [
+                float(q) for q in np.quantile(
+                    [
+                        float(greedy_means[idx].std(ddof=1) / avgk_means[idx].std(ddof=1))
+                        for idx in np.random.default_rng(42).integers(0, S_, size=(2000, S_))
+                        if avgk_means[idx].std(ddof=1) > 0
+                    ],
+                    [0.025, 0.975],
+                )
+            ],
             "vllm_greedy_aa_flips_per_seed": flips_per_seed,
             "vllm_greedy_aa_flip_rate": float(np.mean(flips_per_seed) / N),
             "vllm_serving_sd": serving_sd,

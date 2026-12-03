@@ -389,6 +389,10 @@
     "avg16_seed_sd": 0.004632643590444147,
     "greedy_to_avg16_sd_ratio": 2.1921328780180254,
     "greedy_to_avg16_var_ratio": 4.805446554887591,
+    "greedy_to_avg16_sd_ratio_ci95": [
+     1.7173639648244141,
+     4.404447609773929
+    ],
     "vllm_greedy_aa_flips_per_seed": [
      1,
      2,
@@ -490,6 +494,10 @@
     "avg16_seed_sd": 0.005281426503236698,
     "greedy_to_avg16_sd_ratio": 2.786660498893507,
     "greedy_to_avg16_var_ratio": 7.765476736093409,
+    "greedy_to_avg16_sd_ratio_ci95": [
+     1.664643964443737,
+     4.807142298645021
+    ],
     "vllm_greedy_aa_flips_per_seed": [
      1,
      4,
