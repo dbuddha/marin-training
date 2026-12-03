@@ -327,6 +327,60 @@ Protocol Part 5 was committed in `29b7f30` and amended in `49bc6c5` before runni
 
 - **9-rung (`3e18`..`6e20`) MMLU 0-shot same-codebase random effects:** `mmlu0/choice_logprob` median task seed share **0.971** (median SD / item SE **3.74x**); `mmlu0/acc` median task seed share **0.426** (median SD / item SE **1.25x**).
 
+## Part 6: Raw `allenai/paloma` Decomposition & 12-Seed Post-Training Generative Variance (committed `5183584`, GPU complete)
+
+Scripts: `analyze_part6b_cpu_hinted.py`, `analyze_part6.py`. Outputs: `results/part6b_cpu_hinted_3way.json`, `results/part6_paloma_and_sft.json`. Raw per-item archives public at `dbuddha/marin-seed-noise-evals` (`part6a_paloma16` 45 files, `part6b_sft_gen` 12 files).
+
+### Part 6A: Raw `allenai/paloma` on 30 Calvin repeats + 15 Delphi checkpoints (`3e18..1e22`)
+
+- **W&B fidelity & `--no-reset-doc-attn` disclosure:** Scoring raw `allenai/paloma` without resetting cross-document attention matches Marin's published Delphi `1e22-default` W&B losses to **4 decimal places on long-document subsets** (`m2d2_s2orc_unsplit`: `+0.0002`, `m2d2_wikipedia_unsplit`: `+0.0003`, `ptb`: `+0.0007`, `wikitext_103`: `-0.0098`). However, short-post subsets suffer cross-document attention bleed (`twitterAAE_HELM_fixed`: `+1.2251`, `gab`: `+0.3264`, plus a cross-EOS spike on `calvin-llama_200m_6b-rep03` where `c4_en = 4.128` vs `3.56–3.58` for other repeats while single-doc `ptb = 3.726` stayed clean). All macro numbers below therefore report the **clean 14-subset average (excluding `twitterAAE` and `gab`)** on `llama_160m_1p2b` and `qwen3_360m_1p6b` and flag `llama_200m_6b` cross-EOS bleed explicitly.
+- **Why `ptb` and `wikitext_103` dominate Belay Paloma variance (token-class mechanism):** On single-document `ptb` (`+0.0007` W&B match), formatting/markup artifact tokens (`<unk>`, `N`, punctuation/templates) are only **18% of tokens**, yet their across-seed SD across Calvin's 3 swarms is **`0.108` to `0.152` nats (5x to 9x larger than natural-text token SD of `0.013` to `0.024` nats)**. On `wikitext_103` (`19%` artifact tokens), artifact SD is **`0.031` to `0.062` nats (2x to 4.6x larger than natural text `0.014` to `0.018` nats)**. On `llama_160m_1p2b` (`clean14`), dropping `ptb + wikitext_103` cuts SD by **20.5%** (`0.00480 -> 0.00381`, Euler variance share `38.5%`, consistent with `bethehand`'s `-20%` / `42%`).
+- **Paired window-SE trap replicates on Paloma:** Using lag-1 autocorrelation-corrected 1,024-token windows on `clean14`, unpaired FPR is **0.0%** (`0/45`) on both `llama_160m_1p2b` and `qwen3_360m_1p6b` (`data_seed`-only), while paired FPR explodes to **93.3%** (`42/45`) and **86.7%** (`39/45`, median window seed share `0.985` to `0.988`).
+
+### Part 6B: Four-way generative variance decomposition (`$0` CPU hinted GSM8K + 12-seed `Qwen2.5-1.5B` SFT)
+
+- **6B-CPU (`tatsu-lab/hinted-scaling-laws`, 64 rollouts x 256 GSM8K x 33 Delphi ckpts):** Unhinted Delphi GSM8K sits at floor (`1.8%` at `6e20`, `2.0%` at `1e21`, `7.4%` at `1e22`, `sd_s = 0.0000`). On non-floor `logit_mix@0.7` / `mask@0.5`, raising `K = 1 -> 8` halves fixed-checkpoint paired MDE80 (`marin#12657`: `9.3 -> 4.3 pp` / `8.6 -> 4.8 pp`), whereas **1v1 recipe MDE80 barely moves (`14.3 -> 11.7 pp` / `23.6 -> 22.5 pp`)** because rollout share drops to `3%–8%` while training-seed noise dominates.
+- **6B-GPU (`12` independent full BF16 SFT seeds of `Qwen/Qwen2.5-1.5B` on GSM8K + MATH, `11 df`, `66` pairs):**
+  - **GSM8K (`1,319` items):** greedy (`T=0`) `57.94% +- 1.02%` (vLLM shuffled-batch A/A flips `0–2 / 1,319`, serving SD `0.00035`) vs **`avg@16` (`T=0.6`) `55.16% +- 0.46%`** (**2.19x lower across-seed SD, 4.8x variance reduction**); 66-pair item-SE FPR: greedy `0.00 -> 0.09`, `avg@16` `0.00 -> 0.15`.
+  - **MATH-500 (`500` items):** greedy `26.17% +- 1.47%` (vLLM shuffled-batch A/A flips `1–7 / 500`, `0.75%` item flip rate, serving SD `0.00108`, replicating `marin#10740`) vs **`avg@16` `24.74% +- 0.53%`** (**2.79x lower across-seed SD, 7.8x variance reduction**); 66-pair FPR: greedy `0.00 -> 0.08`, `avg@16` `0.00 -> 0.11`.
+
+## Part 7: Controlled Multi-GPU Pretraining (`202` H100 runs + `167` public BF16 checkpoints + `162` OBE Easy BPB evals)
+
+Committed protocol: `5183584` (amended before run 1 of Part 7B started in `53db5d7`). Script: `analyze_part7.py`. Output: `results/part7_controlled_pretrain.json`. All 202 JSONs + JL weight sketches at `dbuddha/marin-seed-noise-evals/part7_pretrain/`; 167 BF16 `.safetensors` checkpoints at `dbuddha/marin-seed-noise-part7-ckpts`. Note: PyTorch dense Llama + AdamW on H100 (same GPU chip as Belay, different framework/optimizer from Marin's JAX `grug` MoE + `MuonH`); report as controlled mechanistic evidence, not drop-in Belay bars.
+
+### Part 7A: 5-Component Causal Decomposition (`72` `d512` runs on 100% FineWeb-Edu, deterministic SHA-256 verified)
+
+- **Crossed `6 x 6` `(init, data)` deterministic grid (`36/36` runs):**
+  - **Paloma-16 (`mean = 4.90245`, `total SD = 0.01035`):** pure `init` main effect = **`6.5%`** (`F = 1.68, p = 0.176`), pure `data_seed` (stream order) main effect = **`36.5%`** (`F = 4.84, p = 0.0031`), chaotic `init x data` interaction = **`57.0%`**.
+  - **In-domain Paloma (`c4_en`, `falcon-refinedweb`, `m2d2_wikipedia`, `mean = 4.37152`, `total SD = 0.00880`):** `init` = `31.0%`, `data` = `20.0%` (`p = 0.0166`), `init x data` = `49.0%`.
+- **Deterministic Mathematical No-Op Null A/B (`12` fresh pairs `s50..s61`, fused QKV vs split Q,K,V; `0.0` step-1 forward diff, 1-ULP backward diff, bit-identical step-0 weights and data):** `mean_diff = -0.00075` (unbiased), **`diff_SD = 0.01161`**, `r = +0.435` (95% CI `[-0.002, +0.842]`, `VRF = 1.76x`), and **`58.3%` (`7/12`) cross `|diff| >= 0.005`** purely from 1-ULP matmul reorder.
+- **Standard Non-Deterministic BF16 Single-GPU Hardware Noise (`12` runs across 6 diagonal cells):** **`pooled_hw_SD = 0.00879`** (**84.9% of full deterministic seed SD**, `72.1%` variance share; mean JL relative weight distance `0.579`), demonstrating why deterministic kernels are essential for CRN studies and matching `bethehand`'s batch-175 observation.
+
+### Part 7B50: Common Random Numbers & Slot-Replacement Coupling (`90` `d512` runs on realistic `50/50` FWE+DCLM vs subtle `45/55`, fresh seeds `100..119`, all `90/90` scored on Paloma-16 & 51-task OBE Easy BPB)
+
+| Variant vs `50/50` Baseline | `n` pairs | Paloma-16 diff (SD) | Paloma-16 `r` / VRF [95% CI] | 51-task OBE Easy diff (SD) | OBE Easy `r` / VRF [95% CI] |
+|---|---:|---:|---:|---:|---:|
+| **Slot-Coupled `45/55`** (`122/128` slots bit-identical) | 20 | `-0.00450` (`0.01207`) | **`+0.514` / `2.03x`** `[1.08, 4.32]` | `-0.00104` (`0.01373`) | **`+0.564` / `2.17x`** `[1.38, 3.70]` |
+| **Slot-Coupled `45/55` (`s100..s109` matched)** | 10 | `-0.00671` (`0.00966`) | **`+0.764` / `4.13x`** `[1.48, 19.6]` | -- | -- |
+| **Naive Uncoupled `45/55` (`s100..s109`)** | 10 | `-0.00746` (`0.01508`) | `+0.435` / `1.75x` `[0.68, 5.00]` | `+0.00191` (`0.01610`) | `+0.370` / `1.59x` `[0.95, 3.34]` |
+| **AdamW `beta2 = 0.99` vs `0.95`** | 20 | `-0.03659` (`0.01156`) | `+0.475` / `1.90x` `[0.95, 3.49]` | `-0.02583` (`0.01006`) | **`+0.650` / `2.86x`** `[1.37, 5.97]` |
+| **QK-Norm (`strict=False` bit-identical init)** | 20 | `-0.04711` (`0.01298`) | `+0.189` / `1.23x` `[0.72, 2.74]` | `-0.02984` (`0.00981`) | **`+0.647` / `2.82x`** `[1.42, 6.89]` |
+
+### Part 7C: Scale Bridge at Calvin's Exact `Llama-160M / 1.2B` Shape (`40` runs, `n = 10` matched pairs / arm)
+
+- **CRN stabilizes dramatically with scale (`d512 -> 160M/1.2B`) on Paloma:**
+  - **Deterministic No-Op (`n=10`):** Paloma-16 `mean_diff = +0.00146`, `diff_SD = 0.00501`, **`r = +0.913` (`VRF = 9.23x`, CI `[2.46, 37.16]`)**; on in-domain Paloma (`c4_en`, `falcon`, `wikipedia`), **`r = +0.966`, `VRF = 28.43x` (`diff_SD = 0.00173`)**!
+  - **Slot-Coupled `90/10` (`n=10`):** Paloma-16 **`r = +0.660` (`VRF = 2.85x`, CI `[1.11, 10.32]`)**; in-domain Paloma **`r = +0.919`, `VRF = 10.02x` (`diff_SD = 0.00334`)**!
+  - **QK-Norm (`n=10`):** Paloma-16 `r = +0.644` (`VRF = 2.81x`, CI `[0.97, 8.62]`); in-domain Paloma `r = +0.585` (`VRF = 2.41x`).
+- **OBE Easy BPB (`27` uploaded checkpoints scored, `n = 6–7` pairs):** On the `100% FineWeb-Edu` baseline, OBE Easy CRN was weaker than Paloma (`noop` `r = +0.521`, `VRF = 2.06x`; `slot9010` `r = +0.173`, `VRF = 1.20x`; `qknorm` `n=6` showed two sign-flipped outlier seeds giving `r = -0.950`, whereas `Part 7B50` `n=20` on the realistic `50/50` mix showed `r = +0.647`, `VRF = 2.82x`).
+
+## Belay v1 Registry Audit (`$0` CPU, 290 YAMLs on `marin_belay_v1_registry`)
+
+Script: `audit_belay_registry.py`. Output: `results/belay_registry_audit.json`.
+- Across `382` multi-seed `d512` trials (`388 df`), pooled `loss_delta` SD is **`0.00202`** (matches `bethehand`'s `0.00226` 1v1 paired SD within 11%).
+- `d512 -> d768` win retention: **12 / 19 (`63.2%`)** of `<= -0.005` wins hold `<= -0.005` at `d768` (`17/19` keep `< 0` sign, mean effect attenuates `0.62x`: `-0.0178 -> -0.0111`).
+- Competitive 4-rung ladders (`d512 -> d1280`, `n = 17`): **10 / 15 (`66.7%`)** of `<= -0.005` wins at `d512` retain `<= -0.005` at `d1280` (3 flip to `>= 0`).
+
 ## Limits
 
 - DataDecide and Delphi provide 3 seeds per configuration (2 df per rung; 1 df for same-codebase `42 vs 62746`); Marin Part 4 provides 10 repeats per swarm (9 df).
