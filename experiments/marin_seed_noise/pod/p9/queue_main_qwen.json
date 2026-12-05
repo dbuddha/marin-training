@@ -2,1459 +2,1741 @@
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_00",
-"tasks": "RC+BPB",
-"ref_limit": 100,
-"tag": "_ref",
-"keep": true
-},
-{
-"swarm": "qwen3_360m_1p6b",
-"label": "proportional_repeat_00",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_01",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_02",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_03",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_04",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_05",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_06",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_07",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_08",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "proportional_repeat_09",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "baseline_proportional",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "baseline_unimax",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "baseline_stratified",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_art_and_design_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_art_and_design_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_crime_and_law_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_crime_and_law_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_education_and_jobs_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_education_and_jobs_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_electronics_and_hardware_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_electronics_and_hardware_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_entertainment_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_entertainment_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_finance_and_business_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_finance_and_business_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_food_and_dining_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_food_and_dining_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_games_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_games_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_health_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_health_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_history_and_geography_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_history_and_geography_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_industrial_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_industrial_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_literature_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_literature_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_science_math_and_technology_high",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_cc_science_math_and_technology_low",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_stack_edu",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_arxiv",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_finemath_3plus",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_wikipedia",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_common_crawl_hq",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_olmocr_pdfs_hq",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_stack_edu_fim",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_stem_heavy_crawl",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_synth_code",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_synth_instruction",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_synth_math",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_synth_qa",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "deletion_dolmino_synth_thinking",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00130",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00211",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00112",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00146",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00139",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00128",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00195",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00027",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00219",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00007",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00205",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00010",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00101",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00087",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00108",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00196",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00175",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00126",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00096",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00120",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00150",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00115",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00071",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00164",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00025",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00127",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00215",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00203",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00051",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00094",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00157",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00221",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00229",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00138",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00107",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00085",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00020",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00114",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00147",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00016",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00054",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00184",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00218",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00129",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00084",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00047",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00194",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00176",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00181",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00086",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00189",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00022",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00063",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00060",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00057",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00098",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00015",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00106",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00180",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00109",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00149",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00070",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00092",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00110",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00124",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00077",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00037",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00198",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00170",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00044",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00142",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00173",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00065",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00182",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00002",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00075",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00134",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00233",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00117",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00208",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00179",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00216",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00038",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00100",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00005",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00224",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00171",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00236",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00212",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00018",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00052",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00035",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00199",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00089",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00159",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00153",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00185",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00030",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00053",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00201",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00059",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00028",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00019",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00227",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00103",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00097",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00050",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00162",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00192",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00061",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00206",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00121",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00031",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00231",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00163",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00210",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00152",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00197",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00186",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00104",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00095",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00116",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00046",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00131",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00156",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00093",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00026",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00119",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00082",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00136",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00072",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00160",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00202",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00032",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00190",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00034",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00165",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00200",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00036",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00155",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00073",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00187",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00213",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00033",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00204",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00118",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00238",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00151",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00042",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00209",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00132",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00237",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00135",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00214",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00081",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00009",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00090",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00066",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00168",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00148",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00105",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00076",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00074",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00217",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00158",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00167",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00068",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00062",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00048",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00133",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00011",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00080",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00083",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00091",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00174",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00207",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00003",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00226",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00230",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00228",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00056",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00058",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00145",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00113",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00172",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00099",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00178",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00024",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00021",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00154",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00122",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00191",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00006",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00088",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00041",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00222",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00225",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00223",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00078",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00144",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00183",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00040",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00140",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00188",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00039",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00220",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00055",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00064",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00239",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00143",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00166",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00008",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00043",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00012",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00161",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00125",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00013",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00235",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00004",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00029",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00193",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00049",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00177",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00014",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00137",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00069",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00023",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00102",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00234",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00141",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00169",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00123",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00079",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00045",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00017",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00232",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00111",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 },
 {
 "swarm": "qwen3_360m_1p6b",
 "label": "run_00067",
-"tasks": "RC"
+"tasks": "RC",
+"est_sec": 240
 }
 ]
