@@ -410,7 +410,7 @@ Inputs: `DataDecide-ppl-results` (11 corpora), the Part 2 extract, 24 recipes, 2
 
 Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21 and 1e22). Spearman of the seed difference in loss (sign flipped, so positive means lower loss goes with a higher score) against the seed difference in accuracy or normalized gold-choice log-prob (`choice_logprob`). The preregistered family is Paloma-16 against ARC-Easy, HellaSwag and MMLU (6 tests): smallest p = 0.19. Deviation: the script also ran Paloma-14, Uncheatable and HellaSwag `acc_norm` (21 tests in all); one has p = 0.011 (Paloma-14 vs MMLU, n = 9), which does not pass Bonferroni (0.0024). No detectable coupling; with 9 to 11 pairs only |rho| above about 0.6 could reach p < 0.05.
 
-### Part 9.2: MARINER swarms (GPU, in progress)
+### Part 9.2: MARINER swarms (GPU)
 
 - Pilot 1 (`kbqrw4z406tqs2`, 10:54 to 11:14 UTC, about $1.46): the spec check passed (81 leaf tasks, all log-likelihood requests). Running 3 vLLM engines per GPU at 0.25 memory each failed: one engine did not start, and the finished checkpoint had most instances fail (for example 96 of about 10,000 HellaSwag items scored). No accuracy from this pod is used. I stopped it.
 - Pilot 2 (`bnryzb7swbccbf`, 11:14 to 11:45 UTC, about $2.25): one engine per GPU at 0.85 memory. It scored Llama 200M/6B `proportional_repeat_00` with all 68,830 instances and no errors, in 1,478 s. This run is the full official reference for the Llama family. At this speed the queue would cost about $1,900, so Amendment 9.4 switched to the batched scorer `pod/p9/p9_fast.py`.
@@ -436,7 +436,25 @@ Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21
 - Main pods:
   - Delphi and Part 7: `ghanv0q5y2y0av`, fast scorer, 4 H100s from 13:39 UTC.
   - Qwen3: `gfzcyysy6ndx2i`, fast scorer, 4 H100s from 13:40 UTC.
-  - Llama: official harness. Pod A `76ozkh9qk3iron` has 4 H100s from 14:11 UTC; pod B follows.
+  - Llama: official harness on 1-H100 pods sharing a claim queue (Amendment 9.7). After failed multi-GPU and two-process attempts (pod log in the protocol record), 7 pods ran: `rk9uswsuyzg14m`, `3y3put30w4tj6z`, `yhzgqlq6crkw7y`, `lpxuk65wofaghj` from 15:16 UTC, `m4e5kgqzrmqyvx` from 17:20 UTC, `y7nc15kgz8j8n2` and `shdyivz3zxn3df` from 19:33 UTC, all stopped at 00:00 UTC (Amendment 9.9).
+- Completeness: every output used has all 68,830 instances (`p9_swarm.py` and `p9_family.py` drop any other; none dropped). Scorers: Llama official only; Qwen3, Delphi and Part 7 batched scorer only (asserted per swarm).
+
+### Part 9.2 results (`p9_swarm.py` -> `results/p9_swarm.json`; sensitivity `results/p9_swarm_single_se.json`)
+
+Task filter (preregistered): 20 of 25 units kept (mean over the ten Llama 200M/6B repeats at least 3 SE of the ten-repeat mean above chance). Dropped: Natural Questions, MedMCQA, MMLU humanities, MMLU STEM, basic-skills arithmetic. Sensitivity with the single-run SE also drops ARC-Challenge and DROP (18 units).
+
+LLAMA_A_PLACEHOLDER
+
+- B, same scale (Qwen3, 238 mixtures, exploratory per the plan): Uncheatable agrees with the accuracy macro on 0.702 of 28,203 pairs (Spearman 0.572); OBE Easy BPB 0.733. Approximate noise ceilings from the ten repeats (observed gap treated as true, so optimistic): accuracy 0.894, Uncheatable 0.986, OBE Easy 0.972; treating gaps as noisy gives about 0.86 and 0.98.
+- C, deletions (Qwen3 only; the Llama deletion test was dropped for cost, Amendment 9.7): 39 deletions against 11 baselines. Uncheatable Spearman +0.04 (p = 0.82), OBE Easy BPB +0.31 (p = 0.057). Only 4 deletions moved accuracy by more than 2 seed SDs (15 moved Uncheatable, 9 moved OBE Easy), so the test has little power.
+- D, seed coupling within the ten repeats (Pearson, Fisher 95% CI, higher-is-better signs): Llama 160M Uncheatable +0.29 [-0.42, 0.78], OBE +0.00 [-0.63, 0.63]; Llama 200M/6B -0.13 [-0.70, 0.55], +0.25 [-0.45, 0.76]; Qwen3 +0.11 [-0.56, 0.69], +0.51 [-0.18, 0.86]. All intervals include zero.
+- E, noise (seed SD, SNR = SD over mixtures / seed SD): accuracy macro 0.0025 (SNR 2.7) Llama 160M, 0.0033 (2.1) Llama 200M/6B, 0.0025 (2.9) Qwen3; Uncheatable 0.0011 (14.6), 0.0012 (13.0), 0.0009 (25.5); OBE Easy BPB 0.0054 (8.0), 0.0035 (8.1), 0.0038 (13.2). The Llama SNRs use the mixtures scored by the cut.
+
+### Part 9.3 family results (`p9_family.py` -> `results/p9_family.json`, exploratory)
+
+- Delphi (33 checkpoints, batched scorer). Seed 0 is from the older code version at 8 of 11 budgets, so the primary estimator is the same-code pair 42 vs 62746 (11 budgets), with permutation p-values: Paloma-16 Spearman +0.31 (p = 0.35), Paloma-14 +0.38 (p = 0.25), Uncheatable +0.76 (p = 0.008, 9 of 11 signs agree), 51-task BPB +0.04 (p = 0.93). The Uncheatable result is one lead among many Part 9 tests and does not survive a correction over the whole family. Pooled over all three seeds (22 df, includes the drift): r from -0.09 to +0.24, all intervals across zero. Accuracy seed SD is 0.001 to 0.005 at every budget.
+- Part 7 (all 167 BF16 checkpoints, batched scorer). These models are weak: accuracy macro 0.329 against 0.257 at chance; 16 of 20 units are 3 SE above chance (ARC-Challenge, basic-skills coding and string operations, and DROP are not). Within arms, lower loss goes with higher accuracy: Paloma-16 r = +0.44 [0.31, 0.56] (154 df), 51-task OBE Easy BPB +0.48 [0.34, 0.59] (149 df), and the mean of the 3 BPB tasks scored with accuracy +0.41 [0.27, 0.53] (154 df; a cluster bootstrap over seed clusters in the review gave [0.30, 0.58] for Paloma-16). Common random numbers help accuracy much less than loss: variance ratio for the accuracy difference 1.33 (slot4555, 20 pairs), 1.53 (beta2), 0.98 (qknorm), 0.91 (7A no-op, 12 pairs), 2.22 (7C no-op, 8 pairs); for Paloma-16 2.03, 1.90, 1.23, 1.76 and 7.46.
+- Review: Opus 5.5 at xhigh effort (Dec 5, 20:40 UTC) found two P0 wording errors (the pooled Delphi estimator and a general "positive at one size" claim) and several P1 items; all were fixed before the final numbers (protocol record of 20:50 UTC). The Gemini Neon audit of Part 9 is still owed.
 
 ## Limits
 
