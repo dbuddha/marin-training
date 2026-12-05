@@ -1,5 +1,6 @@
 import gzip
 import json
+import re
 import sys
 from collections import defaultdict
 
@@ -12,7 +13,7 @@ def load(path):
     specs = [t["task"] for t in x["metrics"]["tasks"]]
     out = {}
     for k, rows in x["instances"].items():
-        spec = k if k in specs else next(s for s in specs if k.startswith(s.replace(":", "_")))
+        spec = k if k in specs else next(s for s in specs if re.sub(r"_[0-9a-f]{6}$", "", k) == s.replace(":", "_"))
         out[spec] = rows
     return out
 

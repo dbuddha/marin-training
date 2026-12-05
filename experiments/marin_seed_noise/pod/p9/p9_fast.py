@@ -111,8 +111,9 @@ def score(model, seqs, meta, budget, dev):
         for c in range(0, len(sel), 4096):
             z = model.lm_head(sel[c:c + 4096]).float()
             t = tgt[c:c + 4096]
-            lp.append(z.log_softmax(-1).gather(1, t[:, None])[:, 0])
-            am.append(z.argmax(-1) == t)
+            zt = z.gather(1, t[:, None])[:, 0]
+            lp.append(zt - z.logsumexp(-1))
+            am.append(zt >= z.max(-1).values)
         lp, am = torch.cat(lp).cpu().numpy(), torch.cat(am).cpu().numpy()
         cuts = np.flatnonzero(np.diff(own)) + 1
         for seg_lp, seg_am, seg_own in zip(np.split(lp, cuts), np.split(am, cuts), np.split(own, cuts)):

@@ -1,0 +1,1 @@
+[{"swarm": "qwen3_360m_1p6b", "label": "proportional_repeat_00", "tasks": "RC+BPB", "ref_limit": 100, "tag": "_ref", "keep": true, "ref_mem": 0.9, "ref_max_len": 4096, "shard": 0}]
