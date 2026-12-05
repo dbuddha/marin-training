@@ -1,3 +1,4 @@
+import fcntl
 import gzip
 import json
 import os
@@ -48,6 +49,7 @@ P7 = ("dbuddha/marin-seed-noise-part7-ckpts", "e4a2a411a016f412b7341d79910b708d4
 DELPHI = json.loads((Path(__file__).parent / "manifest_pins.json").read_text())
 T0 = time.time()
 DEADLINE = T0 + float(os.environ.get("P9_DEADLINE_SEC", "3000"))
+REF_GAP = float(os.environ.get("P9_REF_GAP", "200"))
 api = HfApi()
 lock = threading.Lock()
 state = {"done": [], "failed": [], "durations": [], "started": T0}
@@ -145,9 +147,22 @@ def run_ref(item, mdir, dest):
     for t in p9_fast.expand_tasks(specs(item)):
         cmd += ["-t", t] + (["-o", f"limit={item['ref_limit']}"] if item.get("ref_limit") else [])
     lp = LOGS / f"{item['swarm']}_{item['label']}{item.get('tag', '_ref')}.log"
-    with open(lp, "w") as lf:
-        rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO,
-                            env=dict(os.environ, TOKENIZERS_PARALLELISM="false")).returncode
+    for k in range(4):
+        with open(ROOT / ".p9_ref_lock", "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            stamp = ROOT / ".p9_ref_start"
+            wait = stamp.stat().st_mtime + REF_GAP - time.time() if stamp.exists() else 0
+            if wait > 0:
+                time.sleep(wait)
+            stamp.write_text(str(time.time()))
+        shutil.rmtree(raw, ignore_errors=True)
+        with open(lp, "w") as lf:
+            rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO,
+                                env=dict(os.environ, TOKENIZERS_PARALLELISM="false")).returncode
+        if rc == 0 or "429" not in lp.read_text(errors="ignore"):
+            break
+        log(f"  HF 429 in {lp.name}, retry {k + 1}")
+        time.sleep(120 * (k + 1))
     (OUT / "logs").mkdir(parents=True, exist_ok=True)
     with open(lp, "rb") as a, gzip.open(OUT / "logs" / f"{lp.stem}.log.gz", "wb") as b:
         b.write(a.read()[-400000:])
