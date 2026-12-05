@@ -38,6 +38,8 @@ def fisher(x, y):
 def main():
     U = json.loads(Path(sys.argv[1]).read_text())
     md = {sw: mariner(sw) for sw in SWARMS}
+    scorers = {sw: sorted({v["scorer"] for k, v in U.items() if k.startswith(sw + "/")}) for sw in SWARMS}
+    assert all(len(v) == 1 for v in scorers.values()), scorers
     units = sorted(next(iter(U.values()))["units"])
     ref = [U[f"llama_200m_6b/{r}"]["units"] for r in REPS]
     keep = []
@@ -66,7 +68,7 @@ def main():
     M = {sw: {lab: metrics(sw, lab) for lab in md[sw]} for sw in SWARMS}
     M = {sw: {k: v for k, v in d.items() if v} for sw, d in M.items()}
     names = list(next(iter(M["llama_160m_1p2b"].values())))
-    res = {"filter": filt, "kept_units": keep, "counts": {sw: len(M[sw]) for sw in SWARMS}}
+    res = {"filter": filt, "kept_units": keep, "counts": {sw: len(M[sw]) for sw in SWARMS}, "scorers": scorers}
 
     def noise(sw):
         reps = [M[sw][r] for r in REPS if r in M[sw]]

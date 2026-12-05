@@ -1,5 +1,6 @@
 import gzip
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -20,11 +21,15 @@ def unit(spec):
 
 def extract(path):
     x = json.load(gzip.open(path, "rt"))
+    specs = [t["task"] for t in x["metrics"]["tasks"]]
+    inst = {}
+    for k, rows in x["instances"].items():
+        inst[k if k in specs else next(s for s in specs if re.sub(r"_[0-9a-f]{6}$", "", k) == s.replace(":", "_"))] = rows
     parts = defaultdict(list)
     bpb = {}
     for t in x["metrics"]["tasks"]:
         spec = t["task"]
-        rows = x["instances"][spec]
+        rows = inst[spec]
         if ":bpb" in spec:
             g = [r["model_output"][int(r["label"])] if len(r["model_output"]) > 1 else r["model_output"][0] for r in rows]
             bpb[spec] = float(np.mean([o["bits_per_byte"] for o in g]))
@@ -40,15 +45,16 @@ def extract(path):
         k = len(ps)
         units[u] = [float(np.mean([p[0] for p in ps])), float(sum(p[1] for p in ps) / k ** 2),
                     float(np.mean([p[2] for p in ps])), int(sum(p[3] for p in ps))]
-    return {"units": units, "bpb": bpb, "scorer": x["metrics"].get("scorer")}
+    scorer = (x["metrics"].get("scorer") or {}).get("name") or ("official" if "experiment_id" in x["metrics"] else None)
+    return {"units": units, "bpb": bpb, "scorer": scorer}
 
 
 if __name__ == "__main__":
     src, out = Path(sys.argv[1]), Path(sys.argv[2])
     res = {}
     for f in sorted(src.rglob("*.json.gz")):
-        if "/logs/" in str(f) or f.name.endswith(("_ref.json.gz", "_l100.json.gz", "_refB.json.gz")):
+        if "/logs/" in str(f) or f.name.endswith(("_l100.json.gz", "_refB.json.gz", "_fix.json.gz")):
             continue
-        res[f"{f.parent.name}/{f.name.removesuffix('.json.gz')}"] = extract(f)
+        res[f"{f.parent.name}/{f.name.removesuffix('.json.gz').removesuffix('_ref')}"] = extract(f)
     out.write_text(json.dumps(res))
     print(len(res), "checkpoints")

@@ -371,4 +371,23 @@ The first `p9_fidelity.py` run also mislabelled LAMBADA's BPB file as LAMBADA ac
 
 Delphi and Part 7 passed every 9.5 criterion. Their main run starts now with the tie fix, which does not change any non-LAMBADA metric. The Qwen3 reference is being rerun with `max_model_len=4096` and `gpu_memory_utilization=0.9`, after vLLM failed to allocate its KV cache.
 
+**Amendment 9.7, December 5, 2026, after the 9.6 check and before any Llama main-run checkpoint.**
+
+The Llama family fails the fidelity gate, so it uses the 9.4 fallback.
+- Two official runs of Llama 200M/6B `proportional_repeat_00` agree on 100% of 68,830 instances. They ran on different pods, with `batching.chunk_size` 2048 and 512, and their largest `sum_logits` difference is 0.24 nats on one continuation. The 9.6 bar is therefore 99.5%.
+- The fast scorer, with the tie fix, agrees with each official run on 98.505% of instances. That fails 9.6, even though it clears the 9.5 bar of 98.5%. LAMBADA is no longer one-sided, and the macro difference is +0.01 points.
+- For disclosure only: on the `limit=100` sample that the other families' gates used, Llama fast-versus-official agreement is 99.04% over 7,708 matched instances.
+
+Fallback design:
+- Llama checkpoints use the official harness, with one vLLM engine per H100 at 0.85 memory and `batching.chunk_size=2048`. That is about 1,440 s per checkpoint.
+- The pilot 2 output is the 200M/6B `proportional_repeat_00` result.
+- Queue `pod/p9/queue_main_llama_off.json` (495 items). Shards are assigned round-robin by queue position, so all GPUs work on one prefix. The order is:
+  1. the remaining 200M/6B repeats;
+  2. the ten 160M repeats;
+  3. the mixtures in the rng-221 order, with 160M and 200M/6B next to each other.
+- Analysis uses the longest complete prefix, as in 9.5.
+- Budget: Part 9 spend before this pod is at most $229, counting the two running main pods at their hard limits. The Llama pod (8 H100s) has a hard limit of 26,500 s, or $259, which keeps Part 9 at or under $488. I expect about 110 checkpoints: all 19 repeats plus about 45 mixtures per scale.
+- Scorers differ by family: official for Llama, fast for Qwen3, Delphi and Part 7. Every cross-family table states this, and no Llama analysis mixes scorers. The Llama fast-scorer gate files are not analysis inputs.
+- Analysis C (deletions) runs on Qwen3 only, because the Llama deletion runs do not fit in the budget.
+
 **Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
