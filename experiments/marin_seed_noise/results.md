@@ -429,7 +429,14 @@ Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21
   - Mean signed `sum_logits` difference (fast minus official) is between -0.0013 and +0.0034 nats in all four families.
   - The Llama failure has two parts. One is LAMBADA's greedy tie rule, now fixed. The other is near-tie flips on large tasks, such as Winogrande: 317 up and 275 down, p = 0.09.
   - Amendment 9.6 adds an official-versus-official agreement check on pod `2stl125bdlyniy`.
-- Main pods. Delphi and Part 7 run on `ghanv0q5y2y0av` (4 H100s, from 13:39 UTC); Qwen3 runs on `gfzcyysy6ndx2i` (4 H100s, from 13:40 UTC). The Llama main pod waits for the 9.6 check.
+- Llama A/A check, Amendment 9.6 (pod `2stl125bdlyniy`, about $4.39):
+  - Two official runs (chunk sizes 2048 and 512) agree on 100% of 68,830 instances.
+  - The tie-fixed fast scorer agrees with each official run on 98.505%, with a macro difference of +0.01 points. That is below the 99.5% bar, so Llama fails, and Amendment 9.7 moves it to the official harness.
+  - On the `limit=100` sample used by the other gates, Llama agreement is 99.04%. This is for disclosure only.
+- Main pods:
+  - Delphi and Part 7: `ghanv0q5y2y0av`, fast scorer, 4 H100s from 13:39 UTC.
+  - Qwen3: `gfzcyysy6ndx2i`, fast scorer, 4 H100s from 13:40 UTC.
+  - Llama: official harness. Pod A `76ozkh9qk3iron` has 4 H100s from 14:11 UTC; pod B follows.
 
 ## Limits
 
