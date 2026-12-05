@@ -1,0 +1,205 @@
+{
+ "recipes": 24,
+ "pairs": 276,
+ "seed_map": {
+  "150M/seed-15": "small aux 3",
+  "150M/seed-14": "small aux 2",
+  "150M/seed-2": "default",
+  "300M/seed-15": "small aux 3",
+  "300M/seed-14": "small aux 2",
+  "300M/seed-2": "default",
+  "1B/seed-4": "large aux 2",
+  "1B/seed-5": "large aux 3",
+  "1B/seed-2": "default"
+ },
+ "corpora": [
+  "c4_en",
+  "dolma_books",
+  "dolma_common-crawl",
+  "dolma_pes2o",
+  "dolma_reddit",
+  "dolma_stack",
+  "dolma_wiki",
+  "ice",
+  "m2d2_s2orc",
+  "pile",
+  "wikitext_103"
+ ],
+ "decision": {
+  "300M/k1": {
+   "accuracy": {
+    "macro/acc": 0.822463768115942,
+    "macro/lpc": 0.8442028985507246,
+    "ppl/mean": 0.3695652173913044,
+    "ppl/c4_en": 0.23913043478260868,
+    "ppl/dolma_books": 0.5,
+    "ppl/dolma_common-crawl": 0.24758454106280192,
+    "ppl/dolma_pes2o": 0.33816425120772947,
+    "ppl/dolma_reddit": 0.45410628019323673,
+    "ppl/dolma_stack": 0.3961352657004831,
+    "ppl/dolma_wiki": 0.24396135265700483,
+    "ppl/ice": 0.3997584541062802,
+    "ppl/m2d2_s2orc": 0.4166666666666667,
+    "ppl/pile": 0.38405797101449285,
+    "ppl/wikitext_103": 0.33816425120772947
+   },
+   "contrasts": {
+    "ppl/mean minus macro/acc": [
+     -0.45289855072463764,
+     -0.6565614368621174,
+     -0.20814611633577174
+    ],
+    "ppl/mean minus macro/lpc": [
+     -0.47463768115942023,
+     -0.6337361070488448,
+     -0.27852724793023337
+    ]
+   }
+  },
+  "300M/k3": {
+   "accuracy": {
+    "macro/acc": 0.8478260869565217,
+    "macro/lpc": 0.8405797101449275,
+    "ppl/mean": 0.36594202898550726,
+    "ppl/c4_en": 0.2427536231884058,
+    "ppl/dolma_books": 0.4963768115942029,
+    "ppl/dolma_common-crawl": 0.25,
+    "ppl/dolma_pes2o": 0.34782608695652173,
+    "ppl/dolma_reddit": 0.4528985507246377,
+    "ppl/dolma_stack": 0.40217391304347827,
+    "ppl/dolma_wiki": 0.2427536231884058,
+    "ppl/ice": 0.39492753623188404,
+    "ppl/m2d2_s2orc": 0.4166666666666667,
+    "ppl/pile": 0.38405797101449274,
+    "ppl/wikitext_103": 0.33695652173913043
+   },
+   "contrasts": {
+    "ppl/mean minus macro/acc": [
+     -0.48188405797101447,
+     -0.6931894374782306,
+     -0.23103880789022313
+    ],
+    "ppl/mean minus macro/lpc": [
+     -0.47463768115942023,
+     -0.6350155547874179,
+     -0.27610321036327806
+    ]
+   }
+  },
+  "150M/k1": {
+   "accuracy": {
+    "macro/acc": 0.7971014492753623,
+    "macro/lpc": 0.7922705314009661,
+    "ppl/mean": 0.37198067632850246,
+    "ppl/c4_en": 0.24154589371980675,
+    "ppl/dolma_books": 0.4963768115942029,
+    "ppl/dolma_common-crawl": 0.2560386473429952,
+    "ppl/dolma_pes2o": 0.3393719806763285,
+    "ppl/dolma_reddit": 0.4528985507246377,
+    "ppl/dolma_stack": 0.38768115942028986,
+    "ppl/dolma_wiki": 0.24637681159420288,
+    "ppl/ice": 0.3913043478260869,
+    "ppl/m2d2_s2orc": 0.4178743961352657,
+    "ppl/pile": 0.37801932367149754,
+    "ppl/wikitext_103": 0.33091787439613524
+   },
+   "contrasts": {
+    "ppl/mean minus macro/acc": [
+     -0.42512077294685985,
+     -0.6404687365983359,
+     -0.15274621212121242
+    ],
+    "ppl/mean minus macro/lpc": [
+     -0.4202898550724637,
+     -0.6005882193388667,
+     -0.19490700112134993
+    ]
+   }
+  },
+  "150M/k3": {
+   "accuracy": {
+    "macro/acc": 0.8079710144927537,
+    "macro/lpc": 0.8007246376811594,
+    "ppl/mean": 0.3695652173913043,
+    "ppl/c4_en": 0.2463768115942029,
+    "ppl/dolma_books": 0.5036231884057971,
+    "ppl/dolma_common-crawl": 0.2572463768115942,
+    "ppl/dolma_pes2o": 0.34057971014492755,
+    "ppl/dolma_reddit": 0.45652173913043476,
+    "ppl/dolma_stack": 0.38768115942028986,
+    "ppl/dolma_wiki": 0.2463768115942029,
+    "ppl/ice": 0.38405797101449274,
+    "ppl/m2d2_s2orc": 0.4166666666666667,
+    "ppl/pile": 0.3804347826086957,
+    "ppl/wikitext_103": 0.32608695652173914
+   },
+   "contrasts": {
+    "ppl/mean minus macro/acc": [
+     -0.43840579710144933,
+     -0.6566309869375908,
+     -0.1647352373431605
+    ],
+    "ppl/mean minus macro/lpc": [
+     -0.4311594202898551,
+     -0.623574144486692,
+     -0.2037364971914161
+    ]
+   }
+  }
+ },
+ "snr_150M": {
+  "macro/acc": 3.2012003327864047,
+  "macro/lpc": 2.9324155708790522,
+  "ppl/mean": 20.871904948123362,
+  "ppl/c4_en": 34.59194139935197,
+  "ppl/dolma_books": 24.418442704386493,
+  "ppl/dolma_common-crawl": 37.41190398821019,
+  "ppl/dolma_pes2o": 27.30223577851646,
+  "ppl/dolma_reddit": 25.493174984389256,
+  "ppl/dolma_stack": 18.12291939626474,
+  "ppl/dolma_wiki": 18.128683819653062,
+  "ppl/ice": 14.280312304475558,
+  "ppl/m2d2_s2orc": 21.062953961394804,
+  "ppl/pile": 18.89244510064476,
+  "ppl/wikitext_103": 9.324640705052056
+ },
+ "same_scale_1B": {
+  "macro/acc": 1.0,
+  "macro/lpc": 0.8985507246376812,
+  "ppl/mean": 0.35144927536231885,
+  "ppl/c4_en": 0.2463768115942029,
+  "ppl/dolma_books": 0.5,
+  "ppl/dolma_common-crawl": 0.26811594202898553,
+  "ppl/dolma_pes2o": 0.36594202898550726,
+  "ppl/dolma_reddit": 0.44565217391304346,
+  "ppl/dolma_stack": 0.42391304347826086,
+  "ppl/dolma_wiki": 0.2717391304347826,
+  "ppl/ice": 0.4057971014492754,
+  "ppl/m2d2_s2orc": 0.43478260869565216,
+  "ppl/pile": 0.3695652173913043,
+  "ppl/wikitext_103": 0.358695652173913,
+  "single_seed_acc_vs_3seed_acc": [
+   0.9420289855072463,
+   0.9492753623188406,
+   0.9420289855072463
+  ]
+ },
+ "coupling_300M": {
+  "ppl/mean vs macro/acc": {
+   "r": 0.20220358726622603,
+   "df": 48,
+   "ci95": [
+    -0.080690555764826,
+    0.454949808484572
+   ]
+  },
+  "ppl/mean vs macro/lpc": {
+   "r": 0.014702243037161594,
+   "df": 48,
+   "ci95": [
+    -0.26473372000394,
+    0.29186039638727546
+   ]
+  }
+ }
+}
