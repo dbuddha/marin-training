@@ -387,8 +387,12 @@ Fallback design:
   3. the mixtures in the rng-221 order, with 160M and 200M/6B next to each other.
 - Analysis uses the longest complete prefix, as in 9.5.
 - Budget: Part 9 spend before the Llama pods is at most $229, counting the two running main pods at their hard limits. The account allows 16 concurrent GPUs, and only 6 were free, so Llama runs on two 4-H100 pods.
-  - Pod A runs queue items 0 to 63. The first pod A (`76ozkh9qk3iron`) was stopped after 9 minutes, before any checkpoint finished. Four official runs loading tasks at once use more than Hugging Face's limit of 1,000 API calls per 5 minutes, because one full task load makes about 283 calls. The runner now starts official runs at least 200 s apart on each pod, and retries a run that failed on HTTP 429. The relaunched pod A (`p5z9g49bsq3swn`) uses the same queue (`queue_main_llama_offA.json`) and limits: a hard limit of 27,600 s ($134.60).
-  - Pod B starts after the Qwen3 pod is terminated. It runs items 64 onward (`queue_main_llama_offB.json`), with a hard limit set from the actual spend at launch, so that Part 9 stays at or under $500.
+  - Pod changes before any Llama checkpoint finished:
+    - The first two pod A attempts (`76ozkh9qk3iron`, `p5z9g49bsq3swn`) were stopped before scoring because of Hugging Face API rate limits. One full task load makes about 283 API calls, and the limit is 1,000 per 5 minutes. The runner now spaces Hub-heavy task loads at least 310 s apart on each pod and retries rate-limited fetches and loads.
+    - The third attempt (`jg318b392tev1f`) showed that the OLMo-Eval worker sets `CUDA_VISIBLE_DEVICES` from its own GPU plan. Every per-GPU official run therefore went to physical GPU 0, and three of four crashed for lack of memory.
+  - Each Llama pod therefore runs one official process at a time, with `-P` equal to its GPU count. That is OLMo-Eval's own data parallelism: one vLLM engine per GPU at 0.85 memory.
+  - Pods share the ordered queue `queue_main_llama_off.json` through claim files in `dbuddha/marin-p9-work/claims/llama_off/`, so a second pod continues the same prefix.
+  - Pod A is `ice8zb0ubp0h7f`, with 4 H100s and a hard limit of 27,600 s ($134.60). Pod B starts after the Qwen3 pod ends. Its hard limit is set from the actual spend so that Part 9 stays at or under $500. Its first item rescores `proportional_repeat_00` with `-P`, to check against the single-engine pilot 2 run.
   - I expect about 120 checkpoints in total: all 19 repeats plus about 50 mixtures per scale.
 - Scorers differ by family: official for Llama, fast for Qwen3, Delphi and Part 7. Every cross-family table states this, and no Llama analysis mixes scorers. The Llama fast-scorer gate files are not analysis inputs.
 - Analysis C (deletions) runs on Qwen3 only, because the Llama deletion runs do not fit in the budget.
