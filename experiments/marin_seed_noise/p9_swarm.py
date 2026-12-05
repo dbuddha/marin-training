@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -28,6 +29,14 @@ def agree(r, t):
     return float(np.mean(np.where(s > 0, 1.0, np.where(s < 0, 0.0, 0.5))))
 
 
+def agree_b(r, t, idx):
+    r, t, idx = np.asarray(r), np.asarray(t), np.asarray(idx)
+    i, j = np.triu_indices(len(r), 1)
+    k = idx[i] != idx[j]
+    s = np.sign(r[i[k]] - r[j[k]]) * np.sign(t[i[k]] - t[j[k]])
+    return float(np.mean(np.where(s > 0, 1.0, np.where(s < 0, 0.0, 0.5))))
+
+
 def fisher(x, y):
     r = float(np.corrcoef(x, y)[0, 1])
     se = 1 / math.sqrt(len(x) - 3)
@@ -49,7 +58,7 @@ def main():
     filt = {}
     for u in units:
         m = np.mean([x[u][0] for x in ref])
-        se = math.sqrt(np.mean([x[u][1] for x in ref]) / len(ref))
+        se = math.sqrt(np.mean([x[u][1] for x in ref]) / (1 if os.environ.get("P9_FILTER_SINGLE") else len(ref)))
         c = ref[0][u][2]
         filt[u] = {"mean": float(m), "chance": c, "se": se, "z": (m - c) / se, "kept": bool(m - c >= 3 * se)}
         if filt[u]["kept"]:
@@ -111,9 +120,9 @@ def main():
     for _ in range(2000 if pre else 0):
         b = rng.choice(len(pre), len(pre))
         t = truth[b]
-        a = agree([small[i]["acc_macro"] for i in b], t)
+        a = agree_b([small[i]["acc_macro"] for i in b], t, b)
         for n in con:
-            con[n].append(agree([small[i][n] for i in b], t) - a)
+            con[n].append(agree_b([small[i][n] for i in b], t, b) - a)
     if pre:
         res["A_decision"] = {"n_mixtures": len(pre), "pairs": len(pre) * (len(pre) - 1) // 2, "best_snr_unit": best,
                          "accuracy": da,
@@ -160,7 +169,7 @@ def main():
                       "sign_agree_big": int((np.sign(dx[big]) == np.sign(dy[big])).sum()),
                       "n_metric_big": int((np.abs(dx) > 2 * sd[n]).sum()), "n_acc_big": int((np.abs(dy) > 2 * sd["acc_macro"]).sum())}
         res["C_deletions"][sw] = out
-    (HERE / "results" / "p9_swarm.json").write_text(json.dumps(res, indent=1))
+    (HERE / "results" / ("p9_swarm_single_se.json" if os.environ.get("P9_FILTER_SINGLE") else "p9_swarm.json")).write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k not in ("filter", "E_noise")}, indent=1)[:6000])
     print("kept", len(keep), "of", len(units), [u for u in units if u not in keep])
 

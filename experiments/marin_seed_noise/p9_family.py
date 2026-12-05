@@ -11,9 +11,9 @@ from scipy import stats
 HERE = Path(__file__).resolve().parent
 
 
-def fisher(x, y):
+def fisher(x, y, df=None):
     r = float(np.corrcoef(x, y)[0, 1])
-    se = 1 / math.sqrt(len(x) - 3)
+    se = 1 / math.sqrt((df + 1 if df else len(x)) - 3)
     z = math.atanh(r)
     return {"r": r, "n": len(x), "ci95": [math.tanh(z - 1.96 * se), math.tanh(z + 1.96 * se)]}
 
@@ -26,9 +26,17 @@ def pooled(groups, a, b):
         ma, mb = np.mean([r[a] for r in g]), np.mean([r[b] for r in g])
         x += [r[a] - ma for r in g]
         y += [r[b] - mb for r in g]
-    out = fisher(x, y)
-    out["df"] = len(x) - sum(1 for g in groups if len(g) >= 2)
+    df = len(x) - sum(1 for g in groups if len(g) >= 2)
+    out = fisher(x, y, df)
+    out["df"] = df
     return out
+
+
+def perm_spearman(x, y, n=20000):
+    rho = stats.spearmanr(x, y)[0]
+    rng = np.random.default_rng(221)
+    null = np.array([stats.spearmanr(x, rng.permutation(y))[0] for _ in range(n)])
+    return float(rho), float((np.sum(np.abs(null) >= abs(rho) - 1e-12) + 1) / (n + 1))
 
 
 def main():
@@ -59,8 +67,8 @@ def main():
     for m in ["paloma_16", "paloma_14", "uncheatable", "task_bpb"]:
         dx = [g[0][m] - g[1][m] for g in same if len(g) == 2]
         dy = [g[0]["acc"] - g[1]["acc"] for g in same if len(g) == 2]
-        rho, p = stats.spearmanr(dx, dy)
-        d["D_same_code_pair"][m] = {"spearman": float(rho), "p": float(p), "n": len(dx),
+        rho, p = perm_spearman(dx, dy)
+        d["D_same_code_pair"][m] = {"spearman": rho, "p_perm": p, "n": len(dx), "pearson": fisher(dx, dy),
                                     "sign_agree": int(sum(np.sign(a) == np.sign(b) for a, b in zip(dx, dy)))}
     d["scale_spearman_acc_vs_paloma16"] = float(stats.spearmanr([np.mean([x["paloma_16"] for x in v]) for v in rows.values()],
                                                                 [np.mean([x["acc"] for x in v]) for v in rows.values()])[0])

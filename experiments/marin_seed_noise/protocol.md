@@ -411,4 +411,10 @@ Fallback design:
 - Gate, fixed now: the first item on the first such pod rescores Llama 200M/6B `proportional_repeat_00` while the second process runs. Its per-instance metrics must match the pilot 2 official run on 100% of instances, as the two official runs did in 9.6.
 - If the gate fails, that pod's outputs are discarded, and the pod is stopped.
 
+**Record, December 5, 2026, 20:50 UTC (no change to the plan).**
+- The Amendment 9.9 gate failed. On pod `9axowv2avjrnv3`, two official processes on one H100 at memory 0.42 each produced outputs with only 1,561 of 68,830 instances (`proportional_repeat_00_dual` and `run_00175`). I stopped the pod at 19:06 UTC, deleted its 10 claims so the single-process pods rescore those items, and excluded its outputs. The analyses keep only outputs with all 68,830 instances.
+- Two more single-process 1-H100 Llama pods (`y7nc15kgz8j8n2`, `shdyivz3zxn3df`) started at 19:33 UTC with the same 00:00 UTC stop.
+- Correction to the wording of 9.8 and 9.9: "before any Llama accuracy outcome was read" should read "before any Llama mixture outcome was read". The Llama repeat-based task filter and analyses D and E had been computed at 17:35 UTC (commit `69f20c2`); no mixture comparison had been run.
+- Review fixes (Opus 5.5, xhigh): pooled correlations use Fisher SE $1/\sqrt{df-2}$; the Delphi coupling uses the same-code seed pair with permutation p-values, as in 9.1; the bootstrap for analysis A drops pairs of duplicated mixtures, as in 9.0; a sensitivity check applies the filter with the single-run item SE (18 groups).
+
 **Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
