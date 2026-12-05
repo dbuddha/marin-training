@@ -49,7 +49,7 @@ P7 = ("dbuddha/marin-seed-noise-part7-ckpts", "e4a2a411a016f412b7341d79910b708d4
 DELPHI = json.loads((Path(__file__).parent / "manifest_pins.json").read_text())
 T0 = time.time()
 DEADLINE = T0 + float(os.environ.get("P9_DEADLINE_SEC", "3000"))
-REF_GAP = float(os.environ.get("P9_REF_GAP", "240"))
+REF_GAP = float(os.environ.get("P9_REF_GAP", "310"))
 api = HfApi()
 lock = threading.Lock()
 state = {"done": [], "failed": [], "durations": [], "started": T0}
@@ -67,14 +67,31 @@ def specs(item):
     return RC + (BPB51 if "BPB51" in item["tasks"] else BPB if "BPB" in item["tasks"] else [])
 
 
+def hub_slot():
+    with open(ROOT / ".p9_ref_lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        stamp = ROOT / ".p9_ref_start"
+        wait = stamp.stat().st_mtime + REF_GAP - time.time() if stamp.exists() else 0
+        if wait > 0:
+            time.sleep(wait)
+        stamp.write_text(str(time.time()))
+
+
 def tasks_for(item):
-    out = []
-    for sp in specs(item):
-        k = (sp, item.get("limit", 0))
-        if k not in TASKS:
-            TASKS[k] = p9_fast.load_tasks([sp], k[1])
-        out += TASKS[k]
-    return out
+    miss = [sp for sp in specs(item) if (sp, item.get("limit", 0)) not in TASKS]
+    if miss:
+        hub_slot()
+    for sp in miss:
+        for k in range(6):
+            try:
+                TASKS[(sp, item.get("limit", 0))] = p9_fast.load_tasks([sp], item.get("limit", 0))
+                break
+            except Exception as e:
+                log(f"  task load retry {k + 1} {sp}: {repr(e)[:200]}")
+                if k == 5:
+                    raise
+                time.sleep(120 * (k + 1))
+    return [t for sp in specs(item) for t in TASKS[(sp, item.get("limit", 0))]]
 
 
 def convert_p7(src, dst):
@@ -149,13 +166,7 @@ def run_ref(item, mdir, dest):
         cmd += ["-t", t] + (["-o", f"limit={item['ref_limit']}"] if item.get("ref_limit") else [])
     lp = LOGS / f"{item['swarm']}_{item['label']}{item.get('tag', '_ref')}.log"
     for k in range(4):
-        with open(ROOT / ".p9_ref_lock", "a") as lk:
-            fcntl.flock(lk, fcntl.LOCK_EX)
-            stamp = ROOT / ".p9_ref_start"
-            wait = stamp.stat().st_mtime + REF_GAP - time.time() if stamp.exists() else 0
-            if wait > 0:
-                time.sleep(wait)
-            stamp.write_text(str(time.time()))
+        hub_slot()
         shutil.rmtree(raw, ignore_errors=True)
         with open(lp, "w") as lf:
             rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO,
