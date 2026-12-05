@@ -385,6 +385,35 @@ Script: `audit_belay_registry.py`. Output: `results/belay_registry_audit.json`.
 - **`d512 -> d768` win retention (26 multi-stage ideas; note multiple unmatched trials per idea):** per-idea **median** across trials retains **6 / 10 (`60.0%`)** of `<= -0.005` wins (`9/10` keep sign, attenuation `0.95x`); best-of-trials (`min()`, subject to winner's-curse selection) retains **12 / 19 (`63.2%`)** (`17/19` keep sign, `0.62x` attenuation).
 - **Competitive 4-rung ladders (`d512 -> d1280`, `n = 17`):** **10 / 15 (`66.7%`)** of `<= -0.005` wins at `d512` retain `<= -0.005` at `d1280` (3 flip to `>= 0`).
 
+## Part 9: Corpus perplexity versus downstream accuracy (protocol `a0dd74d`; CPU parts run Dec 5)
+
+### Part 9.0: DataDecide (`ppl_vs_downstream.py`, `results/ppl_vs_downstream.json`; Opus 5.5 review Dec 5: no P0, wording fixes applied)
+
+Inputs: `DataDecide-ppl-results` (11 corpora), the Part 2 extract, 24 recipes, 276 pairs. Seeds were mapped by exact match of per-recipe HellaSwag `acc_per_char` against `DataDecide-eval-results` (mean absolute difference 0 for all 9 size-seed cells). All 216 runs have perplexity at the decision steps.
+
+| Decide at | Ten-task accuracy | Ten-task log-prob | Mean log-perplexity (11 corpora) | Perplexity minus accuracy, 95% CI |
+|---|---:|---:|---:|---|
+| 300M, 1 seed (primary) | 0.822 | 0.844 | **0.370** | -0.453 [-0.657, -0.208] |
+| 300M, 3 seeds | 0.848 | 0.841 | 0.366 | -0.482 [-0.693, -0.231] |
+| 150M, 1 seed | 0.797 | 0.792 | 0.372 | -0.425 [-0.640, -0.153] |
+| 150M, 3 seeds | 0.808 | 0.801 | 0.370 | -0.438 [-0.657, -0.165] |
+
+- Single corpora at 300M with one seed: 0.239 (C4) to 0.500 (Dolma Books); every corpus is at or below chance.
+- Same scale (1B, three-seed means): the perplexity ranking agrees with the accuracy ranking on 0.351 of pairs (recipe-bootstrap CI 0.208 to 0.509; Kendall tau -0.30, p = 0.044 assuming independent recipes; single corpora 0.246 to 0.500). This is weakly negative, more pairs reversed than agreed, and uses the same 24 recipes, so it is not independent of the decision result. The ten-task log-prob ranking agrees on 0.899.
+- Sanity check of orientation: each recipe's own corpus wins where expected (the C4 recipe has the lowest C4 perplexity, 13.9), while quality-filtered recipes have higher perplexity and higher accuracy (for example DCLM top-3% by FineWeb classifier: C4 perplexity 26.1). Spearman of 1B accuracy with mean log-perplexity across recipes is +0.42 (p = 0.04), the wrong direction for a quality proxy.
+- Noise: perplexity is far less noisy than accuracy (SNR at 150M: mean log-perplexity 20.9, corpora 9.3 to 37.4; ten-task accuracy 3.2, log-prob 2.9). High SNR measures something reliably, but here it is not downstream accuracy.
+- Seed coupling at 300M (within-recipe deviations, 48 df): no detectable coupling, r = +0.20 [-0.08, +0.45] between lower perplexity and higher accuracy; r = +0.01 with ten-task log-prob. The link from the perplexity file to these runs rests on shared seed labels, which the data cannot confirm; relabelling seeds gives r from -0.26 to +0.18 (review check, not preregistered).
+- Where the gap comes from (review check, post hoc): the 8 Dolma-containing recipes and `c4` have the lowest perplexity and the lowest accuracy. On the other 15 recipes (DCLM, Falcon, FineWeb) the two rules are close at 300M with one seed (perplexity 0.629, accuracy 0.667); within the Dolma recipes they are 0.321 and 0.917. Averaging only the 5 non-Dolma corpora gives 0.367 and the Pile alone 0.384, so the result is not only an in-domain artifact. Other corpus weightings give 0.349 to 0.379. Read -0.45 as a property of this recipe set: breadth of coverage lowers perplexity, while QA-targeted filtering raises accuracy.
+- Prior work: the DataDecide paper does not test corpus perplexity as a decision rule; Lourie et al. (2025, Section 3) show qualitatively that the validation corpus can reverse rankings. This part measures that question as decision accuracy; it is not a new phenomenon.
+
+### Part 9.1: Delphi seed coupling (`delphi_ppl_coupling.py`, `results/delphi_ppl_coupling.json`, exploratory)
+
+Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21 and 1e22). Spearman of the seed difference in loss (sign flipped, so positive means lower loss goes with a higher score) against the seed difference in accuracy or normalized gold-choice log-prob (`choice_logprob`). The preregistered family is Paloma-16 against ARC-Easy, HellaSwag and MMLU (6 tests): smallest p = 0.19. Deviation: the script also ran Paloma-14, Uncheatable and HellaSwag `acc_norm` (21 tests in all); one has p = 0.011 (Paloma-14 vs MMLU, n = 9), which does not pass Bonferroni (0.0024). No detectable coupling; with 9 to 11 pairs only |rho| above about 0.6 could reach p < 0.05.
+
+### Part 9.2: MARINER swarms (GPU, in progress)
+
+Pilot pod `kbqrw4z406tqs2` launched Dec 5 10:54 UTC. Results will be added here.
+
 ## Limits
 
 - DataDecide and Delphi provide 3 seeds per configuration (2 df per rung; 1 df for same-codebase `42 vs 62746`); Marin Part 4 provides 10 repeats per swarm (9 df); Part 6B provides 12 SFT seeds (11 df); Part 7 provides 6x6 grid + 10 to 20 pairs per arm.
