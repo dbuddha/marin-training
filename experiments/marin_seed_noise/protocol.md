@@ -390,9 +390,14 @@ Fallback design:
   - Pod changes before any Llama checkpoint finished:
     - The first two pod A attempts (`76ozkh9qk3iron`, `p5z9g49bsq3swn`) were stopped before scoring because of Hugging Face API rate limits. One full task load makes about 283 API calls, and the limit is 1,000 per 5 minutes. The runner now spaces Hub-heavy task loads at least 310 s apart on each pod and retries rate-limited fetches and loads.
     - The third attempt (`jg318b392tev1f`) showed that the OLMo-Eval worker sets `CUDA_VISIBLE_DEVICES` from its own GPU plan. Every per-GPU official run therefore went to physical GPU 0, and three of four crashed for lack of memory.
-  - Each Llama pod therefore runs one official process at a time, with `-P` equal to its GPU count. That is OLMo-Eval's own data parallelism: one vLLM engine per GPU at 0.85 memory.
-  - Pods share the ordered queue `queue_main_llama_off.json` through claim files in `dbuddha/marin-p9-work/claims/llama_off/`, so a second pod continues the same prefix.
-  - Pod A is `ice8zb0ubp0h7f`, with 4 H100s and a hard limit of 27,600 s ($134.60). Pod B starts after the Qwen3 pod ends. Its hard limit is set from the actual spend so that Part 9 stays at or under $500. Its first item rescores `proportional_repeat_00` with `-P`, to check against the single-engine pilot 2 run.
+  - A 4-GPU pod (`ice8zb0ubp0h7f`) then ran one official process with `-P 4`. The default harness ignores `-P`, so the process used one engine at 48 items/s. I stopped it before its first checkpoint finished and cleared its claims.
+  - Final Llama design: four 1-H100 pods, each running one single-engine official process, which is the configuration the gate validated. The pods are `rk9uswsuyzg14m`, `3y3put30w4tj6z`, `yhzgqlq6crkw7y` and `lpxuk65wofaghj`.
+    - Each has a hard limit of 43,200 s ($52.70).
+    - Starts are staggered by 300 s, so task loads stay under the API limit.
+    - The pods share the ordered queue `queue_main_llama_off.json` through claim files in `dbuddha/marin-p9-work/claims/llama_off/`.
+    - The account's 16-GPU limit was full, so no more pods fit until the Qwen3 pod ends.
+    - At about 1,480 s per checkpoint, four pods give about 115 checkpoints in 12 hours.
+    - A claimed item with no output, which can happen at a pod's deadline, ends the usable prefix.
   - I expect about 120 checkpoints in total: all 19 repeats plus about 50 mixtures per scale.
 - Scorers differ by family: official for Llama, fast for Qwen3, Delphi and Part 7. Every cross-family table states this, and no Llama analysis mixes scorers. The Llama fast-scorer gate files are not analysis inputs.
 - Analysis C (deletions) runs on Qwen3 only, because the Llama deletion runs do not fit in the budget.
