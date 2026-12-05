@@ -386,7 +386,10 @@ Fallback design:
   2. the ten 160M repeats;
   3. the mixtures in the rng-221 order, with 160M and 200M/6B next to each other.
 - Analysis uses the longest complete prefix, as in 9.5.
-- Budget: Part 9 spend before this pod is at most $229, counting the two running main pods at their hard limits. The Llama pod (8 H100s) has a hard limit of 26,500 s, or $259, which keeps Part 9 at or under $488. I expect about 110 checkpoints: all 19 repeats plus about 45 mixtures per scale.
+- Budget: Part 9 spend before the Llama pods is at most $229, counting the two running main pods at their hard limits. The account allows 16 concurrent GPUs, and only 6 were free, so Llama runs on two 4-H100 pods.
+  - Pod A (`76ozkh9qk3iron`) runs queue items 0 to 63 (`queue_main_llama_offA.json`), with a hard limit of 27,600 s ($134.60).
+  - Pod B starts after the Qwen3 pod is terminated. It runs items 64 onward (`queue_main_llama_offB.json`), with a hard limit set from the actual spend at launch, so that Part 9 stays at or under $500.
+  - I expect about 120 checkpoints in total: all 19 repeats plus about 50 mixtures per scale.
 - Scorers differ by family: official for Llama, fast for Qwen3, Delphi and Part 7. Every cross-family table states this, and no Llama analysis mixes scorers. The Llama fast-scorer gate files are not analysis inputs.
 - Analysis C (deletions) runs on Qwen3 only, because the Llama deletion runs do not fit in the budget.
 
