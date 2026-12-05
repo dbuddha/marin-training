@@ -402,4 +402,6 @@ Fallback design:
 - Scorers differ by family: official for Llama, fast for Qwen3, Delphi and Part 7. Every cross-family table states this, and no Llama analysis mixes scorers. The Llama fast-scorer gate files are not analysis inputs.
 - Analysis C (deletions) runs on Qwen3 only, because the Llama deletion runs do not fit in the budget.
 
+**Amendment 9.8, December 5, 2026, 17:40 UTC, before any Llama accuracy outcome was read (deadline).** Deepak needs the final report ready by 05:00 UTC on December 6. All Llama pods stop at 01:00 UTC, and the analysed set is the longest complete prefix of the ordered queue at that time. Two more 1-H100 Llama pods start when the Delphi and Part 7 pod ends (about 20:10 UTC), with hard limits at 01:00 UTC. The cut depends only on the clock, not on any outcome. Expected Part 9 total: about $470.
+
 **Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
