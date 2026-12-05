@@ -26,6 +26,15 @@ RC = [
     "sciq:rc:olmo3base", "medmcqa:rc:olmo3base", "basic_skills:rc:olmo3base", "lambada",
 ]
 BPB = ["arc_easy:bpb:olmo3base", "hellaswag:bpb:olmo3base", "sciq:bpb:olmo3base"]
+BPB51 = [
+    "minerva_math:bpb:olmo3base", "olmobase:easy:code:bpb", "arc:bpb:olmo3base", "mmlu:bpb", "csqa:bpb:olmo3base",
+    "hellaswag:bpb:olmo3base", "winogrande:bpb:olmo3base", "socialiqa:bpb:olmo3base", "piqa:bpb:olmo3base",
+    "coqa:bpb:olmo3base", "drop:bpb:olmo3base", "jeopardy:bpb:olmo3base", "naturalqs:bpb:olmo3base",
+    "squad:bpb:olmo3base", "sciq:bpb:olmo3base", "basic_skills:bpb:olmo3base", "lambada:bpb:olmo3base",
+    "medmcqa:bpb:olmo3base",
+]
+P7 = ("dbuddha/marin-seed-noise-part7-ckpts", "e4a2a411a016f412b7341d79910b708d43ebd1f1")
+DELPHI = json.loads((Path(__file__).parent / "manifest_pins.json").read_text())
 T0 = time.time()
 DEADLINE = T0 + float(os.environ.get("P9_DEADLINE_SEC", "3000"))
 NWORK = int(os.environ.get("P9_WORKERS", "3"))
@@ -75,16 +84,60 @@ def compact(raw, dest):
     return len(out["instances"])
 
 
+def convert_p7(src, dst):
+    import torch
+    from safetensors.torch import load_file, save_file
+    cfg = json.loads((src / "config.json").read_text())
+    sd = load_file(str(src / "model.safetensors"))
+    d, nh, L = cfg["hidden_size"], cfg["num_attention_heads"], cfg["num_hidden_layers"]
+    out = {"model.embed_tokens.weight": sd["embed.weight"], "model.norm.weight": sd["final_norm.weight"]}
+    for l in range(L):
+        a, b = f"layers.{l}.", f"model.layers.{l}."
+        if a + "qkv_proj.weight" in sd:
+            q, k, v = sd[a + "qkv_proj.weight"].chunk(3, dim=0)
+        else:
+            q, k, v = sd[a + "q_proj.weight"], sd[a + "k_proj.weight"], sd[a + "v_proj.weight"]
+        out.update({b + "self_attn.q_proj.weight": q.contiguous(), b + "self_attn.k_proj.weight": k.contiguous(),
+                    b + "self_attn.v_proj.weight": v.contiguous(), b + "self_attn.o_proj.weight": sd[a + "o_proj.weight"],
+                    b + "input_layernorm.weight": sd[a + "attn_norm.weight"], b + "post_attention_layernorm.weight": sd[a + "ffn_norm.weight"],
+                    b + "mlp.gate_proj.weight": sd[a + "gate_proj.weight"], b + "mlp.up_proj.weight": sd[a + "up_proj.weight"],
+                    b + "mlp.down_proj.weight": sd[a + "down_proj.weight"]})
+        if cfg.get("qk_norm"):
+            out[b + "self_attn.q_norm.weight"] = sd[a + "q_norm.weight"]
+            out[b + "self_attn.k_norm.weight"] = sd[a + "k_norm.weight"]
+    qk = bool(cfg.get("qk_norm"))
+    hf = {"architectures": ["Qwen3ForCausalLM" if qk else "LlamaForCausalLM"], "model_type": "qwen3" if qk else "llama",
+          "vocab_size": cfg["vocab_size"], "hidden_size": d, "intermediate_size": cfg["intermediate_size"],
+          "num_hidden_layers": L, "num_attention_heads": nh, "num_key_value_heads": nh, "head_dim": d // nh,
+          "rms_norm_eps": cfg["rms_norm_eps"], "rope_theta": cfg["rope_theta"], "max_position_embeddings": 2048,
+          "tie_word_embeddings": True, "hidden_act": "silu", "attention_bias": False, "mlp_bias": False,
+          "torch_dtype": "bfloat16", "bos_token_id": 128000, "eos_token_id": 128001, "use_sliding_window": False}
+    dst.mkdir(parents=True, exist_ok=True)
+    save_file({k: v.to(torch.bfloat16).contiguous() for k, v in out.items()}, str(dst / "model.safetensors"), metadata={"format": "pt"})
+    (dst / "config.json").write_text(json.dumps(hf))
+    tok = snapshot_download("marin-community/marin-8b-base", allow_patterns=["tokenizer*", "special_tokens_map.json"])
+    for f in Path(tok).iterdir():
+        shutil.copy(f, dst / f.name)
+
+
 def eval_one(item, gpu):
     swarm, label, tag = item["swarm"], item["label"], item.get("tag", "")
-    tasks = RC + (BPB if "BPB" in item["tasks"] else [])
-    repo, sha = PINS[swarm]
+    tasks = RC + (BPB51 if "BPB51" in item["tasks"] else BPB if "BPB" in item["tasks"] else [])
     dest = OUT / swarm / f"{label}{tag}.json.gz"
     if dest.exists():
         return
     root = Path(f"/root/ckpt/{swarm}")
     t0 = time.time()
-    snapshot_download(repo_id=repo, revision=sha, allow_patterns=[f"{label}/*"], local_dir=str(root))
+    if swarm == "delphi":
+        pin = DELPHI[label]
+        snapshot_download(repo_id=pin["repo"], revision=pin["sha"], local_dir=str(root / label))
+    elif swarm == "part7":
+        snapshot_download(repo_id=P7[0], revision=P7[1], allow_patterns=[f"{label}/*"], local_dir=str(root / "raw"))
+        convert_p7(root / "raw" / label, root / label)
+        shutil.rmtree(root / "raw" / label, ignore_errors=True)
+    else:
+        repo, sha = PINS[swarm]
+        snapshot_download(repo_id=repo, revision=sha, allow_patterns=[f"{label}/*"], local_dir=str(root))
     raw = Path(f"/root/raw/{swarm}_{label}{tag}")
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default",

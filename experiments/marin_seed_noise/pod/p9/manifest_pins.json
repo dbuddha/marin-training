@@ -1,0 +1,187 @@
+{
+ "3e18-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-3e18-447Mparams-1.2Btokens",
+  "sha": "1de094b8f61acc828c31c75a2b0edcacb5a40898"
+ },
+ "3e18-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed42",
+  "sha": "2e429d47251557e85f434ff7c836622d11a5f687"
+ },
+ "3e18-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed62746",
+  "sha": "7e0fe3f31820e5617283a26d54e7435d1be9d891"
+ },
+ "9e18-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-9e18-550Mparams-2.9Btokens",
+  "sha": "21746a96dd08d17b7afec5b3fc76a4f0afbbb742"
+ },
+ "9e18-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-9e18-550Mparams-2.9Btokens-seed42",
+  "sha": "7b66c6d834855e69a07bbf59042a362731571026"
+ },
+ "9e18-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-9e18-550Mparams-2.9Btokens-seed62746",
+  "sha": "67e3b333c54415e343e7fc849f2b3792a656f4a6"
+ },
+ "2e19-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-2e19-837Mparams-3.6Btokens",
+  "sha": "f043fa35d9b45fbb4ec0e9e1a3ed0cc1b652c03f"
+ },
+ "2e19-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-2e19-837Mparams-3.6Btokens-seed42",
+  "sha": "e069fdb89f35eeff465f84cd82f877d5392b976d"
+ },
+ "2e19-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-2e19-837Mparams-3.6Btokens-seed62746",
+  "sha": "3a140b7a7bb35b550b4e75034589df0e5af81b76"
+ },
+ "3e19-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-3e19-998Mparams-5Btokens",
+  "sha": "1aa790e5d1e3402d4893e18b389f8bf007b8c267"
+ },
+ "3e19-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-3e19-998Mparams-5Btokens-seed42",
+  "sha": "885cb8c3f97e8067e6e57b190997eaf44ddeabbd"
+ },
+ "3e19-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-3e19-998Mparams-5Btokens-seed62746",
+  "sha": "bd54aa1a8a4be871f6761b27b74d70bf43f6f296"
+ },
+ "5e19-default": {
+  "kind": "model",
+  "repo": "rohithck/delphi-5e19-1.2Bparams-7.4Btokens",
+  "sha": "4517e2b739ad15a70d9adfa97a2de14349419d71"
+ },
+ "5e19-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-5e19-1.2Bparams-7.4Btokens-seed42",
+  "sha": "85db03e9cd301dfb4bafe1f0ee45af574ad2d37f"
+ },
+ "5e19-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-5e19-1.2Bparams-7.4Btokens-seed62746",
+  "sha": "15bdf711c310f2c884f36aa133ce5e4904109a5a"
+ },
+ "9e19-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-9e19-1.4Bparams-10.6Btokens",
+  "sha": "2d2a12c30e33447429c4f93f20ee7dd81e6a3655"
+ },
+ "9e19-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-9e19-1.4Bparams-10.6Btokens-seed42",
+  "sha": "485146efca48e5a29f02133adeaf65e3413b1a6f"
+ },
+ "9e19-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-9e19-1.4Bparams-10.6Btokens-seed62746",
+  "sha": "f8444f390ec78bbf0caf666d70f5ec4ed847deab"
+ },
+ "2e20-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-2e20-1.9Bparams-14.8Btokens",
+  "sha": "ce9db568dfb57de52bb7d48fcec95c00037cdf0f"
+ },
+ "2e20-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-2e20-1.9Bparams-14.8Btokens-seed42",
+  "sha": "c838101cf52606678d20e8d4a0c9a7a0649a6a66"
+ },
+ "2e20-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-2e20-1.9Bparams-14.8Btokens-seed62746",
+  "sha": "7e771795a251975031c460afd2ca7b83103dbeb4"
+ },
+ "3e20-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-3e20-2.5Bparams-18.6Btokens",
+  "sha": "8311e479c90e4985c57c4226dc2159e02c5bc92f"
+ },
+ "3e20-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-3e20-2.5Bparams-18.6Btokens-seed42",
+  "sha": "6b9d80dc3937747c1b772c3e789806f5c657ca6a"
+ },
+ "3e20-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-3e20-2.5Bparams-18.6Btokens-seed62746",
+  "sha": "19387712341af3d68c6e108da1f2187b2dcb7788"
+ },
+ "6e20-default": {
+  "kind": "model",
+  "repo": "rohithck/delphi-6e20-2.9Bparams-29.9Btokens",
+  "sha": "533b919fcb04a0440f4d6ccacd98a5b4e19ff344"
+ },
+ "6e20-seed42": {
+  "kind": "model",
+  "repo": "rohithck/delphi-6e20-2.9Bparams-29.9Btokens-seed42",
+  "sha": "aa6e7853ef87d81854cf78a8fc6791fe33fef35c"
+ },
+ "6e20-seed62746": {
+  "kind": "model",
+  "repo": "rohithck/delphi-6e20-2.9Bparams-29.9Btokens-seed62746",
+  "sha": "135c46271053f2523141750fb38f306b3b81dd80"
+ },
+ "1e21-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-1e21-3.4Bparams-46.3Btokens",
+  "sha": "37bd7d2052860f3f57a8e2e3d05064ad3cd2c4af"
+ },
+ "1e21-seed42": {
+  "kind": "model",
+  "repo": "marin-community/delphi-1e21-3.4Bparams-46.3Btokens-seed42",
+  "sha": "cf238a2356ec2180b35771d7b27964c7825dcbdf"
+ },
+ "1e21-seed62746": {
+  "kind": "model",
+  "repo": "marin-community/delphi-1e21-3.4Bparams-46.3Btokens-seed62746",
+  "sha": "63f48f18f81a57ec9b9d94b5805130b064d61aac"
+ },
+ "1e22-default": {
+  "kind": "model",
+  "repo": "marin-community/delphi-1e22-9.7Bparams-160Btokens",
+  "sha": "8ac32294003f38f06cc2664aece64e29c7d326ef"
+ },
+ "1e22-seed42": {
+  "kind": "model",
+  "repo": "marin-community/delphi-1e22-9.7Bparams-160Btokens-seed42",
+  "sha": "fb30c1b3c5da5f6ffa787a1892f8af9cbdc1e3d6"
+ },
+ "1e22-seed62746": {
+  "kind": "model",
+  "repo": "marin-community/delphi-1e22-9.7Bparams-160Btokens-seed62746",
+  "sha": "fcc5ce0cbf04bb105c0cff2952758ea9e2b9dcd3"
+ },
+ "mariner-llama-160m": {
+  "kind": "model",
+  "repo": "Calvin-Xu/mariner-swarm-llama-160m-1p2b",
+  "sha": "718721b6f896c8e32e4e3aaaf93445e7471f4d0b"
+ },
+ "mariner-llama-200m": {
+  "kind": "model",
+  "repo": "Calvin-Xu/mariner-swarm-llama-200m-6b",
+  "sha": "e211cb4b1d477c277c885f44e70a1bc83d5f395a"
+ },
+ "mariner-qwen3-360m": {
+  "kind": "model",
+  "repo": "Calvin-Xu/mariner-swarm-qwen3-360m-1p6b",
+  "sha": "978e52e5046d548d9905dec7c7030c68b594254d"
+ },
+ "mariner-data": {
+  "kind": "dataset",
+  "repo": "Calvin-Xu/mariner-data",
+  "sha": "836a8947703accba292c7e6e7e64add3d247a358"
+ }
+}
