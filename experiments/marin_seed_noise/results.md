@@ -412,7 +412,8 @@ Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21
 
 ### Part 9.2: MARINER swarms (GPU, in progress)
 
-Pilot pod `kbqrw4z406tqs2` launched Dec 5 10:54 UTC. Results will be added here.
+- Pilot 1 (`kbqrw4z406tqs2`, 10:54 to 11:14 UTC, about $1.46): the spec check passed (81 leaf tasks, all log-likelihood requests). Running 3 vLLM engines per GPU at 0.25 memory each failed: one engine did not start, and the finished checkpoint had most instances fail (for example 96 of about 10,000 HellaSwag items scored). No accuracy from this pod is used. I stopped it.
+- Pilot 2 (`bnryzb7swbccbf`, from 11:14 UTC): one engine per GPU at 0.85 memory, `batching.chunk_size=2048` as in Part 4, per-checkpoint logs uploaded, and any task with failed instances flagged.
 
 ## Limits
 

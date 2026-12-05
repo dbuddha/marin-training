@@ -142,7 +142,7 @@ def eval_one(item, gpu):
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default",
            "-o", "provider.kind=vllm", "-o", "provider.dtype=bfloat16",
-           "-o", f"provider.kwargs.gpu_memory_utilization={MEM}",
+           "-o", f"provider.kwargs.gpu_memory_utilization={MEM}", "-o", "batching.chunk_size=2048",
            "-m", str(root / label), "-O", str(raw), "--no-save-requests"]
     for t in tasks:
         cmd += ["-t", t]
@@ -151,9 +151,19 @@ def eval_one(item, gpu):
     with open(lp, "w") as lf:
         rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=OLMO).returncode
     if rc != 0:
+        (OUT / "logs").mkdir(exist_ok=True)
+        shutil.copy(lp, OUT / "logs" / lp.name)
         raise RuntimeError(f"olmo-eval rc={rc}: {lp.read_text()[-1500:]}")
     n = compact(raw, dest)
     shutil.rmtree(raw, ignore_errors=True)
+    (OUT / "logs").mkdir(exist_ok=True)
+    with open(lp, "rb") as a, gzip.open(OUT / "logs" / f"{swarm}_{label}{tag}.log.gz", "wb") as b:
+        b.write(a.read()[-400000:])
+    errs = json.loads(gzip.open(dest, "rt").read())["metrics"].get("errors", [])
+    if errs:
+        log(f"PARTIAL {swarm}/{label}{tag}: {len(errs)} task errors, first {str(errs[0])[:300]}")
+        with lock:
+            state["failed"].append(f"{swarm}/{label}{tag}:partial")
     dt = time.time() - t0
     with lock:
         state["done"].append(f"{swarm}/{label}{tag}")
@@ -216,7 +226,7 @@ def main():
         rep = check_specs()
         (OUT / "spec_check.json").write_text(json.dumps(rep, indent=1))
         bad = [k for k, v in rep.items() if not isinstance(v, dict) or not v.get("ok")
-               or any("LOGLIKELIHOOD" not in x for x in v.get("kinds", []))]
+               or any("loglikelihood" not in x.lower() for x in v.get("kinds", []))]
         log(f"spec check: {len(rep)} leaf tasks; bad: {bad}")
     stop = threading.Event()
     threading.Thread(target=uploader, args=(stop,), daemon=True).start()
