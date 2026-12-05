@@ -139,12 +139,12 @@ def run_ref(item, mdir, dest):
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default", "-o", "provider.kind=vllm",
            "-o", "provider.dtype=bfloat16", "-o", f"provider.kwargs.gpu_memory_utilization={item.get('ref_mem', 0.85)}",
-           "-o", "batching.chunk_size=2048", "-m", str(mdir), "-O", str(raw), "--no-save-requests"]
+           "-o", f"batching.chunk_size={item.get('ref_chunk', 2048)}", "-m", str(mdir), "-O", str(raw), "--no-save-requests"]
     if item.get("ref_max_len"):
         cmd[cmd.index("-m"):cmd.index("-m")] = ["-o", f"provider.kwargs.max_model_len={item['ref_max_len']}"]
     for t in p9_fast.expand_tasks(specs(item)):
-        cmd += ["-t", t, "-o", f"limit={item['ref_limit']}"]
-    lp = LOGS / f"{item['swarm']}_{item['label']}_ref.log"
+        cmd += ["-t", t] + (["-o", f"limit={item['ref_limit']}"] if item.get("ref_limit") else [])
+    lp = LOGS / f"{item['swarm']}_{item['label']}{item.get('tag', '_ref')}.log"
     with open(lp, "w") as lf:
         rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO,
                             env=dict(os.environ, TOKENIZERS_PARALLELISM="false")).returncode
@@ -166,7 +166,7 @@ def eval_one(item, mdir):
     tag = item.get("tag", "")
     dest = OUT / item["swarm"] / f"{item['label']}{tag}.json.gz"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if item.get("ref_limit"):
+    if item.get("ref_limit") or item.get("ref"):
         run_ref(item, mdir, dest)
     else:
         tasks = tasks_for(item)

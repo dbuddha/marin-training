@@ -1,0 +1,1 @@
+[{"swarm": "llama_200m_6b", "label": "proportional_repeat_00", "tasks": "RC", "ref": true, "ref_chunk": 512, "tag": "_refB", "keep": true, "shard": 0}, {"swarm": "llama_200m_6b", "label": "proportional_repeat_00", "tasks": "RC", "tag": "_fix", "keep": true, "shard": 1}]
