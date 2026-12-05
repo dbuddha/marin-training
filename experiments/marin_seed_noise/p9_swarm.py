@@ -93,6 +93,9 @@ def main():
             pre.append(r)
         else:
             break
+    res["A_decision"] = {"n_mixtures": len(pre)}
+    if len(pre) < 5:
+        pre = []
     small = [M["llama_160m_1p2b"][r] for r in pre]
     large = [M["llama_200m_6b"][r] for r in pre]
     truth = np.array([x["acc_macro"] for x in large])
@@ -102,13 +105,14 @@ def main():
     da = {n: agree([x[n] for x in small], truth) for n in rules}
     rng = np.random.default_rng(221)
     con = {"uncheatable": [], "obe_easy_bpb": []}
-    for _ in range(2000):
+    for _ in range(2000 if pre else 0):
         b = rng.choice(len(pre), len(pre))
         t = truth[b]
         a = agree([small[i]["acc_macro"] for i in b], t)
         for n in con:
             con[n].append(agree([small[i][n] for i in b], t) - a)
-    res["A_decision"] = {"n_mixtures": len(pre), "pairs": len(pre) * (len(pre) - 1) // 2, "best_snr_unit": best,
+    if pre:
+        res["A_decision"] = {"n_mixtures": len(pre), "pairs": len(pre) * (len(pre) - 1) // 2, "best_snr_unit": best,
                          "accuracy": da,
                          "contrasts": {f"{n} minus acc_macro": [da[n] - da["acc_macro"], float(np.quantile(v, 0.025)),
                                                                  float(np.quantile(v, 0.975))] for n, v in con.items()}}
@@ -118,6 +122,9 @@ def main():
         mix = [M[sw][r] for r in ORDER if r in M[sw]]
         t = [x["acc_macro"] for x in mix]
         out = {"n": len(mix)}
+        if len(mix) < 5:
+            res["B_same_scale"][sw] = out
+            continue
         for n in ["uncheatable", "obe_easy_bpb", "acc_macro"]:
             v = np.array([x[n] for x in mix])
             sd = res["E_noise"][sw][n]["seed_sd"]
@@ -132,7 +139,7 @@ def main():
         base_runs = [M[sw][r] for r in REPS + ["baseline_proportional"] if r in M[sw]]
         dels = sorted(k for k in M[sw] if k.startswith("deletion_"))
         out = {"n": len(dels), "n_base": len(base_runs)}
-        for n in ["uncheatable", "obe_easy_bpb"]:
+        for n in [] if len(dels) < 5 else ["uncheatable", "obe_easy_bpb"]:
             base = {m: np.mean([x[m] for x in base_runs]) for m in (n, "acc_macro")}
             sd = {m: res["E_noise"][sw][m]["seed_sd"] * math.sqrt(1 + 1 / len(base_runs)) for m in (n, "acc_macro")}
             dx = np.array([M[sw][d][n] - base[n] for d in dels])
