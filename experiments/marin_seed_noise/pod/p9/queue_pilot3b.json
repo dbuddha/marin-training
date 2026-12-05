@@ -1,0 +1,113 @@
+[
+{
+"swarm": "qwen3_360m_1p6b",
+"label": "proportional_repeat_00",
+"tasks": "RC+BPB",
+"ref_limit": 100,
+"tag": "_ref",
+"keep": true
+},
+{
+"swarm": "qwen3_360m_1p6b",
+"label": "proportional_repeat_00",
+"tasks": "RC"
+},
+{
+"swarm": "part7",
+"label": "p7a_grid_i4_d3",
+"tasks": "RC+BPB",
+"ref_limit": 100,
+"tag": "_ref",
+"keep": true
+},
+{
+"swarm": "part7",
+"label": "p7a_grid_i4_d3",
+"tasks": "RC+BPB"
+},
+{
+"swarm": "delphi",
+"label": "3e18-default",
+"tasks": "RC+BPB",
+"ref_limit": 100,
+"tag": "_ref",
+"keep": true
+},
+{
+"swarm": "delphi",
+"label": "3e18-default",
+"tasks": "RC+BPB51"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_00",
+"tasks": "RC"
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "run_00130",
+"tasks": "RC+BPB"
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "run_00211",
+"tasks": "RC+BPB"
+},
+{
+"swarm": "delphi",
+"label": "1e22-default",
+"tasks": "RC",
+"limit": 20,
+"tag": "_l20"
+},
+{
+"swarm": "part7",
+"label": "p7c_160m_base_s202",
+"tasks": "RC+BPB"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_01",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_02",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_03",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_04",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_05",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_06",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_07",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_08",
+"tasks": "RC"
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_09",
+"tasks": "RC"
+}
+]

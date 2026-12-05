@@ -19,8 +19,11 @@ WORK = "dbuddha/marin-p9-work"
 OLMO = "/opt/olmo-eval"
 SHARD, NSHARD = int(os.environ.get("P9_SHARD", "0")), int(os.environ.get("P9_NSHARD", "1"))
 MODE = os.environ.get("P9_MODE")
-OUT = Path(f"/workspace/p9out/shard{SHARD}")
-LOGS = Path("/workspace/p9logs")
+BASE = Path(os.environ.get("P9_BASE", "/workspace"))
+ROOT = Path(os.environ.get("P9_ROOT", "/root"))
+DEV = os.environ.get("P9_DEVICE", "cuda")
+OUT = BASE / f"p9out/shard{SHARD}"
+LOGS = BASE / "p9logs"
 PINS = {
     "llama_160m_1p2b": ("Calvin-Xu/mariner-swarm-llama-160m-1p2b", "718721b6f896c8e32e4e3aaaf93445e7471f4d0b"),
     "llama_200m_6b": ("Calvin-Xu/mariner-swarm-llama-200m-6b", "e211cb4b1d477c277c885f44e70a1bc83d5f395a"),
@@ -105,7 +108,7 @@ def convert_p7(src, dst):
 
 def fetch(item):
     swarm, label = item["swarm"], item["label"]
-    root = Path(f"/root/ckpt/{swarm}")
+    root = ROOT / "ckpt" / swarm
     if swarm == "delphi":
         pin = DELPHI[label]
         snapshot_download(repo_id=pin["repo"], revision=pin["sha"], local_dir=str(root / label))
@@ -120,7 +123,7 @@ def fetch(item):
 
 
 def run_ref(item, mdir, dest):
-    raw = Path(f"/root/raw/{item['swarm']}_{item['label']}")
+    raw = ROOT / "raw" / f"{item['swarm']}_{item['label']}"
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default", "-o", "provider.kind=vllm",
            "-o", "provider.dtype=bfloat16", "-o", "provider.kwargs.gpu_memory_utilization=0.85",
@@ -156,7 +159,7 @@ def eval_one(item, mdir):
         tasks = tasks_for(item)
         cfg = json.loads((mdir / "config.json").read_text())
         big = sum(int(x) for x in [cfg.get("hidden_size", 0)]) >= 2048
-        info = p9_fast.run_model(str(mdir), tasks, str(dest), budget=32768 if big else 131072, cache="/root/p9cache")
+        info = p9_fast.run_model(str(mdir), tasks, str(dest), budget=32768 if big else 131072, cache=str(ROOT / "p9cache"), device=DEV)
         log(f"  {item['swarm']}/{item['label']}{tag} {json.dumps(info)}")
     dt = time.time() - t0
     with lock:
@@ -177,8 +180,11 @@ def prefetcher(items, qq, stop):
 
 
 def upload(final=False):
-    smi = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader"],
-                         capture_output=True, text=True).stdout.strip()
+    try:
+        smi = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader"],
+                             capture_output=True, text=True).stdout.strip()
+    except Exception:
+        smi = ""
     with lock:
         hb = {"elapsed_sec": time.time() - T0, "deadline_sec": DEADLINE - T0, "n_done": len(state["done"]),
               "n_failed": len(state["failed"]), "failed": state["failed"], "durations": state["durations"],
@@ -193,7 +199,7 @@ def upload(final=False):
 
 
 def uploader(stop):
-    while not stop.wait(300):
+    while not stop.wait(180):
         upload()
 
 
@@ -210,6 +216,7 @@ def main():
     q = [x for x in q if f"{x['swarm']}/{x['label']}{x.get('tag', '')}.json.gz" not in prior]
     log(f"after resume skip: {len(q)}")
     stop = threading.Event()
+    upload()
     threading.Thread(target=uploader, args=(stop,), daemon=True).start()
     qq = queue.Queue(maxsize=1)
     threading.Thread(target=prefetcher, args=(q, qq, stop), daemon=True).start()

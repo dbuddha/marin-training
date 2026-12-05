@@ -11,6 +11,11 @@ HfApi().upload_folder(folder_path='/workspace/p9logs', path_in_repo=f\"outputs/{
   runpodctl remove pod "$RUNPOD_POD_ID" || runpodctl stop pod "$RUNPOD_POD_ID"
 }
 trap finish EXIT
+(while sleep 120; do python -c "
+from huggingface_hub import HfApi
+import os
+HfApi().upload_folder(folder_path='/workspace/p9logs', path_in_repo=f\"outputs/{os.environ['P9_MODE']}/podlogs\", repo_id='dbuddha/marin-p9-work', repo_type='dataset')
+" >/dev/null 2>&1; done) &
 (sleep "${P9_HARD_SEC:-3600}"; echo HARD_DEADLINE; finish; kill -9 -1) &
 {
   nvidia-smi
