@@ -49,7 +49,7 @@ P7 = ("dbuddha/marin-seed-noise-part7-ckpts", "e4a2a411a016f412b7341d79910b708d4
 DELPHI = json.loads((Path(__file__).parent / "manifest_pins.json").read_text())
 T0 = time.time()
 DEADLINE = T0 + float(os.environ.get("P9_DEADLINE_SEC", "3000"))
-REF_GAP = float(os.environ.get("P9_REF_GAP", "200"))
+REF_GAP = float(os.environ.get("P9_REF_GAP", "240"))
 api = HfApi()
 lock = threading.Lock()
 state = {"done": [], "failed": [], "durations": [], "started": T0}
@@ -132,6 +132,7 @@ def fetch(item):
     else:
         repo, sha = PINS[swarm]
         snapshot_download(repo_id=repo, revision=sha, allow_patterns=[f"{label}/*"], local_dir=str(root))
+    (root / label).mkdir(parents=True, exist_ok=True)
     (root / label / ".p9done").write_text("ok")
     return root / label
 
@@ -200,10 +201,20 @@ def prefetcher(items, qq, stop):
     for item in items:
         if stop.is_set():
             break
-        try:
-            qq.put((item, fetch(item), None))
-        except Exception as e:
-            qq.put((item, None, e))
+        for k in range(6):
+            try:
+                d = fetch(item)
+                if not (d / "config.json").exists():
+                    shutil.rmtree(d, ignore_errors=True)
+                    raise FileNotFoundError(f"no config.json in {d}")
+                qq.put((item, d, None))
+                break
+            except Exception as e:
+                log(f"  fetch retry {k + 1} {item['swarm']}/{item['label']}: {repr(e)[:200]}")
+                if k == 5:
+                    qq.put((item, None, e))
+                else:
+                    time.sleep(60 * (k + 1))
     qq.put(None)
 
 
@@ -240,11 +251,15 @@ def main():
     q = [x for x in json.loads(Path(sys.argv[1]).read_text())
          if x.get("shard", zlib.crc32(f"{x['swarm']}/{x['label']}".encode())) % NSHARD == SHARD]
     log(f"mode={MODE} shard={SHARD}/{NSHARD} queue={len(q)}")
-    try:
-        prior = {f.split(f"outputs/{MODE}/", 1)[1] for f in api.list_repo_files(WORK, repo_type="dataset")
-                 if f.startswith(f"outputs/{MODE}/") and f.endswith(".json.gz")}
-    except Exception:
-        prior = set()
+    for k in range(6):
+        try:
+            prior = {f.split(f"outputs/{MODE}/", 1)[1] for f in api.list_repo_files(WORK, repo_type="dataset")
+                     if f.startswith(f"outputs/{MODE}/") and f.endswith(".json.gz")}
+            break
+        except Exception as e:
+            log(f"resume list retry {k + 1}: {repr(e)[:200]}")
+            prior = set()
+            time.sleep(60 + 13 * SHARD)
     q = [x for x in q if f"{x['swarm']}/{x['label']}{x.get('tag', '')}.json.gz" not in prior]
     log(f"after resume skip: {len(q)}")
     stop = threading.Event()
