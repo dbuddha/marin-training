@@ -27,6 +27,12 @@ This public dataset archives all **688** compact evaluation outputs, per-questio
 | `part7_pretrain/` | 404 | 202 controlled Llama pretraining runs (`72` 7A + `90` 7B50 + `40` 7C): full configs, step trajectories (`10/25/50/75/90/100%`), final Paloma-16 subsets, cryptographic weight/batch hashes, and sketches |
 | `part7c_obe_easy/` | 162 | Exact 51-task OBE Easy BPB (`OLMo-Eval@b0cb464f`) scored on 162 Part 7 BF16 checkpoints |
 
+## Known Limits
+
+- `part6a_paloma16/` was scored with `--no-reset-doc-attn`. 9 of the 14 multi-document Paloma subsets fail the fidelity gate against Marin W&B. Use only `ptb`, `wikitext_103`, `m2d2_s2orc_unsplit` and `m2d2_wikipedia_unsplit`.
+- The CountSketch weight sketches in `part7_pretrain/` are affected by a period-8192 hash cancellation bug. Do not use them as weight distances.
+- Part 7 models are PyTorch dense Llama trained with AdamW. Their noise levels do not transfer directly to Marin's JAX runs.
+
 ## Linked Checkpoints
 
 All 167 BF16 Part 7 model checkpoints (`model.safetensors` + `config.json`, 36.84 GB) are hosted at [`dbuddha/marin-seed-noise-part7-ckpts`](https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts) (pinned commit `e4a2a411a016`).

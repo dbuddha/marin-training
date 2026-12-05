@@ -13,6 +13,8 @@ Author: Deepak Buddha (Stanford CS221 / Marin training-seed noise study, Dec 202
 
 This repository holds **167** BF16 PyTorch Llama checkpoints (`model.safetensors` + `config.json`, 36.84 GB total) trained under isolated `init_seed` and `data_seed` control across Parts 7A, 7B50, and 7C.
 
+These are research models for measuring seed noise: PyTorch dense Llama trained with AdamW. Their noise levels do not transfer directly to Marin's JAX runs.
+
 ## Included Checkpoints (167 / 202 runs)
 
 | Phase / Arm | Preset | Checkpoints | Notes |
