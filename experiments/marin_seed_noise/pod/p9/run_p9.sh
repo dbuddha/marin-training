@@ -36,5 +36,6 @@ NG=$(nvidia-smi -L | wc -l)
 cd /workspace
 for i in $(seq 0 $((NG - 1))); do
   CUDA_VISIBLE_DEVICES=$i P9_SHARD=$i P9_NSHARD=$NG /opt/olmo-eval/.venv/bin/python /workspace/p9/scripts/p9_runner.py "/workspace/p9/scripts/queue_${P9_MODE}.json" >> /workspace/p9logs/shard_$i.log 2>&1 &
+  PIDS="$PIDS $!"
 done
-wait
+wait $PIDS
