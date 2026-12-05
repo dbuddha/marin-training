@@ -413,7 +413,23 @@ Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21
 ### Part 9.2: MARINER swarms (GPU, in progress)
 
 - Pilot 1 (`kbqrw4z406tqs2`, 10:54 to 11:14 UTC, about $1.46): the spec check passed (81 leaf tasks, all log-likelihood requests). Running 3 vLLM engines per GPU at 0.25 memory each failed: one engine did not start, and the finished checkpoint had most instances fail (for example 96 of about 10,000 HellaSwag items scored). No accuracy from this pod is used. I stopped it.
-- Pilot 2 (`bnryzb7swbccbf`, from 11:14 UTC): one engine per GPU at 0.85 memory, `batching.chunk_size=2048` as in Part 4, per-checkpoint logs uploaded, and any task with failed instances flagged.
+- Pilot 2 (`bnryzb7swbccbf`, 11:14 to 11:45 UTC, about $2.25): one engine per GPU at 0.85 memory. It scored Llama 200M/6B `proportional_repeat_00` with all 68,830 instances and no errors, in 1,478 s. This run is the full official reference for the Llama family. At this speed the queue would cost about $1,900, so Amendment 9.4 switched to the batched scorer `pod/p9/p9_fast.py`.
+- Pilot 3 (`b155axz99bxcxt`, about $1.93) produced no output and was stopped. Pilot 3b (`8zlbzpz4kbgwuz`, about $2.85) timed the fast scorer: Qwen3 360M took 139 s of model time for 84M tokens on one H100. Its reference runs failed on a CLI syntax error.
+- Gate pods (Amendments 9.5 and 9.6). `d5eh9tm37hxvv1` (2 H100s, about $3.80) and `rujvzsy6j1yxw2` (1 H100, about $1.17); outputs in `dbuddha/marin-p9-work` under `outputs/gate*`. Scripts: `p9_fidelity.py`, `p9_bpb_gate.py`.
+
+| Family | Matched | G1 tokens | G2 agree | G3 macro | Min sign p | Max BPB diff | Result |
+|---|---|---|---|---|---|---|---|
+| Delphi `3e18-default` (limit 100, RC+BPB51) | 18,100 | identical | 99.40% | +0.46 pt | 0.012 | 0.0032 | pass |
+| Part 7 `p7a_grid_i4_d3` (limit 100) | 8,100 | identical | 99.35% | -0.16 pt | 0.375 | 0.0011 | pass |
+| Qwen3 `proportional_repeat_00` (limit 100; reference `max_model_len` 4096) | 8,100 | identical | 99.59% | +0.47 pt | 0.375 | 0.0001 | pass |
+| Llama 200M/6B `proportional_repeat_00` (full, against pilot 2) | 68,830 | identical | 98.42% | -0.04 pt | 1e-10 (LAMBADA) | none | fail, see 9.6 |
+
+  - Part 7 conversion gate, BPB against the Part 7 OBE Easy files: `p7a_grid_i4_d3` differs by at most 0.0012 and `p7c_160m_base_s202` by at most 0.0002 (pass).
+  - Llama 160M BPB gate against `mariner-data`: `run_00130` and `run_00211` differ by at most 0.0017 (pass).
+  - Mean signed `sum_logits` difference (fast minus official) is between -0.0013 and +0.0034 nats in all four families.
+  - The Llama failure has two parts. One is LAMBADA's greedy tie rule, now fixed. The other is near-tie flips on large tasks, such as Winogrande: 317 up and 275 down, p = 0.09.
+  - Amendment 9.6 adds an official-versus-official agreement check on pod `2stl125bdlyniy`.
+- Main pods. Delphi and Part 7 run on `ghanv0q5y2y0av` (4 H100s, from 13:39 UTC); Qwen3 runs on `gfzcyysy6ndx2i` (4 H100s, from 13:40 UTC). The Llama main pod waits for the 9.6 check.
 
 ## Limits
 
