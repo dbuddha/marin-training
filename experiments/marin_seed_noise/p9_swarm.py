@@ -37,6 +37,9 @@ def fisher(x, y):
 
 def main():
     U = json.loads(Path(sys.argv[1]).read_text())
+    n0 = len(U)
+    U = {k: v for k, v in U.items() if sum(u[3] for u in v["units"].values()) == 68830 and not k.endswith("_dual")}
+    print("dropped incomplete or excluded outputs:", n0 - len(U))
     md = {sw: mariner(sw) for sw in SWARMS}
     scorers = {sw: sorted({v["scorer"] for k, v in U.items() if k.startswith(sw + "/")}) for sw in SWARMS}
     assert all(len(v) == 1 for v in scorers.values()), scorers
@@ -133,6 +136,13 @@ def main():
                       "noise_ceiling": float(np.mean(stats.norm.cdf(np.abs(v[i] - v[j]) / (math.sqrt(2) * sd))))}
         out["spearman_unc_acc"] = float(stats.spearmanr([x["uncheatable"] for x in mix], t)[0])
         res["B_same_scale"][sw] = out
+
+    res["B_matched_prefix"] = {"n": len(pre)}
+    for sw in ["llama_200m_6b", "qwen3_360m_1p6b", "llama_160m_1p2b"] if pre else []:
+        mix = [M[sw][r] for r in pre if r in M[sw]]
+        t = [x["acc_macro"] for x in mix]
+        res["B_matched_prefix"][sw] = {"n": len(mix), **{n: agree([x[n] for x in mix], t) for n in ["uncheatable", "obe_easy_bpb"]},
+                                       "spearman_unc_acc": float(stats.spearmanr([x["uncheatable"] for x in mix], t)[0])}
 
     res["C_deletions"] = {}
     for sw in SWARMS:

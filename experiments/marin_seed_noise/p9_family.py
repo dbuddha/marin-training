@@ -33,6 +33,9 @@ def pooled(groups, a, b):
 
 def main():
     U = json.loads(Path(sys.argv[1]).read_text())
+    n0 = len(U)
+    U = {k: v for k, v in U.items() if sum(u[3] for u in v["units"].values()) == 68830 and not k.endswith("_dual")}
+    print("dropped incomplete or excluded outputs:", n0 - len(U))
     keep = json.loads((HERE / "results" / "p9_swarm.json").read_text())["kept_units"]
     acc = lambda k: float(np.mean([U[k]["units"][u][0] for u in keep]))
     bpb = lambda k: float(np.mean(list(U[k]["bpb"].values())))
