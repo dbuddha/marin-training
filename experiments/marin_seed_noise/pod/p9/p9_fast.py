@@ -18,7 +18,7 @@ import olmo_eval.evals.tasks  # noqa: F401
 from olmo_eval.common.configs import expand_tasks
 from olmo_eval.common.types.base import LMOutput, Response
 from olmo_eval.evals.tasks.common import get_task
-from olmo_eval.inference.tokenizer_utils import encode_context_and_continuation
+from olmo_eval.inference.tokenizer_utils import encode_context_and_continuation, get_bos_token_ids
 from olmo_eval.runners.io.builders import build_predictions
 from olmo_eval.runners.processing.utils import get_metric_metadata
 
@@ -37,16 +37,40 @@ def load_tasks(specs, limit):
 
 
 def tokenize(tasks, tok, max_len):
-    seqs, meta = [], []
+    bos = get_bos_token_ids(tok) if getattr(tok, "add_bos_token", False) else []
+    rows, ctxs, wholes = [], {}, []
     for ti, (_, _, _, reqs) in enumerate(tasks):
         for ii, req in enumerate(reqs):
             ml = req.max_length or max_len
             for j, cont in enumerate(req.continuations or ()):
-                prompt = req.continuation_prompts[j] if req.continuation_prompts else req.prompt
-                c, x = encode_context_and_continuation(tok, prompt, cont)
-                over = len(c) + len(x) - (ml - 1)
-                seqs.append(np.array((c + x)[-(ml - 1):], dtype=np.int32))
-                meta.append((ti, ii, j, max(0, len(c) - max(0, over))))
+                c = req.continuation_prompts[j] if req.continuation_prompts else req.prompt
+                if c == "":
+                    rows.append((ti, ii, j, ml, None, len(wholes)))
+                    wholes.append(cont)
+                    continue
+                n = len(c) - len(c.rstrip())
+                if n:
+                    c, cont = c[:-n], c[-n:] + cont
+                rows.append((ti, ii, j, ml, ctxs.setdefault(c, len(ctxs)), len(wholes)))
+                wholes.append(c + cont)
+
+    def enc(texts):
+        out = []
+        for i in range(0, len(texts), 4096):
+            out += tok(texts[i:i + 4096], add_special_tokens=False)["input_ids"]
+        return out
+
+    cenc, wenc = enc(list(ctxs)), enc(wholes)
+    seqs, meta = [], []
+    for ti, ii, j, ml, ci, wi in rows:
+        if ci is None:
+            c, x = get_bos_token_ids(tok), wenc[wi]
+        else:
+            c = cenc[ci]
+            c, x = bos + c, wenc[wi][len(c):]
+        over = len(c) + len(x) - (ml - 1)
+        seqs.append(np.array((c + x)[-(ml - 1):], dtype=np.int32))
+        meta.append((ti, ii, j, max(0, len(c) - max(0, over))))
     return seqs, meta
 
 

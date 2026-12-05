@@ -65,10 +65,13 @@ def specs(item):
 
 
 def tasks_for(item):
-    k = (tuple(specs(item)), item.get("limit", 0))
-    if k not in TASKS:
-        TASKS[k] = p9_fast.load_tasks(list(k[0]), k[1])
-    return TASKS[k]
+    out = []
+    for sp in specs(item):
+        k = (sp, item.get("limit", 0))
+        if k not in TASKS:
+            TASKS[k] = p9_fast.load_tasks([sp], k[1])
+        out += TASKS[k]
+    return out
 
 
 def convert_p7(src, dst):
@@ -127,10 +130,9 @@ def run_ref(item, mdir, dest):
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default", "-o", "provider.kind=vllm",
            "-o", "provider.dtype=bfloat16", "-o", "provider.kwargs.gpu_memory_utilization=0.85",
-           "-o", "batching.chunk_size=2048", "-o", f"limit={item['ref_limit']}", "-m", str(mdir), "-O", str(raw),
-           "--no-save-requests"]
-    for t in specs(item):
-        cmd += ["-t", t]
+           "-o", "batching.chunk_size=2048", "-m", str(mdir), "-O", str(raw), "--no-save-requests"]
+    for t in p9_fast.expand_tasks(specs(item)):
+        cmd += ["-t", t, "-o", f"limit={item['ref_limit']}"]
     lp = LOGS / f"{item['swarm']}_{item['label']}_ref.log"
     with open(lp, "w") as lf:
         rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO,
