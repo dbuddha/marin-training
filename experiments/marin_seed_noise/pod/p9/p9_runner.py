@@ -281,7 +281,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     LOGS.mkdir(parents=True, exist_ok=True)
     q = [x for x in json.loads(Path(sys.argv[1]).read_text())
-         if x.get("shard", zlib.crc32(f"{x['swarm']}/{x['label']}".encode())) % NSHARD == SHARD]
+         if x.get("shard", zlib.crc32(f"{x['swarm']}/{x['label']}".encode())) % NSHARD == SHARD % NSHARD]
     log(f"mode={MODE} shard={SHARD}/{NSHARD} queue={len(q)}")
     for k in range(6):
         try:
