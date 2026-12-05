@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 import time
+import zlib
 from pathlib import Path
 
 import torch
@@ -112,16 +113,24 @@ def convert_p7(src, dst):
 def fetch(item):
     swarm, label = item["swarm"], item["label"]
     root = ROOT / "ckpt" / swarm
+    if (root / label / ".p9done").exists():
+        return root / label
+    keep = ["*.json", "*.safetensors", "tokenizer*", "*.txt", "*.model", "*.jinja"]
     if swarm == "delphi":
         pin = DELPHI[label]
-        snapshot_download(repo_id=pin["repo"], revision=pin["sha"], local_dir=str(root / label))
+        snapshot_download(repo_id=pin["repo"], revision=pin["sha"], local_dir=str(root / label), allow_patterns=keep)
     elif swarm == "part7":
         snapshot_download(repo_id=P7[0], revision=P7[1], allow_patterns=[f"{label}/*"], local_dir=str(root / "raw"))
-        convert_p7(root / "raw" / label, root / label)
+        tmp = root / f".{label}.tmp"
+        shutil.rmtree(tmp, ignore_errors=True)
+        convert_p7(root / "raw" / label, tmp)
+        shutil.rmtree(root / label, ignore_errors=True)
+        tmp.rename(root / label)
         shutil.rmtree(root / "raw" / label, ignore_errors=True)
     else:
         repo, sha = PINS[swarm]
         snapshot_download(repo_id=repo, revision=sha, allow_patterns=[f"{label}/*"], local_dir=str(root))
+    (root / label / ".p9done").write_text("ok")
     return root / label
 
 
@@ -193,22 +202,26 @@ def upload(final=False):
               "gpu": smi, "final": final, "pod": os.environ.get("RUNPOD_POD_ID"), "shard": SHARD}
     (OUT / f"heartbeat_{SHARD}.json").write_text(json.dumps(hb))
     shutil.copy(LOGS / f"runner_{SHARD}.log", OUT / f"runner_{SHARD}.log")
-    try:
-        api.upload_folder(repo_id=WORK, repo_type="dataset", folder_path=str(OUT), path_in_repo=f"outputs/{MODE}",
-                          commit_message=f"p9 {MODE} shard {SHARD} {hb['n_done']}")
-    except Exception as e:
-        log(f"UPLOAD FAIL {str(e)[:300]}")
+    for k in range(8 if final else 1):
+        try:
+            api.upload_folder(repo_id=WORK, repo_type="dataset", folder_path=str(OUT), path_in_repo=f"outputs/{MODE}",
+                              commit_message=f"p9 {MODE} shard {SHARD} {hb['n_done']}")
+            return
+        except Exception as e:
+            log(f"UPLOAD FAIL {str(e)[:300]}")
+            time.sleep(30 * (k + 1) + 7 * SHARD)
 
 
 def uploader(stop):
-    while not stop.wait(180):
+    while not stop.wait(540 + 20 * SHARD):
         upload()
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     LOGS.mkdir(parents=True, exist_ok=True)
-    q = json.loads(Path(sys.argv[1]).read_text())[SHARD::NSHARD]
+    q = [x for x in json.loads(Path(sys.argv[1]).read_text())
+         if x.get("shard", zlib.crc32(f"{x['swarm']}/{x['label']}".encode())) % NSHARD == SHARD]
     log(f"mode={MODE} shard={SHARD}/{NSHARD} queue={len(q)}")
     try:
         prior = {f.split(f"outputs/{MODE}/", 1)[1] for f in api.list_repo_files(WORK, repo_type="dataset")
@@ -231,9 +244,8 @@ def main():
         try:
             if err:
                 raise err
-            if time.time() > DEADLINE - 600:
-                log(f"SKIP {name}: past deadline")
-                stop.set()
+            if time.time() + item.get("est_sec", 300) * 1.3 + 300 > DEADLINE:
+                log(f"SKIP {name}: would pass deadline (est {item.get('est_sec', 300)} s)")
                 continue
             eval_one(item, mdir)
         except Exception as e:

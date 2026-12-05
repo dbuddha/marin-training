@@ -1,0 +1,80 @@
+[
+{
+"swarm": "qwen3_360m_1p6b",
+"label": "proportional_repeat_00",
+"tasks": "RC+BPB",
+"shard": 0,
+"ref_limit": 100,
+"tag": "_ref",
+"keep": true
+},
+{
+"swarm": "qwen3_360m_1p6b",
+"label": "proportional_repeat_00",
+"tasks": "RC+BPB",
+"shard": 0,
+"limit": 100,
+"tag": "_l100",
+"keep": true
+},
+{
+"swarm": "delphi",
+"label": "3e18-default",
+"tasks": "RC+BPB51",
+"shard": 0,
+"ref_limit": 100,
+"tag": "_ref",
+"keep": true
+},
+{
+"swarm": "delphi",
+"label": "3e18-default",
+"tasks": "RC+BPB51",
+"shard": 0,
+"limit": 100,
+"tag": "_l100",
+"keep": true
+},
+{
+"swarm": "part7",
+"label": "p7a_grid_i4_d3",
+"tasks": "RC+BPB",
+"shard": 1,
+"ref_limit": 100,
+"tag": "_ref",
+"keep": true
+},
+{
+"swarm": "part7",
+"label": "p7a_grid_i4_d3",
+"tasks": "RC+BPB",
+"shard": 1,
+"limit": 100,
+"tag": "_l100",
+"keep": true
+},
+{
+"swarm": "part7",
+"label": "p7c_160m_base_s202",
+"tasks": "RC+BPB",
+"shard": 1
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "run_00130",
+"tasks": "RC+BPB",
+"shard": 1
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "run_00211",
+"tasks": "RC+BPB",
+"shard": 1
+},
+{
+"swarm": "llama_200m_6b",
+"label": "proportional_repeat_00",
+"tasks": "RC",
+"shard": 1
+}
+]

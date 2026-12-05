@@ -3,6 +3,7 @@ import asyncio
 import gzip
 import hashlib
 import json
+import os
 import pickle
 import random
 import time
@@ -87,6 +88,11 @@ def score(model, seqs, meta, budget, dev):
             j += 1
         idx = order[i:j]
         L = lens[idx[-1]]
+        if all(lens[k] - max(meta[k][3], 1) <= 0 for k in idx):
+            for k in idx:
+                lps[k], greedy[k] = [], True
+            i = j
+            continue
         inp = torch.zeros((len(idx), L), dtype=torch.long)
         rows, cols, own = [], [], []
         for b, k in enumerate(idx):
@@ -99,7 +105,7 @@ def score(model, seqs, meta, budget, dev):
         own = np.concatenate(own)
         rows, cols = torch.from_numpy(np.concatenate(rows)), torch.from_numpy(np.concatenate(cols))
         tgt = inp[rows, cols + 1].to(dev)
-        h = model.model(input_ids=inp.to(dev)).last_hidden_state
+        h = model.model(input_ids=inp.to(dev), use_cache=False).last_hidden_state
         sel = h[rows.to(dev), cols.to(dev)]
         lp, am = [], []
         for c in range(0, len(sel), 4096):
@@ -153,7 +159,8 @@ def run_model(model, tasks, out, budget=65536, cache="/root/p9cache", device="cu
     tok = AutoTokenizer.from_pretrained(model)
     cfg = json.loads((Path(model) / "config.json").read_text())
     max_len = int(cfg.get("max_position_embeddings", 2048))
-    th = hashlib.sha256((Path(model) / "tokenizer.json").read_bytes()).hexdigest()[:12]
+    th = hashlib.sha256(b"".join((Path(model) / f).read_bytes() for f in ["tokenizer.json", "tokenizer_config.json"]
+                                 if (Path(model) / f).exists()) + b"v2").hexdigest()[:12]
     key = hashlib.sha256(json.dumps([[(t[0], len(t[2])) for t in tasks], max_len, th]).encode()).hexdigest()[:16]
     cp = Path(cache) / f"{key}.pkl"
     if cp.exists():
@@ -161,7 +168,9 @@ def run_model(model, tasks, out, budget=65536, cache="/root/p9cache", device="cu
     else:
         seqs, meta = tokenize(tasks, tok, max_len)
         cp.parent.mkdir(parents=True, exist_ok=True)
-        cp.write_bytes(pickle.dumps((seqs, meta), protocol=pickle.HIGHEST_PROTOCOL))
+        tmp = cp.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_bytes(pickle.dumps((seqs, meta), protocol=pickle.HIGHEST_PROTOCOL))
+        os.replace(tmp, cp)
     t1 = time.time()
     m = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16).to(device).eval()
     lps, greedy = score(m, seqs, meta, budget, device)

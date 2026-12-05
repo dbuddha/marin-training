@@ -317,4 +317,28 @@ Author: Deepak Buddha. Budget: a new $1,000 RunPod allocation approved by Deepak
 - Equal test sets. Every family is scored on the full task list. If the measured cost of the full queue exceeds the cap, the cut is the same fraction of sampled mixtures in each swarm (fixed random order). Delphi and Part 7 stay whole.
 - A family that fails the fidelity gate is not analysed with the fast scorer. Its fallback is the official harness on an evenly cut set.
 
+**Amendment 9.5, December 5, 2026, after an Opus 5.5 red-team of Amendment 9.4 and before any fidelity gate result was computed.**
+- Pilots. Pilot 3 produced no output and was stopped. Pilot 3b's three reference runs failed: in the CLI, `-o limit=` applies only to the preceding `-t`, and it does not reach suite members. Pilot 3b did score Qwen3 `proportional_repeat_00` (84M tokens, 139 s of model time on one H100) and Part 7 `p7a_grid_i4_d3`. Pilots 1 to 3b cost about $8.47.
+- Gate pod. The fidelity gate now runs on a separate gate pod (2 H100s, at most about $9.50) before any main-run pod starts. So Part 9 spends about $18 before the main run, more than the `$10` pilot line. The `$500` Part 9 total is unchanged.
+- Gate comparisons, revised:
+  - The official reference runs every leaf task with `limit=100` (suites are expanded to leaves). The fast scorer runs the same leaves with the same `limit=100` and the same `random.Random(seed).sample`, so instance sets and `doc_id` order are identical.
+  - The Delphi reference uses the full BPB51 list.
+  - The Llama 200M/6B comparison stays as before: the full pilot 2 run against a full fast run, matched by `doc_id`.
+- Gate criteria, revised:
+  - (G0) Every reference instance is matched, with the same number of outputs.
+  - (G1) Token counts are identical.
+  - (G2) At least 98.5% of instances have the same primary metric.
+  - (G3) The analysis macro differs by at most 0.5 points. Here MMLU and basic skills each count as one group.
+  - The per-task 2-point rule is replaced. No task may have an exact two-sided sign test on discordant instances with p < 0.001.
+  - (G4) No BPB task differs by more than 0.005 BPB.
+  - The signed mean `sum_logits` difference and the `max_model_len` from the reference log are reported.
+- Part 7 conversion gate. It compares full fast BPB with the full Part 7 OBE Easy files, not with the reference.
+- Main-run mechanics:
+  - Items go to GPU shards by a hash of the label, so a reference item and a fast item never share a checkpoint directory on two GPUs. Fetches are idempotent.
+  - Each item carries a time estimate and is skipped if it cannot finish before the deadline.
+  - Uploads retry, and the exit trap uploads all outputs.
+- Wording. In 9.3, "all items and no subsampling" means each task's default harness sample, the same as the official path. For example, `hellaswag` has a default limit of 10,000. The 9.4 fallback "evenly cut set" means the same fraction of checkpoints, never instances.
+- Cut rule if the cap stops a run. Swarm analyses use the longest prefix of the `rng 221` mixture order that is complete at both Llama scales (A, B, C), or in Qwen3 for Qwen3. Delphi and Part 7 analyses use only complete seed triples or complete arms.
+- Known mixes, to disclose. Context length is 2,048 for Llama and Part 7 and 4,096 for Qwen3 and Delphi. Swarm task BPB comes from `mariner-data`; Delphi and Part 7 task BPB come from this scorer.
+
 **Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
