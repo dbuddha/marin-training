@@ -404,4 +404,11 @@ Fallback design:
 
 **Amendment 9.8, December 5, 2026, 17:40 UTC, before any Llama accuracy outcome was read (deadline).** Deepak needs the final report ready by 05:00 UTC on December 6. All Llama pods stop at 01:00 UTC, and the analysed set is the longest complete prefix of the ordered queue at that time. Two more 1-H100 Llama pods start when the Delphi and Part 7 pod ends (about 20:10 UTC), with hard limits at 01:00 UTC. The cut depends only on the clock, not on any outcome. Expected Part 9 total: about $470.
 
+**Amendment 9.9, December 5, 2026, 18:45 UTC, before any Llama accuracy outcome was read (Deepak moved the deadline to 02:00 UTC; Deepak approved the throughput test).**
+- The Llama cut moves to 00:00 UTC. The analysed set is the longest complete prefix of the ordered queue at that time.
+- The official harness is CPU-bound for these models. One process scores about 57 items/s, uses about 2 CPU cores, and keeps the GPU mostly idle.
+- New Llama pods run two official processes on one H100, each with `gpu_memory_utilization=0.42`, sharing the claim queue.
+- Gate, fixed now: the first item on the first such pod rescores Llama 200M/6B `proportional_repeat_00` while the second process runs. Its per-instance metrics must match the pilot 2 official run on 100% of instances, as the two official runs did in 9.6.
+- If the gate fails, that pod's outputs are discarded, and the pod is stopped.
+
 **Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.

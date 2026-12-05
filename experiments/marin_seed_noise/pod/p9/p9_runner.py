@@ -159,7 +159,7 @@ def run_ref(item, mdir, dest):
     raw = ROOT / "raw" / f"{item['swarm']}_{item['label']}"
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default", "-o", "provider.kind=vllm",
-           "-o", "provider.dtype=bfloat16", "-o", f"provider.kwargs.gpu_memory_utilization={item.get('ref_mem', 0.85)}",
+           "-o", "provider.dtype=bfloat16", "-o", f"provider.kwargs.gpu_memory_utilization={os.environ.get('P9_REF_MEM') or item.get('ref_mem', 0.85)}",
            "-o", f"batching.chunk_size={item.get('ref_chunk', 2048)}", "-m", str(mdir), "-O", str(raw), "--no-save-requests",
            "-o", f"provider.num_instances={os.environ.get('P9_REF_PAR', '1')}"]
     if item.get("ref_max_len"):

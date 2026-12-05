@@ -36,7 +36,12 @@ NG=$(nvidia-smi -L | wc -l)
 cd /workspace
 if [ -n "${P9_ONE:-}" ]; then
   sleep "${P9_DELAY:-0}"
-  P9_SHARD=0 P9_NSHARD=1 P9_REF_PAR=$NG /opt/olmo-eval/.venv/bin/python /workspace/p9/scripts/p9_runner.py "/workspace/p9/scripts/queue_${P9_MODE}.json" >> /workspace/p9logs/shard_0.log 2>&1
+  for j in $(seq 0 $((${P9_PROCS:-1} - 1))); do
+    P9_SHARD=$j P9_NSHARD=1 P9_REF_PAR=$NG /opt/olmo-eval/.venv/bin/python /workspace/p9/scripts/p9_runner.py "/workspace/p9/scripts/queue_${P9_MODE}.json" >> /workspace/p9logs/shard_$j.log 2>&1 &
+    PIDS="$PIDS $!"
+    sleep 30
+  done
+  wait $PIDS
   exit 0
 fi
 for i in $(seq 0 $((NG - 1))); do
