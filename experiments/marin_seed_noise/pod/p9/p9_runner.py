@@ -50,6 +50,7 @@ DELPHI = json.loads((Path(__file__).parent / "manifest_pins.json").read_text())
 T0 = time.time()
 DEADLINE = T0 + float(os.environ.get("P9_DEADLINE_SEC", "3000"))
 REF_GAP = float(os.environ.get("P9_REF_GAP", "310"))
+CLAIM = os.environ.get("P9_CLAIM", "")
 api = HfApi()
 lock = threading.Lock()
 state = {"done": [], "failed": [], "durations": [], "started": T0}
@@ -159,7 +160,8 @@ def run_ref(item, mdir, dest):
     shutil.rmtree(raw, ignore_errors=True)
     cmd = [f"{OLMO}/.venv/bin/olmo-eval", "run", "--harness", "default", "-o", "provider.kind=vllm",
            "-o", "provider.dtype=bfloat16", "-o", f"provider.kwargs.gpu_memory_utilization={item.get('ref_mem', 0.85)}",
-           "-o", f"batching.chunk_size={item.get('ref_chunk', 2048)}", "-m", str(mdir), "-O", str(raw), "--no-save-requests"]
+           "-o", f"batching.chunk_size={item.get('ref_chunk', 2048)}", "-m", str(mdir), "-O", str(raw), "--no-save-requests",
+           "-P", os.environ.get("P9_REF_PAR", "1")]
     if item.get("ref_max_len"):
         cmd[cmd.index("-m"):cmd.index("-m")] = ["-o", f"provider.kwargs.max_model_len={item['ref_max_len']}"]
     for t in p9_fast.expand_tasks(specs(item)):
@@ -208,10 +210,29 @@ def eval_one(item, mdir):
     log(f"DONE {item['swarm']}/{item['label']}{tag} sec={dt:.0f}")
 
 
+def claim(item):
+    if not CLAIM:
+        return True
+    key = f"claims/{CLAIM}/{item['swarm']}__{item['label']}{item.get('tag', '')}"
+    for k in range(5):
+        try:
+            if api.file_exists(WORK, key, repo_type="dataset"):
+                return False
+            api.upload_file(path_or_fileobj=f"{MODE} {time.time()}".encode(), path_in_repo=key, repo_id=WORK,
+                            repo_type="dataset", commit_message=f"claim {key}")
+            return True
+        except Exception as e:
+            log(f"  claim retry {k + 1} {key}: {repr(e)[:200]}")
+            time.sleep(30 * (k + 1))
+    return False
+
+
 def prefetcher(items, qq, stop):
     for item in items:
         if stop.is_set():
             break
+        if not claim(item):
+            continue
         for k in range(6):
             try:
                 d = fetch(item)
