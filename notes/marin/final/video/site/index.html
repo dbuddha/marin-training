@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seed noise and eval choice in small-scale data decisions · Deepak Buddha · CS221</title>
-<link rel="stylesheet" href="deck-base.css?v=10">
+<link rel="stylesheet" href="deck-base.css?v=13">
 <style>
 .title { font-size: 46px; }
 h1.title { font-size: 64px; line-height: 1.1; max-width: 1700px; }
@@ -46,10 +46,8 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     <div class="field" style="height:628px">
       <svg viewBox="0 0 1732 628" width="1732" height="628">
         <g data-step="1">
-          <path d="M30,96 C380,96 560,214 820,236 L1500,262 L1500,318 L820,344 C560,366 380,484 30,484 Z" fill="#d6c8b9"/>
-          <path d="M1500,290 L1592,290" stroke="#385c8f" stroke-width="4" pathLength="1" class="draw"/>
-          <path d="M1584,278 L1604,290 L1584,302" fill="none" stroke="#385c8f" stroke-width="4"/>
-          <rect x="1612" y="240" width="104" height="100" rx="12" fill="#385c8f"/>
+          <path d="M30,96 C380,96 560,214 820,236 L1556,263 L1556,248 L1612,290 L1556,332 L1556,317 L820,344 C560,366 380,484 30,484 Z" fill="#d6c8b9"/>
+                              <rect x="1612" y="240" width="104" height="100" rx="12" fill="#385c8f"/>
           <text x="1664" y="284" class="s18 b mid" style="fill:#f1e8df">Scale</text><text x="1664" y="308" class="s18 b mid" style="fill:#f1e8df">up</text>
           <text x="140" y="60" class="t-sc mid">1 · catalog</text>
           <text x="140" y="268" class="s26 k mid navy">152</text><text x="140" y="294" class="s17 mid i2">open sources</text>
@@ -69,10 +67,13 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
           <text x="830" y="590" class="s16 end m">stages 1–3: Datakit [1]</text><text x="850" y="590" class="s16 m">stages 4–6: Marin Belay and release policy [2]</text>
         </g>
         <g data-step="2">
-          <g transform="translate(626,166)">
-            <path d="M0,0 C40,40 80,58 150,64" fill="none" stroke="#a8772f" stroke-width="2"/>
-            <path d="M0,6 C40,50 80,66 150,74" fill="none" stroke="#a8772f" stroke-width="2"/>
-            <path d="M0,12 C40,44 80,70 150,58" fill="none" stroke="#a8772f" stroke-width="2"/>
+          <g transform="translate(646,146)">
+            <path d="M0,0 L0,48 L170,48" fill="none" stroke="#a99b8d" stroke-width="1.5"/>
+            <text x="-8" y="14" class="s14 end m">loss of</text><text x="-8" y="32" class="s14 end m">3 seeds</text>
+            <path d="M5,3 C24,32 64,12 158,12" fill="none" stroke="#a8772f" stroke-width="2.5"/>
+            <path d="M5,3 C24,36 64,24 158,24" fill="none" stroke="#a8772f" stroke-width="2.5"/>
+            <path d="M5,3 C24,40 64,36 158,36" fill="none" stroke="#a8772f" stroke-width="2.5"/>
+            <circle cx="158" cy="12" r="4.5" fill="#a8772f"/><circle cx="158" cy="24" r="4.5" fill="#a8772f"/><circle cx="158" cy="36" r="4.5" fill="#a8772f"/>
           </g>
           <text x="700" y="112" class="s17 b mid ochre">each run = one draw of</text>
           <text x="700" y="134" class="s17 b mid ochre">init seed × data order × kernels</text>
@@ -242,8 +243,8 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <div id="prog"></div>
 <div id="notes"></div>
 <div id="tip"></div>
-<script src="data.js?v=10"></script>
-<script src="render.js?v=10"></script>
-<script src="deck-engine.js?v=10"></script>
+<script src="data.js?v=13"></script>
+<script src="render.js?v=13"></script>
+<script src="deck-engine.js?v=13"></script>
 </body>
 </html>
