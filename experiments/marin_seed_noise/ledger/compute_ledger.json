@@ -136,11 +136,12 @@
  "huggingface_repos": {
   "dbuddha/marin-seed-noise-evals": {
    "repo_type": "dataset",
-   "sha": "d8ace4b68c7fada69e954be4f47a16dd535f2160",
+   "sha": "f42d3284f51be62d63637081b817d2f6d3b18121",
    "private": false,
-   "n_files": 689,
-   "total_bytes": 396160678,
-   "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals"
+   "n_files": 1305,
+   "total_bytes": 3313432410,
+   "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals",
+   "note_part9": "Dec 6: added part9_ppl_vs_acc/ (609 compact outputs, 2 manifests, 4 summaries, 2.91 GB)"
   },
   "dbuddha/marin-seed-noise-part7-ckpts": {
    "repo_type": "model",

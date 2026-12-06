@@ -42,3 +42,4 @@ n4eqo4xo2hguu7 p7tail TERMINATED by me 2026-12-05T19:23:31Z (51 Part 7 on HF; un
 y7nc15kgz8j8n2 main_llama_off6 (1xH100 official, claims llama_off, delay 0s) start 2026-12-05T19:33:25Z rate 4.39 hard to 00:00Z (max ~$19.5)
 shdyivz3zxn3df main_llama_off7 (1xH100 official, claims llama_off, delay 300s) start 2026-12-05T19:33:26Z rate 4.39 hard to 00:00Z (max ~$19.5)
 ALL Llama pods off1-7 TERMINATED by watchdogs 2026-12-06T00:00:16Z-00:01:34Z (Amendment 9.9 cut); all Part 9 pods confirmed pod:null at 00:02Z
+f87slsam5755vu publish (1x RTX A4000, $0.25/h) 2026-12-06 11:57 to 12:12 UTC, about $0.07: compacted 608 Part 9 outputs (+1 local reference), all verified against results/p9_units.json, uploaded to dbuddha/marin-seed-noise-evals part9_ppl_vs_acc/ (f42d3284f51b). Pod self-removed; watchdog confirmed gone.

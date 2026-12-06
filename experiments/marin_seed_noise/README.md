@@ -53,7 +53,7 @@ uvx --with wandb python3 experiments/marin_seed_noise/export_to_wandb.py --proje
 
 | Repo | Type | Pinned Commit | Size | Contents |
 |---|---|---|---:|---|
-| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | Dataset | `d8ace4b68c7f` | 0.40 GB | 688 compact per-question eval JSONs, Part 7 trajectories, and sketches |
+| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | Dataset | `f42d3284f51b` | 3.3 GB | 688 compact per-question eval JSONs (Parts 4 to 7) plus 609 Part 9 outputs in `part9_ppl_vs_acc/`, Part 7 trajectories, and sketches |
 | [dbuddha/marin-seed-noise-part7-ckpts](https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts) | Model | `e4a2a411a016` | 36.84 GB | 167 BF16 Llama checkpoints (`model.safetensors` + `config.json`) |
 | [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | Dataset | `e98087c1101e` | 0.04 GB | Apache-2.0 mirror of `Calvin-Xu/mariner-data@836a894770` |
 | [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats) | Model | `040127c2ae7b` | 15.1 GB | Apache-2.0 mirror of 30 `Calvin-Xu/mariner-swarm-*` proportional repeats |
