@@ -42,7 +42,7 @@
     slide.querySelectorAll('[data-dim]').forEach(el => { const [a, b] = range(el.dataset.dim, true); el.classList.toggle('dim', s >= a && s <= b); });
     slide.querySelectorAll('.count').forEach(el => { const h = el.closest('[data-step]'); countUp(el, !h || h.classList.contains('on')); });
   }
-  const nav = document.getElementById('nav'), prog = document.getElementById('prog'), notes = document.getElementById('notes');
+  const nav = stage.appendChild(document.getElementById('nav')), prog = document.getElementById('prog'), notes = document.getElementById('notes');
   function renderNav() {
     const total = slides.reduce((a, s) => a + nsteps(s), 0);
     const done = slides.slice(0, cur).reduce((a, s) => a + nsteps(s), 0) + step;
