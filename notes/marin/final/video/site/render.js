@@ -52,7 +52,7 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
     } else if (i === 1) {
       node(370, 24, 270, 72, 'Llama 160M · 1.2B tok', 'decide'); seedrow(400, 1, 10);
       arrow(640, 770, 60, 'predicts');
-      node(770, 24, 270, 72, 'Llama 200M · 6B tok', 'truth', true); seedrow(800, 1, 10);
+      node(770, 24, 270, 72, 'Llama 200M · 6B tok', 'truth · 5× tokens, half peak LR', true); seedrow(800, 1, 10);
       node(1060, 24, 170, 72, 'Qwen3 360M', '1.6B tok · same size');
       T(s, 1145, 124, 'repeats vary', 's15 mid ochre'); T(s, 1145, 144, 'data seed only', 's15 mid ochre');
     } else if (i === 2) {
@@ -331,11 +331,11 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
   const s = document.getElementById('concl');
   const R = [
     ['Q1', 'Average many evals, not one high-SNR eval', 'share of recipe pairs ordered like the large size', 'one eval', '0.51–0.60', 'average', '0.78–0.82', C.navy, 0],
-    ['Q2', 'Judge recipe gaps by seed noise, not item SE', 'same-recipe seed pairs called different, 5 settings', 'nominal', '5%', 'actual, paired item SE', '73–87%', C.terra, 0],
+    ['Q2', 'Judge recipe gaps by seed noise, not item SE', 'if paired item SE compared recipes; 5 settings', 'nominal', '5%', 'actual, paired item SE', '73–87%', C.terra, 0],
     ['Q3', 'Calibrate tie thresholds on seed repeats', 'same-recipe false calls at 300M; abstains more often', 'item SE rule', '31%', 'seed-calibrated', '1.4%', C.navy, 1],
     ['Q4', 'Buy another seed pair only near the bar', 'seed pairs per comparison; gain at 1B not established', 'fixed', '3', 'stopping rule', '1.34', C.navy, 1],
     ['Q5', 'Confirm a perplexity win with accuracy', 'pairs ordered like 200M/6B accuracy, 48 Llama mixtures', '160M perplexity', '0.57', '160M accuracy', '0.71', C.navy, 0],
-    ['Q6', 'Give both arms the same init and data seeds', 'PyTorch d512: init × data interaction is 49–66% of seed variance', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
+    ['Q6', 'Share init and data seeds in mixture A/Bs', 'PyTorch d512: init × data interaction is 49–66% of seed variance', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
   ];
   const top = 20, h = 116, lx = 680, rx = 945;
   R.forEach(([q, act, sub, ll, lv, rl, rv, col, exp], i) => {

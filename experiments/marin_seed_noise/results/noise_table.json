@@ -1,44 +1,44 @@
 {
  "rows": [
   {
-   "source": "Belay d512 (bethehand #9514, same-seed arms)",
+   "source": "Belay d512 (bethehand #9514, seed-twin delta / sqrt 2)",
    "metric": "Paloma-16 macro loss",
-   "seed_type": "per-seed SD (shared seed shift cancels)",
+   "seed_type": "trainer_seed",
    "df": 234,
-   "seed_sd": 0.0016,
+   "seed_sd": 0.001131370849898476,
    "sd_ci95": [
-    0.0014672395920712024,
-    0.0017593817148054793
+    0.0010374950651789309,
+    0.0012440707412345708
    ],
-   "diff_sd_1v1": 0.002262741699796952,
-   "mde_1v1_alpha05": 0.004434973731602026,
-   "chance_win_under_bar": 0.01356269308953322,
-   "two_sided_false_call_under_bar": 0.02712538617906644,
+   "diff_sd_1v1": 0.0016,
+   "mde_1v1_alpha05": 0.003136,
+   "chance_win_under_bar": 0.0008890252991084321,
+   "two_sided_false_call_under_bar": 0.0017780505982168643,
    "bar": 0.005,
    "seeds_per_arm_power80": {
-    "delta_0.002": 11,
-    "delta_0.005": 2,
+    "delta_0.002": 6,
+    "delta_0.005": 1,
     "delta_0.01": 1
    }
   },
   {
-   "source": "Belay d512 (bethehand #9514, same-seed arms)",
+   "source": "Belay d512 (bethehand #9514, seed-twin delta / sqrt 2)",
    "metric": "Paloma-14 (no ptb/wt103)",
-   "seed_type": "per-seed SD (shared seed shift cancels)",
+   "seed_type": "trainer_seed",
    "df": 234,
-   "seed_sd": 0.0013,
+   "seed_sd": 0.0009192388155425116,
    "sd_ci95": [
-    0.0011921321685578517,
-    0.001429497643279452
+    0.0008429647404578812,
+    0.0010108074772530887
    ],
-   "diff_sd_1v1": 0.0018384776310850237,
-   "mde_1v1_alpha05": 0.0036034161569266465,
-   "chance_win_under_bar": 0.0032676366853311343,
-   "two_sided_false_call_under_bar": 0.0065352733706622685,
+   "diff_sd_1v1": 0.0013,
+   "mde_1v1_alpha05": 0.002548,
+   "chance_win_under_bar": 5.9993220448899674e-05,
+   "two_sided_false_call_under_bar": 0.00011998644089779935,
    "bar": 0.005,
    "seeds_per_arm_power80": {
-    "delta_0.002": 7,
-    "delta_0.005": 2,
+    "delta_0.002": 4,
+    "delta_0.005": 1,
     "delta_0.01": 1
    }
   },
@@ -318,10 +318,10 @@
  ],
  "belay_ladder_projection_noise": {
   "weights_l2_norm": 1.2025265069843576,
-  "at_sigma_0.0016_bethehand_d512": {
-   "diff_sd_1v1_hero": 0.0027210068724646767,
-   "crit95_alpha05": 0.005333173470030767,
-   "mde_power80_alpha05": 0.007623132632280837
+  "at_sigma_0.00113_bethehand_d512": {
+   "diff_sd_1v1_hero": 0.0019240424111749723,
+   "crit95_alpha05": 0.0037711231259029455,
+   "mde_power80_alpha05": 0.005390368778170236
   },
   "at_sigma_0.00213_delphi_same_code": {
    "diff_sd_1v1_hero": 0.003624157457097374,
