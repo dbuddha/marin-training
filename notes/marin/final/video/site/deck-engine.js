@@ -64,8 +64,6 @@
   const prev = () => step > 1 ? go(cur, step - 1) : (cur > 0 ? go(cur - 1, nsteps(slides[cur - 1])) : null);
   nav.addEventListener('click', e => {
     const d = e.target.closest('.dot'); if (d) go(+d.dataset.j, 1);
-    const act = e.target.dataset.act;
-    if (act === 'prev') prev(); if (act === 'next') next();
     e.stopPropagation();
   });
   addEventListener('keydown', e => {

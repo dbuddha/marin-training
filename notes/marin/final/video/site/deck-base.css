@@ -95,7 +95,6 @@ svg .t-mono { font-family: var(--mono); }
 #nav .dots { display: flex; gap: 7px; }
 #nav .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink2); opacity: .25; cursor: pointer; }
 #nav .dot.cur { opacity: .9; }
-#nav button { font: inherit; background: none; border: 1px solid rgba(0,0,0,.18); border-radius: 6px; padding: 3px 8px; cursor: pointer; color: inherit; }
 #prog { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--navy); opacity: .5; transition: width .5s var(--ease); z-index: 10; }
 #notes { position: fixed; left: 18px; bottom: 14px; width: 560px; max-height: 46vh; overflow: auto; background: rgba(31,30,27,.92); color: #f1e8df; font: 15px/1.5 var(--sans); padding: 16px 18px; border-radius: 12px; display: none; z-index: 11; }
 #notes.show { display: block; }
