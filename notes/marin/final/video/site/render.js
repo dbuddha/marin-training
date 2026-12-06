@@ -174,7 +174,7 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
   };
   grid(32, 22, 'item-SE rule: 22'); grid(290, 1, 'calibrated: 1');
   const b = g(s, 2);
-  T(b, 24, 436, 'The cost · 276 pairs vs 1B · committed', 't-sc');
+  T(b, 24, 436, 'The cost · 276 pairs vs 1B', 't-sc');
   const rows = [['pairs it calls', 0.75, 0.61], ['right when it calls', 0.886, 0.919], ['right over all pairs', 0.67, 0.56]];
   rows.forEach(([n, u, c], i) => {
     const y = 470 + i * 70;

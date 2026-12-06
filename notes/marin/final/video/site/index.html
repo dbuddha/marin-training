@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seed noise and eval choice in small-scale data decisions · Deepak Buddha · CS221</title>
-<link rel="stylesheet" href="deck-base.css?v=9">
+<link rel="stylesheet" href="deck-base.css?v=10">
 <style>
 .title { font-size: 46px; }
 h1.title { font-size: 64px; line-height: 1.1; max-width: 1700px; }
@@ -109,22 +109,22 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
   <div class="frame" style="left:1380px;top:196px;width:460px;height:808px" data-step="4">
     <div class="ft">Controls</div>
     <div class="field" style="height:736px;padding:22px 22px;display:flex;flex-direction:column;gap:24px">
-      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Plans committed before outcomes</b></div><div class="sub">amendments committed before the affected data was read; two later changes are disclosed where they apply</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Preregistered</b></div><div class="sub">each analysis plan was committed to git before its outcomes were read; two later changes are disclosed where they apply</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Re-scoring the same weights</b></div><div class="sub">Delphi and swarm BPB: identical per-question values. Official Llama harness: all 68,830 correctness values agree.</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Published numbers reproduced</b></div><div class="sub">Delphi GSM8K BPB within 0.00035; all 51 swarm task means within 0.0016 BPB. HumanEval BPB does not match, so it is reported as my harness only.</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Same-code seed pairs on Delphi</b></div><div class="sub">removes the code-version drift</div></div></div>
-      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Committed or exploratory</b></div><div class="sub">each result on the next slides is tagged</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Exploratory results tagged</b></div><div class="sub">results outside a preregistered plan carry an "exploratory" tag; untagged results are preregistered</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Hardware</b></div><div class="sub">H100 SXM 80 GB (RunPod), about 324 H100 hours; fits and bootstraps on CPU</div></div></div>
     </div>
   </div>
   <footer class="sf"><span class="refs">DataDecide: Magnusson et al. 2025. Swarms: Calvin-Xu/mariner-data. Delphi: Marin scaling suite. Own runs: PyTorch Llama, FineWeb-Edu and DCLM.</span><span class="pg">2 / 7</span></footer>
-  <aside class="notes"><b>~40 s.</b> DataDecide gives 24 recipes with three seeds at 150M, 300M and 1B. Marin's swarms give 238 mixtures plus ten seed repeats in three settings.<br><br><b>Click.</b> Delphi gives three seeds at eleven compute budgets up to 10^22 FLOPs. Seed 0 comes from older code at eight budgets, so the main tests use seeds 42 and 62746.<br><br><b>Click.</b> I also trained 202 small models, including a grid that varies initialization and data order separately.<br><br><b>Click.</b> Plans were committed first, re-scoring is identical, and published numbers reproduce, except HumanEval.</aside>
+  <aside class="notes"><b>~40 s.</b> DataDecide gives 24 recipes with three seeds at 150M, 300M and 1B. Marin's swarms give 238 mixtures plus ten seed repeats in three settings.<br><br><b>Click.</b> Delphi gives three seeds at eleven compute budgets up to 10^22 FLOPs. Seed 0 comes from older code at eight budgets, so the main tests use seeds 42 and 62746.<br><br><b>Click.</b> I also trained 202 small models, including a grid that varies initialization and data order separately.<br><br><b>Click.</b> Every plan was preregistered, re-scoring is identical, and published numbers reproduce, except HumanEval.</aside>
 </section>
 
 <!-- 3 -->
 <section class="slide" data-steps="4">
   <header class="sh">
-    <div class="kicker">Q1 · eval choice <span class="tagc t-plan">committed plan</span></div>
+    <div class="kicker">Q1 · eval choice</div>
     <h2 class="title">The single highest-SNR eval loses 20 to 31 points to the average</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:1180px;height:808px">
@@ -147,7 +147,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <!-- 4 -->
 <section class="slide" data-steps="4">
   <header class="sh">
-    <div class="kicker">Q2 · seed noise against item-sampling error <span class="tagc t-plan">committed plan</span></div>
+    <div class="kicker">Q2 · seed noise against item-sampling error</div>
     <h2 class="title">Paired item errors call up to 87% of same-recipe seed pairs different</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:860px;height:808px">
@@ -173,7 +173,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     <div class="field" style="height:736px"><svg id="q3a" viewBox="0 0 532 736" width="532" height="736"></svg></div>
   </div>
   <div class="frame" style="left:680px;top:196px;width:560px;height:808px" data-step="3">
-    <div class="ft">Forecasting seed noise <span class="tag">blind, committed</span></div>
+    <div class="ft">Forecasting seed noise <span class="tag">blind forecast</span></div>
     <div class="field" style="height:736px"><svg id="q3b" viewBox="0 0 532 736" width="532" height="736"></svg></div>
   </div>
   <div class="frame" style="left:1280px;top:196px;width:560px;height:808px" data-step="4">
@@ -187,7 +187,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <!-- 6 -->
 <section class="slide" data-steps="4">
   <header class="sh">
-    <div class="kicker">Q5 · corpus perplexity against downstream accuracy <span class="tagc t-plan">committed plan</span></div>
+    <div class="kicker">Q5 · corpus perplexity against downstream accuracy</div>
     <h2 class="title">Choosing by lower perplexity picked the accuracy winner less often</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:900px;height:808px">
@@ -205,7 +205,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <!-- 7 -->
 <section class="slide" data-steps="5">
   <header class="sh">
-    <div class="kicker">Q6 · initialization against data order <span class="tagc t-plan">committed plan</span> <span class="tagc t-scope">PyTorch d512, not Marin's JAX</span></div>
+    <div class="kicker">Q6 · initialization against data order <span class="tagc t-scope">PyTorch d512, not Marin's JAX</span></div>
     <h2 class="title">Seed luck depends on the pair of seeds, and tiny changes redraw it</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:640px;height:610px">
@@ -242,8 +242,8 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <div id="prog"></div>
 <div id="notes"></div>
 <div id="tip"></div>
-<script src="data.js?v=9"></script>
-<script src="render.js?v=9"></script>
-<script src="deck-engine.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="render.js?v=10"></script>
+<script src="deck-engine.js?v=10"></script>
 </body>
 </html>
