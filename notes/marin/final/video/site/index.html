@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed noise and eval choice in small-scale data decisions · Deepak Buddha · CS221</title>
+<link rel="stylesheet" href="deck-base.css?v=5">
+<style>
+.title { font-size: 46px; }
+h1.title { font-size: 64px; line-height: 1.1; max-width: 1700px; }
+.tagc { display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; vertical-align: middle; margin-left: 8px; }
+.t-plan { background: var(--teal3); color: #2d6e6a; }
+.t-exp { background: var(--ochre3); color: #7d5820; }
+.t-scope { background: var(--navy3); color: #2a4670; }
+.big { font-weight: 900; letter-spacing: -.02em; line-height: 1; }
+.lbl { font-size: 17px; line-height: 1.35; color: var(--ink2); }
+.sub { font-size: 16px; line-height: 1.35; color: var(--muted); }
+.row { display: flex; gap: 14px; align-items: flex-start; }
+.chk { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--teal); position: relative; margin-top: 2px; }
+.chk::after { content: ''; position: absolute; left: 9px; top: 5px; width: 6px; height: 11px; border: solid #f1e8df; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.band { position: absolute; background: var(--frame); border-radius: 18px; padding: 16px 18px; }
+.chips { display: flex; gap: 14px; }
+.chip { flex: 1; background: var(--field); border-radius: 11px; padding: 14px 16px; font-size: 18px; line-height: 1.32; }
+.chip b.q { color: var(--terra); margin-right: 6px; }
+svg text { font-variant-numeric: tabular-nums; }
+svg .s15 { font-size: 15.5px; } svg .s16 { font-size: 16px; } svg .s17 { font-size: 17px; } svg .s18 { font-size: 18px; }
+svg .s20 { font-size: 20px; } svg .s22 { font-size: 22px; } svg .s26 { font-size: 26px; } svg .s30 { font-size: 30px; }
+svg .b { font-weight: 700; } svg .k { font-weight: 900; } svg .m { fill: var(--muted); } svg .i2 { fill: var(--ink2); }
+svg .navy { fill: var(--navy); } svg .terra { fill: var(--terra); } svg .teal { fill: #2d6e6a; } svg .ochre { fill: #8a6020; }
+svg .mid { text-anchor: middle; } svg .end { text-anchor: end; }
+svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-linejoin: round; }
+.frame > .ft .tag { color: #574f46; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide" data-steps="3">
+  <header class="sh">
+    <div class="kicker">CS221 · Autumn 2026 · Classroom track · Deepak Buddha</div>
+    <h1 class="title">Marin chooses its training data with small runs.<br>How much of each choice is seed noise?</h1>
+  </header>
+  <div class="frame" style="left:80px;top:300px;width:1760px;height:700px">
+    <div class="ft">Marin's data loop, and where each question of this study tests it</div>
+    <div class="field" style="height:628px">
+      <svg viewBox="0 0 1732 628" width="1732" height="628">
+        <g data-step="1">
+          <path d="M30,96 C380,96 560,214 820,236 L1500,262 L1500,318 L820,344 C560,366 380,484 30,484 Z" fill="#d6c8b9"/>
+          <path d="M1500,290 L1592,290" stroke="#385c8f" stroke-width="4" pathLength="1" class="draw"/>
+          <path d="M1584,278 L1604,290 L1584,302" fill="none" stroke="#385c8f" stroke-width="4"/>
+          <rect x="1612" y="240" width="104" height="100" rx="12" fill="#385c8f"/>
+          <text x="1664" y="284" class="s18 b mid" style="fill:#f1e8df">Scale</text><text x="1664" y="308" class="s18 b mid" style="fill:#f1e8df">up</text>
+          <text x="140" y="60" class="t-sc mid">1 · catalog</text>
+          <text x="140" y="268" class="s26 k mid navy">152</text><text x="140" y="294" class="s17 mid i2">open sources</text>
+          <text x="140" y="330" class="s26 k mid navy">25.25T</text><text x="140" y="356" class="s17 mid i2">tokens</text>
+          <text x="420" y="60" class="t-sc mid">2 · buckets</text>
+          <text x="420" y="282" class="s26 k mid navy">200</text><text x="420" y="308" class="s17 mid i2">40 topics × 5 quality bands</text>
+          <text x="700" y="60" class="t-sc mid">3 · small proxy runs</text>
+          <text x="700" y="282" class="s26 k mid navy">1,000+</text><text x="700" y="308" class="s17 mid i2">runs learn the mixture</text>
+          <text x="980" y="60" class="t-sc mid">4 · evals</text>
+          <text x="980" y="282" class="s20 b mid">which scores?</text>
+          <text x="1250" y="60" class="t-sc mid">5 · gate</text>
+          <text x="1250" y="272" class="s17 mid i2">Belay: win if Paloma loss</text><text x="1250" y="296" class="s17 mid i2">beats the best by &gt; 0.005</text>
+          <text x="1250" y="320" class="s17 mid i2">release: item-SE tie rule</text>
+          <text x="1460" y="60" class="t-sc mid">6 · decide</text>
+          <text x="1460" y="210" class="s17 mid i2">keep or drop</text>
+          <line x1="840" y1="80" x2="840" y2="560" stroke="#a99b8d" stroke-dasharray="4 6"/>
+          <text x="830" y="590" class="s16 end m">stages 1–3: Datakit [1]</text><text x="850" y="590" class="s16 m">stages 4–6: Marin Belay and release policy [2]</text>
+        </g>
+        <g data-step="2">
+          <g transform="translate(626,166)">
+            <path d="M0,0 C40,40 80,58 150,64" fill="none" stroke="#a8772f" stroke-width="2"/>
+            <path d="M0,6 C40,50 80,66 150,74" fill="none" stroke="#a8772f" stroke-width="2"/>
+            <path d="M0,12 C40,44 80,70 150,58" fill="none" stroke="#a8772f" stroke-width="2"/>
+          </g>
+          <text x="700" y="112" class="s17 b mid ochre">each run = one draw of</text>
+          <text x="700" y="134" class="s17 b mid ochre">init seed × data order × kernels</text>
+          <text x="980" y="200" class="s17 mid ochre">score = recipe + seed noise</text>
+        </g>
+        <g data-step="3">
+          <g transform="translate(700,420)"><circle r="24" fill="#a55f5d"/><text y="7" class="s18 k mid" style="fill:#f1e8df">Q6</text>
+            <text y="54" class="s17 mid">init or data order?</text></g>
+          <g transform="translate(930,420)"><circle r="24" fill="#a55f5d"/><text y="7" class="s18 k mid" style="fill:#f1e8df">Q1</text>
+            <text y="54" class="s17 mid">one high-SNR eval</text><text y="76" class="s17 mid">or the average?</text></g>
+          <g transform="translate(1040,500)"><circle r="24" fill="#a55f5d"/><text y="7" class="s18 k mid" style="fill:#f1e8df">Q5</text>
+            <text y="54" class="s17 mid">perplexity or accuracy?</text></g>
+          <g transform="translate(1210,420)"><circle r="24" fill="#a55f5d"/><text y="7" class="s18 k mid" style="fill:#f1e8df">Q2</text>
+            <text y="54" class="s17 mid">item SE or</text><text y="76" class="s17 mid">seed noise?</text></g>
+          <g transform="translate(1310,500)"><circle r="24" fill="#a55f5d"/><text y="7" class="s18 k mid" style="fill:#f1e8df">Q3</text>
+            <text y="54" class="s17 mid">calibrated threshold?</text></g>
+          <g transform="translate(1460,420)"><circle r="24" fill="#a55f5d"/><text y="7" class="s18 k mid" style="fill:#f1e8df">Q4</text>
+            <text y="54" class="s17 mid">buy another seed</text><text y="76" class="s17 mid">only when close?</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <footer class="sf"><span class="refs">[1] W. Held, Curating 25 Trillion Tokens for LLM Pre-Training, OpenAthena blog, Sept 2026. [2] Marin Belay v1 registry and release policy, GitHub. Diagram redrawn in the blog's style.</span><span class="pg">1 / 7</span></footer>
+  <aside class="notes"><b>~30 s.</b> Marin picks a pretraining mixture from many small proxy runs, and its gates then decide which data changes win. This study asks how much of that choice is noise from the random seed.<br><br><b>Click.</b> Every small run is one draw of initialization, data order and GPU kernels, so its score is the recipe plus seed noise.<br><br><b>Click.</b> I test six questions along this loop, one per badge.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-steps="4">
+  <header class="sh">
+    <div class="kicker">Apparatus and controls</div>
+    <h2 class="title">Four testbeds, each with repeated seeds at the sizes compared</h2>
+  </header>
+  <div id="lanes"></div>
+  <div class="frame" style="left:1380px;top:196px;width:460px;height:808px" data-step="4">
+    <div class="ft">Controls</div>
+    <div class="field" style="height:736px;padding:22px 22px;display:flex;flex-direction:column;gap:24px">
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Plans committed before outcomes</b></div><div class="sub">amendments committed before the affected data was read; two later changes are disclosed where they apply</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Re-scoring the same weights</b></div><div class="sub">Delphi and swarm BPB: identical per-question values. Official Llama harness: all 68,830 correctness values agree.</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Published numbers reproduced</b></div><div class="sub">Delphi GSM8K BPB within 0.00035; all 51 swarm task means within 0.0016 BPB. HumanEval BPB does not match, so it is reported as my harness only.</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Same-code seed pairs on Delphi</b></div><div class="sub">removes the code-version drift</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Committed or exploratory</b></div><div class="sub">each result on the next slides is tagged</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Hardware</b></div><div class="sub">H100 SXM 80 GB (RunPod), about 324 H100 hours; fits and bootstraps on CPU</div></div></div>
+    </div>
+  </div>
+  <footer class="sf"><span class="refs">DataDecide: Magnusson et al. 2025. Swarms: Calvin-Xu/mariner-data. Delphi: Marin scaling suite. Own runs: PyTorch Llama, FineWeb-Edu and DCLM.</span><span class="pg">2 / 7</span></footer>
+  <aside class="notes"><b>~40 s.</b> DataDecide gives 24 recipes with three seeds at 150M, 300M and 1B. Marin's swarms give 238 mixtures plus ten seed repeats in three settings.<br><br><b>Click.</b> Delphi gives three seeds at eleven compute budgets up to 10^22 FLOPs. Seed 0 comes from older code at eight budgets, so the main tests use seeds 42 and 62746.<br><br><b>Click.</b> I also trained 202 small models, including a grid that varies initialization and data order separately.<br><br><b>Click.</b> Plans were committed first, re-scoring is identical, and published numbers reproduce, except HumanEval.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-steps="4">
+  <header class="sh">
+    <div class="kicker">Q1 · eval choice <span class="tagc t-plan">committed plan</span></div>
+    <h2 class="title">The single highest-SNR eval loses 20 to 31 points to the average</h2>
+  </header>
+  <div class="frame" style="left:80px;top:196px;width:1180px;height:808px">
+    <div class="ft">Decision accuracy at the large size, one seed per recipe at the small size</div>
+    <div class="field" style="height:736px"><svg id="q1" viewBox="0 0 1152 736" width="1152" height="736"></svg></div>
+  </div>
+  <div class="frame" style="left:1290px;top:196px;width:550px;height:808px" data-step="3">
+    <div class="ft">Why SciQ fails on the swarm <span class="tag">exploratory</span></div>
+    <div class="field" style="height:736px;padding:24px 26px;display:flex;flex-direction:column;gap:26px">
+      <div><div class="sc">Too narrow</div><div class="lbl">At the same size, SciQ orders only <b>0.60</b> of pairs like the 51-task average.</div></div>
+      <div><div class="sc">Unstable</div><div class="lbl">SciQ at 160M agrees with SciQ at 200M/6B on only <b>0.57</b> of pairs.</div></div>
+      <div><div class="sc">Not target noise</div><div class="lbl">On the 20,929 pairs far apart at 200M/6B: average <b style="color:var(--navy)">0.883</b>, SciQ <b style="color:var(--terra)">0.523</b>.</div></div>
+      <div data-step="4" style="border-top:1px solid var(--rule);padding-top:20px"><div class="sc" style="color:#2d6e6a">What works</div><div class="lbl" style="margin-top:6px">Calvin Xu's SNR-filtered averages of 49, 32 and 17 tasks keep <b>0.809, 0.799, 0.773</b>. Filtering costs 0.2 to 3.8 points; one task costs 20 to 31.</div></div>
+    </div>
+  </div>
+  <footer class="sf"><span class="refs">Decision accuracy = share of recipe pairs ordered like the large-scale target. SNR = spread of recipe means ÷ seed SD at the small size. Ceilings: one 1B seed vs the other two (DataDecide); approximate noise ceiling (swarms).</span><span class="pg">3 / 7</span></footer>
+  <aside class="notes"><b>~40 s.</b> Each row decides at the left size and checks at the right. Navy, the average of all evals, orders 0.78 to 0.82 of pairs correctly.<br><br><b>Click.</b> Terracotta is the single eval with the highest signal-to-noise ratio. It falls to 0.51 to 0.60, close to a coin flip on the swarms. At 150M the interval crosses zero.<br><br><b>Click.</b> On the swarm, SciQ is too narrow and does not track itself across sizes. Target noise does not explain the gap.<br><br><b>Click.</b> Filtering noisy tasks inside an average costs little.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-steps="4">
+  <header class="sh">
+    <div class="kicker">Q2 · seed noise against item-sampling error <span class="tagc t-plan">committed plan</span></div>
+    <h2 class="title">Paired item errors call up to 87% of same-recipe seed pairs different</h2>
+  </header>
+  <div class="frame" style="left:80px;top:196px;width:860px;height:808px">
+    <div class="ft">Where seed noise sits inside one task</div>
+    <div class="field" style="height:736px"><svg id="q2m" viewBox="0 0 832 736" width="832" height="736"></svg></div>
+  </div>
+  <div class="frame" style="left:980px;top:196px;width:860px;height:808px" data-step="3">
+    <div class="ft">Same recipe, two seeds: how often an item-SE rule calls a difference</div>
+    <div class="field" style="height:736px"><svg id="q2f" viewBox="0 0 832 736" width="832" height="736"></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Model: y = μ + u<sub>s</sub> + v<sub>i</sub> + e. Swarm items clustered by MBPP problem, a fix added after first scoring (unclustered unpaired: 42, 22, 18%). Delphi: 11 pairs, wide intervals. Paired SE: Miller (2024).</span><span class="pg">4 / 7</span></footer>
+  <aside class="notes"><b>~45 s.</b> Two seeds of the same recipe answer the same questions. Most of their difference is one shift shared by every question in the task.<br><br><b>Click.</b> The unpaired item error sees question difficulty, and the paired error removes it. Neither contains the shared seed shift.<br><br><b>Click.</b> On the swarms, with items clustered by problem, the unpaired rule is near its nominal five percent on two of three settings.<br><br><b>Click.</b> Pairing raises the false positives to as much as 87 percent on these soft scores. Pairing is right for two fixed checkpoints. The error comes from reusing it to compare recipes.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-steps="4">
+  <header class="sh">
+    <div class="kicker">Q3 and Q4 · thresholds, compute laws, stopping</div>
+    <h2 class="title">Seed-calibrated thresholds cut false calls; a compute law lost to a constant</h2>
+  </header>
+  <div class="frame" style="left:80px;top:196px;width:560px;height:808px" data-step="1">
+    <div class="ft">Seed-calibrated threshold</div>
+    <div class="field" style="height:736px"><svg id="q3a" viewBox="0 0 532 736" width="532" height="736"></svg></div>
+  </div>
+  <div class="frame" style="left:680px;top:196px;width:560px;height:808px" data-step="3">
+    <div class="ft">Forecasting seed noise <span class="tag">blind, committed</span></div>
+    <div class="field" style="height:736px"><svg id="q3b" viewBox="0 0 532 736" width="532" height="736"></svg></div>
+  </div>
+  <div class="frame" style="left:1280px;top:196px;width:560px;height:808px" data-step="4">
+    <div class="ft">Stopping policy <span class="tag">exploratory</span></div>
+    <div class="field" style="height:736px"><svg id="q4" viewBox="0 0 532 736" width="532" height="736"></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Threshold: call only if |gap| &gt; 1.96·c·√(SE<sub>a</sub>² + SE<sub>b</sub>²), c² = 2.69 fit on 150M only (plan named 150M to 300M), tested at 300M. Forecasts fit up to 6×10²⁰ FLOPs, scored at 10²¹ and 10²². Policy: Bayesian stopping MDP, ≤ 3 seed pairs.</span><span class="pg">5 / 7</span></footer>
+  <aside class="notes"><b>~40 s.</b> Scaling the item error by a seed ratio fitted at 150M cuts same-recipe false positives at 300M from 31 percent to 1.4 percent, in an exploratory check.<br><br><b>Click.</b> The cost: it abstains more, so it gets fewer pairs right overall.<br><br><b>Click.</b> In blind forecasts at the two largest Delphi budgets, a power law in compute scored last.<br><br><b>Click.</b> An exploratory stopping rule buys another seed pair only when the gap is close. With 1.34 pairs it nearly matches three seeds. The gain at 1B is not established.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-steps="4">
+  <header class="sh">
+    <div class="kicker">Q5 · corpus perplexity against downstream accuracy <span class="tagc t-plan">committed plan</span></div>
+    <h2 class="title">Choosing by lower perplexity picked the accuracy winner less often</h2>
+  </header>
+  <div class="frame" style="left:80px;top:196px;width:900px;height:808px">
+    <div class="ft">Decide at the small size, score against large-size accuracy</div>
+    <div class="field" style="height:736px"><svg id="q5a" viewBox="0 0 872 736" width="872" height="736"></svg></div>
+  </div>
+  <div class="frame" style="left:1020px;top:196px;width:820px;height:808px" data-step="3">
+    <div class="ft">Same size: Qwen3 swarm, 238 mixtures <span class="tag">exploratory</span></div>
+    <div class="field" style="height:736px"><svg id="q5b" viewBox="0 0 792 736" width="792" height="736"></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Accuracy: 78 task variants, OLMo-Eval b0cb464f; 20 task groups above chance. Llama: official harness. Qwen3: batched scorer, 99.59% agreement on a sample (98.5% on a full Llama set). Motivation: Lourie et al. (2025).</span><span class="pg">6 / 7</span></footer>
+  <aside class="notes"><b>~45 s.</b> On DataDecide, the recipe with lower perplexity wins at 1B on only 37 percent of pairs, worse than chance.<br><br><b>Click.</b> On Marin's Llama swarm, perplexity at 160M orders 0.57 of pairs like 200M accuracy, against 0.71 for small-size accuracy. The interval excludes zero. This uses the first 48 mixtures of a fixed order, cut at the deadline.<br><br><b>Click.</b> At one size, in an exploratory check, perplexity is far more repeatable than accuracy, yet it orders 30 percent of the pairs differently.<br><br><b>Click.</b> Part of that is accuracy's own noise, but perplexity still predicted the accuracy winner less well.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-steps="5">
+  <header class="sh">
+    <div class="kicker">Q6 · initialization against data order <span class="tagc t-plan">committed plan</span> <span class="tagc t-scope">PyTorch d512, not Marin's JAX</span></div>
+    <h2 class="title">Seed luck depends on the pair of seeds, and tiny changes redraw it</h2>
+  </header>
+  <div class="frame" style="left:80px;top:196px;width:640px;height:610px">
+    <div class="ft">36 runs: 6 init seeds × 6 data orders</div>
+    <div class="field" style="height:538px"><svg id="q6g" viewBox="0 0 612 538" width="612" height="538"></svg></div>
+  </div>
+  <div class="frame" style="left:760px;top:196px;width:540px;height:610px" data-step="2">
+    <div class="ft">Share of seed variance</div>
+    <div class="field" style="height:538px"><svg id="q6s" viewBox="0 0 512 538" width="512" height="538"></svg></div>
+  </div>
+  <div class="frame" style="left:1340px;top:196px;width:500px;height:610px" data-step="3">
+    <div class="ft">Controls</div>
+    <div class="field" style="height:538px;padding:22px 24px;display:flex;flex-direction:column;gap:22px">
+      <div><div class="big" style="font-size:52px;color:var(--terra)">7 <span style="font-size:28px">of</span> 12</div><div class="lbl">pairs where a no-op change (split fused QKV; same step-0 weights and data) moved loss by more than 0.005 either way</div></div>
+      <div><div class="big" style="font-size:52px;color:var(--terra)">0.0088</div><div class="lbl">seed SD with non-deterministic BF16 kernels and fused AdamW (6 df), close to the interaction SD of 0.0078</div></div>
+      <div data-step="4"><div class="big" style="font-size:52px;color:#2d6e6a">2.0× · 2.9×</div><div class="lbl">less variance in A/B differences when both arms share both seeds (Paloma-16 · OBE Easy BPB; CIs 1.1–4.3 and 1.6–5.5; 20 pairs) <span class="tagc t-exp">exploratory</span></div></div>
+    </div>
+  </div>
+  <div class="band" style="left:80px;top:836px;width:1760px;height:150px" data-step="5">
+    <div class="sc" style="margin:0 0 10px 4px">What this suggests for Marin's data gates</div>
+    <div class="chips">
+      <div class="chip"><b class="q">Q1</b>Compare recipes on a broad average, not one high-SNR task.</div>
+      <div class="chip"><b class="q">Q2–3</b>Calibrate tie thresholds on seed repeats; do not reuse paired item SE.</div>
+      <div class="chip"><b class="q">Q4, Q6</b>Keep matched seeds; test buying extra seeds only near the bar.</div>
+      <div class="chip"><b class="q">Q5</b>Check accuracy before trusting a perplexity win.</div>
+    </div>
+  </div>
+  <footer class="sf"><span class="refs">Llama, 512 wide, 8 layers, 400M FineWeb-Edu tokens, deterministic kernels checked by weight hashes; AdamW. Mixture A/B: 50/50 vs 45/55 FineWeb-Edu and DCLM.</span><span class="pg">7 / 7</span></footer>
+  <aside class="notes"><b>~45 s.</b> I trained a six by six grid: each initialization meets each data order. Darker cells have lower loss, and no row or column is uniformly dark.<br><br><b>Click.</b> On Paloma-16 the interaction carries 57 percent of seed variance. In-domain the two main effects swap, so neither can be called larger.<br><br><b>Click.</b> A change that leaves the starting weights and data identical still redraws the luck, and so does a rerun with non-deterministic BF16 kernels and fused AdamW.<br><br><b>Click.</b> Sharing both seeds between arms cut the variance of the difference two to three times, in an exploratory test.<br><br><b>Click.</b> For Marin: broad averages, seed-calibrated thresholds, matched seeds, and accuracy checks.</aside>
+</section>
+
+</div>
+<div id="nav"><span class="where"></span><span class="dots"></span><button data-act="prev">‹</button><button data-act="next">›</button><button data-act="notes">notes</button></div>
+<div id="prog"></div>
+<div id="notes"></div>
+<div id="tip"></div>
+<script src="data.js?v=5"></script>
+<script src="render.js?v=5"></script>
+<script src="deck-engine.js?v=5"></script>
+</body>
+</html>
