@@ -437,18 +437,31 @@ Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21
   - Delphi and Part 7: `ghanv0q5y2y0av`, fast scorer, 4 H100s from 13:39 UTC.
   - Qwen3: `gfzcyysy6ndx2i`, fast scorer, 4 H100s from 13:40 UTC.
   - Llama: official harness on 1-H100 pods sharing a claim queue (Amendment 9.7). After failed multi-GPU and two-process attempts (pod log in the protocol record), 7 pods ran: `rk9uswsuyzg14m`, `3y3put30w4tj6z`, `yhzgqlq6crkw7y`, `lpxuk65wofaghj` from 15:16 UTC, `m4e5kgqzrmqyvx` from 17:20 UTC, `y7nc15kgz8j8n2` and `shdyivz3zxn3df` from 19:33 UTC, all stopped at 00:00 UTC (Amendment 9.9).
+- Part 9 GPU spend (rate x uptime from the pod log, second allocation): about $432 for about 98 H100-hours, under the $500 hard stop. All Part 9 pods confirmed gone (`pod: null`) at 00:02 UTC Dec 6.
 - Completeness: every output used has all 68,830 instances (`p9_swarm.py` and `p9_family.py` drop any other; none dropped). Scorers: Llama official only; Qwen3, Delphi and Part 7 batched scorer only (asserted per swarm).
 
 ### Part 9.2 results (`p9_swarm.py` -> `results/p9_swarm.json`; sensitivity `results/p9_swarm_single_se.json`)
 
 Task filter (preregistered): 20 of 25 units kept (mean over the ten Llama 200M/6B repeats at least 3 SE of the ten-repeat mean above chance). Dropped: Natural Questions, MedMCQA, MMLU humanities, MMLU STEM, basic-skills arithmetic. Sensitivity with the single-run SE also drops ARC-Challenge and DROP (18 units).
 
-LLAMA_A_PLACEHOLDER
+- A, decision across sizes (primary; Llama 160M/1.2B decides, Llama 200M/6B accuracy macro is the truth; official harness both sizes). Cut at 00:00 UTC Dec 6 (Amendment 9.9): the longest complete prefix of the fixed rng-221 order is **48 mixtures (1,128 pairs)**; the next mixture (`run_00181`) lacked its 160M output, and 3 more mixtures were scored beyond the prefix and are not used.
+
+| Decide at 160M by | Decision accuracy | Minus accuracy macro, 95% bootstrap CI (2,000 mixture resamples, duplicate pairs dropped) |
+|---|---:|---|
+| Uncheatable BPB (macro of 7) | 0.571 | -0.143 [-0.242, -0.040] |
+| OBE Easy BPB (`mariner-data`) | 0.574 | -0.139 [-0.224, -0.057] |
+| Accuracy macro (20 units) | 0.714 | |
+| Highest-SNR single unit (CoQA) | 0.650 | |
+| Single Uncheatable corpora | 0.444 (GitHub C++) to 0.702 (Wikipedia) | |
+
+  - Sensitivity, single-run-SE filter (18 units): Uncheatable minus accuracy -0.165 [-0.268, -0.061]; OBE Easy -0.152 [-0.236, -0.071].
+  - Interim values at 14, 28, 35 and 40 mixtures were -0.27, -0.19, -0.15 and -0.14 for Uncheatable; the gap narrowed as mixtures were added and stayed below zero.
+- B, same scale on the same 48 mixtures: Uncheatable agrees with accuracy on 0.660 of pairs for Llama 200M/6B (Spearman 0.46), 0.692 for Llama 160M and 0.737 for Qwen3 (Spearman 0.67). Llama 200M/6B over all 50 scored mixtures: 0.659, noise ceilings 0.871 (accuracy) and 0.976 (Uncheatable).
 
 - B, same scale (Qwen3, 238 mixtures, exploratory per the plan): Uncheatable agrees with the accuracy macro on 0.702 of 28,203 pairs (Spearman 0.572); OBE Easy BPB 0.733. Approximate noise ceilings from the ten repeats (observed gap treated as true, so optimistic): accuracy 0.894, Uncheatable 0.986, OBE Easy 0.972; treating gaps as noisy gives about 0.86 and 0.98.
 - C, deletions (Qwen3 only; the Llama deletion test was dropped for cost, Amendment 9.7): 39 deletions against 11 baselines. Uncheatable Spearman +0.04 (p = 0.82), OBE Easy BPB +0.31 (p = 0.057). Only 4 deletions moved accuracy by more than 2 seed SDs (15 moved Uncheatable, 9 moved OBE Easy), so the test has little power.
 - D, seed coupling within the ten repeats (Pearson, Fisher 95% CI, higher-is-better signs): Llama 160M Uncheatable +0.29 [-0.42, 0.78], OBE +0.00 [-0.63, 0.63]; Llama 200M/6B -0.13 [-0.70, 0.55], +0.25 [-0.45, 0.76]; Qwen3 +0.11 [-0.56, 0.69], +0.51 [-0.18, 0.86]. All intervals include zero.
-- E, noise (seed SD, SNR = SD over mixtures / seed SD): accuracy macro 0.0025 (SNR 2.7) Llama 160M, 0.0033 (2.1) Llama 200M/6B, 0.0025 (2.9) Qwen3; Uncheatable 0.0011 (14.6), 0.0012 (13.0), 0.0009 (25.5); OBE Easy BPB 0.0054 (8.0), 0.0035 (8.1), 0.0038 (13.2). The Llama SNRs use the mixtures scored by the cut.
+- E, noise (seed SD, SNR = SD over mixtures / seed SD): accuracy macro 0.0025 (SNR 2.6) Llama 160M, 0.0033 (2.2) Llama 200M/6B, 0.0025 (2.9) Qwen3; Uncheatable 0.0011 (15.2), 0.0012 (12.9), 0.0009 (25.5); OBE Easy BPB 0.0054 (7.7), 0.0035 (7.8), 0.0038 (13.2). The Llama SNRs use the 49 and 50 mixtures scored by the cut.
 
 ### Part 9.3 family results (`p9_family.py` -> `results/p9_family.json`, exploratory)
 
