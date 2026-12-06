@@ -75,8 +75,9 @@ footer.sf {
   position: absolute; left: 80px; right: 80px; bottom: 26px; display: flex; justify-content: space-between;
   font-size: 14.5px; color: var(--muted); align-items: flex-end; gap: 30px;
 }
-footer.sf .refs { max-width: 1500px; line-height: 1.35; }
+footer.sf .refs { flex: 1 1 auto; min-width: 0; max-width: 1400px; line-height: 1.35; }
 footer.sf .pg { font-weight: 700; color: var(--ink2); white-space: nowrap; }
+body:not(.export):not(.record) footer.sf .pg { visibility: hidden; }
 .draft-tag { display: none; }
 body.draft .draft-tag { display: inline-block; margin-left: 14px; padding: 2px 9px; border: 1px solid var(--terra2); color: var(--terra); border-radius: 20px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
 

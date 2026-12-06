@@ -65,7 +65,7 @@
   nav.addEventListener('click', e => {
     const d = e.target.closest('.dot'); if (d) go(+d.dataset.j, 1);
     const act = e.target.dataset.act;
-    if (act === 'notes') notes.classList.toggle('show'); if (act === 'prev') prev(); if (act === 'next') next();
+    if (act === 'prev') prev(); if (act === 'next') next();
     e.stopPropagation();
   });
   addEventListener('keydown', e => {

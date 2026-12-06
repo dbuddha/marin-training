@@ -20,6 +20,8 @@ JS = r"""(() => {
     const ft = foot ? foot.getBoundingClientRect().top : Infinity;
     const h = sl.querySelector('h2.title');
     if (h && h.getBoundingClientRect().height > 1.6 * parseFloat(getComputedStyle(h).fontSize)) out.push([n, 'title wraps']);
+    const rf = foot && foot.querySelector('.refs'), pg = foot && foot.querySelector('.pg');
+    if (rf && pg && rf.getBoundingClientRect().right > pg.getBoundingClientRect().left - 20) out.push([n, 'footer text runs into the page number']);
     sl.querySelectorAll('.frame, .chips, .band').forEach(fr => {
       const fb = fr.getBoundingClientRect();
       if (fb.bottom > ft + 1) out.push([n, fr.className, 'runs into the footer by ' + Math.round(fb.bottom - ft) + ' px']);
