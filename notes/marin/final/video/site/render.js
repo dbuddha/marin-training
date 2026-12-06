@@ -294,17 +294,17 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
   const s = document.getElementById('q6g');
   const G = D.grid, all = G.flat(), lo = Math.min(...all), hi = Math.max(...all);
   const mix = (t) => { const a = [0x38, 0x5c, 0x8f], b = [0xd2, 0xc7, 0xb8]; return `rgb(${a.map((v, i) => Math.round(v * (1 - t) + b[i] * t)).join(',')})`; };
-  const cx = 150, cy = 66, c = 60;
+  const cx = 150, cy = 96, c = 72;
   for (let i = 0; i < 6; i++) {
     T(s, cx - 14, cy + i * c + 38, 'init ' + i, 's16 end i2');
     T(s, cx + i * c + 30, cy - 14, String(i), 's16 mid i2');
     for (let j = 0; j < 6; j++) el('rect', { x: cx + j * c + 2, y: cy + i * c + 2, width: c - 4, height: c - 4, rx: 5, fill: mix((G[i][j] - lo) / (hi - lo)) }, s);
   }
-  T(s, cx + 186, 30, 'data order →', 's16 mid m');
+  T(s, cx + 216, 52, 'data order →', 's16 mid m');
   const ly = cy + 6 * c + 30;
-  for (let k = 0; k < 40; k++) el('rect', { x: cx + k * 9.3, y: ly, width: 9.6, height: 16, fill: mix(k / 39) }, s);
-  T(s, cx, ly + 40, lo.toFixed(3) + ' (lower loss)', 's15 m'); T(s, cx + 372, ly + 40, hi.toFixed(3), 's15 end m');
-  T(s, cx + 186, ly + 64, 'Paloma-16 loss · seed SD ' + D.grid_sd.toFixed(4), 's16 mid i2');
+  for (let k = 0; k < 40; k++) el('rect', { x: cx + k * 10.8, y: ly, width: 11.1, height: 16, fill: mix(k / 39) }, s);
+  T(s, cx, ly + 40, lo.toFixed(3) + ' (lower loss)', 's15 m'); T(s, cx + 432, ly + 40, hi.toFixed(3), 's15 end m');
+  T(s, cx + 216, ly + 70, 'Paloma-16 loss · seed SD ' + D.grid_sd.toFixed(4), 's16 mid i2');
 })();
 
 /* slide 7: variance shares */
@@ -319,11 +319,35 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
       x += w;
     });
   };
-  bar(70, 'Paloma-16', D.grid_shares); bar(190, 'in-domain Paloma', D.indomain_shares);
-  [['init seed', C.ochre2], ['data order', C.navy2], ['interaction', C.terra]].forEach(([n, c], i) => { el('rect', { x: 24 + i * 150, y: 270, width: 18, height: 14, rx: 2, fill: c }, s); T(s, 48 + i * 150, 283, n, 's16'); });
-  T(s, 24, 380, '49–66%', 's30 k terra', { style: 'font-size:56px' });
-  T(s, 24, 410, 'interaction share: 57% Paloma-16, 49% in-domain,', 's17 i2');
-  T(s, 24, 432, 'median 66% over the 16 Paloma subsets', 's17 i2');
-  T(s, 24, 478, 'Init and data order swap between metrics;', 's17 b'); T(s, 24, 500, 'with 5 df each, neither can be called larger.', 's17 b');
+  bar(90, 'Paloma-16', D.grid_shares); bar(230, 'in-domain Paloma', D.indomain_shares);
+  [['init seed', C.ochre2], ['data order', C.navy2], ['interaction', C.terra]].forEach(([n, c], i) => { el('rect', { x: 24 + i * 150, y: 330, width: 18, height: 14, rx: 2, fill: c }, s); T(s, 48 + i * 150, 343, n, 's16'); });
+  T(s, 24, 480, '49–66%', 's30 k terra', { style: 'font-size:56px' });
+  T(s, 24, 512, 'interaction share: 57% Paloma-16, 49% in-domain,', 's17 i2');
+  T(s, 24, 536, 'median 66% over the 16 Paloma subsets', 's17 i2');
+  T(s, 24, 600, 'Init and data order swap between metrics;', 's17 b'); T(s, 24, 624, 'with 5 df each, neither can be called larger.', 's17 b');
+})();
+/* slide 8: conclusions, one row per question */
+(function concl() {
+  const s = document.getElementById('concl');
+  const R = [
+    ['Q1', 'Average many evals, not one high-SNR eval', 'share of recipe pairs ordered like the large size', 'one eval', '0.51–0.60', 'average', '0.78–0.82', C.navy, 0],
+    ['Q2', 'Judge recipe gaps by seed noise, not item SE', 'same-recipe seed pairs called different, 5 settings', 'nominal', '5%', 'actual, paired item SE', '73–87%', C.terra, 0],
+    ['Q3', 'Calibrate tie thresholds on seed repeats', 'same-recipe false calls at 300M; abstains more often', 'item SE rule', '31%', 'seed-calibrated', '1.4%', C.navy, 1],
+    ['Q4', 'Buy another seed pair only near the bar', 'seed pairs per comparison; gain at 1B not shown', 'fixed', '3', 'stopping rule', '1.34', C.navy, 1],
+    ['Q5', 'Confirm a perplexity win with accuracy', 'pairs ordered like 200M/6B accuracy, 48 Llama mixtures', '160M perplexity', '0.57', '160M accuracy', '0.71', C.navy, 0],
+    ['Q6', 'Give both arms the same init and data seeds', 'PyTorch d512: init × data interaction is 49–66% of noise', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
+  ];
+  const top = 20, h = 116, lx = 680, rx = 945;
+  R.forEach(([q, act, sub, ll, lv, rl, rv, col, exp], i) => {
+    const p = g(s, 1), y = top + i * h + h / 2;
+    if (i) el('line', { x1: 24, x2: 1008, y1: top + i * h, y2: top + i * h, stroke: C.rule }, p);
+    el('circle', { cx: 50, cy: y, r: 24, fill: C.terra }, p); T(p, 50, y + 7, q, 's18 k mid', { style: 'fill:#f1e8df' });
+    T(p, 92, y - 6, act, 's22 b'); T(p, 92, y + 22, sub, 's16 m');
+    T(p, lx, y - 24, ll, 's15 mid m'); T(p, lx, y + 14, lv, 's30 k mid i2');
+    T(p, rx, y - 24, rl, 's15 mid m'); T(p, rx, y + 14, rv, 's30 k mid', { style: `fill:${col}` });
+    el('line', { x1: lx + 84, x2: rx - 96, y1: y + 3, y2: y + 3, stroke: C.navy2, 'stroke-width': 3, 'stroke-linecap': 'round' }, p);
+    el('path', { d: `M${rx - 98},${y - 5} L${rx - 84},${y + 3} L${rx - 98},${y + 11} Z`, fill: C.navy2 }, p);
+    if (exp) T(p, rx, y + 40, 'EXPLORATORY', 's15 b mid ochre', { 'letter-spacing': '1.5' });
+  });
 })();
 })();
