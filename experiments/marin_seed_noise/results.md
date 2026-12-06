@@ -435,7 +435,7 @@ Same-code seeds 42 and 62746 at 11 budgets (9 for MMLU, which is missing at 1e21
   - On the `limit=100` sample used by the other gates, Llama agreement is 99.04%. This is for disclosure only.
 - Main pods:
   - Delphi and Part 7: `ghanv0q5y2y0av`, fast scorer, 4 H100s from 13:39 UTC.
-  - Qwen3: `gfzcyysy6ndx2i`, fast scorer, 4 H100s from 13:40 UTC.
+  - Qwen3: fast scorer, 4 H100s. `gfzcyysy6ndx2i` (13:40 to 14:30 UTC) lost 121 fetches to Hugging Face rate limits and was stopped; `qb0i5t47n1cuwn` resumed at 14:31 and finished all 290 checkpoints at about 17:19 UTC. Full pod log: `pod/p9/pods_log.txt`.
   - Llama: official harness on 1-H100 pods sharing a claim queue (Amendment 9.7). After failed multi-GPU and two-process attempts (pod log in the protocol record), 7 pods ran: `rk9uswsuyzg14m`, `3y3put30w4tj6z`, `yhzgqlq6crkw7y`, `lpxuk65wofaghj` from 15:16 UTC, `m4e5kgqzrmqyvx` from 17:20 UTC, `y7nc15kgz8j8n2` and `shdyivz3zxn3df` from 19:33 UTC, all stopped at 00:00 UTC (Amendment 9.9).
 - Part 9 GPU spend (rate x uptime from the pod log, second allocation): about $432 for about 98 H100-hours, under the $500 hard stop. All Part 9 pods confirmed gone (`pod: null`) at 00:02 UTC Dec 6.
 - Completeness: every output used has all 68,830 instances (`p9_swarm.py` and `p9_family.py` drop any other; none dropped). Scorers: Llama official only; Qwen3, Delphi and Part 7 batched scorer only (asserted per swarm).

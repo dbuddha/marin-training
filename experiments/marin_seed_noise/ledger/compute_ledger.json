@@ -1,177 +1,198 @@
 {
-  "generated_utc": "2026-12-03",
-  "budget_ceiling_usd": 1000.0,
-  "runpod_billing_source": "RunPod MCP list-pod-billing live read 2026-12-03 UTC",
-  "totals": {
-    "pods_total": 8,
-    "pods_running": 0,
-    "pods_exited": 1,
-    "pods_terminated": 7,
-    "wall_hours": 94.37,
-    "h100_gpu_hours": 225.9,
-    "gpu_usd": 991.64,
-    "disk_usd": 7.69,
-    "total_usd": 999.32,
-    "headroom_under_1k_usd": 0.68
+ "generated_utc": "2026-12-03",
+ "budget_ceiling_usd": 1000.0,
+ "runpod_billing_source": "RunPod MCP list-pod-billing live read 2026-12-03 UTC",
+ "totals": {
+  "pods_total": 8,
+  "pods_running": 0,
+  "pods_exited": 1,
+  "pods_terminated": 7,
+  "wall_hours": 94.37,
+  "h100_gpu_hours": 225.9,
+  "gpu_usd": 991.64,
+  "disk_usd": 7.69,
+  "total_usd": 999.32,
+  "headroom_under_1k_usd": 0.68
+ },
+ "pods": [
+  {
+   "pod_id": "wg3dwhqd6fv2d4",
+   "phase": "Part 1 (failed initial pod)",
+   "gpu_shape": "1x H100 SXM",
+   "dates_utc": "2026-11-19",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 137820,
+   "wall_hours": 0.0383,
+   "gpu_hours": 0.0383,
+   "gpu_usd": 0.103,
+   "disk_usd": 0.0031,
+   "total_usd": 0.1061
   },
-  "pods": [
-    {
-      "pod_id": "wg3dwhqd6fv2d4",
-      "phase": "Part 1 (failed initial pod)",
-      "gpu_shape": "1x H100 SXM",
-      "dates_utc": "2026-11-19",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 137820,
-      "wall_hours": 0.0383,
-      "gpu_hours": 0.0383,
-      "gpu_usd": 0.103,
-      "disk_usd": 0.0031,
-      "total_usd": 0.1061
-    },
-    {
-      "pod_id": "wp0tx1trbm5bjv",
-      "phase": "Part 1 Delphi 1e21/1e22 suite (13 runs)",
-      "gpu_shape": "1x H100 SXM",
-      "dates_utc": "2026-11-19 to 2026-11-20",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 15696999,
-      "wall_hours": 4.3603,
-      "gpu_hours": 4.3603,
-      "gpu_usd": 19.1416,
-      "disk_usd": 0.4113,
-      "total_usd": 19.553
-    },
-    {
-      "pod_id": "yfl81kvo1oakj2",
-      "phase": "Part 1 archive migration pod (120 GB disk)",
-      "gpu_shape": "1x H100 SXM",
-      "dates_utc": "2026-11-20 to 2026-12-03",
-      "status": "EXITED (disk ~$0.33/day)",
-      "time_billed_ms": 201511,
-      "wall_hours": 0.056,
-      "gpu_hours": 0.056,
-      "gpu_usd": 0.2457,
-      "disk_usd": 4.2068,
-      "total_usd": 4.4526
-    },
-    {
-      "pod_id": "yxygdjz1y8mm7a",
-      "phase": "Part 4 Calvin 10-seed 30-ckpt OBE Easy",
-      "gpu_shape": "1x H100 SXM",
-      "dates_utc": "2026-12-01",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 9155039,
-      "wall_hours": 2.5431,
-      "gpu_hours": 2.5431,
-      "gpu_usd": 11.1641,
-      "disk_usd": 0.0844,
-      "total_usd": 11.2484
-    },
-    {
-      "pod_id": "b9u6v1r0twjxsa",
-      "phase": "Part 5 Delphi 11-rung 33-ckpt + blind evals",
-      "gpu_shape": "1x H100 SXM",
-      "dates_utc": "2026-12-01 to 2026-12-02",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 78117907,
-      "wall_hours": 21.6994,
-      "gpu_hours": 21.6994,
-      "gpu_usd": 95.2604,
-      "disk_usd": 0.6966,
-      "total_usd": 95.9571
-    },
-    {
-      "pod_id": "2dfdxd09b8cyxt",
-      "phase": "Part 6A Paloma-16 (45) + Part 6B SFT (12) + Part 7 OBE Easy (162)",
-      "gpu_shape": "1x H100 SXM",
-      "dates_utc": "2026-12-02 to 2026-12-03",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 78570626,
-      "wall_hours": 21.8252,
-      "gpu_hours": 21.8252,
-      "gpu_usd": 95.8125,
-      "disk_usd": 0.7581,
-      "total_usd": 96.5706
-    },
-    {
-      "pod_id": "riim48txueekhz",
-      "phase": "Part 7A (72 d512 runs) + Part 7B50 (90 d512 runs)",
-      "gpu_shape": "4x H100 SXM",
-      "dates_utc": "2026-12-02 to 2026-12-03",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 73989502,
-      "wall_hours": 20.5526,
-      "gpu_hours": 82.2106,
-      "gpu_usd": 360.9043,
-      "disk_usd": 0.7147,
-      "total_usd": 361.619
-    },
-    {
-      "pod_id": "va1rwfhzfw8rxz",
-      "phase": "Part 7C Llama-160M/1.2B (40 runs)",
-      "gpu_shape": "4x H100 SXM",
-      "dates_utc": "2026-12-02 to 2026-12-03",
-      "status": "TERMINATED (404)",
-      "time_billed_ms": 83851012,
-      "wall_hours": 23.2919,
-      "gpu_hours": 93.1678,
-      "gpu_usd": 409.0066,
-      "disk_usd": 0.8102,
-      "total_usd": 409.8168
-    }
-  ],
-  "artifact_counts": {
-    "part7_pretrain_runs": 202,
-    "part7_trajectory_rows": 1212,
-    "part7_hf_bf16_checkpoints": 167,
-    "part7_obe_easy_51_evals": 162,
-    "part6b_sft_runs": 12,
-    "part6a_paloma16_evals": 45,
-    "part5_delphi_11rung_evals": 33,
-    "part4_calvin_10seed_evals": 32,
-    "part1_delphi_suite_runs": 13,
-    "marin_delphi_wandb_runs": 35,
-    "hf_eval_repo_files": 688
+  {
+   "pod_id": "wp0tx1trbm5bjv",
+   "phase": "Part 1 Delphi 1e21/1e22 suite (13 runs)",
+   "gpu_shape": "1x H100 SXM",
+   "dates_utc": "2026-11-19 to 2026-11-20",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 15696999,
+   "wall_hours": 4.3603,
+   "gpu_hours": 4.3603,
+   "gpu_usd": 19.1416,
+   "disk_usd": 0.4113,
+   "total_usd": 19.553
   },
-  "huggingface_repos": {
-    "dbuddha/marin-seed-noise-evals": {
-      "repo_type": "dataset",
-      "sha": "d8ace4b68c7fada69e954be4f47a16dd535f2160",
-      "private": false,
-      "n_files": 689,
-      "total_bytes": 396160678,
-      "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals"
-    },
-    "dbuddha/marin-seed-noise-part7-ckpts": {
-      "repo_type": "model",
-      "sha": "e4a2a411a016f412b7341d79910b708d43ebd1f1",
-      "private": false,
-      "n_files": 335,
-      "total_bytes": 36835888601,
-      "url": "https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts"
-    },
-    "dbuddha/mariner-data": {
-      "repo_type": "dataset",
-      "sha": "e98087c1101e405bdb0b2265dd00a7493e6c02d2",
-      "private": false,
-      "n_files": 43,
-      "total_bytes": 32772460,
-      "url": "https://huggingface.co/datasets/dbuddha/mariner-data"
-    },
-    "dbuddha/mariner-swarm-repeats": {
-      "repo_type": "model",
-      "sha": "040127c2ae7b1f94c466527b471dfc1e0bb1477e",
-      "private": false,
-      "n_files": 189,
-      "total_bytes": 29196585774,
-      "url": "https://huggingface.co/dbuddha/mariner-swarm-repeats"
-    }
+  {
+   "pod_id": "yfl81kvo1oakj2",
+   "phase": "Part 1 archive migration pod (120 GB disk)",
+   "gpu_shape": "1x H100 SXM",
+   "dates_utc": "2026-11-20 to 2026-12-03",
+   "status": "EXITED (disk ~$0.33/day)",
+   "time_billed_ms": 201511,
+   "wall_hours": 0.056,
+   "gpu_hours": 0.056,
+   "gpu_usd": 0.2457,
+   "disk_usd": 4.2068,
+   "total_usd": 4.4526
   },
-  "upstream_pins_file": "experiments/marin_seed_noise/pod/manifest_pins.json",
-  "wandb_export": {
-    "script": "experiments/marin_seed_noise/export_to_wandb.py",
-    "status": "ready_for_user_login",
-    "command": "uvx --with wandb wandb login && uvx --with wandb python3 experiments/marin_seed_noise/export_to_wandb.py --project marin-seed-noise",
-    "runs_to_export": 218
+  {
+   "pod_id": "yxygdjz1y8mm7a",
+   "phase": "Part 4 Calvin 10-seed 30-ckpt OBE Easy",
+   "gpu_shape": "1x H100 SXM",
+   "dates_utc": "2026-12-01",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 9155039,
+   "wall_hours": 2.5431,
+   "gpu_hours": 2.5431,
+   "gpu_usd": 11.1641,
+   "disk_usd": 0.0844,
+   "total_usd": 11.2484
+  },
+  {
+   "pod_id": "b9u6v1r0twjxsa",
+   "phase": "Part 5 Delphi 11-rung 33-ckpt + blind evals",
+   "gpu_shape": "1x H100 SXM",
+   "dates_utc": "2026-12-01 to 2026-12-02",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 78117907,
+   "wall_hours": 21.6994,
+   "gpu_hours": 21.6994,
+   "gpu_usd": 95.2604,
+   "disk_usd": 0.6966,
+   "total_usd": 95.9571
+  },
+  {
+   "pod_id": "2dfdxd09b8cyxt",
+   "phase": "Part 6A Paloma-16 (45) + Part 6B SFT (12) + Part 7 OBE Easy (162)",
+   "gpu_shape": "1x H100 SXM",
+   "dates_utc": "2026-12-02 to 2026-12-03",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 78570626,
+   "wall_hours": 21.8252,
+   "gpu_hours": 21.8252,
+   "gpu_usd": 95.8125,
+   "disk_usd": 0.7581,
+   "total_usd": 96.5706
+  },
+  {
+   "pod_id": "riim48txueekhz",
+   "phase": "Part 7A (72 d512 runs) + Part 7B50 (90 d512 runs)",
+   "gpu_shape": "4x H100 SXM",
+   "dates_utc": "2026-12-02 to 2026-12-03",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 73989502,
+   "wall_hours": 20.5526,
+   "gpu_hours": 82.2106,
+   "gpu_usd": 360.9043,
+   "disk_usd": 0.7147,
+   "total_usd": 361.619
+  },
+  {
+   "pod_id": "va1rwfhzfw8rxz",
+   "phase": "Part 7C Llama-160M/1.2B (40 runs)",
+   "gpu_shape": "4x H100 SXM",
+   "dates_utc": "2026-12-02 to 2026-12-03",
+   "status": "TERMINATED (404)",
+   "time_billed_ms": 83851012,
+   "wall_hours": 23.2919,
+   "gpu_hours": 93.1678,
+   "gpu_usd": 409.0066,
+   "disk_usd": 0.8102,
+   "total_usd": 409.8168
   }
+ ],
+ "artifact_counts": {
+  "part7_pretrain_runs": 202,
+  "part7_trajectory_rows": 1212,
+  "part7_hf_bf16_checkpoints": 167,
+  "part7_obe_easy_51_evals": 162,
+  "part6b_sft_runs": 12,
+  "part6a_paloma16_evals": 45,
+  "part5_delphi_11rung_evals": 33,
+  "part4_calvin_10seed_evals": 32,
+  "part1_delphi_suite_runs": 13,
+  "marin_delphi_wandb_runs": 35,
+  "hf_eval_repo_files": 688
+ },
+ "huggingface_repos": {
+  "dbuddha/marin-seed-noise-evals": {
+   "repo_type": "dataset",
+   "sha": "d8ace4b68c7fada69e954be4f47a16dd535f2160",
+   "private": false,
+   "n_files": 689,
+   "total_bytes": 396160678,
+   "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals"
+  },
+  "dbuddha/marin-seed-noise-part7-ckpts": {
+   "repo_type": "model",
+   "sha": "e4a2a411a016f412b7341d79910b708d43ebd1f1",
+   "private": false,
+   "n_files": 335,
+   "total_bytes": 36835888601,
+   "url": "https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts"
+  },
+  "dbuddha/mariner-data": {
+   "repo_type": "dataset",
+   "sha": "e98087c1101e405bdb0b2265dd00a7493e6c02d2",
+   "private": false,
+   "n_files": 43,
+   "total_bytes": 32772460,
+   "url": "https://huggingface.co/datasets/dbuddha/mariner-data"
+  },
+  "dbuddha/mariner-swarm-repeats": {
+   "repo_type": "model",
+   "sha": "040127c2ae7b1f94c466527b471dfc1e0bb1477e",
+   "private": false,
+   "n_files": 189,
+   "total_bytes": 29196585774,
+   "url": "https://huggingface.co/dbuddha/mariner-swarm-repeats"
+  }
+ },
+ "upstream_pins_file": "experiments/marin_seed_noise/pod/manifest_pins.json",
+ "wandb_export": {
+  "script": "experiments/marin_seed_noise/export_to_wandb.py",
+  "status": "ready_for_user_login",
+  "command": "uvx --with wandb wandb login && uvx --with wandb python3 experiments/marin_seed_noise/export_to_wandb.py --project marin-seed-noise",
+  "runs_to_export": 218
+ },
+ "part9_second_allocation": {
+  "allocation_usd": 1000.0,
+  "part9_hard_stop_usd": 500.0,
+  "method": "rate x uptime from pod/p9/pods_log.txt (pods ran on the shell RUNPOD_API_KEY account; the RunPod MCP reads a different account)",
+  "gpu_usd_approx": 432,
+  "h100_hours_approx": 98.3,
+  "dates_utc": "2026-12-05 10:54 to 2026-12-06 00:01",
+  "pods": {
+   "pilots": 8.49,
+   "gates_and_aa": 9.36,
+   "main_dp_delphi_part7": 101.0,
+   "qwen3": 63.96,
+   "llama_failed_or_stopped_attempts": 16.23,
+   "llama_official_off1_4": 153.75,
+   "llama_official_off5": 29.3,
+   "llama_official_off6_7": 39.0,
+   "part7_tail": 9.1,
+   "llama_two_process_gate_failed": 1.54
+  },
+  "status": "all Part 9 pods confirmed pod:null at 2026-12-06 00:02 UTC"
+ }
 }
