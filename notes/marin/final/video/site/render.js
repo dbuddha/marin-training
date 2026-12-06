@@ -38,18 +38,20 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
       T(s, x + w / 2, y + (t2 ? 28 : 36), t1, 's18 b mid', truth ? { style: 'fill:#f1e8df' } : {});
       if (t2) T(s, x + w / 2, y + 52, t2, 's16 mid', truth ? { style: 'fill:#f1e8df' } : { class: 's16 mid m' });
     };
-    const arrow = (x1, x2, y) => { el('path', { d: `M${x1},${y} L${x2 - 10},${y}`, stroke: C.navy, 'stroke-width': 3 }, s); el('path', { d: `M${x2 - 14},${y - 8} L${x2},${y} L${x2 - 14},${y + 8}`, fill: 'none', stroke: C.navy, 'stroke-width': 3 }, s); };
+    const head = (x, y) => el('path', { d: `M${x - 16},${y - 9} L${x},${y} L${x - 16},${y + 9} Z`, fill: C.navy }, s);
+    const arrow = (x1, x2, y, lab) => { el('path', { d: `M${x1},${y} L${x2 - 14},${y}`, stroke: C.navy, 'stroke-width': 3, fill: 'none' }, s); head(x2, y); if (lab) T(s, (x1 + x2) / 2, y - 12, lab, 's15 mid m'); };
     const seeds = (x, y, n) => { for (let k = 0; k < n; k++) el('circle', { cx: x + k * 16, cy: y, r: 5.5, fill: C.ochre }, s); };
     const seedrow = (x) => { seeds(x, 116, 1); T(s, x + 12, 122, 'each mixture', 's15 m'); seeds(x + 116, 116, 10); T(s, x + 116, 146, 'one mixture, 10 seeds', 's15 m'); };
     if (i === 0) {
-      node(370, 30, 150, 68, '150M', 'decide'); seeds(420, 118, 3);
-      node(550, 30, 150, 68, '300M', 'decide'); seeds(600, 118, 3);
-      arrow(712, 860, 64);
-      node(870, 30, 340, 68, '1B', '3-seed mean, 10-task accuracy', true); seeds(1016, 118, 3);
+      const small = (y, t) => { el('rect', { x: 370, y, width: 210, height: 40, rx: 10, fill: C.field, stroke: C.navy2, 'stroke-width': 2 }, s); T(s, 388, y + 27, t, 's18'); seeds(538, y + 20, 3); };
+      small(20, '<tspan class="b">150M</tspan> decide'); small(84, '<tspan class="b">300M</tspan> decide');
+      el('path', { d: 'M580,40 C640,40 640,64 700,64 M580,104 C640,104 640,64 700,64 L856,64', stroke: C.navy, 'stroke-width': 3, fill: 'none' }, s); head(870, 64);
+      T(s, 785, 52, 'predicts', 's15 mid m');
+      node(870, 30, 340, 68, '1B · truth', '3-seed mean, 10-task accuracy', true); seeds(1016, 118, 3);
       T(s, 370, 152, 'ochre dot = one training seed', 's15 ochre');
     } else if (i === 1) {
       node(370, 24, 270, 72, 'Llama 160M · 1.2B tok', 'decide'); seedrow(400, 1, 10);
-      arrow(652, 760, 60);
+      arrow(640, 770, 60, 'predicts');
       node(770, 24, 270, 72, 'Llama 200M · 6B tok', 'truth', true); seedrow(800, 1, 10);
       node(1060, 24, 170, 72, 'Qwen3 360M', '1.6B tok · same size');
       T(s, 1145, 124, 'repeats vary', 's15 mid ochre'); T(s, 1145, 144, 'data seed only', 's15 mid ochre');
