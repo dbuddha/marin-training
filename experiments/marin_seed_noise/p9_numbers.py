@@ -14,9 +14,9 @@ d, lo, hi = a["contrasts"]["uncheatable minus acc_macro"]
 db, lob, hib = a["contrasts"]["obe_easy_bpb minus acc_macro"]
 ds, los, his = s1["A_decision"]["contrasts"]["uncheatable minus acc_macro"]
 if hi < 0:
-    verdict = f"With {n} mixtures the interval excludes zero: on this swarm's 160M to 200M/6B decision, perplexity chooses worse than accuracy."
+    verdict = f"With {n} mixtures the interval excludes zero: on this swarm's 160M to 200M/6B decision, deciding by perplexity has lower decision accuracy than deciding by accuracy."
 elif lo > 0:
-    verdict = f"With {n} mixtures the interval excludes zero: on this swarm's 160M to 200M/6B decision, perplexity chooses better than accuracy."
+    verdict = f"With {n} mixtures the interval excludes zero: on this swarm's 160M to 200M/6B decision, deciding by perplexity has higher decision accuracy than deciding by accuracy."
 else:
     verdict = f"With {n} mixtures the interval includes zero, so this test cannot tell the two rules apart."
 llama = (f"On Marin's Llama swarm, deciding at 160M by Uncheatable perplexity orders {da['uncheatable']:.2f} of pairs like the "
@@ -34,9 +34,9 @@ c = p7["D_pooled"]["paloma_16"]
 crn = p7["CRN_pairs"]["7B50/slot4555 vs 7B50/base"]
 part7 = (f"In the {p7['n']} small models I trained for Q6, which are weak (accuracy average 0.33 against 0.26 at chance), "
          f"lower Paloma-16 loss between seeds went with higher accuracy (pooled within-arm $r={c['r']:.2f}$, interval "
-         f"{c['ci95'][0]:.2f} to {c['ci95'][1]:.2f}, {c['df']} degrees of freedom; exploratory). Sharing both seeds cut the variance "
-         f"of the accuracy difference {crn['acc']['vrf']:.1f} times on {crn['n_pairs']} pairs, against "
-         f"{crn['paloma_16']['vrf']:.1f} times for Paloma-16 loss.")
+         f"{c['ci95'][0]:.2f} to {c['ci95'][1]:.2f}, {c['df']} degrees of freedom; exploratory). Sharing both seeds reduced the variance "
+         f"of the accuracy difference by a factor of {crn['acc']['vrf']:.1f} on {crn['n_pairs']} pairs, against "
+         f"{crn['paloma_16']['vrf']:.1f} for Paloma-16 loss.")
 out = {"LlamaN": str(n), "LlamaPairs": f"{a['pairs']:,}", "LlamaUnc": f"{da['uncheatable']:.3f}",
        "LlamaObe": f"{da['obe_easy_bpb']:.3f}", "LlamaAcc": f"{da['acc_macro']:.3f}",
        "LlamaSentence": llama, "SameScaleSentence": same, "PartSevenSentence": part7,

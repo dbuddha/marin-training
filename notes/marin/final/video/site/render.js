@@ -285,7 +285,7 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
   T(n, 420, 540, '0.98–0.99 <tspan style="font-size:26px;fill:#6b635a">vs</tspan> ≤ 0.89', 's30 k', { style: 'font-size:40px' });
   T(n, 420, 570, 'pairs a seed rerun keeps in order:', 's17 i2'); T(n, 420, 592, 'perplexity vs accuracy', 's17 i2');
   const t = g(s, 4);
-  T(t, 24, 666, 'Perplexity is precise, yet it orders 30% of pairs unlike accuracy;', 's20 b terra');
+  T(t, 24, 666, 'Perplexity has low rerun noise, yet orders 30% of pairs unlike accuracy;', 's20 b terra');
   T(t, 24, 694, "accuracy's own rerun noise explains part of that.", 's20 b terra');
 })();
 
@@ -333,9 +333,9 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
     ['Q1', 'Average many evals, not one high-SNR eval', 'share of recipe pairs ordered like the large size', 'one eval', '0.51–0.60', 'average', '0.78–0.82', C.navy, 0],
     ['Q2', 'Judge recipe gaps by seed noise, not item SE', 'same-recipe seed pairs called different, 5 settings', 'nominal', '5%', 'actual, paired item SE', '73–87%', C.terra, 0],
     ['Q3', 'Calibrate tie thresholds on seed repeats', 'same-recipe false calls at 300M; abstains more often', 'item SE rule', '31%', 'seed-calibrated', '1.4%', C.navy, 1],
-    ['Q4', 'Buy another seed pair only near the bar', 'seed pairs per comparison; gain at 1B not shown', 'fixed', '3', 'stopping rule', '1.34', C.navy, 1],
+    ['Q4', 'Buy another seed pair only near the bar', 'seed pairs per comparison; gain at 1B not established', 'fixed', '3', 'stopping rule', '1.34', C.navy, 1],
     ['Q5', 'Confirm a perplexity win with accuracy', 'pairs ordered like 200M/6B accuracy, 48 Llama mixtures', '160M perplexity', '0.57', '160M accuracy', '0.71', C.navy, 0],
-    ['Q6', 'Give both arms the same init and data seeds', 'PyTorch d512: init × data interaction is 49–66% of noise', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
+    ['Q6', 'Give both arms the same init and data seeds', 'PyTorch d512: init × data interaction is 49–66% of seed variance', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
   ];
   const top = 20, h = 116, lx = 680, rx = 945;
   R.forEach(([q, act, sub, ll, lv, rl, rv, col, exp], i) => {

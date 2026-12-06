@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seed noise and eval choice in small-scale data decisions · Deepak Buddha · CS221</title>
-<link rel="stylesheet" href="deck-base.css?v=14">
+<link rel="stylesheet" href="deck-base.css?v=15">
 <style>
 .title { font-size: 46px; }
 h1.title { font-size: 64px; line-height: 1.1; max-width: 1700px; }
@@ -124,7 +124,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     </div>
   </div>
   <footer class="sf"><span class="refs">DataDecide: Magnusson et al. 2025. Swarms: Calvin-Xu/mariner-data. Delphi: Marin scaling suite. Own runs: PyTorch Llama, FineWeb-Edu and DCLM.</span><span class="pg">2 / 8</span></footer>
-  <aside class="notes"><b>~40 s.</b> DataDecide gives 24 recipes with three seeds at 150M, 300M and 1B. Marin's swarms give 238 mixtures plus ten seed repeats in three settings.<br><br><b>Click.</b> Delphi gives three seeds at eleven compute budgets up to 10^22 FLOPs. Seed 0 comes from older code at eight budgets, so the main tests use seeds 42 and 62746.<br><br><b>Click.</b> I also trained 202 small models, including a grid that varies initialization and data order separately.<br><br><b>Click.</b> Every plan was preregistered, re-scoring is identical, and published numbers reproduce, except HumanEval.</aside>
+  <aside class="notes"><b>~40 s.</b> DataDecide gives 24 recipes with three seeds at 150M, 300M and 1B. Marin's swarms give 238 mixtures plus ten seed repeats in three settings.<br><br><b>Click.</b> Delphi gives three seeds at eleven compute budgets up to 10^22 FLOPs. Seed 0 comes from older code at eight budgets, so the main tests use seeds 42 and 62746.<br><br><b>Click.</b> I also trained 202 small models, including a grid that varies initialization and data order separately.<br><br><b>Click.</b> The planned tests were preregistered, re-scoring is identical, and published numbers reproduce, except HumanEval.</aside>
 </section>
 
 <!-- 3 -->
@@ -147,14 +147,14 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     </div>
   </div>
   <footer class="sf"><span class="refs">Decision accuracy = share of recipe pairs ordered like the large-scale target. SNR = spread of recipe means ÷ seed SD at the small size. Ceilings: one 1B seed vs the other two (DataDecide); approximate noise ceiling (swarms).</span><span class="pg">3 / 8</span></footer>
-  <aside class="notes"><b>~40 s.</b> Each row decides at the left size and checks at the right. Navy, the average of all evals, orders 0.78 to 0.82 of pairs correctly.<br><br><b>Click.</b> Terracotta is the single eval with the highest signal-to-noise ratio. It falls to 0.51 to 0.60, close to a coin flip on the swarms. At 150M the interval crosses zero.<br><br><b>Click.</b> On the swarm, SciQ is too narrow and does not track itself across sizes. Target noise does not explain the gap.<br><br><b>Click.</b> Filtering noisy tasks inside an average costs little.</aside>
+  <aside class="notes"><b>~40 s.</b> Each row decides at the left size and checks at the right. Navy, the average of all evals, orders 0.78 to 0.82 of pairs correctly.<br><br><b>Click.</b> Terracotta is the single eval with the highest signal-to-noise ratio. It falls to 0.51 to 0.60, near chance on the swarms. At 150M the interval crosses zero.<br><br><b>Click.</b> On the swarm, SciQ is too narrow and does not track itself across sizes. Target noise does not explain the gap.<br><br><b>Click.</b> Filtering noisy tasks inside an average costs little.</aside>
 </section>
 
 <!-- 4 -->
 <section class="slide" data-steps="4">
   <header class="sh">
     <div class="kicker">Q2 · seed noise against item-sampling error</div>
-    <h2 class="title">Paired item errors call up to 87% of same-recipe seed pairs different</h2>
+    <h2 class="title">Paired item SEs call up to 87% of same-recipe seed pairs different</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:860px;height:808px">
     <div class="ft">Where seed noise sits inside one task</div>
@@ -165,7 +165,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     <div class="field" style="height:736px"><svg id="q2f" viewBox="0 0 832 736" width="832" height="736"></svg></div>
   </div>
   <footer class="sf"><span class="refs">Model: y = μ + u<sub>s</sub> + v<sub>i</sub> + e. Swarm items clustered by MBPP problem, a fix added after first scoring (unclustered unpaired: 42, 22, 18%). Delphi: 11 pairs, wide intervals. Paired SE: Miller (2024).</span><span class="pg">4 / 8</span></footer>
-  <aside class="notes"><b>~45 s.</b> Two seeds of the same recipe answer the same questions. Most of their difference is one shift shared by every question in the task.<br><br><b>Click.</b> The unpaired item error sees question difficulty, and the paired error removes it. Neither contains the shared seed shift.<br><br><b>Click.</b> On the swarms the unpaired rule stays near its nominal five percent in two of three settings.<br><br><b>Click.</b> Pairing raises the false positives to as much as 87 percent on these soft scores. Pairing is right for two fixed checkpoints. The error comes from reusing it to compare recipes.</aside>
+  <aside class="notes"><b>~45 s.</b> Two seeds of the same recipe answer the same questions. Most of their difference is one shift shared by every question in the task.<br><br><b>Click.</b> The unpaired item SE includes question difficulty, and the paired item SE removes it. Neither contains the shared seed shift.<br><br><b>Click.</b> On the swarms the unpaired rule stays near its nominal five percent in two of three settings.<br><br><b>Click.</b> Pairing raises the false positives to as much as 87 percent on these soft scores. Pairing is right for two fixed checkpoints. The error comes from reusing it to compare recipes.</aside>
 </section>
 
 <!-- 5 -->
@@ -194,7 +194,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <section class="slide" data-steps="4">
   <header class="sh">
     <div class="kicker">Q5 · corpus perplexity against downstream accuracy</div>
-    <h2 class="title">Choosing by lower perplexity picked the accuracy winner less often</h2>
+    <h2 class="title">Perplexity picked the accuracy winner less often than accuracy did</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:900px;height:808px">
     <div class="ft">Decide at the small size, score against large-size accuracy</div>
@@ -212,7 +212,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <section class="slide" data-steps="4">
   <header class="sh">
     <div class="kicker">Q6 · initialization against data order <span class="tagc t-scope">PyTorch d512, not Marin's JAX</span></div>
-    <h2 class="title">Seed luck depends on the pair of seeds, and tiny changes redraw it</h2>
+    <h2 class="title">Seed effects depend on the init × data-order pair, and no-op changes redraw them</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:640px;height:808px">
     <div class="ft">36 runs: 6 init seeds × 6 data orders</div>
@@ -231,7 +231,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     </div>
   </div>
   <footer class="sf"><span class="refs">Llama, 512 wide, 8 layers, 400M FineWeb-Edu tokens, deterministic kernels checked by weight hashes; AdamW. Mixture A/B: 50/50 vs 45/55 FineWeb-Edu and DCLM.</span><span class="pg">7 / 8</span></footer>
-  <aside class="notes"><b>~45 s.</b> I trained a six by six grid: each initialization meets each data order. Darker cells have lower loss, and no row or column is uniformly dark.<br><br><b>Click.</b> On Paloma-16 the interaction carries 57 percent of seed variance. In-domain the two main effects swap, so neither can be called larger.<br><br><b>Click.</b> A change that keeps the starting weights and data identical still redraws the luck, and so do non-deterministic BF16 kernels.<br><br><b>Click.</b> Sharing both seeds between arms cut the variance of the difference two to three times, in an exploratory test.</aside>
+  <aside class="notes"><b>~45 s.</b> I trained a six by six grid: each initialization meets each data order. Darker cells have lower loss, and no row or column is uniformly dark.<br><br><b>Click.</b> On Paloma-16 the interaction carries 57 percent of seed variance. In-domain the two main effects swap, so neither can be called larger.<br><br><b>Click.</b> A change that keeps the starting weights and data identical still redraws the seed effect, and so do non-deterministic BF16 kernels.<br><br><b>Click.</b> Sharing both seeds between arms cut the variance of the difference two to three times, in an exploratory test.</aside>
 </section>
 
 <!-- 8 -->
@@ -264,8 +264,8 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <div id="prog"></div>
 <div id="notes"></div>
 <div id="tip"></div>
-<script src="data.js?v=14"></script>
-<script src="render.js?v=14"></script>
-<script src="deck-engine.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="render.js?v=15"></script>
+<script src="deck-engine.js?v=15"></script>
 </body>
 </html>
