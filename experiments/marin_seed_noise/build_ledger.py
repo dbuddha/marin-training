@@ -43,7 +43,6 @@ PRESET_META = {
     "160m": {"d_model": 768, "n_layers": 12, "n_heads": 12, "ffn_dim": 2048, "lr_max": 6.0e-4},
 }
 
-# Verified RunPod billing from live RunPod MCP list-pod-billing reads on 2026-12-03 UTC.
 RUNPOD_PODS = [
     {
         "pod_id": "wg3dwhqd6fv2d4",
@@ -207,7 +206,6 @@ def main():
         if repo_id == CKPT_REPO:
             ckpt_siblings = info.siblings
 
-    # Build checkpoint lookup from HF repo metadata
     ckpt_by_run = {}
     for s in ckpt_siblings:
         if "/" not in s.rfilename:
@@ -219,7 +217,6 @@ def main():
     ckpt_sha = repo_pins[CKPT_REPO]["sha"]
     eval_sha = repo_pins[EVAL_REPO]["sha"]
 
-    # Load all Part 7 OBE Easy evals first so we can join them onto Part 7 runs
     obe_by_run = {}
     obe_files = sorted((DATA / "part7c_obe_easy").glob("*.json.gz"))
     for p in obe_files:
@@ -233,7 +230,6 @@ def main():
             "path": p,
         }
 
-    # 1. Part 7 runs + trajectories + checkpoints manifest
     p7_files = sorted((DATA / "part7_pretrain").glob("*.json.gz"))
     p7_rows = []
     traj_rows = []
@@ -361,7 +357,6 @@ def main():
     write_csv(LEDGER / "runs_part7_trajectories.csv", list(traj_rows[0].keys()), traj_rows)
     write_csv(LEDGER / "checkpoints_manifest.csv", list(ckpt_rows[0].keys()), ckpt_rows)
 
-    # 2. Part 6B SFT runs (12 seeds)
     p6b_files = sorted((DATA / "part6b_sft_gen").glob("*.json.gz"))
     p6b_rows = []
     for p in p6b_files:
@@ -393,7 +388,6 @@ def main():
     assert len(p6b_rows) == 12, f"Expected 12 Part 6B runs, got {len(p6b_rows)}"
     write_csv(LEDGER / "runs_part6b_sft.csv", list(p6b_rows[0].keys()), p6b_rows)
 
-    # 3. Unified evaluation catalog (Parts 4, 5, 6A, 7C OBE Easy)
     eval_rows = []
     for p in sorted((DATA / "part4_calvin_10seed").glob("*/*.json.gz")):
         with gzip.open(p, "rt") as f:
@@ -474,7 +468,6 @@ def main():
     assert len(eval_rows) == 32 + 33 + 45 + 162, f"Unexpected eval count: {len(eval_rows)}"
     write_csv(LEDGER / "runs_evals.csv", list(eval_rows[0].keys()), eval_rows)
 
-    # 4. Marin public W&B sources (all 35 Delphi W&B runs in marin-community/marin)
     dw = json.loads((RESULTS / "delphi_wandb.json").read_text())
     wb_rows = []
     seed_idx_map = {"0": 0, "42": 1, "62746": 2}
@@ -526,14 +519,12 @@ def main():
     assert len(wb_rows) == 35, f"Expected 35 Marin Delphi W&B runs, got {len(wb_rows)}"
     write_csv(LEDGER / "wandb_marin_sources.csv", list(wb_rows[0].keys()), wb_rows)
 
-    # 5. Compute ledger + artifact pins JSON
     tot_gpu_usd = round(sum(p["gpu_usd"] for p in RUNPOD_PODS), 2)
     tot_disk_usd = round(sum(p["disk_usd"] for p in RUNPOD_PODS), 2)
     tot_usd = round(sum(p["total_usd"] for p in RUNPOD_PODS), 2)
     tot_gpu_hr = round(sum(p["gpu_hours"] for p in RUNPOD_PODS), 2)
     tot_wall_hr = round(sum(p["wall_hours"] for p in RUNPOD_PODS), 2)
 
-    # Cross-check key summary numbers against committed Part 7 and Part 6 results JSONs
     p7_res = json.loads((RESULTS / "part7_controlled_pretrain.json").read_text())
     p6_res = json.loads((RESULTS / "part6_paloma_and_sft.json").read_text())
     assert (
@@ -588,7 +579,6 @@ def main():
     }
     (LEDGER / "compute_ledger.json").write_text(json.dumps(ledger_json, indent=2) + "\n")
 
-    # 6. Ready-to-upload Hugging Face Dataset & Model Cards (kept local until approved)
     cards_dir = LEDGER / "hf_cards"
     cards_dir.mkdir(exist_ok=True)
     evals_card = f"""---

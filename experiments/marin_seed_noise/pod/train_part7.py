@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Part 7: Controlled pretraining engine (Belay d512 & Calvin 160M) with:
-  - Per-parameter-name isolated CPU weight initialization (init_seed)
-  - Pre-shuffled local uint32 mmap pools (data_seed) + Slot-Replacement Coupling
-  - Deterministic mathematical No-Op Null A/B (fused QKV vs split Q,K,V with bit-identical step-0 weights)
-  - Exact deterministic mode vs standard non-deterministic BF16 hardware-noise arm
-  - In-loop stratified 2M-token Paloma-16 state trajectories + 4096-dim JL weight sketch
-  - Final full Paloma-16 evaluation (nats/token + BPB + per-1024-window + token-class split)
+"""Part 7 controlled pretraining (Belay d512 and Calvin 160M shapes).
+
+init_seed sets per-parameter CPU initialization; data_seed permutes pre-shuffled uint32
+mmap pools, with slot-replacement coupling between mixtures. Supports a fused vs split
+QKV no-op null, deterministic and non-deterministic BF16 modes, in-loop Paloma-16 slices
+with a JL weight sketch, and a final full Paloma-16 evaluation.
 """
 import argparse
 import gzip
@@ -64,7 +63,6 @@ def build_rope_cache(seq_len: int, head_dim: int, base: float = 500000.0, device
 
 
 def apply_rope(x, cos, sin):
-    # x: (B, H, T, D)
     d2 = x.shape[-1] // 2
     x1, x2 = x[..., :d2], x[..., d2:]
     c = cos[:, :, : x.shape[2], :].to(x.dtype)
@@ -136,11 +134,10 @@ class LlamaLM(nn.Module):
         self.layers = nn.ModuleList([LlamaBlock(d_model, n_heads, ffn_dim, split_qkv=split_qkv, qk_norm=qk_norm) for _ in range(n_layers)])
         self.final_norm = RMSNorm(d_model)
         self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
-        # Tie input and output embeddings
         self.lm_head.weight = self.embed.weight
 
     def init_isolated(self, init_seed: int):
-        # Per-parameter-name isolated CPU RNG -> adding QK-Norm or splitting QKV NEVER shifts any other weight!
+        # Per-name CPU RNG: QK-Norm or split QKV leaves other weights unchanged
         std = 0.02
         resid_std = 0.02 / math.sqrt(2.0 * self.n_layers)
         with torch.no_grad():
@@ -173,7 +170,7 @@ class LlamaLM(nn.Module):
 
 
 def canonical_weight_hash(model: LlamaLM) -> str:
-    # Hash canonical weight representation (concatenating split Q,K,V so fused and split_qkv have IDENTICAL step-0 hash!)
+    # Concatenate split Q,K,V so fused and split models hash the same
     h = hashlib.sha256()
     with torch.no_grad():
         h.update(model.embed.weight.detach().float().cpu().numpy().tobytes())
@@ -189,7 +186,7 @@ def canonical_weight_hash(model: LlamaLM) -> str:
 
 
 def jl_sketch_weights(model: LlamaLM, n_proj: int = 4096):
-    # Deterministic sparse Rademacher JL sketch of all shared weights (16 KB) for exact ||theta_A - theta_B|| / ||theta_A||
+    # Sparse Rademacher JL sketch of shared weights for ||theta_A - theta_B||
     parts = [model.embed.weight.detach().float().reshape(-1)]
     for blk in model.layers:
         if blk.split_qkv:
@@ -201,7 +198,6 @@ def jl_sketch_weights(model: LlamaLM, n_proj: int = 4096):
     parts.append(model.final_norm.weight.detach().float().reshape(-1))
     flat = torch.cat(parts)
     norm = float(torch.linalg.vector_norm(flat).item())
-    # CountSketch: deterministic bucket + sign per coordinate via simple integer hash on GPU
     idx = torch.arange(flat.numel(), device=flat.device, dtype=torch.int64)
     bucket = ((idx * 2654435761) ^ (idx >> 16)) & (n_proj - 1)
     sign = ((((idx * 2246822519) ^ (idx >> 13)) & 1).float() * 2.0 - 1.0)
@@ -211,7 +207,7 @@ def jl_sketch_weights(model: LlamaLM, n_proj: int = 4096):
 
 
 def chunked_ce_loss(hidden, lm_weight, targets, chunk_tokens: int = 4096):
-    # Exact fused/chunked cross-entropy avoiding [B*T, 128k] logit blowup
+    # Chunked cross-entropy avoids materializing [B*T, 128k] logits
     B, T, D = hidden.shape
     h_flat = hidden.reshape(B * T, D)
     t_flat = targets.reshape(B * T)
@@ -232,7 +228,6 @@ def eval_paloma_packed(model: LlamaLM, paloma_npz: dict, cos, sin, seq_len: int 
     model.eval()
     sub_losses = {}
     for sub, arr in paloma_npz.items():
-        # arr shape: (N_chunks, seq_len+1) uint32
         n_c = arr.shape[0] if max_chunks_per_sub <= 0 else min(arr.shape[0], max_chunks_per_sub)
         tot_nll = 0.0
         tot_tok = 0
@@ -242,7 +237,6 @@ def eval_paloma_packed(model: LlamaLM, paloma_npz: dict, cos, sin, seq_len: int 
             inp, tgt = batch[:, :-1], batch[:, 1:]
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 h = model.forward_hidden(inp, cos, sin)
-            # Chunked token losses
             B, T, D = h.shape
             hf = h.reshape(B * T, D)
             tf = tgt.reshape(B * T)
@@ -255,7 +249,6 @@ def eval_paloma_packed(model: LlamaLM, paloma_npz: dict, cos, sin, seq_len: int 
             tot_nll += float(nll_2d.sum().item())
             tot_tok += B * T
             if max_chunks_per_sub <= 0:
-                # 1024-token windows (2 per 2048-token chunk)
                 for b in range(B):
                     win_nlls.append(round(float(nll_2d[b, :1024].sum().item()), 4))
                     win_nlls.append(round(float(nll_2d[b, 1024:].sum().item()), 4))
@@ -330,7 +323,6 @@ def prepare_pools(data_dir: Path, tok_name: str, seq_len: int, fwe_chunks: int, 
     build_pool(data_dir / "fwe_pool.bin", "HuggingFaceFW/fineweb-edu", "sample-10BT", fwe_chunks)
     build_pool(data_dir / "dclm_pool.bin", "mlfoundations/dclm-baseline-1.0", None, dclm_chunks)
 
-    # Also build packed Paloma-16 npz (all 16 subsets in seq_len+1 chunks)
     paloma_npz_path = data_dir / "paloma16_packed_2048.npz"
     if not paloma_npz_path.exists():
         from score_paloma_docs import PALOMA_SUBSETS, download_paloma_raw, load_subset_docs
@@ -365,7 +357,6 @@ def run_single(args):
     else:
         torch.backends.cudnn.benchmark = False
 
-    # Model config presets
     if args.preset == "d512":
         d_model, n_layers, n_heads, ffn_dim = 512, 8, 8, 1536
         lr_max = 1.0e-3
@@ -391,11 +382,9 @@ def run_single(args):
     step0_hash = canonical_weight_hash(model)
     model = model.cuda()
 
-    # Use deterministic SDPA backend when deterministic=True (flash attention backward can fail strict det)
-    # Note: PyTorch 2.6+ supports FlashAttention deterministic backward OR math/efficient; we test in pilot!
+    # Deterministic mode needs an SDPA backend with deterministic backward
     cos, sin = build_rope_cache(seq_len, d_model // n_heads, device="cuda")
 
-    # Separate decay vs no-decay parameter groups
     decay, no_decay = [], []
     seen = set()
     for n, p in model.named_parameters():
@@ -411,7 +400,6 @@ def run_single(args):
         lr=lr_max, betas=(0.9, args.beta2), eps=1e-8, fused=not args.deterministic,
     )
 
-    # Pre-build deterministic sequence permutation from isolated data_seed
     gbatch = args.global_batch
     mbatch = args.micro_batch
     assert gbatch % mbatch == 0
@@ -422,7 +410,7 @@ def run_single(args):
     rng_fwe = np.random.default_rng(100000 + args.data_seed)
     fwe_perm = rng_fwe.permutation(len(fwe_mm))
     if total_seqs_needed > len(fwe_perm):
-        # Wrap cleanly with distinct epoch permutation if pool smaller
+        # If the pool is too small, wrap with a fresh permutation per epoch
         reps = [fwe_perm]
         ep = 1
         while sum(len(r) for r in reps) < total_seqs_needed:
@@ -445,7 +433,6 @@ def run_single(args):
     else:
         dclm_order = dclm_perm[:total_seqs_needed]
     if args.mix_mode == "naive_uncoupled" and dclm_slots > 0:
-        # Independent shuffled stream (same init_seed, completely independent data_seed stream!)
         rng_u = np.random.default_rng(900000 + args.data_seed)
         fwe_order = rng_u.permutation(len(fwe_mm))[:total_seqs_needed]
         d_perm_u = rng_u.permutation(len(dclm_mm))
@@ -468,7 +455,6 @@ def run_single(args):
     )
 
     for step in range(1, total_steps + 1):
-        # Cosine LR schedule with linear warmup to 10% min LR
         if step <= warmup_steps:
             lr = lr_max * (step / warmup_steps)
         else:
@@ -477,8 +463,7 @@ def run_single(args):
         for pg in opt.param_groups:
             pg["lr"] = lr
 
-        # Fixed-stride Slot-Replacement Coupling: zero stream phase-slip across ANY dclm_frac pair (e.g. 50/50 vs 45/55)!
-        # Slots 0..keep-1 come from fwe_order[step_start..step_start+keep], slots keep..gbatch-1 from dclm_order[step_start+keep..step_end].
+        # Slot-replacement coupling: no phase slip between dclm_frac pairs
         s0 = (step - 1) * gbatch
         s1 = step * gbatch
         base_idx = fwe_order[s0:s1]
@@ -512,7 +497,6 @@ def run_single(args):
             print(f"[{args.run_name}] step {step}/{total_steps} loss={step_loss:.4f} lr={lr:.2e} tok/s={tok_s:,.0f} ({elapsed:.0f}s)", flush=True)
 
         if step in eval_steps and not args.skip_traj:
-            # Fast 2M-token stratified Paloma-16 slice (64 chunks/subset max -> ~10 sec) + JL sketch
             p16_s, p14_s, subs_s = eval_paloma_packed(model, paloma_npz, cos, sin, seq_len=seq_len, batch_size=mbatch, max_chunks_per_sub=64)
             wnorm, wsketch = jl_sketch_weights(model)
             traj.append({
@@ -531,7 +515,6 @@ def run_single(args):
     wnorm_f, wsketch_f = jl_sketch_weights(model)
     sketches["final"] = wsketch_f
 
-    # Full Paloma-16 final evaluation (unless smoke test skips it)
     if args.skip_final_eval:
         p16_f = p14_f = None
         subs_f = {}

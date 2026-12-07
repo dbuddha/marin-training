@@ -14,11 +14,10 @@ DD = DATA / "datadecide-extract-common"
 
 
 def crossed_anova_two_way(Y):
-    """Exact balanced two-way crossed random-effects ANOVA on Y of shape (S, N).
+    """Balanced two-way crossed random-effects ANOVA on Y of shape (S, N).
 
-    Model: y_{s,i} = mu + u_s + v_i + e_{s,i}
-    Returns raw mean squares (for unbiased pooling across recipes BEFORE truncating at 0)
-    as well as single-table truncated variance components.
+    y_{s,i} = mu + u_s + v_i + e_{s,i}. Returns raw mean squares, for pooling across
+    recipes before truncating at 0, and the truncated variance components.
     """
     S, N = Y.shape
     grand = Y.mean()
@@ -67,7 +66,6 @@ def analyze_datadecide():
         per_task = {t: {"acc": [], "lpc": []} for t in DD_TASKS}
         fpr_task = {t: {"acc": [0, 0, 0], "lpc": [0, 0, 0]} for t in DD_TASKS}
         macro_fpr = {"acc": [0, 0, 0], "lpc": [0, 0, 0]}
-        # Centered per-recipe task means (S=3 per recipe) for cross-task seed-shift correlation
         task_centered = {"acc": {t: [] for t in DD_TASKS}, "lpc": {t: [] for t in DD_TASKS}}
 
         for path in sorted(DD.glob("*.parquet")):
@@ -114,7 +112,6 @@ def analyze_datadecide():
                         fpr_task[task][metric][1] += int(d > 1.96 * se_pair)
                         fpr_task[task][metric][2] += 1
 
-            # Macro 10-task unpaired vs paired FPR (disjoint item sets across all 10 DataDecide tasks)
             for metric, mats in (("acc", task_mats_acc), ("lpc", task_mats_lpc)):
                 for i, j in combinations(range(3), 2):
                     diff_m = abs(float(np.mean([mats[t][i].mean() - mats[t][j].mean() for t in DD_TASKS])))
@@ -130,10 +127,9 @@ def analyze_datadecide():
                     macro_fpr[metric][1] += int(diff_m > 1.96 * math.sqrt(var_pair))
                     macro_fpr[metric][2] += 1
 
-        # Cross-task seed-shift correlation (tests whether seed shift is per-task vs benchmark-wide)
         cross_task = {}
         for metric in ("acc", "lpc"):
-            M = np.array([task_centered[metric][t] for t in DD_TASKS])  # (10, 3*24)
+            M = np.array([task_centered[metric][t] for t in DD_TASKS])
             cov = (M @ M.T) / (2 * 24)
             sds = np.sqrt(np.diag(cov))
             corr = cov / np.outer(sds, sds)
@@ -143,7 +139,7 @@ def analyze_datadecide():
                 "macro_var_over_indep_sum_ratio": float(cov.sum() / np.trace(cov)),
             }
 
-        # Pool mean squares across the 24 recipes FIRST, then truncate ONCE (no upward per-recipe truncation bias!)
+        # Pool mean squares over recipes, then truncate once (no upward bias)
         pooled = {}
         for task in DD_TASKS:
             pooled[task] = {}

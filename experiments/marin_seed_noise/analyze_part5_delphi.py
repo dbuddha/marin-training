@@ -37,7 +37,6 @@ def load_published():
 def extract_all_p1(gz_path):
     s = json.load(gzip.open(gz_path, "rt"))["samples"]
     out = {}
-    # MMLU 0-shot micro + macro
     mmlu_rows = [(t, r) for t, v in sorted(s.items()) if t.startswith("mmlu_sl_verb") for r in v]
     if mmlu_rows:
         by_sub_acc, by_sub_lp = {}, {}
@@ -110,10 +109,9 @@ def score_blind_forecasts(data_dir):
                 ll = {}
                 for name, vp in preds.items():
                     vp = max(vp, 1e-18)
-                    # Exact chi2 log density of s2 where (df * s2 / vp) ~ chi2_df
+                    # df * s2 / vp ~ chi2_df
                     ll[name] = float(stats.chi2.logpdf(df * s2 / vp, df) + math.log(df / vp))
                 best_base = max(ll["B1"], ll["B2"], ll["B3"])
-                # Plug-in 90% predictive interval coverage for s2 under (df * s2 / vp) ~ chi2_df
                 lo_q, hi_q = stats.chi2.ppf(0.05, df), stats.chi2.ppf(0.95, df)
                 cov90 = {
                     name: bool((lo_q * vp / df) <= s2 <= (hi_q * vp / df))
@@ -166,7 +164,6 @@ def main(data_dir):
 
     blind_scores = score_blind_forecasts(data_dir)
 
-    # 11-rung paired vs unpaired FPR + 1e21/1e22 --seed 0,0,0,0 GSM8K fidelity
     gsm_1e21_22_fid = {}
     for b in ("1e21", "1e22"):
         p = root / f"blind-{b}-default.json.gz"

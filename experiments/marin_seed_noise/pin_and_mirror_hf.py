@@ -57,7 +57,6 @@ def main():
     out.write_text(json.dumps(pins, indent=1))
     print(f"Pinned {len(pins)} repos to {out}")
 
-    # Write models_delphi_small.txt (27 checkpoints from 3e18 to 6e20) for pod execution
     lines = []
     for kind, tag, repo in REPOS:
         if tag.startswith(("3e18", "9e18", "2e19", "3e19", "5e19", "9e19", "2e20", "3e20", "6e20")):
@@ -65,7 +64,6 @@ def main():
     (HERE / "pod" / "models_delphi_small.txt").write_text("\n".join(lines) + "\n")
     print(f"Wrote {len(lines)} lines to pod/models_delphi_small.txt")
 
-    # Mirror Calvin-Xu/mariner-data (35 MB, Apache-2.0) to dbuddha/mariner-data
     api = HfApi()
     user = api.whoami()["name"]
     target_ds = f"{user}/mariner-data"

@@ -14,7 +14,7 @@ VERIFIED_LONG_DOC_SUBS = ("ptb", "wikitext_103", "m2d2_s2orc_unsplit", "m2d2_wik
 
 
 def window_anova_with_autocorr(mat):
-    # mat: (S, W) per-window loss (nats/tok); apply (1+rho1)/(1-rho1) AR(1) correction in both v_seed and SEs
+    # AR(1) factor (1+rho1)/(1-rho1) applies to both v_seed and the SEs
     S, W = mat.shape
     grand = mat.mean()
     sm = mat.mean(axis=1, keepdims=True)
@@ -32,7 +32,7 @@ def window_anova_with_autocorr(mat):
     w_eff_res = W / c_res
     w_eff_raw = W / c_raw
 
-    # AR(1)-corrected variance of interaction mean over W windows is ms_int / w_eff_res
+    # AR(1)-corrected variance of the interaction mean is ms_int / w_eff_res
     tot_mean_var = ms_s / W
     v_seed_ar1 = max(0.0, tot_mean_var - ms_int / w_eff_res)
     share_ar1 = v_seed_ar1 / tot_mean_var if tot_mean_var > 0 else 0.0
@@ -47,7 +47,6 @@ def window_anova_with_autocorr(mat):
 
 def analyze_part6a():
     root = DATA / "part6a_paloma16"
-    # 1) Fidelity check vs W&B across all 16 subsets vs the 4 verified long-document subsets
     fidelity = {}
     for slug in ("3e18", "1e21", "1e22"):
         fidelity[slug] = {}
@@ -75,7 +74,6 @@ def analyze_part6a():
             }
             fidelity[slug]["long4_seed42_minus_62746_err_vs_wb"] = long4_diff_err
 
-    # 2) Calvin 30 repeats restricted strictly to the 4 W&B-verified long-document subsets
     swarms = {}
     for sw in ("llama_160m_1p2b", "llama_200m_6b", "qwen3_360m_1p6b"):
         reps = [json.load(gzip.open(root / f"calvin-{sw}-rep{i:02d}.json.gz")) for i in range(10)]
@@ -83,7 +81,6 @@ def analyze_part6a():
         for s in VERIFIED_LONG_DOC_SUBS:
             w_mat = np.array([[w[1] / w[0] for w in r["subsets"][s]["windows_1024"]] for r in reps])
             an = window_anova_with_autocorr(w_mat)
-            # Token split: ARTIFACT_RE matches all punctuation/markup/whitespace tokens vs alphanumeric words
             pmw_l = np.array([r["subsets"][s]["artifact_loss"] for r in reps], dtype=np.float64)
             alp_l = np.array([r["subsets"][s]["natural_loss"] for r in reps], dtype=np.float64)
             f_pmw = reps[0]["subsets"][s]["artifact_tokens"] / (reps[0]["subsets"][s]["artifact_tokens"] + reps[0]["subsets"][s]["natural_tokens"])
@@ -122,7 +119,6 @@ def analyze_part6a():
                 "win_paired_fpr": pair / 45.0,
             }
 
-        # Aggregate over the 4 verified long-document subsets
         l4_vals = [float(np.mean([r["subsets"][s]["loss"] for s in VERIFIED_LONG_DOC_SUBS])) for r in reps]
         l4_unp = l4_pair = 0
         for a, b in combinations(range(10), 2):
@@ -173,7 +169,6 @@ def analyze_part6b():
         roll = np.array([[[int(c) for c in it["roll"]] for it in sd["items"] if it["bench"] == bname] for sd in seeds_data], dtype=np.float64)
         S_, N, K = roll.shape
 
-        # 3-way crossed ANOVA on roll (seed x item x rollout)
         grand = roll.mean()
         sm = roll.mean(axis=(1, 2), keepdims=True)
         im = roll.mean(axis=(0, 2), keepdims=True)
@@ -185,7 +180,6 @@ def analyze_part6b():
         var_si = max(0.0, (ms_si - ms_k) / K)
         var_s = max(0.0, (ms_s - ms_si) / (N * K))
 
-        # 2-way ANOVA on greedy ga to show why greedy has 2.2x-2.8x larger seed SD (large sd_si/sqrtN!)
         gg = ga.mean()
         gsm = ga.mean(axis=1, keepdims=True)
         gim = ga.mean(axis=0, keepdims=True)

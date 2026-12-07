@@ -16,10 +16,10 @@ def chi2_sd_ci(sd, df, alpha=0.05):
 def row(name, metric, seed_type, sd, df, effects=(0.002, 0.005, 0.010), bar=0.005):
     lo, hi = chi2_sd_ci(sd, df)
     diff_sd_1v1 = math.sqrt(2.0) * sd
-    # One-sided chance win (delta <= -bar) and two-sided false-call (|delta| >= bar) under normal null
+    # One-sided chance win: delta <= -bar; two-sided false call: |delta| >= bar
     p_win_1v1 = float(stats.norm.cdf(-bar / diff_sd_1v1))
     mde_1v1 = float(1.96 * diff_sd_1v1)
-    # Seeds per arm for two-sided alpha=0.05, power=0.80: n = 2*(1.96+0.8416)^2 * sd^2 / delta^2
+    # n per arm = 2*(1.96+0.8416)^2*sd^2/delta^2 (two-sided 0.05, power 0.8)
     z_sum = stats.norm.ppf(0.975) + stats.norm.ppf(0.80)
     seeds_needed = {f"delta_{e}": int(math.ceil(2.0 * (z_sum ** 2) * (sd ** 2) / (e ** 2))) for e in effects}
     return {
@@ -51,19 +51,16 @@ def main():
     p16_1e22 = dw["rungs"]["1e22"]["paloma_16"]["sd_3seed"]
 
     rows = [
-        # bethehand (marin#9514): SD of the delta between seed twins of one config; per-run SD = delta SD / sqrt(2)
+        # marin#9514 SD is of a seed-twin delta; per-run SD = it / sqrt(2)
         row("Belay d512 (bethehand #9514, seed-twin delta / sqrt 2)", "Paloma-16 macro loss", "trainer_seed", 0.00160 / math.sqrt(2.0), 234, bar=0.005),
         row("Belay d512 (bethehand #9514, seed-twin delta / sqrt 2)", "Paloma-14 (no ptb/wt103)", "trainer_seed", 0.00130 / math.sqrt(2.0), 234, bar=0.005),
-        # Delphi same-codebase 11-rung pooled (42 vs 62746, 11 df)
         row("Delphi 11-rung pooled (42 vs 62746)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_same, 11, bar=0.005),
         row("Delphi 11-rung pooled (42 vs 62746)", "Paloma-14 (no ptb/wt103)", "trainer_seed (init+data)", p14_same, 11, bar=0.005),
-        # Delphi clean same-codebase 3-seed rungs
         row("Delphi 3e18 (clean 3-seed rerun)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_3e18, 2, bar=0.005),
         row("Delphi 9e18 (clean 3-seed rerun)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_9e18, 2, bar=0.005),
         row("Delphi 5e19 (clean 3-seed)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_5e19, 2, bar=0.005),
         row("Delphi 6e20 (clean 3-seed)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_6e20, 2, bar=0.005),
         row("Delphi 1e22 (clean 3-seed)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_1e22, 2, bar=0.005),
-        # Marin swarms (10 repeats = 9 df each)
         row("Marin Llama 160M/1.2B", "OBE Easy BPB", "trainer_seed (init+data)", sw["noise"]["swarm_llama_160m_1p2b"]["bpb__obe_easy"]["repeat_sd"], 9, bar=0.002),
         row("Marin Llama 200M/6B", "OBE Easy BPB", "trainer_seed (init+data)", sw["noise"]["swarm_llama_200m_6b"]["bpb__obe_easy"]["repeat_sd"], 9, bar=0.002),
         row("Marin Qwen3 360M/1.6B", "OBE Easy BPB", "data_seed only (init fixed)", sw["noise"]["swarm_qwen3_360m_1p6b"]["bpb__obe_easy"]["repeat_sd"], 9, bar=0.002),
@@ -72,8 +69,8 @@ def main():
         row("Marin Qwen3 360M/1.6B", "Uncheatable BPB", "data_seed only (init fixed)", sw["noise"]["swarm_qwen3_360m_1p6b"]["bpb__uncheatable"]["repeat_sd"], 9, bar=0.002),
     ]
 
-    # Ladder projection noise propagation for Belay: Delta_hero = -0.533 d512 - 0.115 d768 + 0.434 d1024 + 0.980 d1280
-    # Under uniform per-rung SD sigma, Var(Delta_hero for 1v1) = 2 * (0.533^2 + 0.115^2 + 0.434^2 + 0.980^2) * sigma^2
+    # Belay hero delta = -0.533 d512 - 0.115 d768 + 0.434 d1024 + 0.980 d1280
+    # so its 1v1 SD is sqrt(2) * ||w|| * sigma under equal per-rung sigma
     w_norm = math.sqrt(0.533 ** 2 + 0.115 ** 2 + 0.434 ** 2 + 0.980 ** 2)
     z80 = stats.norm.ppf(0.975) + stats.norm.ppf(0.80)
     belay_proj = {

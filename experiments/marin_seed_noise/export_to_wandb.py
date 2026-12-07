@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Export all Marin seed-noise runs, trajectories, checkpoints, and ledgers to Weights & Biases.
+"""Export the seed-noise runs, trajectories, checkpoints and ledgers to W&B.
 
-Reads only committed files in experiments/marin_seed_noise/ledger/.
+Reads only files in experiments/marin_seed_noise/ledger/.
 Run after authenticating once:
   uvx --with wandb wandb login
   uvx --with wandb python3 experiments/marin_seed_noise/export_to_wandb.py --project marin-seed-noise

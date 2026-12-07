@@ -87,7 +87,6 @@ def fig2_random_effects_and_fpr():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.8, 3.3))
 
-    # Left panel: unbiased pooled-MS per-task seed shift share (DataDecide 300M)
     tasks = sorted(re_data["300M"]["tasks"].keys(), key=lambda t: re_data["300M"]["tasks"][t]["acc"]["task_seed_share_pooled"])
     y = np.arange(len(tasks))
     g_acc = [re_data["300M"]["tasks"][t]["acc"]["task_seed_share_pooled"] for t in tasks]
@@ -101,7 +100,6 @@ def fig2_random_effects_and_fpr():
     ax1.set_title("A. Pooled crossed random effects (300M)")
     ax1.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
 
-    # Right panel: empirical same-recipe FPR across ALL THREE FAMILIES (MT-MBPP clustered for Marin)
     labels = [
         "DD 300M Acc",
         "DD 300M LPC",

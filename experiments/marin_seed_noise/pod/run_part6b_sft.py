@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Part 6B-GPU: 12-seed controlled SFT on Qwen2.5-1.5B + 4-way generative variance decomposition.
+"""Part 6B: 12-seed SFT of Qwen2.5-1.5B and a generative variance decomposition.
 
 For each seed s in 0..11:
-  1. Full BF16 SFT of Qwen/Qwen2.5-1.5B on GSM8K train (7,473) + MATH train (7,500)
-     with independent data-order seed s (2 epochs, batch 32, cosine LR 2e-5).
-  2. vLLM evaluation on GSM8K test (1,319) + MATH-500 (500):
-     - Greedy T=0 Pass A (canonical order)
-     - Greedy T=0 Pass B (shuffled order -> isolates vLLM batch-invariance serving noise #10740!)
-     - K=16 stochastic rollouts (T=0.6, top_p=0.95) -> 4-way ANOVA (seed x serving x rollout x item)!
-  3. Saves compact per-(item, rollout) binary outcomes + uploads to dbuddha/marin-seed-noise-evals.
+  1. Full BF16 SFT on GSM8K train (7,473) + MATH train (7,500) with data-order seed s
+     (2 epochs, batch 32, cosine LR 2e-5).
+  2. vLLM eval on GSM8K test (1,319) + MATH-500 (500): greedy pass A (canonical order),
+     greedy pass B (shuffled order, isolates vLLM batch-invariance noise) and K=16
+     rollouts (T=0.6, top_p=0.95).
+  3. Per-(item, rollout) binary outcomes are uploaded to dbuddha/marin-seed-noise-evals.
 """
 import argparse
 import gzip
@@ -106,7 +105,7 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
         tok.pad_token_id = tok.eos_token_id
 
     exs = load_train_examples()
-    # Pre-tokenize all examples with loss masked on prompt; require >= 4 valid shifted target tokens
+    # Loss is masked on the prompt; keep examples with >= 4 target tokens
     encoded = []
     max_len = 1024
     for q, a in exs:
@@ -117,7 +116,7 @@ def train_sft_seed(base_model: str, seed: int, ckpt_dir: Path, epochs: int = 2, 
         if sum(x != -100 for x in labels[1:]) >= 4:
             encoded.append((ids, labels))
 
-    # Keep FP32 master weights on 80GB H100 (autocast BF16 for matmuls); micro_batch=1 avoids right-padding SDPA backward NaN
+    # FP32 master weights; micro_batch=1 avoids a right-padding SDPA NaN
     model = AutoModelForCausalLM.from_pretrained(base_model, dtype=torch.float32, device_map="cuda", attn_implementation="sdpa")
     model.train()
 
@@ -177,12 +176,11 @@ def eval_vllm(ckpt_dir: Path, items: list, k_rollouts: int = 16, seed_eval: int 
     llm = LLM(model=str(ckpt_dir), dtype="bfloat16", max_model_len=2048, gpu_memory_utilization=0.88)
     prompts = [format_prompt(it["q"]) for it in items]
 
-    # Greedy Pass A (canonical order)
     sp_g = SamplingParams(temperature=0.0, max_tokens=768, stop=["\nUser:", "\nSystem:"])
     out_a = llm.generate(prompts, sp_g)
     greedy_a = [int(norm_ans(extract_boxed(o.outputs[0].text)) == it["gold"]) for o, it in zip(out_a, items)]
 
-    # Greedy Pass B (reversed + interleaved shuffle to trigger different vLLM batching!)
+    # Pass B reverses and interleaves the order to change vLLM batching
     perm = list(np.random.default_rng(777).permutation(len(prompts)))
     out_b_shuf = llm.generate([prompts[i] for i in perm], sp_g)
     greedy_b = [0] * len(items)
@@ -190,7 +188,6 @@ def eval_vllm(ckpt_dir: Path, items: list, k_rollouts: int = 16, seed_eval: int 
         orig_i = perm[pos]
         greedy_b[orig_i] = int(norm_ans(extract_boxed(o.outputs[0].text)) == items[orig_i]["gold"])
 
-    # K stochastic rollouts (T=0.6, top_p=0.95)
     sp_k = SamplingParams(temperature=0.6, top_p=0.95, n=k_rollouts, max_tokens=768, seed=seed_eval, stop=["\nUser:", "\nSystem:"])
     out_k = llm.generate(prompts, sp_k)
     rollouts = []
@@ -229,7 +226,6 @@ def main():
         ga, gb, roll, t_eval = eval_vllm(ckpt_dir, items, k_rollouts=args.k_rollouts)
         shutil.rmtree(ckpt_dir, ignore_errors=True)
 
-        # Summarize per benchmark
         summary = {}
         for bname in ("gsm8k", "math500"):
             idxs = [i for i, it in enumerate(items) if it["bench"] == bname]

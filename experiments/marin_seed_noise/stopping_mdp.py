@@ -48,7 +48,7 @@ def evaluate_on_datadecide():
     n_rec = len(recipes)
     rec_to_idx = {rec: i for i, rec in enumerate(recipes)}
 
-    # Fit prior_tau and sigma_seed ONLY on 150M
+    # Fit prior_tau and sigma_seed on 150M only
     t150 = dd_table(r, "150M", "macro/acc")
     means_150 = [float(np.mean([y for _, y, _ in t150[rec]])) for rec in recipes]
     sig2_150 = float(np.mean([np.var([y for _, y, _ in t150[rec]], ddof=1) for rec in recipes]))
@@ -60,7 +60,6 @@ def evaluate_on_datadecide():
     t1b = dd_table(r, "1B", "macro/acc")
     truth_1b = np.array([float(np.mean([y for _, y, _ in t1b[rec]])) for rec in recipes])
     truth_300 = np.array([float(np.mean([y for _, y, _ in t300[rec]])) for rec in recipes])
-    # Matrix Y300: (24, 3)
     Y300 = np.array([[t300[rec][s][1] for s in range(3)] for rec in recipes])
 
     perms = [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
@@ -68,12 +67,10 @@ def evaluate_on_datadecide():
     sign_1b = np.sign(truth_1b[i_idx] - truth_1b[j_idx])
     sign_300 = np.sign(truth_300[i_idx] - truth_300[j_idx])
 
-    # Precompute pair-level right/wrong indicator matrices (n_rec, n_rec) averaged over 6 perms for fast recipe bootstrap
     rng = np.random.default_rng(221)
     boots = [rng.choice(n_rec, n_rec) for _ in range(2000)]
 
     def boot_da_from_mat(M):
-        # M[a, b] = mean correctness over 6 perms for pair (a, b)
         vals = []
         for b in boots:
             bi, bj = np.triu_indices(len(b), 1)
@@ -162,13 +159,11 @@ def evaluate_on_datadecide():
             "fixed_k3_total_cost_1b": fixed["k=3"]["error_vs_1b"] + lam * 2.0,
         })
 
-    # Bootstrap CI for k=3 minus k=1
     d31 = [x - y for x, y in zip(fixed["k=3"]["_boot"], fixed["k=1"]["_boot"])]
     ci_k3_minus_k1 = [float(np.quantile(d31, 0.025)), float(np.quantile(d31, 0.975))]
     for k in (1, 2, 3):
         del fixed[f"k={k}"]["_boot"]
 
-    # Separate calibrated-threshold gate check (c^2 = 2.69, NOT the MDP!)
     c2_150 = sig2_150 / float(np.mean([v2 for rec in recipes for _, _, v2 in t150[rec]]))
     fp_item = fp_cal = n_same = 0
     for rec in recipes:

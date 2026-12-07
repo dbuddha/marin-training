@@ -73,7 +73,6 @@ def main():
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
     if mode == "pilot":
-        # Full pilot + A/A repeat on 3e18-default (1e21 HumanEval diagnosis already run)
         p3 = pins["3e18-default"]
         m3 = ensure_model(p3["repo"], p3["sha"])
         tasks_p1 = "mmlu_sl_verb,logprob_gsm8k_5shot,logprob_humaneval_10shot,hellaswag,arc_easy"
@@ -94,7 +93,7 @@ def main():
             shutil.rmtree(mdir, ignore_errors=True)
 
     elif mode == "blind_heldout":
-        # Programmatic blindness guard: require forecast file hash + commit arg matching /workspace/delphi_blind_forecast.json
+        # Blindness guard: forecast hash and commit must match the forecast file
         if len(sys.argv) < 3 or not sys.argv[2].startswith("--forecast-sha="):
             raise SystemExit("REFUSED: pass --forecast-sha=<git_commit_of_forecasts/delphi_blind.json> before scoring 1e21/1e22")
         fjson = Path("/workspace/delphi_blind_forecast.json")

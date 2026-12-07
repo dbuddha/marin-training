@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Score Part 7C (Llama-160M/1.2B) HF checkpoints on Calvin's exact 51-task OBE Easy BPB (OLMo-Eval@b0cb464f).
+"""Score Part 7C checkpoints on the 51-task OBE Easy BPB (OLMo-Eval@b0cb464f).
 
-Downloads each checkpoint's config.json + model.safetensors from dbuddha/marin-seed-noise-part7-ckpts,
-loads into LlamaLM, evaluates all 88,592 gold continuations in exact length-sorted BF16 batches
-(purely causal attention: right-padding cannot affect positions 0..L-1), and uploads compact per-item
-.json.gz files to dbuddha/marin-seed-noise-evals/part7c_obe_easy/.
+Items run in length-sorted BF16 batches; with causal attention, right padding cannot
+affect positions 0..L-1. Per-item .json.gz files go to
+dbuddha/marin-seed-noise-evals/part7c_obe_easy/.
 """
 import argparse
 import gzip
@@ -73,7 +72,7 @@ def score_llama_lm(model: LlamaLM, items: list, pad_id: int, max_tokens_per_batc
             inp[bi, :L] = torch.tensor(it[4], dtype=torch.long)
         inp = inp.cuda(non_blocking=True)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-            h = model.forward_hidden(inp, cos, sin)  # (B, L, D)
+            h = model.forward_hidden(inp, cos, sin)
         for bi, it in enumerate(batch):
             L, start, n_bytes = it[0], it[5], it[6]
             sub_h = h[bi, start - 1 : L - 1, :]
@@ -108,7 +107,6 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Cache tokenizer locally for build_tokenized_suite
     tok_dir = Path("/workspace/llama3_tok_dir")
     if not tok_dir.exists():
         tok = AutoTokenizer.from_pretrained(FALLBACK_TOK, token=tok_hf)
@@ -119,7 +117,6 @@ def main():
 
     items = build_tokenized_suite(tok_dir, max_length=2048, cache_path=args.cache_path)
 
-    # List available checkpoints matching prefix on HF
     files = list_repo_files(args.ckpt_repo, repo_type="model", token=tok_hf)
     ckpts = sorted({f.split("/")[0] for f in files if f.startswith(args.prefix) and f.endswith("/model.safetensors")})
     print(f"Found {len(ckpts)} HF checkpoints matching '{args.prefix}'", flush=True)
@@ -153,7 +150,6 @@ def main():
             json.dump(payload, f)
         print(f"DONE {name}: leaf_macro_bpb={macro_bpb:.5f} ({len(metrics)} leaf tasks, {dt:.1f}s)", flush=True)
         api.upload_file(path_or_fileobj=str(out_path), path_in_repo=hf_dest, repo_id=args.upload_repo, repo_type="dataset")
-        # Remove local downloaded safetensors blob to save disk
         try:
             Path(sf_p).resolve().unlink(missing_ok=True)
         except Exception:

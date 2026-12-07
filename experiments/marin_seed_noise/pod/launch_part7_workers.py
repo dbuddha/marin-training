@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-GPU job queue runner for Part 7 (7A, 7B, 7C) with:
-  - Per-GPU independent workers (zero DDP AllReduce overhead!)
-  - Atomic task claiming via mkdir lock (safe across restarts & multi-GPU)
-  - Hard UTC stop-time guard (never runs past deadline!)
-  - Automatic HF upload + local manifest completion tracking
-"""
+"""Part 7 job queue: one worker per GPU, mkdir task locks, UTC stop time, HF upload."""
 import argparse
 import json
 import os
@@ -40,21 +35,21 @@ def build_manifest(phase: str, d512_steps: int, m160_steps: int, d512_mb: int, m
         jobs.append({"name": name, "cmd": cmd})
 
     if phase in ("7a", "7a_7b", "all"):
-        # 7A-1: Crossed 6x6 (init 0..5 x data 0..5) deterministic grid = 36 runs
+        # 7A-1: 6x6 crossed grid (init 0..5 x data 0..5), deterministic, 36 runs
         for i in range(6):
             for j in range(6):
                 add(f"p7a_grid_i{i}_d{j}", "d512", i, j, det=True)
-        # 7A-2: Fresh 12-pair Deterministic No-Op Null A/B (seeds 50..61) = 24 runs
+        # 7A-2: 12-pair no-op null A/B (seeds 50..61) = 24 runs
         for s in range(50, 62):
             add(f"p7a_null_base_s{s}", "d512", s, s, det=True, split_qkv=False)
             add(f"p7a_null_noop_s{s}", "d512", s, s, det=True, split_qkv=True)
-        # 7A-3: 12 standard non-deterministic BF16 hardware repeats (2 per diagonal cell 0..5)
+        # 7A-3: 12 non-deterministic BF16 repeats (2 per diagonal cell 0..5)
         for i in range(6):
             for r in range(2):
                 add(f"p7a_hw_i{i}_d{i}_r{r}", "d512", i, i, det=False)
 
     if phase == "7b_5050":
-        # Amended Part 7B (before run 1 started): realistic 50/50 FWE+DCLM baseline vs subtle 45/55 mix + QK-Norm + beta2
+        # 7B: 50/50 FWE+DCLM baseline vs 45/55 mix, QK-Norm and beta2 arms
         for s in range(100, 120):
             add(f"p7b50_base_s{s}", "d512", s, s, det=True, dclm_frac=0.50)
             add(f"p7b50_qknorm_s{s}", "d512", s, s, det=True, qk_norm=True, dclm_frac=0.50)
@@ -64,7 +59,7 @@ def build_manifest(phase: str, d512_steps: int, m160_steps: int, d512_mb: int, m
             add(f"p7b50_naive4555_s{s}", "d512", s, s, det=True, dclm_frac=0.55, mix_mode="naive_uncoupled")
 
     if phase in ("7b", "7a_7b", "all"):
-        # 7B: Fresh disjoint seeds 100..119 (n=20 pairs x 4 arms = 80 runs + 10 naive uncoupled = 90 runs)
+        # 7B: seeds 100..119, 20 pairs x 4 arms + 10 uncoupled = 90 runs
         for s in range(100, 120):
             add(f"p7b_base_s{s}", "d512", s, s, det=True)
             add(f"p7b_qknorm_s{s}", "d512", s, s, det=True, qk_norm=True)
@@ -74,7 +69,7 @@ def build_manifest(phase: str, d512_steps: int, m160_steps: int, d512_mb: int, m
             add(f"p7b_naive9010_s{s}", "d512", s, s, det=True, dclm_frac=0.10, mix_mode="naive_uncoupled")
 
     if phase in ("7c", "all"):
-        # 7C: Scale bridge at Calvin Llama-160M/1.2B shape (seeds 200..209, 10 pairs x 4 arms = 40 runs)
+        # 7C: Calvin Llama-160M/1.2B shape, seeds 200..209, 10 pairs x 4 arms
         for s in range(200, 210):
             add(f"p7c_160m_base_s{s}", "160m", s, s, det=True)
             add(f"p7c_160m_noop_s{s}", "160m", s, s, det=True, split_qkv=True)

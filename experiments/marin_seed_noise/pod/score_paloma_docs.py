@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Part 6A: Per-document & per-1024-window Paloma-16 scorer on raw allenai/paloma.
+"""Part 6A: per-document and per-1024-window Paloma-16 scorer on raw allenai/paloma.
 
-Downloads all 16 Marin Paloma val subsets from gated-auto allenai/paloma (101.4 MB),
-tokenizes with each checkpoint's own tokenizer, matches Levanter's fixed-chunk packing
-(with cross-document attention reset), and logs:
-  - Per-subset token-weighted cross-entropy (nats/token) and BPB
-  - Per-document (doc_id, n_tokens, n_bytes, sum_nll)
-  - Per-1024-token non-overlapping window (win_id, n_tokens, n_bytes, sum_nll)
-  - Token-class split: formatting/markup artifacts vs natural text (tests PTB/WT103 mechanism)
+Tokenizes with each checkpoint's tokenizer, packs like Levanter (attention reset at
+document boundaries), and logs per-subset, per-document, per-window and per-token-class
+NLL (formatting and markup tokens vs natural text).
 """
 import argparse
 import gzip
@@ -52,7 +48,7 @@ def download_paloma_raw(cache_dir: Path, token: str):
     marker = cache_dir / ".done"
     if marker.exists():
         return
-    # Try direct raw allenai/paloma first; if gated 403, byte-losslessly detokenize mlfoundations/paloma_validation
+    # If allenai/paloma is gated, detokenize mlfoundations/paloma_validation
     try:
         files = list_repo_files("allenai/paloma", repo_type="dataset", token=token)
         wanted = [f for f in files if any(f.startswith(f"{s}/val/") and f.endswith(".jsonl.gz") for s in PALOMA_SUBSETS)]
@@ -75,7 +71,7 @@ def download_paloma_raw(cache_dir: Path, token: str):
         for tf_name in tars:
             p = hf_hub_download("mlfoundations/paloma_validation", repo_type="dataset", filename=tf_name, token=token)
             with tarfile.open(p, "r") as tf:
-                # Preserve exact tar archive order (DO NOT sort random MD5 filenames, which scrambles multi-chunk docs!)
+                # Keep tar order: sorting MD5 names splits multi-chunk docs
                 for m in tf.getmembers():
                     if not m.name.endswith(".json.gz"):
                         continue
@@ -113,7 +109,6 @@ def load_subset_docs(cache_dir: Path, subset: str):
 
 
 def classify_vocab_artifacts(tok):
-    # Precompute boolean mask over vocab IDs for formatting/markup artifact tokens
     vsize = max(tok.vocab_size, len(tok))
     mask = np.zeros(vsize + 1024, dtype=np.bool_)
     for tid in range(vsize):
@@ -132,13 +127,11 @@ def classify_vocab_artifacts(tok):
 def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int, device: str, reset_doc_attn: bool = True):
     eos_id = tok.eos_token_id
     bos_id = tok.bos_token_id
-    # Tokenize each document with BOS (if model uses BOS like Llama-3) or EOS separator
-    # Match Levanter: concatenate documents with EOS between documents (and BOS if tokenizer adds it)
+    # Levanter packing: EOS between documents, plus BOS if the tokenizer adds it
     add_bos = False  # Verified against Delphi W&B: bos=False matches ptb (+0.00046) and wikitext_103 (-0.0088)
     all_ids = []
     all_doc_ids = []
     doc_bytes = []
-    # Fast batched Rust tokenization
     for i in range(0, len(docs), 2048):
         chunk_docs = docs[i : i + 2048]
         encs = tok(chunk_docs, add_special_tokens=False)["input_ids"]
@@ -155,7 +148,6 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
             all_doc_ids.extend([d_idx] * len(ids))
             doc_bytes.append(len(txt.encode("utf-8")))
 
-    # Pack into fixed seq_len chunks (dropping trailing partial chunk < 2 tokens, or keeping as last chunk)
     n_tot = len(all_ids)
     chunks_in = []
     chunks_doc = []
@@ -166,7 +158,6 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
         chunks_in.append(all_ids[start:end])
         chunks_doc.append(all_doc_ids[start:end])
 
-    # Accumulate per-document, per-1024-window, and per-token-class NLL
     n_docs = len(docs)
     doc_nll = np.zeros(n_docs, dtype=np.float64)
     doc_tok = np.zeros(n_docs, dtype=np.int64)
@@ -179,7 +170,6 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
     nat_nll = 0.0
     nat_tok = 0
 
-    # Process full-length chunks in batches, tail chunk alone if shorter
     full_chunks = [(c, d) for c, d in zip(chunks_in, chunks_doc) if len(c) == seq_len]
     tail_chunks = [(c, d) for c, d in zip(chunks_in, chunks_doc) if len(c) < seq_len]
 
@@ -188,15 +178,13 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
         inp = torch.tensor([c for c, _ in batch_pairs], dtype=torch.long, device=device)
         B, T = inp.shape
         if reset_doc_attn:
-            # Build block-diagonal causal attention mask per document (matches Levanter block_cross_document_attention=True)
+            # Block-diagonal causal mask, as in Levanter
             doc_t = torch.tensor([d for _, d in batch_pairs], dtype=torch.long, device=device)
-            # For Flash/SDPA 4D mask when B is small, or pass 2D positions? Standard 4D additive mask works on BF16 SDPA
-            same_doc = doc_t.unsqueeze(2) == doc_t.unsqueeze(1)  # (B, T, T)
+            same_doc = doc_t.unsqueeze(2) == doc_t.unsqueeze(1)
             causal = torch.tril(torch.ones((T, T), dtype=torch.bool, device=device)).unsqueeze(0)
             allowed = same_doc & causal
             attn_mask = torch.zeros((B, 1, T, T), dtype=torch.bfloat16, device=device)
             attn_mask.masked_fill_(~allowed.unsqueeze(1), torch.finfo(torch.bfloat16).min)
-            # Position IDs reset per document
             pos_ids = torch.zeros((B, T), dtype=torch.long, device=device)
             for b in range(B):
                 ds = batch_pairs[b][1]
@@ -234,7 +222,6 @@ def score_subset(model, tok, artifact_mask, docs, seq_len: int, batch_size: int,
         nat_nll += float(l_flat[~is_art].sum())
         nat_tok += int((~is_art).sum())
 
-        # Vectorized 1024-token windowing
         idx_pos = 0
         n_f = len(l_flat)
         while idx_pos < n_f:
@@ -361,7 +348,6 @@ def main():
                 sub = f"proportional_repeat_{i:02d}"
                 jobs.append((f"calvin-{sw}-rep{i:02d}", repo, "main", sub))
     else:
-        # Clean Delphi rungs: 3e18, 5e19, 6e20, 1e21, 1e22 (all 3 seeds = 15 ckpts, exact manifest_pins.json names)
         jobs = [
             ("delphi-3e18-default", "marin-community/delphi-3e18-447Mparams-1.2Btokens", "main", ""),
             ("delphi-3e18-seed42", "rohithck/delphi-3e18-447Mparams-1.2Btokens-seed42", "main", ""),

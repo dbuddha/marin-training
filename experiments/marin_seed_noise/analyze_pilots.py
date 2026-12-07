@@ -19,11 +19,9 @@ def check_calvin_pilot(p1_gz, p2_gz):
         ref = next(r for r in csv.DictReader(f) if r["run_label"] == "proportional_repeat_00")
 
     print("Calvin pilot tasks in p1:", len(d1["metrics"]), "instance tasks:", len(d1["instances"]))
-    # Print sample keys so mapping is transparent
     print("Sample metric keys:", sorted(d1["metrics"])[:10])
     print("Sample metric entry:", next(iter(d1["metrics"].items())))
 
-    # Check A/A repeat difference across all instance BPBs
     max_aa = 0.0
     n_items = 0
     for task, rows1 in d1["instances"].items():

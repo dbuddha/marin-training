@@ -17,7 +17,6 @@ def datadecide_error_analysis():
     tr = dd_table(r, "1B", "macro/acc")
     truth = {rec: float(np.mean([y for _, y, _ in v])) for rec, v in tr.items()}
 
-    # Per-task variance decomposition of 10-task macro accuracy at 150M, 300M, 1B
     var_decomp = {}
     for size in ("150M", "300M", "1B"):
         centered = []
@@ -46,7 +45,6 @@ def datadecide_error_analysis():
             "by_task": dict(sorted(by_task.items(), key=lambda kv: -kv[1]["cov_share_of_macro_var"])),
         }
 
-    # Out-of-sample task weighting fit on 150M, evaluated at 300M (k=1) against 1B macro accuracy, with bootstrap 95% CIs
     s2_150 = {"acc": {}, "lpc": {}}
     des_sd_150 = {"acc": {}, "lpc": {}}
     snr_150 = {"acc": {}, "lpc": {}}
@@ -112,7 +110,6 @@ def datadecide_error_analysis():
             "max_task_weight": max(wnorm.values()),
         }
 
-    # Concrete failure pairs at k=1 (averaged over the 3 single-seed matchups, matching primary k=1 setting)
     t_hs = dd_table(r, "300M", "hellaswag/lpc")
     t_mac = dd_table(r, "300M", "macro/acc")
     t_hs1b = dd_table(r, "1B", "hellaswag/lpc")
@@ -153,7 +150,6 @@ def swarm_error_analysis():
     i_idx, j_idx = np.triu_indices(len(labels), 1)
     obe_cols = [f"bpb__{t}" for t in OBE]
 
-    # Verify seed semantics on each swarm's 10 repeats
     seed_semantics = {}
     for name, reps in [("llama_160m_1p2b", sr), ("llama_200m_6b", lr), ("qwen3_360m_1p6b", qr)]:
         seed_semantics[name] = {
@@ -163,7 +159,6 @@ def swarm_error_analysis():
             "varies": "data_seed_only" if len({r["trainer_seed"] for r in reps}) == 1 else "trainer_seed_with_data_seed_unset",
         }
 
-    # 1. Per-task diagonal repeat SDs and aggregate diagonal vs off-diagonal variance share (rank<=9 safe)
     rep_decomp = {}
     for name, reps in [("llama_160m_1p2b", sr), ("llama_200m_6b", lr), ("qwen3_360m_1p6b", qr)]:
         mat = np.array([[float(r[c]) for r in reps] for c in obe_cols])
@@ -181,7 +176,6 @@ def swarm_error_analysis():
             "bottom_5_task_repeat_sds": dict(sorted(per_task_sd.items(), key=lambda kv: kv[1])[:5]),
         }
 
-    # 2. Exact U-statistic attenuation + empirical Monte Carlo noise-vs-transfer split (no Sheppard arccos bug!)
     rng_mc = np.random.default_rng(221)
 
     def decompose_pair(s_d, s_r, l_d, l_r, col, single_col):
@@ -194,7 +188,6 @@ def swarm_error_analysis():
         dl = xl[i_idx] - xl[j_idx]
         obs_err = float(np.mean(np.sign(ds) != np.sign(dl)))
 
-        # Exact Pearson r and Spearman attenuation correction directly on xs, xl (ddof=1)
         var_s = float(np.var(xs, ddof=1))
         var_l = float(np.var(xl, ddof=1))
         cov_sl = float(np.cov(xs, xl, ddof=1)[0, 1])
@@ -203,16 +196,15 @@ def swarm_error_analysis():
         var_tl = max(var_l - sig_l ** 2, 1e-12)
         r_true = float(min(1.0, max(-1.0, cov_sl / math.sqrt(var_ts * var_tl))))
 
-        # Empirical Monte Carlo noise floor on the ACTUAL non-Gaussian (xs, xl) vectors (200 draws)
         n_mc = 200
-        # 1) If small rung had same true ranking as xl (perfect transfer), what error would small+large noise alone cause?
+        # Error from noise alone if the small rung had xl's true ranking
         mc_both_from_xl = []
         mc_small_only = []
         mc_large_only = []
         for _ in range(n_mc):
             ns = rng_mc.normal(0.0, sig_s, size=len(labels))
             nl = rng_mc.normal(0.0, sig_l, size=len(labels))
-            # Scale small-rung noise to xl's signal scale so SNR_small is preserved on xl's empirical distribution
+            # Rescale small-rung noise to xl's scale so SNR_small is preserved
             scale = math.sqrt(var_tl / var_ts)
             y1 = xl + ns * scale
             y2 = xl + nl
@@ -220,13 +212,12 @@ def swarm_error_analysis():
             mc_small_only.append(float(np.mean(np.sign((xs + ns)[i_idx] - (xs + ns)[j_idx]) != np.sign(ds))))
             mc_large_only.append(float(np.mean(np.sign((xl + nl)[i_idx] - (xl + nl)[j_idx]) != np.sign(dl))))
 
-        # Unbiased single-rung clear-pair conditioning (NEVER condition on both rungs simultaneously)
+        # Condition clear pairs on one rung only; both rungs biases the estimate
         clear_large = np.abs(dl) > 3 * math.sqrt(2) * sig_l
         clear_small = np.abs(ds) > 3 * math.sqrt(2) * sig_s
         err_clear_large = float(np.mean(np.sign(ds[clear_large]) != np.sign(dl[clear_large])))
         err_clear_small = float(np.mean(np.sign(ds[clear_small]) != np.sign(dl[clear_small])))
 
-        # Single-task breadth vs transfer check
         x_single_s = np.array([float(s_d[x][single_col]) for x in labels])
         x_single_l = np.array([float(l_d[x][single_col]) for x in labels])
         return {
@@ -264,7 +255,6 @@ def swarm_error_analysis():
         "obe_qwen360m_to_200m6b": decompose_pair(qd, qr, ld, lr, "bpb__obe_easy", "bpb__sciq"),
     }
 
-    # 3. Task weighting with 2,000-draw mixture bootstrap 95% CIs on BOTH 160M->200M/6B AND 160M->Qwen3 360M
     rep_sd_160 = {c: float(np.std([float(r[c]) for r in sr], ddof=1)) for c in obe_cols}
     des_sd_160 = {c: float(np.std([float(r[c]) for r in sd.values()], ddof=1)) for c in obe_cols}
     snr_160 = {c: des_sd_160[c] / rep_sd_160[c] for c in obe_cols}
@@ -315,7 +305,6 @@ def swarm_error_analysis():
         "160m_to_qwen360m": eval_weighting_target(qd),
     }
 
-    # Concrete worst failures of SciQ vs OBE Easy aggregate (160M -> 200M/6B)
     t_large = np.array([float(ld[x]["bpb__obe_easy"]) for x in labels])
     xs_agg = np.array([float(sd[x]["bpb__obe_easy"]) for x in labels])
     xs_sciq = np.array([float(sd[x]["bpb__sciq"]) for x in labels])

@@ -124,7 +124,6 @@ def score_model(ckpt_dir, items, pad_id, max_tokens_per_batch=32768, max_batch=2
     bpbs = [0.0] * n
     i = 0
     while i < n:
-        # Pack length-sorted items up to token budget
         j = i + 1
         while j < n and (j - i) < max_batch and items[j][0] * (j - i + 1) <= max_tokens_per_batch:
             j += 1
@@ -140,8 +139,7 @@ def score_model(ckpt_dir, items, pad_id, max_tokens_per_batch=32768, max_batch=2
             mask[bi, :L] = 1
         inp = inp.cuda(non_blocking=True)
         mask = mask.cuda(non_blocking=True)
-        logits = model(input_ids=inp, attention_mask=mask).logits  # (B, L, V)
-        # Compute continuation NLL per item in FP32
+        logits = model(input_ids=inp, attention_mask=mask).logits
         for bi, it in enumerate(batch):
             L = it[0]
             start = it[5]

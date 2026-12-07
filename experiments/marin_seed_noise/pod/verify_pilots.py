@@ -99,7 +99,6 @@ def check_calvin():
             got_by_spec[spec] = float(np.mean(vs))
             vals_by_spec[spec] = vs
 
-    # Map canonical specs to Calvin's 51 task_ids; check BOTH macro and micro MMLU group aggregation
     mapped = {}
     for group_name, subs in [
         ("mmlu_stem", _STEM),
@@ -148,7 +147,6 @@ def check_calvin():
         for _, tid, g, r, d in sorted(errs, reverse=True)[:8]:
             print(f"  {tid:38s} got={g:.6f} ref={r:.6f} diff={d:+.6f}")
 
-    # A/A check matched strictly by instance id
     aa = []
     for spec, r1 in p1["instances"].items():
         r2_map = {(r["id"], r.get("native_id")): r["bpb"] for r in p2["instances"].get(spec, [])}

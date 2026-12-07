@@ -96,9 +96,8 @@ def analyze_swarm(swarm_dir, swarm_tag, csv_name, seed_sem):
     tasks_51 = sorted(t for t in ref if t != "obe_easy" and t in task_mats)
     mt_mbpp_tasks = [t for t in tasks_51 if t.startswith("mt_mbpp_")]
     other_tasks = [t for t in tasks_51 if not t.startswith("mt_mbpp_")]
-    # Cluster the 17 MT-MBPP tasks on their 500 shared problems (exact item covariance!)
-    # Contribution of MT-MBPP to 51-task mean is (17/51) * mean_over_500_problems(mean_over_17_langs)
-    mt_cluster = np.mean([task_mats[t] for t in mt_mbpp_tasks], axis=0)  # (10, 500)
+    # MT-MBPP's 17 tasks share 500 problems: cluster on them for item covariance
+    mt_cluster = np.mean([task_mats[t] for t in mt_mbpp_tasks], axis=0)
 
     per_task = {}
     sd_ratios = []
@@ -130,15 +129,13 @@ def analyze_swarm(swarm_dir, swarm_tag, csv_name, seed_sem):
             "paired_item_se_fpr": pf / 45.0,
         }
 
-    # Cross-task correlation of seed means across the 51 tasks (tests per-task vs benchmark-wide shift)
-    M_means = np.array([[float(task_mats[t][s].mean()) for s in range(10)] for t in tasks_51])  # (51, 10)
+    M_means = np.array([[float(task_mats[t][s].mean()) for s in range(10)] for t in tasks_51])
     cov_t = np.cov(M_means, ddof=1)
     sds_t = np.sqrt(np.diag(cov_t))
     corr_t = cov_t / np.outer(sds_t, sds_t)
     mean_offdiag_corr = float(np.mean(corr_t[~np.eye(len(tasks_51), dtype=bool)]))
     macro_var_over_indep = float(cov_t.sum() / np.trace(cov_t))
 
-    # 51-task OBE Easy macro aggregate across 45 pairs: BOTH clustered (exact over 500 shared MT-MBPP problems) and naive independent
     agg_means = np.array([float(np.mean([task_mats[t][s].mean() for t in tasks_51])) for s in range(10)])
     n_t = len(tasks_51)
     n_mt = len(mt_mbpp_tasks)

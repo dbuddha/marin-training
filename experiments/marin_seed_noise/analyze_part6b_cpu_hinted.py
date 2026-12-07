@@ -12,7 +12,6 @@ OUT = HERE / "results" / "part6b_cpu_hinted_3way.json"
 
 
 def three_way_decomp(arr):
-    # arr shape: (S, N, K) binary {0, 1}
     S, N, K = arr.shape
     grand = arr.mean()
     s_mean = arr.mean(axis=(1, 2), keepdims=True)
@@ -38,11 +37,9 @@ def three_way_decomp(arr):
     var_s = max(0.0, var_s_raw)
     var_i = max(0.0, var_i_raw)
 
-    # Variance of one seed's mean over N items and K rollouts:
     # Var(y_bar_s | items fixed) = var_s + var_si/N + var_k/(N*K)
-    # Fixed-checkpoint paired diff variance (marin#12657, same N items, 2 fixed checkpoints):
-    # Var(Delta_paired) = 2 * (var_si_ckpt / N + var_k / (N * K)) -- here var_si + var_k/K per checkpoint
-    # Recipe A/B variance (different seeds): 2 * (var_s + var_si/N + var_k/(N*K))
+    # Paired fixed checkpoints: 2 * (var_si_ckpt / N + var_k / (N * K))
+    # Unpaired recipes: 2 * (var_s + var_si/N + var_k/(N*K))
     k_curve = {}
     for k_val in (1, 2, 4, 8, 16, 32, 64, 1000000):
         lbl = "inf" if k_val > 64 else str(k_val)
@@ -58,12 +55,11 @@ def three_way_decomp(arr):
             else 0.0,
         }
 
-    # Empirical paired vs unpaired FPR across all C(S,2) seed pairs at K=1, K=8, K=full
     fpr = {}
     for k_sub in (1, 8, K):
         if k_sub > K:
             continue
-        sub = arr[:, :, :k_sub].mean(axis=2)  # (S, N)
+        sub = arr[:, :, :k_sub].mean(axis=2)
         unp = pair = tot = 0
         for a in range(S):
             for b in range(a + 1, S):

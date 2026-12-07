@@ -16,7 +16,7 @@ MMLU_GROUPS = load_mmlu_groups()
 
 
 def true_51task_obe_bpb(d):
-    # Exact Calvin 51-task OBE Easy macro BPB: 4 micro-averaged MMLU groups + 47 non-MMLU tasks
+    # OBE Easy macro BPB: 4 micro-averaged MMLU groups + 47 non-MMLU tasks
     metrics = d["metrics"]
     vals = []
     used_mmlu = set()
@@ -112,8 +112,7 @@ def load_obe_runs(prefix):
 
 
 def prospective_stopping_demo(diffs_paired, sigma_single_7a, r_crn_est=0.0, n_perm=2000, seed=42):
-    # Sequential stopping demonstration calibrated strictly from Part 7A sigma_single_7a (k_max=3)
-    # Stop at k=1 if |bar_d_1| >= z*sigma_pair, at k=2 if |bar_d_2| >= z*sigma_pair/sqrt(2), else k=3
+    # Stop at k=1 if |d1| >= z*sigma_pair, k=2 if |d2| >= z*sigma_pair/sqrt(2)
     rng = np.random.default_rng(seed)
     sigma_pair = math.sqrt(2.0 * max(0.05, 1.0 - r_crn_est)) * sigma_single_7a
     true_sign = 1 if np.mean(diffs_paired) > 0 else -1
@@ -180,7 +179,7 @@ def analyze_part7a():
     noop_p16 = boot_crn(b_p16, n_p16)
     noop_ind = boot_crn(b_ind, n_ind)
 
-    # Trajectory correlation rho(t) across 5 checkpoints + final (note: CountSketch JL weight distance omitted due to period-8192 hash cancellation bug in train_part7.py)
+    # No CountSketch distance: its period-8192 hash cancels in train_part7.py
     traj_curve = []
     sample_tr = runs["p7a_null_base_s50"]["trajectories"]
     for idx, tinfo in enumerate(sample_tr):
@@ -203,7 +202,6 @@ def analyze_part7a():
         hw_vars_ind.append(((i0 - i1) ** 2) / 2.0)
     hw_sd_p16 = math.sqrt(float(np.mean(hw_vars_p16)))
     hw_sd_ind = math.sqrt(float(np.mean(hw_vars_ind)))
-    # Exact 6-df chi-square 95% CI on pooled_sd_paloma16
     ci_hw_p16 = [
         float(hw_sd_p16 * math.sqrt(6.0 / stats.chi2.ppf(0.975, 6))),
         float(hw_sd_p16 * math.sqrt(6.0 / stats.chi2.ppf(0.025, 6))),
@@ -256,14 +254,12 @@ def analyze_part7b50(sigma_7a):
         v_ind = np.array([indomain_mean(runs[f"{arm}_s{s}"]) for s in seeds])
         res_ind[arm] = boot_crn(b_ind, v_ind)
 
-        # Prospective stopping demo calibrated from Part 7A sigma_7a (unpaired assumption vs r=0.5 CRN assumption)
         if arm in ("p7b50_qknorm", "p7b50_beta2_99", "p7b50_slot4555"):
             stopping[arm] = {
                 "unpaired_sigma_gate": prospective_stopping_demo(v_p16 - b_p16, sigma_7a, r_crn_est=0.0),
                 "crn_r05_gate": prospective_stopping_demo(v_p16 - b_p16, sigma_7a, r_crn_est=0.5),
             }
 
-        # Split-half diagnostics for slot4555 (s100..109 vs s110..119)
         if arm == "p7b50_slot4555":
             for lbl, rng_s in (("matched_s100_109", range(100, 110)), ("second_half_s110_119", range(110, 120))):
                 res_p16[f"p7b50_slot4555_{lbl}"] = boot_crn(
@@ -291,7 +287,6 @@ def analyze_part7b50(sigma_7a):
         tlist.append({"step": 1526, "frac": 1.0, "r_slice": res_p16[arm]["r"], "diff_sd_slice": res_p16[arm]["diff_sd"]})
         traj[arm] = tlist
 
-    # Formal Pitman-Morgan paired-variance test: naive4555 vs slot4555 on matched s100..109 (n=10)
     s10 = list(range(100, 110))
     d_naive_p16 = np.array([runs[f"p7b50_naive4555_s{s}"]["paloma16_final"] - runs[f"p7b50_base_s{s}"]["paloma16_final"] for s in s10])
     d_slot_p16 = np.array([runs[f"p7b50_slot4555_s{s}"]["paloma16_final"] - runs[f"p7b50_base_s{s}"]["paloma16_final"] for s in s10])

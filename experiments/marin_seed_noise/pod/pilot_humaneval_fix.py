@@ -50,9 +50,9 @@ def score_humaneval(model_dir, seed, rstrip_ctx, add_bos, target_delim=" ", fews
 
         inp = torch.tensor([all_ids], device="cuda")
         with torch.no_grad():
-            logits = model(inp).logits[0]  # (L, V)
+            logits = model(inp).logits[0]
             logp = torch.log_softmax(logits.float(), dim=-1)
-        # Predict tokens at positions ctx_len .. len(all_ids)-1 from logits at ctx_len-1 .. len(all_ids)-2
+        # Logits at ctx_len-1..n-2 predict tokens at ctx_len..n-1
         start = max(1, ctx_len)
         tgt = inp[0, start:]
         ll = float(logp[start - 1 : len(all_ids) - 1, :].gather(-1, tgt.unsqueeze(-1)).sum().item())

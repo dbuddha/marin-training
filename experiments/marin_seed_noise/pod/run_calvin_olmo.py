@@ -75,7 +75,6 @@ def compact_run(raw_dir, dest_gz):
         mfile = cands[0]
     mdata = json.loads(mfile.read_text())
 
-    # Build exact filename -> canonical task spec map from metrics.json
     fname_to_spec = {}
     metrics_by_spec = {}
     for entry in mdata.get("tasks", []):

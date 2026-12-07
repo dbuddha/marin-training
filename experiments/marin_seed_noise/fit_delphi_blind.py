@@ -39,7 +39,7 @@ def extract_blind_metrics(gz_path):
 
 
 def chi2_nll(s2, df, var_pred):
-    # (df * s2 / var_pred) ~ chi2_df; log p(s2) = const - 0.5*df*log(var_pred) - 0.5*df*s2/var_pred
+    # df*s2/v ~ chi2_df, so log p(s2) = const - 0.5*df*(log(v) + s2/v)
     var_pred = np.maximum(var_pred, 1e-18)
     return float(0.5 * np.sum(df * (np.log(var_pred) + s2 / var_pred)))
 
@@ -84,7 +84,7 @@ def fit_group(rows):
 
 def main(data_dir):
     root = Path(data_dir)
-    # Build BOTH same-codebase (42 vs 62746, df=1 per rung) and 3-seed (0, 42, 62746, df=2 per rung)
+    # Same-codebase pair (42, 62746) gives df=1 per rung; all 3 seeds give df=2
     out = {"same_codebase_42_62746": {}, "all_3seed": {}}
     metrics = ("hellaswag/acc_norm", "hellaswag/gold_lpc", "arc_easy/acc_norm", "arc_easy/gold_lpc")
     per_rung = {}

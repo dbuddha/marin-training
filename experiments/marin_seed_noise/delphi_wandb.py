@@ -87,7 +87,7 @@ def subset_cov_decomp(rungs, slugs, seed_keys, paloma_subs, normalize_per_rung=F
             continue
         if not all(all(k in seeds[sk]["eval"] for k in paloma_subs) for sk in seed_keys):
             continue
-        mat = np.array([[seeds[sk]["eval"][k] for sk in seed_keys] for k in paloma_subs])  # (16, k)
+        mat = np.array([[seeds[sk]["eval"][k] for sk in seed_keys] for k in paloma_subs])
         c = np.cov(mat, ddof=1)
         mv = float(c.sum() / (len(paloma_subs) ** 2))
         per_rung_macro_var[slug] = mv
@@ -125,7 +125,7 @@ def corr_with_ci(x, y):
     rho, pv = stats.spearmanr(x, y)
     r, pvr = stats.pearsonr(x, y)
     n = len(x)
-    # Fisher-z 95% CI on Pearson r (and approximate on Spearman rho)
+    # Fisher-z CI; only approximate for Spearman rho
     def fz_ci(val):
         val = max(-0.999, min(0.999, float(val)))
         z = math.atanh(val)
@@ -163,7 +163,6 @@ def main():
     paloma_subs = sorted(k for k in rungs["6e20"]["seeds"]["0"]["eval"] if k.startswith("eval/paloma/") and k.endswith("/loss"))
     paloma_14 = [k for k in paloma_subs if "/ptb/" not in k and "/wikitext_103/" not in k]
 
-    # Hinted GSM8K seed SDs (committed files)
     f_gsm = json.loads((HERE / "forecasts" / "delphi_gsm8k.json").read_text())
     r_gsm = json.loads((HERE / "results" / "delphi_gsm8k.json").read_text())
     gsm_sd = {}
@@ -172,7 +171,6 @@ def main():
         for b in ("1e21", "1e22"):
             gsm_sd[metric][b] = r_gsm[metric][b]["obs_seed_sd"][0]
 
-    # Per-rung stats: BOTH same-codebase (42 vs 62746) AND mixed 3-seed (0, 42, 62746)
     all_slugs = [s for s, _, _ in SLUGS] + ["1e21", "1e22"]
     summary = {}
     mixed_bias = {"paloma_16": [], "paloma_14": [], "uncheatable": []}
@@ -197,7 +195,6 @@ def main():
             "hinted_gsm8k_sd": {m: gsm_sd[m][slug] for m in gsm_sd},
         }
 
-    # Same-seed control drift at 3e18 and 9e18
     drift = {}
     for slug in ("3e18", "9e18"):
         orig = rungs[slug]["seeds"]["0"]["eval"]
@@ -220,7 +217,6 @@ def main():
                 "sd_42_62746": float(np.std([a, b], ddof=1)),
             }
 
-    # Codebase drift summary on the 7 mixed rungs
     v_mixed_3 = float(np.mean([summary[s]["paloma_16"]["sd_3seed"] ** 2 for s in MIXED_SLUGS]))
     v_mixed_2 = float(np.mean([summary[s]["paloma_16"]["sd_42_62746"] ** 2 for s in MIXED_SLUGS]))
     codebase_drift_audit = {
@@ -238,7 +234,7 @@ def main():
         },
     }
 
-    # Build clean same-codebase 3-seed subset (3e18/9e18 using rerun seed0, plus 5e19, 6e20, 1e22)
+    # Same-codebase 3 seeds: seed-0 reruns at 3e18/9e18, plus 5e19, 6e20, 1e22
     clean_rungs_copy = {s: {"seeds": dict(rungs[s]["seeds"])} for s in all_slugs}
     for s in ("3e18", "9e18"):
         clean_rungs_copy[s]["seeds"]["0"] = controls[s]
@@ -251,7 +247,6 @@ def main():
         "mixed_11rung_3seed_per_rung_norm": subset_cov_decomp(rungs, all_slugs, ("0", "42", "62746"), paloma_subs, normalize_per_rung=True),
     }
 
-    # Scale trends: primary same-codebase (42 vs 62746) vs contaminated 3-seed
     logc = [math.log10(summary[s]["flops"]) for s in all_slugs]
     scale_trends = {
         "primary_same_codebase_42_62746": {
@@ -266,7 +261,6 @@ def main():
         },
     }
 
-    # Loss SD vs Hinted GSM8K SD (report BOTH same-codebase 42-vs-62746 and mixed 3-seed, with CIs)
     p16_2 = [summary[s]["paloma_16"]["sd_42_62746"] for s in all_slugs]
     p14_2 = [summary[s]["paloma_14"]["sd_42_62746"] for s in all_slugs]
     u_2 = [summary[s]["uncheatable"]["sd_42_62746"] for s in all_slugs]
