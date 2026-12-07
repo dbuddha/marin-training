@@ -1,0 +1,208 @@
+{
+  "revision": "7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a",
+  "files": [
+    {
+      "file": "data/registry/v1/basis/basis.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/basis/basis.parquet",
+      "bytes": 4768,
+      "sha256": "b1ac77b7e2bb92b49b25d582c12b9d3c282284a5fb512ba5bcc3098af9c5d565",
+      "retrieved_at": "2026-10-08T14:21:23.682295+00:00"
+    },
+    {
+      "file": "data/registry/v1/basis/lookup_5000_to_1000.npy",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/basis/lookup_5000_to_1000.npy",
+      "bytes": 20128,
+      "sha256": "a1aa004f38d4240ba94e56b03c8c252e513a572c2766d387d986e17ada7413c3",
+      "retrieved_at": "2026-10-08T14:21:23.698095+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarm_registry.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarm_registry.parquet",
+      "bytes": 6126,
+      "sha256": "a6c62526bf52d965ed8044fdea71a718252b8b2e947a23b010e5c9d80855b28f",
+      "retrieved_at": "2026-10-08T14:21:23.660436+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/buckets.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/buckets.parquet",
+      "bytes": 7692,
+      "sha256": "d9b8a4580dc6acd55a19d83ab21bbecdb97f561b6335618d0e86bb337f7fd584",
+      "retrieved_at": "2026-10-08T14:21:23.882548+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/content.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/content.parquet",
+      "bytes": 973384,
+      "sha256": "d008dbb28ca07297044513ee07a8ea4a87f0c2bebeab96b24b709fccd52c23f5",
+      "retrieved_at": "2026-10-08T14:21:24.048060+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/migration_rejections.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/migration_rejections.parquet",
+      "bytes": 520,
+      "sha256": "8cecf4b12e28c8d9d544736957f9fe3cd9e58cac5c7469906a84edd2be880a77",
+      "retrieved_at": "2026-10-08T14:21:24.394440+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/observations.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/observations.parquet",
+      "bytes": 2174860,
+      "sha256": "010e04526e4e753dfa0f11676cc5b7e831b7464800c2e5256975b963d8215cee",
+      "retrieved_at": "2026-10-08T14:21:24.922453+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/swarm.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/h100-d512-from10pct-store-4d2e363d/swarm.parquet",
+      "bytes": 12592,
+      "sha256": "a15f264b4f041d949a29dc850498379ec40b5f19a433fdddc7146939170c801f",
+      "retrieved_at": "2026-10-08T14:21:24.418266+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-0381a974-d768/buckets.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-0381a974-d768/buckets.parquet",
+      "bytes": 7701,
+      "sha256": "05b6bcb0e27cde550d8cc9be2941ed8519b596a12fa98aa9f56ca28a325d807d",
+      "retrieved_at": "2026-10-08T14:21:24.523580+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-0381a974-d768/content.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-0381a974-d768/content.parquet",
+      "bytes": 976446,
+      "sha256": "9f12c91908654af899b9407ec58eb0bd16402b9aad04762bde9f917216795a52",
+      "retrieved_at": "2026-10-08T14:21:25.253301+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-0381a974-d768/migration_rejections.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-0381a974-d768/migration_rejections.parquet",
+      "bytes": 520,
+      "sha256": "8cecf4b12e28c8d9d544736957f9fe3cd9e58cac5c7469906a84edd2be880a77",
+      "retrieved_at": "2026-10-08T14:21:25.003565+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-0381a974-d768/observations.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-0381a974-d768/observations.parquet",
+      "bytes": 363372,
+      "sha256": "50869aabf6c68bee2b73484827e7d724c2c00b0a52f912266f40992f81e85e04",
+      "retrieved_at": "2026-10-08T14:21:25.590599+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-0381a974-d768/swarm.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-0381a974-d768/swarm.parquet",
+      "bytes": 12366,
+      "sha256": "1595f1b2016db3995a1ba8b9f259fa9ea4b44eebb0f30855679d159a7b62fa4a",
+      "retrieved_at": "2026-10-08T14:21:25.306358+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-b262968b-d768/buckets.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-b262968b-d768/buckets.parquet",
+      "bytes": 6877,
+      "sha256": "98ab1f9379622b80787b3c153d70f49f4be9128db7a0c8dbe0899e3f53ce09c7",
+      "retrieved_at": "2026-10-08T14:21:25.622333+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-b262968b-d768/content.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-b262968b-d768/content.parquet",
+      "bytes": 982059,
+      "sha256": "0e3feed43615bc75c20bb8ab298c35fae95327d69ae3d34f13d5b85bb575ac56",
+      "retrieved_at": "2026-10-08T14:21:26.287387+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-b262968b-d768/migration_rejections.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-b262968b-d768/migration_rejections.parquet",
+      "bytes": 520,
+      "sha256": "8cecf4b12e28c8d9d544736957f9fe3cd9e58cac5c7469906a84edd2be880a77",
+      "retrieved_at": "2026-10-08T14:21:25.815281+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-b262968b-d768/observations.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-b262968b-d768/observations.parquet",
+      "bytes": 1287568,
+      "sha256": "9bfddf967c969d37de94f2cff25f49dce94073666e674d2ac4394926ab14028e",
+      "retrieved_at": "2026-10-08T14:21:26.529176+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/harrier-store-b262968b-d768/swarm.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/harrier-store-b262968b-d768/swarm.parquet",
+      "bytes": 13020,
+      "sha256": "61609794fb430456430b37bb16af9a19ebfb65be62bcefab0b3c248cee90b576",
+      "retrieved_at": "2026-10-08T14:21:26.306697+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/legacy-swarm-d512/buckets.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/legacy-swarm-d512/buckets.parquet",
+      "bytes": 5837,
+      "sha256": "583fcbc29c2da8dbc13cd6a4f04d502f33bf0fd13dd848e208dcc53da059dd72",
+      "retrieved_at": "2026-10-08T14:21:26.357622+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/legacy-swarm-d512/content.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/legacy-swarm-d512/content.parquet",
+      "bytes": 133636,
+      "sha256": "0fce4c5a6b2329ea601dd783164ecdee30010a02b1f585aefd7d6ca72efcaa5b",
+      "retrieved_at": "2026-10-08T14:21:26.610886+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/legacy-swarm-d512/migration_rejections.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/legacy-swarm-d512/migration_rejections.parquet",
+      "bytes": 1817,
+      "sha256": "5be9d39853a2d8293e6ebc4573cf112344979506f9b188127b6a5827be855f07",
+      "retrieved_at": "2026-10-08T14:21:27.006965+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/legacy-swarm-d512/observations.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/legacy-swarm-d512/observations.parquet",
+      "bytes": 2796577,
+      "sha256": "2e4620ac6995fd12e0c5ad14d2a81da3e0ed0383943362ee2c56214455e87b57",
+      "retrieved_at": "2026-10-08T14:21:27.645087+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/legacy-swarm-d512/swarm.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/legacy-swarm-d512/swarm.parquet",
+      "bytes": 12008,
+      "sha256": "f7c5d678412a845eb416d800ab4d434ce620583fee96ce5d0ce0309581d7fb0d",
+      "retrieved_at": "2026-10-08T14:21:27.033413+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/buckets.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/buckets.parquet",
+      "bytes": 7706,
+      "sha256": "848be1eb2413dbd8246b069b5432654fef4ee3c30f7185827360c5444b000e95",
+      "retrieved_at": "2026-10-08T14:21:27.162575+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/content.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/content.parquet",
+      "bytes": 973384,
+      "sha256": "d008dbb28ca07297044513ee07a8ea4a87f0c2bebeab96b24b709fccd52c23f5",
+      "retrieved_at": "2026-10-08T14:21:27.931244+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/migration_rejections.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/migration_rejections.parquet",
+      "bytes": 520,
+      "sha256": "8cecf4b12e28c8d9d544736957f9fe3cd9e58cac5c7469906a84edd2be880a77",
+      "retrieved_at": "2026-10-08T14:21:27.630595+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/observations.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/observations.parquet",
+      "bytes": 153292,
+      "sha256": "4e8657d69ec7771dcd85842f6906c4b865bd771dbcc80dd7229088d279e3d25b",
+      "retrieved_at": "2026-10-08T14:21:27.930781+00:00"
+    },
+    {
+      "file": "data/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/swarm.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/swarms/rav-ladder-store-81e7e39a-d768/swarm.parquet",
+      "bytes": 12420,
+      "sha256": "53cc1f8d36b85d8bab98b73d13afca540e455e2044895b66c55d22c9d37ee8c9",
+      "retrieved_at": "2026-10-08T14:21:28.052599+00:00"
+    },
+    {
+      "file": "data/registry/v1/transfer_campaign.parquet",
+      "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm/resolve/7aa59d2158a6299bde95d24dd1b1b9c98f6e4d5a/registry/v1/transfer_campaign.parquet",
+      "bytes": 5729,
+      "sha256": "bca062e66903eb0609b3685e3fe3ed3cc4c4554cb18b4b77a51aeda424788a3c",
+      "retrieved_at": "2026-10-08T14:21:28.575869+00:00"
+    }
+  ]
+}

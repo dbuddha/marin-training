@@ -18,7 +18,7 @@ This folder holds all protocols, analysis scripts, GPU runners, saved results, a
 Rebuild and cross-check all ledger files from synced Hugging Face artifacts:
 
 ```sh
-experiments/marin_mixture_research/.venv/bin/python experiments/marin_seed_noise/build_ledger.py
+uv run --extra hub python experiments/marin_seed_noise/build_ledger.py
 ```
 
 | File | Rows | Contents |
@@ -43,8 +43,8 @@ python3 experiments/marin_seed_noise/export_to_wandb.py --dry-run
 Mirror all 202 Part 7 trajectories, 12 Part 6B SFT runs, and 4 summary tables to a W&B project (idempotent via deterministic run IDs):
 
 ```sh
-uvx --with wandb wandb login
-uvx --with wandb python3 experiments/marin_seed_noise/export_to_wandb.py --project marin-seed-noise
+uv run --extra wandb wandb login
+uv run --extra wandb python experiments/marin_seed_noise/export_to_wandb.py --project marin-seed-noise
 ```
 
 ## Public Hugging Face Artifacts

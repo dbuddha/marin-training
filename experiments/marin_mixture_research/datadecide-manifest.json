@@ -1,0 +1,16 @@
+[
+  {
+    "file": "data/DataDecide-ppl-results/train-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-ppl-results/resolve/c4a9fa360a0c8351e71f3ede04dd165995fab68c/data/train-00000-of-00001.parquet",
+    "bytes": 2030850,
+    "sha256": "dda83054c20f9a378db63d48baf094b1d73ad5fa4b3af5e30768bff0ccd00886",
+    "retrieved_at": "2026-10-08T14:37:06.198463+00:00"
+  },
+  {
+    "file": "data/DataDecide-eval-results/macro_avg-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-results/resolve/9919b5a0e61e57a85021263918fa82d6ceaee038/data/macro_avg-00000-of-00001.parquet",
+    "bytes": 138871626,
+    "sha256": "b5012e963952ba2b5814bc07c260f8389c288db0ad7558e312db49fa1ab57fdf",
+    "retrieved_at": "2026-10-08T14:37:23.196562+00:00"
+  }
+]

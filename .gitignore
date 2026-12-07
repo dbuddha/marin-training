@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+build/
+*.aux
+*.log
+*.out
+*.synctex.gz
+experiments/marin_mixture_research/data/
+*.safetensors
+*.ckpt
+local/
+notes/marin/final/video/records/

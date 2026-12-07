@@ -14,26 +14,26 @@ d, lo, hi = a["contrasts"]["uncheatable minus acc_macro"]
 db, lob, hib = a["contrasts"]["obe_easy_bpb minus acc_macro"]
 ds, los, his = s1["A_decision"]["contrasts"]["uncheatable minus acc_macro"]
 if hi < 0:
-    verdict = f"With {n} mixtures the interval excludes zero: on this swarm's 160M to 200M/6B decision, deciding by perplexity has lower decision accuracy than deciding by accuracy."
+    verdict = f"The interval from these {n} mixtures excludes zero, with lower decision accuracy for perplexity than for accuracy on the 160M to 200M/6B transition."
 elif lo > 0:
-    verdict = f"With {n} mixtures the interval excludes zero: on this swarm's 160M to 200M/6B decision, deciding by perplexity has higher decision accuracy than deciding by accuracy."
+    verdict = f"The interval from these {n} mixtures excludes zero, with higher decision accuracy for perplexity than for accuracy on the 160M to 200M/6B transition."
 else:
-    verdict = f"With {n} mixtures the interval includes zero, so this test cannot tell the two rules apart."
-llama = (f"On Marin's Llama swarm, deciding at 160M by Uncheatable perplexity orders {da['uncheatable']:.2f} of pairs like the "
-         f"200M/6B accuracy average, against {da['acc_macro']:.2f} for the 160M accuracy average "
+    verdict = f"The interval from these {n} mixtures includes zero, so the test does not distinguish the rules."
+llama = (f"In Marin's Llama swarm, Uncheatable perplexity at 160M preserves {da['uncheatable']:.2f} of the pair orders from the "
+         f"200M/6B accuracy average; the 160M accuracy average preserves {da['acc_macro']:.2f} "
          f"(difference ${d:+.2f}$, 95\\% interval ${lo:+.2f}$ to ${hi:+.2f}$); task BPB orders {da['obe_easy_bpb']:.2f} "
          f"(${db:+.2f}$, ${lob:+.2f}$ to ${hib:+.2f}$). {verdict} "
-         f"With the stricter task filter (single-run SE, {len(s1['kept_units'])} groups) the perplexity difference is ${ds:+.2f}$ "
+         f"A stricter task filter based on single-run SE ({len(s1['kept_units'])} groups) gives a perplexity difference of ${ds:+.2f}$ "
          f"(${los:+.2f}$ to ${his:+.2f}$).")
 bm = r["B_matched_prefix"]
-same = (f"On the same {n} mixtures the Uncheatable ranking agrees with the accuracy ranking on "
-        f"{bm['llama_200m_6b']['uncheatable']:.2f} of pairs for Llama 200M/6B (official harness) and "
-        f"{bm['qwen3_360m_1p6b']['uncheatable']:.2f} for Qwen3 (batched scorer).")
+same = (f"Using the same {n} mixtures at one size, Uncheatable agrees with the accuracy order on "
+        f"{bm['llama_200m_6b']['uncheatable']:.2f} of Llama 200M/6B pairs under the official harness and "
+        f"{bm['qwen3_360m_1p6b']['uncheatable']:.2f} of Qwen3 pairs under the batched scorer.")
 p7 = f["part7"]
 c = p7["D_pooled"]["paloma_16"]
 crn = p7["CRN_pairs"]["7B50/slot4555 vs 7B50/base"]
-part7 = (f"In {p7['n']} of the small models I trained for Q6, which are weak (accuracy average 0.33 against 0.26 at chance), "
-         f"lower Paloma-16 loss between seeds went with higher accuracy (pooled within-arm $r={c['r']:.2f}$, interval "
+part7 = (f"Among {p7['n']} small Q6 models, mean accuracy is 0.33 against 0.26 at chance. Within arms, seeds with "
+         f"lower Paloma-16 loss tend to have higher accuracy (pooled $r={c['r']:.2f}$, interval "
          f"{c['ci95'][0]:.2f} to {c['ci95'][1]:.2f}, {c['df']} degrees of freedom; exploratory). Sharing both seeds reduced the variance "
          f"of the accuracy difference by a factor of {crn['acc']['vrf']:.1f} on {crn['n_pairs']} pairs, against "
          f"{crn['paloma_16']['vrf']:.1f} for Paloma-16 loss.")

@@ -1,0 +1,19 @@
+[project]
+name = "marin-seed-noise"
+version = "1.0.0"
+description = "Seed noise and eval choice in Marin's small-scale data decisions"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "pyarrow>=17",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+hub = ["huggingface_hub>=0.26", "pyyaml>=6"]
+wandb = ["wandb>=0.18"]
+deck = ["python-pptx>=1.0", "pillow>=10", "lxml>=5", "fonttools>=4.50"]
+
+[tool.uv]
+package = false
