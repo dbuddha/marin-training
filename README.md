@@ -2,7 +2,7 @@
 
 Marin chooses pretraining data by training small models on candidate recipes and keeping the one that scores best. A gap between two recipes only means something if it is larger than training-seed noise: the change in score you get by retraining the same recipe with a different random seed. I measured that noise on DataDecide, Marin's mixture swarms, the Delphi scaling ladder and 202 small models I trained, and used it to answer six questions about how Marin should compare recipes. This was my CS221 final project at Stanford (Autumn 2026).
 
-The short version: an average of many evals picks the large-scale winner far more often than the single eval with the best signal-to-noise ratio (20 to 31 points of decision accuracy), and paired item-level error bars mistake seed noise for real differences on up to 87% of same-recipe pairs. The full write-up is [`notes/marin/final/final.pdf`](notes/marin/final/final.pdf).
+The short version: an average of many evals picks the large-scale winner far more often than the single eval with the best signal-to-noise ratio (20 to 31 points of decision accuracy), and paired item-level error bars mistake seed noise for real differences on up to 87% of same-recipe pairs.
 
 ## The six questions
 
@@ -39,11 +39,10 @@ All scripts and results are in `experiments/marin_seed_noise/`. In `protocol.md`
 │       ├── *-manifest.json          file lists for restore_mixture_data.py
 │       ├── sources/                 one Delphi parquet used in Q2
 │       └── data/                    source data goes here (not in git)
-└── notes/marin/
-    ├── proposal/                    CS221 proposal (LaTeX and PDF)
-    ├── progress/                    CS221 progress report
-    └── final/                       final report, figures, video transcript
-        └── video/                   slide deck, build tools and PDF/PPTX export
+└── notes/marin/final/video/         presentation slides
+    ├── site/                        the deck (HTML, JS charts, fonts)
+    ├── tools/                       data build, layout checks, PDF and PPTX export
+    └── export/                      the deck as a PDF
 ```
 
 ## How it fits together
@@ -59,16 +58,15 @@ flowchart LR
   DP --> CPU
   HF --> CPU["CPU analysis<br/>experiments/marin_seed_noise/*.py"]
   CPU --> RES["results/*.json<br/>results.md"]
-  RES --> REP["figures and p9_numbers.tex<br/>final report"]
-  RES --> DECK["video deck"]
+  RES --> FIG["figures and p9_numbers.tex"]
+  RES --> DECK["slide deck<br/>(tools/build_data.py)"]
 ```
 
-The GPU step only runs once. It writes compact per-question scores to Hugging Face, and everything after that runs on a laptop CPU. The JSON files in `results/` are committed, so you can rebuild the report's numbers and figures without downloading anything.
+The GPU step only runs once. It writes compact per-question scores to Hugging Face, and everything after that runs on a laptop CPU. The JSON files in `results/` are committed, so you can rebuild the figures, the report numbers and the slide data without downloading anything.
 
 ## Requirements
 
 - Python 3.12 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/). The core analysis needs numpy, scipy, pyarrow and matplotlib; `uv.lock` pins the exact versions.
-- [tectonic](https://tectonic-typesetting.github.io/) to build the reports.
 - Optional extras in `pyproject.toml`: `hub` (huggingface_hub and PyYAML, for downloading data and rebuilding the ledger), `wandb` (exporting runs to Weights & Biases) and `deck` (the PPTX export of the slides).
 - Only for the GPU step: an NVIDIA H100 80 GB. `pod/setup_pod.sh` installs PyTorch, Transformers, vLLM, Marin's lm-evaluation-harness fork (`d5e3391f`) and OLMo-Eval (`b0cb464f`) on the pod; the upstream commits are pinned in `pod/manifest_pins.json`.
 
@@ -94,7 +92,7 @@ These three scripts work from the committed results alone. From `experiments/mar
 
 ```sh
 uv run python noise_table.py            # writes results/noise_table.json (appendix noise table)
-uv run python make_figures.py           # writes the four figures to notes/marin/final/figures/
+uv run python make_figures.py           # writes four figures to notes/marin/final/figures/
 uv run python p9_numbers.py 98 '\$432'  # writes notes/marin/final/p9_numbers.tex (Q5 sentences)
 ```
 
@@ -114,16 +112,14 @@ uv run --extra hub hf download dbuddha/marin-seed-noise-evals --repo-type datase
 
 The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 40 MB and `marin-seed-noise-evals` is 3.3 GB. The DataDecide per-question instances for `extract.py` come from `allenai/DataDecide-eval-instances` (revision `23f3b2e`), and the hinted GSM8K rollouts for `analyze_part6b_cpu_hinted.py` are not mirrored here. With the data in place, run any analysis script the same way, for example `uv run python analyze_part7.py`. Most print a short summary and rewrite their file in `results/`.
 
-To build a report, run `make` in `notes/marin/final/`, `notes/marin/proposal/` or `notes/marin/progress/`. The PDF is written next to `main.tex`.
-
-To view the slide deck:
+The slides are in `notes/marin/final/video/`, and [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) is the PDF version. To view the live deck:
 
 ```sh
 cd notes/marin/final/video/site
 python3 -m http.server 8710 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8710/. The arrow keys step through each slide's builds and F goes fullscreen. `notes/marin/final/video-transcript.pdf` is the script I read for the video, with a cue for each click.
+Then open http://127.0.0.1:8710/. The arrow keys step through each slide's builds and F goes fullscreen.
 
 ## Data and models on Hugging Face
 
