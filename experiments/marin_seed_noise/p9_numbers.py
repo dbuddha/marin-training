@@ -32,7 +32,7 @@ same = (f"On the same {n} mixtures the Uncheatable ranking agrees with the accur
 p7 = f["part7"]
 c = p7["D_pooled"]["paloma_16"]
 crn = p7["CRN_pairs"]["7B50/slot4555 vs 7B50/base"]
-part7 = (f"In the {p7['n']} small models I trained for Q6, which are weak (accuracy average 0.33 against 0.26 at chance), "
+part7 = (f"In {p7['n']} of the small models I trained for Q6, which are weak (accuracy average 0.33 against 0.26 at chance), "
          f"lower Paloma-16 loss between seeds went with higher accuracy (pooled within-arm $r={c['r']:.2f}$, interval "
          f"{c['ci95'][0]:.2f} to {c['ci95'][1]:.2f}, {c['df']} degrees of freedom; exploratory). Sharing both seeds reduced the variance "
          f"of the accuracy difference by a factor of {crn['acc']['vrf']:.1f} on {crn['n_pairs']} pairs, against "

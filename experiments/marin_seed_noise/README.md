@@ -1,7 +1,5 @@
 # Marin Training-Seed Noise Study
 
-Author: Deepak Buddha. Updated December 3, 2026.
-
 This folder holds all protocols, analysis scripts, GPU runners, saved results, and the committed run/checkpoint/W&B ledger for Parts 1 to 7 of the Marin training-seed noise study.
 
 ## Key Files

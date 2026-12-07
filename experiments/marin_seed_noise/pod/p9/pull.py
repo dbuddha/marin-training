@@ -1,9 +1,10 @@
-import json, os, sys, time
+import json, os, sys, tempfile, time
 from pathlib import Path
-sys.path.insert(0, '/Users/deepak/dev/personal/cs221/marin-training/experiments/marin_seed_noise')
+HERE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(HERE))
 from p9_extract import extract
 from huggingface_hub import HfApi, hf_hub_download
-OUT = Path('/Users/deepak/dev/personal/cs221/marin-training/experiments/marin_seed_noise/results/p9_units.json')
+OUT = HERE / 'results' / 'p9_units.json'
 res = json.loads(OUT.read_text()) if OUT.exists() else {}
 prefixes = sys.argv[1:]
 fs = [f for f in HfApi().list_repo_files('dbuddha/marin-p9-work', repo_type='dataset')
@@ -16,7 +17,7 @@ for f in fs:
         continue
     for k in range(5):
         try:
-            p = hf_hub_download('dbuddha/marin-p9-work', f, repo_type='dataset', local_dir='/private/tmp/claude-501/s/709456439571/scratchpad/pull')
+            p = hf_hub_download('dbuddha/marin-p9-work', f, repo_type='dataset', local_dir=tempfile.gettempdir())
             break
         except Exception as e:
             print('retry', f, str(e)[:100], flush=True); time.sleep(60 * (k + 1))
