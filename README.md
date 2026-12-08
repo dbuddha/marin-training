@@ -15,9 +15,9 @@ Marin chooses pretraining data by training small models on candidate recipes and
 | You are comparing | Use | Measured here |
 |---|---|---|
 | Two fixed checkpoints, to ship one | Paired item standard errors (standard practice, not my result) | |
-| Two recipes that would be retrained, bits-per-byte score | Training-seed repeats. Not paired item errors | Paired errors call 76% to 87% of same-recipe pairs different (nominal 5%) |
+| Two recipes that would be retrained, bits-per-byte score | Training-seed repeats. Not paired item errors | Paired errors call 76% to 87% of same-recipe pairs different (nominal 5%); clustered unpaired errors call 4% to 13% |
 | Two recipes that would be retrained, accuracy | Training-seed repeats | Paired errors: 20% to 33%. Unpaired: 2% to 11% |
-| A seed standard deviation from few runs | Say how few | The true value can be 0.45 to 32 times the estimate with 2 runs, 0.52 to 6.3 with 3, 0.62 to 2.5 with 6, 0.69 to 1.8 with 10 |
+| A seed standard deviation from few runs | Say how few | 95% interval, normal scores: the true value can be 0.45 to 32 times the estimate with 2 runs, 0.52 to 6.3 with 3, 0.62 to 2.5 with 6, 0.69 to 1.8 with 10 |
 | A small-size eval chosen to stand in for another skill | Score the skill you care about | In an exploratory check, the target's own tasks at the small size beat three picks from other task families by a wide margin |
 
 All rows come from small models. Nothing here changes a current Marin gate.
@@ -38,6 +38,8 @@ Run these from `experiments/marin_seed_noise/`. "Data" names the inputs listed u
 | Perplexity against accuracy, Marin Llama swarm (finding 4) | `uv run python p9_swarm.py results/p9_units.json` | `results/p9_swarm.json` | mariner-data |
 | Swarm accuracy false calls, split task halves, task picks (exploratory) | `uv run python transfer_checks.py` | `results/transfer_checks.json` | mariner-data, seed-noise evals |
 | Hinted GSM8K pilot on the Qwen3 swarm | `uv run python analyze_p10.py <pilot outputs>` | `results/p10_hinted_pilot.json` | pilot outputs (not published) |
+| Interval for a standard deviation from few runs | `uv run python sd_interval.py` | `results/sd_interval.json` | none |
+| Initialization against data order on Marin's stack, Calvin's 3e18 grid (exploratory) | `uv run python delphi_seed_grid.py` | `results/delphi_seed_grid.json` | public W&B |
 | Initialization against data order | `uv run python analyze_part7.py` | `results/part7_controlled_pretrain.json` | seed-noise evals |
 | Appendix noise table | `uv run python noise_table.py` | `results/noise_table.json` | none |
 

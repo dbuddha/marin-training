@@ -180,5 +180,13 @@ out["q6"] = {
 sft = json.loads((HERE / "results" / "part6_paloma_and_sft.json").read_text())["part6b_12seed_sft_gen"]
 out["sft_gsm8k_rollout_share_one_rollout"] = sft["benchmarks"]["gsm8k"]["k_curve"]["1"]["rollout_share_of_recipe_var"]
 
+rel = {r["task_id"]: r["snr"] for r in pq.read_table(DATA / "mariner-data" / "data" / "fits" / "fits_reliability.parquet").to_pylist() if r["source_table"] == "snr_fit_components" and r["task_id"]}
+base = pair_da(small.mean(1), large.mean(1), every)
+out["snr_filters"] = {"R1_51_tasks": float(base)}
+for th in [2, 5, 8]:
+    keep = np.array([rel[t] >= th for t in obe])
+    da = pair_da(small[:, keep].mean(1), large.mean(1), every)
+    out["snr_filters"][f"snr_ge_{th}"] = {"tasks": int(keep.sum()), "accuracy": float(da), "diff_from_R1": float(da - base)}
+
 (HERE / "results" / "claim_checks.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out, indent=1))

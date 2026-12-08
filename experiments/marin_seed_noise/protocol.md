@@ -455,3 +455,20 @@ The 20 mixture checkpoints were saved by transformers 5.12.1 and the 10 repeats 
 Written after the Part 10 pass and before any correlation with BPB was computed. Data: the Part 10 hits at H = 0.7 (20 mixtures, 10 repeats) and `mariner-data` Qwen3 360M rows for the same runs. x is accuracy at H = 0.7. m is minus the mean BPB of the seven `minerva_math` tasks. Reliability of each is 1 - var(repeats) / var(mixtures). Report Pearson r over the 20 mixtures, r divided by the square root of the two reliabilities, and a 95% interval from 10,000 bootstrap draws of mixtures. "Redundant" if the lower bound of the corrected r is above 0.75, "distinct" if the upper bound is below 0.8, else "unresolved". Also report Spearman r, and r of x and of m with the mixture's math data share. No further GPU run follows from this alone.
 
 Part 12 note: this text was written before the correlation was computed and committed after it.
+
+## Part 13: initialization against data order on Marin's stack (CPU, public W&B)
+
+Written December 8 after a quick look at `eval/macro_bpb` for these runs (arm `c` lower in all 8 matched pairs; trainer seed 1 lower in all 8), before any other metric or any variance split was computed.
+
+Data: W&B group `delphi_3e18_seed_replicates_20261023` (public `marin-community/marin`, 16 finished runs, Calvin Xu, tags `issue-6611`, `two-phase-vs-tied`). Two arms (`b1`, `c`) that differ in data mixture and in per-device parallelism (16 against 32), each crossed over data seeds 10230000 to 10230003 and trainer seeds 0 and 1. One run per cell.
+
+Primary metric: `eval/paloma/macro_loss` (Belay's gate metric). Secondary: `eval/macro_bpb`, `eval/paloma/macro_bpb`, and any uncheatable macro present.
+
+1. Per arm, two-way ANOVA without replication (4 data seeds by 2 trainer seeds): data-seed variance, trainer-seed variance, residual (interaction plus nondeterminism, not separable here). Report shares of a single run's variance, with method-of-moments components truncated at 0.
+2. Pooled over arms: is the trainer-seed effect the same sign and size in both arms (arm by trainer interaction)?
+3. The arm difference: SD of the 8 paired differences (same data and trainer seed) against the unpaired SD, sqrt(var_b1 + var_c); and how many seeds per arm an unpaired and a paired comparison need to resolve the observed gap (two-sided 0.05, power 0.8).
+4. Compare the shares with Q6 (Part 7, PyTorch): Q6 put most variance in the interaction.
+
+Reading: with 8 runs per arm and 1 to 3 df per component, report point values and say plainly that the split is uncertain. "Consistent with Q6" if the residual is the largest component in both arms; "differs" if a main effect is larger than the residual in both arms; else "mixed". The arm comparison is a check of pairing, not a judgment of Calvin's mixtures.
+
+Part 13 correction after review: the arms do not differ in per-device parallelism. Only run `sdrep_b1_d10230000_t0` used 16 (TPU v6e-8); the other 15 used 32 (v5p-8). The rule above was written after the trainer effect was seen, so Part 13 is exploratory.

@@ -49,5 +49,23 @@
   ],
   "fixed_seed_rerun_variance_over_seed_variance": 0.720965243077669
  },
- "sft_gsm8k_rollout_share_one_rollout": 0.8523323255475189
+ "sft_gsm8k_rollout_share_one_rollout": 0.8523323255475189,
+ "snr_filters": {
+  "R1_51_tasks": 0.8106938978122895,
+  "snr_ge_2": {
+   "tasks": 49,
+   "accuracy": 0.8094528950820835,
+   "diff_from_R1": -0.0012410027302059978
+  },
+  "snr_ge_5": {
+   "tasks": 32,
+   "accuracy": 0.7987093571605858,
+   "diff_from_R1": -0.011984540651703735
+  },
+  "snr_ge_8": {
+   "tasks": 17,
+   "accuracy": 0.7725773853845336,
+   "diff_from_R1": -0.03811651242775593
+  }
+ }
 }
