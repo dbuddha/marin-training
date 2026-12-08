@@ -526,3 +526,14 @@ Scope: one task, one teacher (Tulu 3 8B), H = 0.7 and our mixing rule. It does n
 160M passed, narrowly: all 30 cells (17 rerun unchanged after a download failure), mixture SD 5.2 points, repeat SD 2.3 points, ratio 2.21 (F interval 1.15 to 3.75, bootstrap 1.05 to 3.88), split-half reliability 0.92. Without the one most influential mixture the ratio is 1.48. Stage 1 fails as a whole because 200M/6B fails, so stage 2 did not run.
 
 Separate finding ($0, `results/p14_bpb_mirrors.json`, 100 stage 2 mixtures): same-skill BPB at 160M ranks the same BPB at 200M/6B at 0.85 to 0.91 decision accuracy; cross-skill BPB to math gives 0.54 and 0.65. Sampled runs share a data seed across sizes. This is not a comparison with hinted, which never reached the cross-size test.
+
+## Part 15: which small-swarm score ranks another swarm (exploratory)
+
+Protocol Part 15 and its correction. `size_transfer.py`, `results/size_transfer.json`. $0, CPU. 238 mixtures, one run each. Llama 160M/1.2B (S), Qwen3 358M/1.6B (M), Llama 201M/6B (L), ordered by FLOPs only. Seen before the protocol: both aggregates for all three steps; S to L math, QA and code. An independent recomputation matched 11 cells to 4 decimals.
+
+- Same-family BPB decision accuracy: S to M 0.78 to 0.94, S to L 0.70 to 0.91, M to L 0.61 to 0.87 (ceilings 0.92 to 0.98, no interval).
+- M to L, a family's own BPB beats the OBE Easy aggregate by 0.11 to 0.23 for math, code and the Uncheatable families. From M, every non-math score ranks L math at 0.43 to 0.53; math BPB gives 0.73. QA: +0.02 (-0.01 to 0.05) for the 25-task family; +0.08 and +0.07 for Calvin's 15 and 19 task sets (post hoc).
+- QA BPB transfers worst (M to L 0.61).
+- M ranks L worse than S does (-0.05 to -0.16). This is not a size effect: M differs from L in architecture, parameters and tokens. S and L share each mixture's data seed; if seed noise equals the repeat SD this explains at most 0.02.
+- Accuracy (48 to 50 mixtures, descriptive): M accuracy ranks L accuracy at 0.63 (0.53 to 0.71); OBE Easy, Uncheatable, QA, math and code BPB at M give 0.42 to 0.56; broad-language BPB 0.61 (post hoc).
+- Not tested: M to a larger model of its own family, which is the step Calvin's optimizer takes (Qwen3 swarm, then the Delphi ladder).

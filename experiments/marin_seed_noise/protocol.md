@@ -501,3 +501,27 @@ Stop rules: any stage 1 size fails, stop and report. Spend past $250 needs a wri
 Part 14 record, December 8, 17:30 UTC. The 200M/6B pod scored all 30 cells. The 160M pod stopped after 13 cells: Hugging Face rate-limited its anonymous download of `run_00219`, and the runner did not retry. Under 14.1 the 17 missing 160M cells are rerun unchanged on one pod, with a download retry added to the runner (no change to scoring). Stage 2 does not run whatever the 160M result is, because 200M/6B fails the gate with all cells present.
 
 Part 14 correction, December 8 (after stage 1). Amendment 14.2 is wrong that the Llama and Qwen3 swarms share no mixture. In `mariner-data`, a run label names the same mixture in all three swarms: the median largest weight difference between a Llama 160M run and the Qwen3 run of the same label is 0.0002 (rounding); only `mixture_id`, a hash, differs. So `run_00101` and `run_00196` are the same mixtures as in Part 10, and the swarms give three sizes with the same mixtures. The replacement checks in 14.2 were still reported; no stage 1 result changes.
+
+## Part 15: which small-size score ranks larger swarms (CPU, $0)
+
+Written December 8 before the new cells are computed. Question for Calvin's mixture optimizer: for each skill family scored at a larger swarm, which BPB aggregate at a smaller swarm ranks the 238 sampled mixtures best, and how fast does that fall with the size step?
+
+Data: `Calvin-Xu/mariner-data` revision `836a894` (local copy, as Part 3). Sizes: S = Llama 160M/1.2B (1.1e18 FLOPs), M = Qwen3 360M/1.6B (3e18), L = Llama 200M/6B (7.2e18). A run label names the same mixture in all three. The 238 sampled runs only; repeats only for noise ceilings.
+
+Already seen, so not blind: S to L for OBE Easy, Uncheatable and math BPB (Part 3, `p14_bpb_mirrors.json` on 100 mixtures). Not yet computed: any cell with M, and the family cells below.
+
+Scores (lower BPB is better, so rankings use minus BPB), equal-weight mean of task BPB within each family from `tasks.csv`: QA (25 OBE Easy question answering tasks), Math (7), Code (`codex_humaneval`, `mbpp`; the 17 `mt_mbpp_*` translations as a separate Code-translations score), Broad language (3 Uncheatable), Scientific (2), Uncheatable code (2), plus the published `bpb__obe_easy` and `bpb__uncheatable` aggregates. 9 scores.
+
+Statistic: decision accuracy (1 + Kendall tau) / 2 over all mixture pairs, 2000 mixture resamples with seed 221 for intervals. Noise ceiling and labels as amendment 14.5, using each size's 10 repeats.
+
+Tables: for each step (S to M, M to L, S to L) a 9 by 9 table, predictors at the smaller size against targets at the larger size.
+
+Prespecified readings:
+- R1 (same family): for each target at L, is the same-family score at M better than the `obe_easy` aggregate at M? Paired bootstrap difference; "better" if its interval is above 0.
+- R2 (size step): for each target at L, same-family accuracy from S against from M (paired, same mixtures).
+- R3 (data seed): S and L share the data seed per mixture (seed = run index); M uses another (7141000 + index). So S to L agreement includes shared data order and R2 is confounded. Report it; do not read R2 as a pure size effect.
+- R4 (accuracy, descriptive): from Part 9 per-run accuracy (M on all 238; S and L on about 50 mixtures), the same table with the accuracy macro as an extra target. Wide intervals; descriptive only.
+
+Not tested: transfer to 1e21 or any Marin ladder; architectures beyond Llama and Qwen3; whether the optimizer's chosen mixture is better. All results exploratory in the sense that no Marin decision rule is fixed by them.
+
+Part 15 correction after review (December 8). "Not yet computed: any cell with M" was false: Part 3 (November 22) reported S to M and M to L for the OBE Easy aggregate, and `transfer_checks.py` had S to L for QA and code. Seen before this protocol: both aggregates for all three steps, and S to L math, QA and code. The ceilings have no interval, which 14.5 asked for. The QA family includes 6 `basic_skills` tasks. S, M and L are ordered by FLOPs only (parameters 157M, 358M, 201M; tokens 1.2B, 1.6B, 6.0B), so R2 is not a size effect.
