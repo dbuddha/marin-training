@@ -36,7 +36,7 @@ All 20 task-and-score groups:
 
 What the committed analysis shows:
 
-1. **No usable compute law.** The power law in compute (F1) does not beat the baselines at 1B. Its 90% intervals miss the observed spread for log-probability scores. Kill criterion 2 in [red-team.md](../../analysis/red-team.md) is met, so no compute law is claimed for DataDecide or for Delphi.
+1. **No usable compute law.** The power law in compute (F1) does not beat the baselines at 1B. Its 90% intervals miss the observed spread for log-probability scores. The preregistered kill criterion for a compute law is met, so no compute law is claimed for DataDecide or for Delphi.
 2. **Item SE is a poor stand-in for seed noise.** Treating the item-sampling SE as the seed-noise level (B1, the assumption behind unpaired tie rules) has by far the worst score. The failure is concentrated in log-probability scores, where seed noise far exceeds item SE.
 3. **One ratio from smaller runs works best.** A single ratio of seed variance to item variance, learned on smaller runs (F2), has the highest summed score at 1B and beats the best baseline in 11 of 20 groups. The margins are small.
 4. **Little headroom.** The best simple baseline is within 1 log-likelihood unit of the pooled oracle in 13 of 20 groups at 1B. Five recipes with three seeds each leave little room to tell forecasting methods apart.
@@ -237,6 +237,8 @@ Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` w
 
 ## Option C: 11-rung Delphi W&B loss vs hinted GSM8K, and error analysis (December 1, CPU, audited)
 
+Note, December 8: a code difference between the February and September runs is recorded only at 1e21. Read "same-codebase" below as "seeds 42 and 62746, run together": September at nine budgets, March at 1e21 and 1e22.
+
 All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.com/marin-community/marin/pull/10555) and [#10758](https://github.com/marin-community/marin/issues/10758) were found public under `rohithck/delphi-*` (Apache-2.0, uploaded October 29), and all 35 training runs (22 `#10555` repeats/controls, 7 original `isoflop-*`, 6 `1e21`/`1e22` optimal runs) were pulled from public W&B `marin-community/marin`. Scripts: `delphi_wandb.py`, `error_analysis.py` (fixed after independent Neon xhigh red-team audit). Outputs: `results/delphi_wandb.json`, `results/error_analysis.json`.
 
 ### 1. Delphi 11-rung Paloma and Uncheatable seed noise (3e18 to 1e22)
@@ -339,7 +341,7 @@ Scripts: `analyze_part6b_cpu_hinted.py`, `analyze_part6.py`. Outputs: `results/p
 
 ### Part 6B: Four-way generative variance decomposition (`$0` CPU hinted GSM8K + 12-seed `Qwen2.5-1.5B` SFT)
 
-- **6B-CPU (`tatsu-lab/hinted-scaling-laws`, 64 rollouts x 256 GSM8K x 33 Delphi ckpts):** Unhinted Delphi GSM8K sits at floor (`1.8%` at `6e20`, `2.1%` at `1e21`, `7.4%` at `1e22`, `sd_s = 0.0000`). On non-floor `logit_mix@0.7` / `mask@0.5` (3-seed pooled), raising `K = 1 -> 8` halves fixed-checkpoint paired MDE80 (`marin#12657`: `9.3 -> 4.4 pp` / `8.7 -> 4.8 pp`), while 3-seed recipe 1v1 MDE80 moves from `14.3 -> 11.7 pp` (`k=8` rollout share `7.0%`) / `23.6 -> 22.5 pp` (`1.5%`). On clean same-codebase `42 vs 62746` pairs (removing Feb/Sept drift), `logit_mix@0.7` `sd_s` halves (`0.0275 -> 0.0140`), so `K = 1 -> 8` cuts 1v1 recipe MDE80 from `10.6 -> 6.7 pp`, while `mask@0.5` remains seed-dominated (`sd_s = 0.0410`, `18.2 -> 16.7 pp`).
+- **6B-CPU (`tatsu-lab/hinted-scaling-laws`, 256 GSM8K x 33 Delphi ckpts; 64 unhinted and 32 hinted rollouts):** Unhinted Delphi GSM8K sits at floor (`1.8%` at `6e20`, `2.1%` at `1e21`, `7.4%` at `1e22`, `sd_s = 0.0000`). On non-floor `logit_mix@0.7` / `mask@0.5` (3-seed pooled), raising `K = 1 -> 8` halves fixed-checkpoint paired MDE80 (`marin#12657`: `9.3 -> 4.4 pp` / `8.7 -> 4.8 pp`), while 3-seed recipe 1v1 MDE80 moves from `14.3 -> 11.7 pp` (`k=8` rollout share `7.0%`) / `23.6 -> 22.5 pp` (`1.5%`). On clean same-codebase `42 vs 62746` pairs (removing Feb/Sept drift), `logit_mix@0.7` `sd_s` halves (`0.0275 -> 0.0140`), so `K = 1 -> 8` cuts 1v1 recipe MDE80 from `10.6 -> 6.7 pp`, while `mask@0.5` remains seed-dominated (`sd_s = 0.0410`, `18.2 -> 16.7 pp`).
 - **6B-GPU (`12` independent full SFT seeds of `Qwen/Qwen2.5-1.5B` on GSM8K + MATH; FP32 master weights + BF16 autocast, saved as BF16; `dropout=0`, so seed varies data order + non-det kernels; vLLM sampler `seed=42` fixed across checkpoints, inducing ~`11%` same-index rollout covariance that shifts `avg@16` SD by ~`+2%`; `11 df`, `66` pairs):**
   - **GSM8K (`1,319` items):** greedy (`T=0`) `57.94% +- 1.02%` (vLLM shuffled-batch A/A flips `0–2 / 1,319`, serving SD `0.00035`) vs **`avg@16` (`T=0.6`) `55.16% +- 0.46%`** (**2.19x lower across-seed SD**, seed-bootstrap 95% CI `[1.72, 4.46]`, **4.8x variance reduction**; trade-off `-2.78 pp` mean); 66-pair FPR: greedy `0.00 -> 0.09`, `avg@16` `0.00 -> 0.15`.
   - **MATH-500 (`500` items):** greedy `26.17% +- 1.47%` (vLLM shuffled-batch A/A flips `1–7 / 500`, `0.75%` item flip rate, serving SD `0.00108`, replicating `marin#10740`) vs **`avg@16` `24.74% +- 0.53%`** (**2.79x lower across-seed SD**, CI `[1.67, 4.81]`, **7.8x variance reduction**; trade-off `-1.42 pp` mean); 66-pair FPR: greedy `0.00 -> 0.08`, `avg@16` `0.00 -> 0.11`.
@@ -475,3 +477,29 @@ Task filter (preregistered): 20 of 25 units kept (mean over the ten Llama 200M/6
 - Delphi and Llama swarm repeats leave `data_seed` unset (confounding init + data order), whereas Qwen3 repeats vary `data_seed` only and Part 7A isolates init, data order, and chaotic interaction.
 - Parts 1 to 5 and 7 cover pretraining log-likelihood/BPB and hinted GSM8K; Part 6B adds generative SFT math (not full RLVR loops).
 - Exploratory checks (DataDecide crossed random effects, DataDecide paired FPR, stopping MDP, noise-vs-transfer split, task weighting, and Belay noise table) are labeled separately from committed Parts 1 to 7.
+
+## Part 10: hinted GSM8K on the Qwen3 swarm (pilot)
+
+All 60 cells ran (10 repeats and 20 mixtures at two hint levels, 256 problems, 16 rollouts). Spend about $40. `analyze_p10.py`, `results/p10_hinted_pilot.json`.
+
+| Hint level | Mean, mixtures | SD, mixtures | SD, repeats | Ratio (95% bootstrap) | Pass |
+|---|---|---|---|---|---|
+| 0.5 | 47.8% | 6.1 points | 4.7 points | 1.30 (0.86 to 2.53) | no |
+| 0.7 | 76.2% | 4.5 points | 2.1 points | 2.13 (1.20 to 4.90) | yes |
+
+The pilot passes its rule at 0.7, narrowly. The interval of the ratio reaches well below 2 (F interval 1.11 to 3.62), the median-absolute-deviation version is 1.93, and only one of two levels passes. The pass rests on two mixtures: without `run_00101` or `run_00196` the ratio is 1.86 or 1.89, and without both it is 1.49. The repeat mean (80.9%) is above 18 of the 20 mixtures. Split-half item reliability is 0.86 at 0.5 and 0.90 at 0.7. Up to 35% of generations (level 0.5) and 9% (level 0.7) hit the length limit.
+
+Limits. The teacher is Tulu 3 8B, not the paper's, and our mixing gives 80.6% for the 3e18 Delphi model at level 1.0 against 29% in the released data, so scores do not compare with the paper. Accuracy this high at 360M means the teacher does much of the work. The repeats change only the data seed. One task.
+
+## Part 12: is the hinted score given by math BPB?
+
+`hinted_vs_math.py`, `results/p10_hinted_vs_math.json`. The protocol was written before the correlation was computed but not committed first. Over the 20 mixtures, accuracy at level 0.7 and math BPB have r = -0.07 (corrected for reliability -0.08, 95% interval -0.48 to 0.30). The preregistered reading is "distinct": math BPB does not stand in for the hinted score. This says the two differ. It does not say the hinted score is the better signal: nothing here tests whether either predicts a larger model. Spearman r is -0.11; r with the math data share is -0.16 for the hinted score and 0.29 for math BPB. The same rule on Uncheatable BPB (exploratory) gives a corrected r of 0.51 (-0.01 to 0.92), which is unresolved. Reliability from repeats that change only the data seed is an upper bound. The two hint levels agree with each other (r = 0.82, exploratory).
+
+## Checks added December 8 (exploratory)
+
+`transfer_checks.py`, `results/transfer_checks.json`. All use public downloads.
+
+- Paired item SEs on swarm accuracy (20 task groups): 10, 15 and 9 false calls of 45, against 1, 5 and 1 unpaired.
+- Q5 with the accuracy task groups split in random halves: accuracy at 160M orders 0.62 of pairs on the other half, Uncheatable perplexity 0.55 (difference interval -0.02 to 0.15); Wikipedia, AO3 and BBC perplexity alone reach 0.68, 0.63 and 0.62. The preregistered 0.71 against 0.57 used the same tasks as predictor and target.
+- Q1 random task halves: the gap between the average and the highest-SNR task is 23 points with all 51 tasks and 13 without the 17 translated MBPP tasks.
+- Tasks picked by agreement with the larger size, with the target's task family and the `basic_skills` tasks held out: three picks beat a z-scored average of the other families only for math (about 48 large-size mixtures or more, 0.59 against 0.49) and code (119 mixtures, 0.57 against 0.53), and not for question answering. The target family's own tasks at the small size do far better than any pick (0.70, 0.89 and 0.87).

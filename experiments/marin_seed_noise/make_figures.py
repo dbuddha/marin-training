@@ -87,6 +87,7 @@ def fig2_random_effects_and_fpr():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.8, 3.3))
 
+    # Left panel: unbiased pooled-MS per-task seed shift share (DataDecide 300M)
     tasks = sorted(re_data["300M"]["tasks"].keys(), key=lambda t: re_data["300M"]["tasks"][t]["acc"]["task_seed_share_pooled"])
     y = np.arange(len(tasks))
     g_acc = [re_data["300M"]["tasks"][t]["acc"]["task_seed_share_pooled"] for t in tasks]
@@ -100,6 +101,7 @@ def fig2_random_effects_and_fpr():
     ax1.set_title("A. Pooled crossed random effects (300M)")
     ax1.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
 
+    # Right panel: empirical same-recipe FPR across ALL THREE FAMILIES (MT-MBPP clustered for Marin)
     labels = [
         "DD 300M Acc",
         "DD 300M LPC",
@@ -197,12 +199,12 @@ def fig4_delphi_11rung():
     gsm_m = [dw["rungs"][s]["hinted_gsm8k_sd"]["mask@0.5"] for s in slugs]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 3.0))
-    ax1.plot(logc, p16_mix, "o--", color="#95a5a6", label="Paloma-16 (3-seed, mixed drift)")
-    ax1.plot(logc, p16_same, "s-", color="#1b4f72", label="Paloma-16 (same-code 42 vs 62746)")
-    ax1.plot(logc, p14_same, "^-", color="#1e8449", label="Paloma-14 (no ptb/wt103, same-code)")
+    ax1.plot(logc, p16_mix, "o--", color="#95a5a6", label="Paloma-16 (3 seeds)")
+    ax1.plot(logc, p16_same, "s-", color="#1b4f72", label="Paloma-16 (42 vs 62746)")
+    ax1.plot(logc, p14_same, "^-", color="#1e8449", label="Paloma-14 (42 vs 62746)")
     ax1.set_xlabel(r"$\log_{10}(\mathrm{Training\ FLOPs})$")
     ax1.set_ylabel("Seed SD (Paloma macro loss)")
-    ax1.set_title("A. Delphi 11-rung Paloma SD and drift")
+    ax1.set_title("A. Delphi 11-rung Paloma SD")
     ax1.legend(frameon=False, fontsize=7.5, loc="upper right")
 
     ax2.plot(logc, gsm7, "o-", color="#c0392b", label="Hinted GSM8K (logit_mix@0.7)")

@@ -1,0 +1,53 @@
+{
+ "q3_boolq": {
+  "c2_150M": 2.6853578070349386,
+  "c2_150M_without_boolq": 0.9827980896943038,
+  "unpaired_false_calls": [
+   22,
+   72
+  ],
+  "unpaired_false_calls_without_boolq": [
+   4,
+   72
+  ],
+  "fixed_band_from_150M": {
+   "band": 0.017552544939334946,
+   "false_calls": [
+    2,
+    72
+   ],
+   "accuracy_when_called": 0.9192913385826772
+  },
+  "band_1pct_false_calls": [
+   45,
+   72
+  ]
+ },
+ "q1_datadecide_repicked_ci95": [
+  -0.39405498937528566,
+  0.011520179759744068
+ ],
+ "q1_swarm": {
+  "code_math_share_of_target_variance": 0.70567926231301,
+  "mbpp_problem_tasks": 18,
+  "qa_target_sciq": 0.5854696308903308,
+  "qa_target_qa_average": 0.7002091976030919
+ },
+ "q5_datadecide": {
+  "perplexity_da": 0.3695652173913044,
+  "perplexity_da_ci95": [
+   0.22813521446201052,
+   0.5386639327146735
+  ],
+  "october_90M_pilot_da": 0.36
+ },
+ "q6": {
+  "interaction_share": 0.5703244207391059,
+  "interaction_share_ci95": [
+   0.27320795446891266,
+   0.97820088578587
+  ],
+  "fixed_seed_rerun_variance_over_seed_variance": 0.720965243077669
+ },
+ "sft_gsm8k_rollout_share_one_rollout": 0.8523323255475189
+}

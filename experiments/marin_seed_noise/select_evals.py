@@ -35,6 +35,7 @@ def runs():
             n = r["correct_count"]
             out[(recipe, r["size"], r["seed"])][f"{r['task']}/acc"] = (r["correct_mean"], r["correct_variance"] / n)
             out[(recipe, r["size"], r["seed"])][f"{r['task']}/lpc"] = (r["gold_lpc_mean"], r["gold_lpc_variance"] / n)
+    assert out, f"no DataDecide files in {DD}; see the README"
     for scores in out.values():
         accs = [scores[f"{t}/acc"] for t in TASKS]
         scores["macro/acc"] = (np.mean([a for a, _ in accs]), sum(v for _, v in accs) / len(TASKS) ** 2)

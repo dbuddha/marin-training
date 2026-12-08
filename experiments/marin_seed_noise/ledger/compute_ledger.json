@@ -136,10 +136,10 @@
  "huggingface_repos": {
   "dbuddha/marin-seed-noise-evals": {
    "repo_type": "dataset",
-   "sha": "f42d3284f51be62d63637081b817d2f6d3b18121",
+   "sha": "eabe6d32d3ecaf11084afb2e5023ba107dc5651e",
    "private": false,
    "n_files": 1305,
-   "total_bytes": 3313432410,
+   "total_bytes": 3306845103,
    "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals",
    "note_part9": "Dec 6: added part9_ppl_vs_acc/ (609 compact outputs, 2 manifests, 4 summaries, 2.91 GB)"
   },
@@ -153,10 +153,10 @@
   },
   "dbuddha/mariner-data": {
    "repo_type": "dataset",
-   "sha": "e98087c1101e405bdb0b2265dd00a7493e6c02d2",
+   "sha": "f403a1bd28054cf26f178c587eb018461075921f",
    "private": false,
    "n_files": 43,
-   "total_bytes": 32772460,
+   "total_bytes": 32772767,
    "url": "https://huggingface.co/datasets/dbuddha/mariner-data"
   },
   "dbuddha/mariner-swarm-repeats": {

@@ -31,7 +31,7 @@ def compact(x):
     tasks = []
     for t in x["metrics"]["tasks"]:
         c = t.get("config") or {}
-        rows = [[r["doc_id"], r.get("native_id"), r.get("label"), r.get("instance_metrics"),
+        rows = [[r["doc_id"], r.get("native_id"), r.get("label") if len(r["model_output"]) > 1 else None, r.get("instance_metrics"),
                  [[R(o.get("sum_logits")), o.get("num_tokens"), o.get("num_chars"), R(o.get("bits_per_byte"))] for o in r["model_output"]]]
                 for r in inst[t["task"]]]
         tasks.append({"task": t["task"], "primary_metric": t["primary_metric"], "metrics": t["metrics"], "num_instances": t.get("num_instances"),

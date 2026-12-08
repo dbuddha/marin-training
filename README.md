@@ -2,7 +2,44 @@
 
 Marin chooses pretraining data by training small models on candidate recipes and keeping the one that scores best. A gap between two recipes only means something if it is larger than training-seed noise: the change in score you get by retraining the same recipe with a different random seed. I measured that noise on DataDecide, Marin's mixture swarms, the Delphi scaling ladder and 202 small models I trained, and used it to answer six questions about how Marin should compare recipes. This was my CS221 final project at Stanford (Autumn 2026).
 
-The short version: an average of many evals picks the large-scale winner far more often than the single eval with the best signal-to-noise ratio (20 to 31 points of decision accuracy), and paired item-level error bars mistake seed noise for real differences on up to 87% of same-recipe pairs.
+## What I found
+
+1. Paired item-level error bars are right for two fixed checkpoints and wrong for two retrained recipes. On bits-per-byte scores they call 76% to 87% of same-recipe swarm pairs different. On swarm accuracy they call 20% to 33% different, against 2% to 11% for unpaired error bars.
+2. When the target is the same average at the larger size, the eval with the highest signal-to-noise ratio loses 29 to 31 points of decision accuracy on the swarms, and the best single eval picked in hindsight gains at most 1.6. On a question-answering target the loss is 11 points. On DataDecide the gap is not firm: its interval reaches zero when the eval is re-picked inside the bootstrap.
+3. On the swarms, seed noise explains only about 5 of the average's 19 points of error. The rest is transfer to a larger model trained on more tokens, with more data repetition and a different learning rate (exploratory, one step: Llama 160M/1.2B to 200M/6B).
+4. On Marin's Llama swarm, small-size accuracy picked the large-size accuracy winner more often than the seven-corpus perplexity average (0.71 against 0.57, preregistered). Predictor and target use the same accuracy tasks, so part of the gap can come from that: with different task groups on each side it is 0.62 against 0.55, and the difference is not resolved.
+5. A seed-calibrated threshold removed most DataDecide false calls, but one near-chance task (BoolQ) causes most of them. A fixed band of 0.018, set from 150M seed variance, does about as well. A 1% band does not.
+
+## Which error bar for which comparison
+
+| You are comparing | Use | Measured here |
+|---|---|---|
+| Two fixed checkpoints, to ship one | Paired item standard errors (standard practice, not my result) | |
+| Two recipes that would be retrained, bits-per-byte score | Training-seed repeats. Not paired item errors | Paired errors call 76% to 87% of same-recipe pairs different (nominal 5%) |
+| Two recipes that would be retrained, accuracy | Training-seed repeats | Paired errors: 20% to 33%. Unpaired: 2% to 11% |
+| A seed standard deviation from few runs | Say how few | The true value can be 0.45 to 32 times the estimate with 2 runs, 0.52 to 6.3 with 3, 0.62 to 2.5 with 6, 0.69 to 1.8 with 10 |
+| A small-size eval chosen to stand in for another skill | Score the skill you care about | In an exploratory check, the target's own tasks at the small size beat three picks from other task families by a wide margin |
+
+All rows come from small models. Nothing here changes a current Marin gate.
+
+## Where each number comes from
+
+Run these from `experiments/marin_seed_noise/`. "Data" names the inputs listed under Running it.
+
+| Result | Command | Output | Data |
+|---|---|---|---|
+| Paired false calls on the swarms (76% to 87%) | `uv run python analyze_part4_calvin.py ../marin_mixture_research/data/marin-seed-noise-evals/part4_calvin_10seed` | `results/part4_calvin_10seed.json` | seed-noise evals, mariner-data |
+| Highest-SNR eval against the average, swarms | `uv run python swarm_select.py` | `results/swarm_selection.json` | mariner-data |
+| The same on DataDecide | `uv run python select_evals.py` | `results/eval_selection.json` | DataDecide extract |
+| Seed noise against transfer error, task weighting | `uv run python error_analysis.py` | `results/error_analysis.json` | mariner-data, DataDecide extract |
+| BoolQ, fixed band, re-picked interval, code and math share, Q5 interval, Q6 range | `uv run python claim_checks.py` | `results/claim_checks.json` | DataDecide extract, mariner-data, restore script |
+| Stopping policy | `uv run python stopping_mdp.py` | `results/stopping_mdp.json` | DataDecide extract |
+| Perplexity against accuracy, DataDecide | `uv run python ppl_vs_downstream.py` | `results/ppl_vs_downstream.json` | DataDecide extract, restore script |
+| Perplexity against accuracy, Marin Llama swarm (finding 4) | `uv run python p9_swarm.py results/p9_units.json` | `results/p9_swarm.json` | mariner-data |
+| Swarm accuracy false calls, split task halves, task picks (exploratory) | `uv run python transfer_checks.py` | `results/transfer_checks.json` | mariner-data, seed-noise evals |
+| Hinted GSM8K pilot on the Qwen3 swarm | `uv run python analyze_p10.py <pilot outputs>` | `results/p10_hinted_pilot.json` | pilot outputs (not published) |
+| Initialization against data order | `uv run python analyze_part7.py` | `results/part7_controlled_pretrain.json` | seed-noise evals |
+| Appendix noise table | `uv run python noise_table.py` | `results/noise_table.json` | none |
 
 ## The six questions
 
@@ -16,6 +53,20 @@ The short version: an average of many evals picks the large-scale winner far mor
 | Q6 | How much of seed noise comes from initialization and how much from data order? | `pod/train_part7.py`, `analyze_part7.py` | `results/part7_controlled_pretrain.json` |
 
 All scripts and results are in `experiments/marin_seed_noise/`. In `protocol.md` and `results.md` the questions appear under their original part numbers: Q1 is Parts 2 and 3, Q2 is Parts 4 and 5, Q3 is the first DataDecide and Delphi analysis plus Part 5, Q4 is Option C, Q5 is Part 9 and Q6 is Part 7.
+
+## How this relates to Marin
+
+Checked on December 8, 2026 against public sources (Marin `main` at `b3e91ea`). This is an independent course project, not Marin policy.
+
+| Work | What I used | What I did not do |
+|---|---|---|
+| Calvin Xu's [mariner-data](https://huggingface.co/datasets/Calvin-Xu/mariner-data) (revision `836a894`) and mixture swarms | Bits-per-byte from the swarms and ladder, 10 proportional repeats per swarm, repeat checkpoints | Fit or evaluate MARINER or other mixture surrogates, or their optimizers |
+| [Levanter](https://github.com/marin-community/marin/blob/main/lib/levanter/src/levanter/main/train_lm.py) and Marin's [evaluation launcher](https://github.com/marin-community/marin/blob/main/experiments/evaluation/README.md) | The lm-eval fork commit that Levanter pins (`d5e3391f`) with the HF backend, and seed metadata from W&B | Train with Levanter (my Q6 runs are PyTorch) or score through the current launcher. Some scoring uses my own batched scorer |
+| [DataDecide](https://arxiv.org/abs/2504.11393) | Per-question eval instances, eval results and perplexity results for 24 recipes | Train DataDecide models or reproduce the paper's scaling-law baselines. The paper already studies likelihood proxies and ranking from one small size |
+| [Paloma](https://arxiv.org/abs/2312.10523) | Raw `allenai/paloma` data and the Paloma-16 values in W&B | Match Marin's loader on every subset: my rescoring used `--no-reset-doc-attn`, and only 4 long-document subsets matched |
+| [Delphi seed repeats](https://github.com/marin-community/marin/blob/main/docs/reproducibility/delphi-seed-repeats.md) | Checkpoints and W&B runs | Separate initialization from data order there: one trainer seed sets both |
+| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/blob/main/experiments/data_belay/README.md) | A CPU audit of the Belay v1 registry | Run either loop. Data Belay already compares candidates against shared control seeds |
+| Marin's [eval policy](https://github.com/marin-community/marin/issues/10197), with [changes proposed](https://github.com/marin-community/marin/issues/12156) | The idea of calling a tie from item standard errors | Test that policy. It compares fixed post-trained checkpoints for release, where item error bars can be the right ones. My false calls are about retrained recipes |
 
 ## Repository layout
 
@@ -96,23 +147,60 @@ uv run python make_figures.py           # writes four figures to notes/marin/fin
 uv run python p9_numbers.py 98 '\$432'  # writes notes/marin/final/p9_numbers.tex (Q5 sentences)
 ```
 
-Each one finishes in a few seconds, and `p9_numbers.tex` comes out the same as the committed file.
+Each one finishes in a few seconds. The figures and `p9_numbers.tex` are build products and are not committed.
 
 The other analysis scripts read source data from `experiments/marin_mixture_research/data/`, which is not in git. To fetch it from the repository root:
 
 ```sh
 uv run python scripts/restore_mixture_data.py
 uv run --extra hub hf download dbuddha/mariner-data --repo-type dataset \
-  --revision e98087c1101e405bdb0b2265dd00a7493e6c02d2 \
+  --revision f403a1bd28054cf26f178c587eb018461075921f \
   --local-dir experiments/marin_mixture_research/data/mariner-data
 uv run --extra hub hf download dbuddha/marin-seed-noise-evals --repo-type dataset \
-  --revision f42d3284f51be62d63637081b817d2f6d3b18121 \
+  --revision eabe6d32d3ecaf11084afb2e5023ba107dc5651e \
   --local-dir experiments/marin_mixture_research/data/marin-seed-noise-evals
 ```
 
-The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 40 MB and `marin-seed-noise-evals` is 3.3 GB. The DataDecide per-question instances for `extract.py` come from `allenai/DataDecide-eval-instances` (revision `23f3b2e`), and the hinted GSM8K rollouts for `analyze_part6b_cpu_hinted.py` are not mirrored here. With the data in place, run any analysis script the same way, for example `uv run python analyze_part7.py`. Most print a short summary and rewrite their file in `results/`.
+The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 40 MB and `marin-seed-noise-evals` is 3.3 GB. With these three, the swarm, Delphi and Q6 analyses run.
 
-The slides are in `notes/marin/final/video/`, and [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) is the PDF version. To view the live deck:
+Three inputs are separate:
+
+- **GDsuite summaries**, for `gdsuite_noise.py`:
+
+  ```sh
+  uv run --extra hub hf download WillHeld/gdsuite-delphi-result summary.jsonl --repo-type dataset \
+    --revision 23a2556 --local-dir experiments/marin_mixture_research/data/gdsuite-delphi-result
+  ```
+
+- **Hinted GSM8K rollouts**, for `analyze_part6b_cpu_hinted.py`. Their repository has no license, so fetch them from the source:
+
+  ```sh
+  d=experiments/marin_mixture_research/data/hinted-scaling-laws
+  u=https://raw.githubusercontent.com/tatsu-lab/hinted-scaling-laws/c0490e5/data/results
+  mkdir -p $d/rollouts
+  for f in no_hint logit_mix mask; do curl -fL $u/rollouts/gsm8k__$f.csv -o $d/rollouts/gsm8k__$f.csv; done
+  curl -fL $u/models.csv -o $d/models.csv
+  ```
+
+- **DataDecide extract**, for every script marked "DataDecide extract". It is not published. To rebuild it (123 GB of downloads):
+
+  ```sh
+  d=experiments/marin_mixture_research/data
+  uv run --extra hub hf download allenai/DataDecide-eval-instances --repo-type dataset \
+    --revision 23f3b2e --include 'models/*' --local-dir $d/datadecide-download
+  mv $d/datadecide-download/models $d/datadecide-instances
+  cd experiments/marin_seed_noise
+  for f in ../marin_mixture_research/data/datadecide-instances/*.tar.gz; do
+    uv run python extract.py $(basename $f .tar.gz) --common
+    uv run python extract.py $(basename $f .tar.gz)
+  done
+  ```
+
+  The `--common` files feed the selection and stopping analyses. The others feed `noise.py`, `fit.py` and `score.py`.
+
+With the data in place, run any analysis script the same way. Most print a short summary and rewrite their file in `results/`. GPU scoring and training are not part of these steps.
+
+The slides predate the December 8 checks. Where they differ, this page and `results.md` are right. The slides are in `notes/marin/final/video/`, and [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) is the PDF version. To view the live deck:
 
 ```sh
 cd notes/marin/final/video/site
@@ -125,12 +213,16 @@ Then open http://127.0.0.1:8710/. The arrow keys step through each slide's build
 
 | Repository | Revision | Size | What it holds |
 |---|---|---|---|
-| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | `f42d3284f51b` | 3.3 GB | per-question eval outputs for Q2, Q5 and Q6 (`part9_ppl_vs_acc/` is Q5) |
+| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | `eabe6d32d3ec` | 3.3 GB | per-question eval outputs for Q2, Q5 and Q6 (`part9_ppl_vs_acc/` is Q5) |
 | [dbuddha/marin-seed-noise-part7-ckpts](https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts) | `e4a2a411a016` | 36.8 GB | 167 BF16 checkpoints of the Q6 models |
-| [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | `e98087c1101e` | 0.04 GB | mirror of `Calvin-Xu/mariner-data` (Apache-2.0) |
-| [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats) | `040127c2ae7b` | 15.1 GB | mirror of 30 seed-repeat swarm models (Apache-2.0) |
+| [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | `f403a1bd2805` | 0.04 GB | mirror of `Calvin-Xu/mariner-data` (Apache-2.0) |
+| [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats) | `040127c2ae7b` | 29.2 GB | mirror of 30 seed-repeat swarm models (Apache-2.0) |
 
 Full revisions are in `experiments/marin_seed_noise/ledger/compute_ledger.json`. The upstream sources are `allenai/DataDecide-eval-instances`, `Calvin-Xu/mariner-data`, the Delphi checkpoints (`marin-community/delphi-*` and `rohithck/delphi-*`) and the Delphi runs in the `marin-community/marin` W&B project.
+
+## License
+
+Apache-2.0 covers the code and my results. Third-party data and models keep their own licenses.
 
 ## Notes on the history
 

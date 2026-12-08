@@ -51,9 +51,9 @@ def main():
     p16_1e22 = dw["rungs"]["1e22"]["paloma_16"]["sd_3seed"]
 
     rows = [
-        # marin#9514 SD is of a seed-twin delta; per-run SD = it / sqrt(2)
-        row("Belay d512 (bethehand #9514, seed-twin delta / sqrt 2)", "Paloma-16 macro loss", "trainer_seed", 0.00160 / math.sqrt(2.0), 234, bar=0.005),
-        row("Belay d512 (bethehand #9514, seed-twin delta / sqrt 2)", "Paloma-14 (no ptb/wt103)", "trainer_seed", 0.00130 / math.sqrt(2.0), 234, bar=0.005),
+        # marin#9514 SD is per seed
+        row("Belay d512 (bethehand #9514, per-seed noise SD)", "Paloma-16 macro loss", "trainer_seed", 0.00158, 234, bar=0.005),
+        row("Belay d512 (bethehand #9514, per-seed noise SD)", "Paloma-14 (no ptb/wt103)", "trainer_seed", 0.00126, 234, bar=0.005),
         row("Delphi 11-rung pooled (42 vs 62746)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_same, 11, bar=0.005),
         row("Delphi 11-rung pooled (42 vs 62746)", "Paloma-14 (no ptb/wt103)", "trainer_seed (init+data)", p14_same, 11, bar=0.005),
         row("Delphi 3e18 (clean 3-seed rerun)", "Paloma-16 macro loss", "trainer_seed (init+data)", p16_3e18, 2, bar=0.005),
@@ -75,10 +75,10 @@ def main():
     z80 = stats.norm.ppf(0.975) + stats.norm.ppf(0.80)
     belay_proj = {
         "weights_l2_norm": w_norm,
-        "at_sigma_0.00113_bethehand_d512": {
-            "diff_sd_1v1_hero": w_norm * 0.0016,
-            "crit95_alpha05": 1.96 * w_norm * 0.0016,
-            "mde_power80_alpha05": z80 * w_norm * 0.0016,
+        "at_sigma_0.00158_bethehand_d512": {
+            "diff_sd_1v1_hero": math.sqrt(2.0) * w_norm * 0.00158,
+            "crit95_alpha05": 1.96 * math.sqrt(2.0) * w_norm * 0.00158,
+            "mde_power80_alpha05": z80 * math.sqrt(2.0) * w_norm * 0.00158,
         },
         "at_sigma_0.00213_delphi_same_code": {
             "diff_sd_1v1_hero": math.sqrt(2.0) * w_norm * p16_same,

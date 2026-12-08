@@ -1,6 +1,6 @@
 # Seed-noise forecast protocol
 
-Author: Deepak Buddha. Fixed November 18, 2026, before any fit. Design rationale is in [analysis/design.md](../../analysis/design.md).
+Author: Deepak Buddha. Fixed November 18, 2026, before any fit.
 
 ## Question
 
@@ -274,7 +274,7 @@ Amended December 2, 2026 before any Part 7B run started (0/90 started): Pilot an
 
 ### Part 9: Corpus Perplexity Versus Downstream Accuracy (committed December 5, 2026, before any Part 9 outcome)
 
-Author: Deepak Buddha. Budget: a new $1,000 RunPod allocation approved by Deepak on December 5, 2026; Part 9 GPU cap `$10` pilot plus `$500` hard stop (pilot included), on team `mccormick-matican-c11-A-pierre`.
+Author: Deepak Buddha. Budget: a new $1,000 RunPod allocation approved by Deepak on December 5, 2026; Part 9 GPU cap `$10` pilot plus `$500` hard stop (pilot included).
 
 **Question.** Do corpus-perplexity rules pick the same recipes as downstream accuracy, and do mixture changes move perplexity and accuracy in the same direction? Motivation: Lourie et al. (2025, `arXiv:2507.00885`) report that downstream scaling from validation perplexity is often unreliable and that the validation corpus can reverse rankings. No earlier part of this study compared corpus perplexity with accuracy.
 
@@ -418,3 +418,40 @@ Fallback design:
 - Review fixes (Opus 5.5, xhigh): pooled correlations use Fisher SE $1/\sqrt{df-2}$; the Delphi coupling uses the same-code seed pair with permutation p-values, as in 9.1; the bootstrap for analysis A drops pairs of duplicated mixtures, as in 9.0; a sensitivity check applies the filter with the single-run item SE (18 groups).
 
 **Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
+
+## Part 10: hinted GSM8K on swarm models, a gate pilot
+
+Written December 8, 2026, before any swarm model was scored with a hint. Deepak approved the GPU run on December 8. Cost cap $50.
+
+**Question.** At swarm size (Qwen3 360M, 1.6B tokens), do hinted GSM8K scores separate data mixtures more than they separate training repeats of one mixture?
+
+**Inputs.**
+- Checkpoints: `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b` at `978e52e5`. The 10 `proportional_repeat_*` runs and 20 mixtures: the first 20 of `numpy.random.default_rng(221).permutation(arange(2, 240))`, as `run_%05d`.
+- Problems and reference solutions: `tatsu-lab/hinted-scaling-laws` at `c0490e5`, 256 GSM8K problems.
+- Hint: logit mixing at teacher weight H in {0.7, 1.0, 1.4, 2.0}, 16 rollouts per problem, union of each side's top 16 tokens, temperature 0.4, at most 512 new tokens, graded by the number after `####`.
+- Code: `pod/p10/hinted_pilot.py`, my implementation of the released mixing rule in `transformers`. It checks the vectorised rule against a direct one before scoring.
+
+**Deviations from the paper, fixed now.**
+- Teacher: `allenai/Llama-3.1-Tulu-3-8B` at `66694379` with its own chat template, not Llama-3.1-8B-Instruct. The account has no access to Meta's gated repositories. Absolute scores are not comparable with the released Delphi rows.
+- 16 rollouts, not 32. A generation also stops after the first complete `####` number, which does not change the grade.
+- Masking is left out: on the released data, Delphi 3e18 stays at or below 1.4% under masking.
+
+**Sanity gate.** `delphi-3e18` (default seed) at H = 1.0 must score between 8% and 90% (released: 29% with the paper's teacher). Otherwise the run stops.
+
+**Pilot gate.** The pilot passes if at least one H has (a) a mean over the 20 mixtures between 10% and 90% and (b) SD of the 20 mixture scores at least 2 times the SD of the 10 repeat scores, with all 30 runs scored. I report all four levels, a bootstrap interval for the ratio and the correlation of mixture scores between two halves of the problems. A pass says only that hinted scores separate mixtures at this size. It says nothing about ranking larger models.
+
+**Amendment 10.1, December 8, 2026, 08:20 UTC, before any score.** The first pod (`5pl3u7humrw6g1`) ran out of GPU memory inside the sanity cell and removed itself. Problems per batch drop from 32 to 16 (256 sequences), with expandable CUDA segments. Rollout seeds depend on the batch's first problem, so the draws differ; nothing else changes.
+
+**Amendment 10.2, December 8, 2026, before any score, after a review of the runner and plan.** The pilot gate is unchanged. The runner now uploads after every cell, skips cells that already exist, can run the queue from the end so that a second pod can share it, and checks batched logits against unpadded logits for each checkpoint. The report adds an F interval and a median-absolute-deviation version of the ratio, whether the repeat mean lies inside the mixture range, and the largest share of generations that hit the length limit. Limits to state with any result: with 10 and 20 runs, an SD ratio of 2 has a 95% F interval of about 1.0 to 3.4, and equal spreads would still pass at one of four levels in up to 7% of cases; the Qwen3 repeats change only the data seed; all runs share the same rollout random seeds.
+
+**Amendment 10.3, December 8, 2026, 08:32 UTC, after the sanity cell and before any swarm score was read.** The sanity cell (`delphi-3e18`, H = 1.0) scored 80.6%, against 29% in the released data with the paper's teacher, so the Tulu teacher carries far more at the same weight. It took 384 s, so four levels on 30 runs would cost about $57. The levels become H in {0.5, 0.7}. Two pods share the queue from both ends, each with a 4.5 hour hard stop, which keeps the total under $50. The pilot gate is the same rule over these two levels. Any swarm cell already finished at H = 0.7 is kept, since its seeds and code are unchanged.
+
+### Amendment 10.4: one loader for all 30 swarm runs
+
+The 20 mixture checkpoints were saved by transformers 5.12.1 and the 10 repeats by 4.57.5. The pinned 4.57.5 cannot load the mixtures' tokenizer class and would ignore their `rope_parameters` field. Every swarm run now takes the tokenizer from `proportional_repeat_00` (the `tokenizer.json` blob is identical in all 30) and the same explicit rope settings. No mixture had been scored when this changed; the repeat cells already saved are unaffected.
+
+## Part 12: is the hinted score given by math BPB? (CPU)
+
+Written after the Part 10 pass and before any correlation with BPB was computed. Data: the Part 10 hits at H = 0.7 (20 mixtures, 10 repeats) and `mariner-data` Qwen3 360M rows for the same runs. x is accuracy at H = 0.7. m is minus the mean BPB of the seven `minerva_math` tasks. Reliability of each is 1 - var(repeats) / var(mixtures). Report Pearson r over the 20 mixtures, r divided by the square root of the two reliabilities, and a 95% interval from 10,000 bootstrap draws of mixtures. "Redundant" if the lower bound of the corrected r is above 0.75, "distinct" if the upper bound is below 0.8, else "unresolved". Also report Spearman r, and r of x and of m with the mixture's math data share. No further GPU run follows from this alone.
+
+Part 12 note: this text was written before the correlation was computed and committed after it.

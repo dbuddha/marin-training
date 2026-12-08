@@ -1,0 +1,28 @@
+{
+ "mixtures": 20,
+ "repeats": 10,
+ "math_tasks": 7,
+ "share_columns": [
+  "w__cc/science_math_and_technology_high",
+  "w__cc/science_math_and_technology_low",
+  "w__finemath_3plus",
+  "w__dolmino/synth_math"
+ ],
+ "pearson": -0.07212443953663565,
+ "spearman": -0.10676691729323308,
+ "reliability_hinted": 0.7796691153774383,
+ "reliability_math_bpb": 0.9846010069801542,
+ "corrected": -0.08231844311236117,
+ "corrected_ci95": [
+  -0.4812499790718919,
+  0.3044002645447616
+ ],
+ "r_hinted_math_share": -0.16181253904370976,
+ "r_bpb_math_share": 0.2888030753261125,
+ "reading": "distinct",
+ "uncheatable_corrected": [
+  0.5083791306293377,
+  -0.007187080372613532,
+  0.9185109001731102
+ ]
+}

@@ -118,7 +118,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Preregistered</b></div><div class="sub">plans for Q1 to Q3, Q5 and Q6 were committed to git before their outcomes were read; deviations are listed in the report</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Re-scoring the same weights</b></div><div class="sub">Delphi and swarm BPB: identical per-question values. Official Llama harness: all 68,830 correctness values agree.</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Published numbers reproduced</b></div><div class="sub">Delphi GSM8K BPB within 0.00035; all 51 swarm task means within 0.0016 BPB. HumanEval BPB does not match, so it is reported as my harness only.</div></div></div>
-      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Same-code seed pairs on Delphi</b></div><div class="sub">removes the code-version drift</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Same-code seed pairs on Delphi</b></div><div class="sub">each pair shares a code version</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Exploratory results tagged</b></div><div class="sub">results outside a preregistered plan carry an "exploratory" tag; untagged results are preregistered</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Hardware</b></div><div class="sub">H100 SXM 80 GB (RunPod), about 324 H100 hours; fits and bootstraps on CPU</div></div></div>
     </div>
@@ -131,7 +131,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <section class="slide" data-steps="4">
   <header class="sh">
     <div class="kicker">Q1 · eval choice</div>
-    <h2 class="title">The single highest-SNR eval loses 20 to 31 points to the average</h2>
+    <h2 class="title">The highest-SNR eval loses 25 to 31 swarm points to the average</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:1180px;height:808px">
     <div class="ft">Decision accuracy at the large size, one seed per recipe at the small size</div>
@@ -143,11 +143,11 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
       <div><div class="sc">Too narrow</div><div class="lbl">At the same size, SciQ orders only <b>0.60</b> of pairs like the 51-task average.</div></div>
       <div><div class="sc">Unstable</div><div class="lbl">SciQ at 160M agrees with SciQ at 200M/6B on only <b>0.57</b> of pairs.</div></div>
       <div><div class="sc">Not target noise</div><div class="lbl">On the 20,929 pairs far apart at 200M/6B: average <b style="color:var(--navy)">0.883</b>, SciQ <b style="color:var(--terra)">0.523</b>.</div></div>
-      <div data-step="4" style="border-top:1px solid var(--rule);padding-top:20px"><div class="sc" style="color:#2d6e6a">What works</div><div class="lbl" style="margin-top:6px">Calvin Xu's SNR-filtered averages of 49, 32 and 17 tasks keep <b>0.809, 0.799, 0.773</b>. Filtering costs 0.2 to 3.8 points; one SNR-picked task costs 20 to 31.</div></div>
+      <div data-step="4" style="border-top:1px solid var(--rule);padding-top:20px"><div class="sc" style="color:#2d6e6a">What works</div><div class="lbl" style="margin-top:6px">Calvin Xu's SNR-filtered averages of 49, 32 and 17 tasks keep <b>0.809, 0.799, 0.773</b>. Filtering costs 0.2 to 3.8 points; one SNR-picked task costs 25 to 31 on the swarms.</div></div>
     </div>
   </div>
   <footer class="sf"><span class="refs">Decision accuracy = share of recipe pairs ordered like the large-scale target. SNR = spread of recipe means ÷ seed SD at the small size. Ceilings: one 1B seed vs the other two (DataDecide); approximate noise ceiling (swarms).</span><span class="pg">3 / 8</span></footer>
-  <aside class="notes"><b>~40 s.</b> Each row decides at the left size and checks at the right. Navy, the average of all evals, orders 0.78 to 0.82 of pairs correctly.<br><br><b>Click.</b> Terracotta is the single eval with the highest signal-to-noise ratio. It falls to 0.51 to 0.60, near chance on the swarms. At 150M the interval crosses zero.<br><br><b>Click.</b> On the swarm, SciQ is too narrow and does not track itself across sizes. Target noise does not explain the gap.<br><br><b>Click.</b> Filtering noisy tasks inside an average costs little.</aside>
+  <aside class="notes"><b>~40 s.</b> Each row decides at the left size and checks at the right. Navy, the average of all evals, orders 0.78 to 0.82 of pairs correctly.<br><br><b>Click.</b> Terracotta is the single eval with the highest signal-to-noise ratio. It falls to 0.51 to 0.60, near chance on the swarms. The DataDecide gap is not firm.<br><br><b>Click.</b> On the swarm, SciQ is too narrow and does not track itself across sizes. Target noise does not explain the gap.<br><br><b>Click.</b> Filtering noisy tasks inside an average costs little.</aside>
 </section>
 
 <!-- 4 -->
@@ -187,7 +187,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     <div class="field" style="height:736px"><svg id="q4" viewBox="0 0 532 736" width="532" height="736"></svg></div>
   </div>
   <footer class="sf"><span class="refs">Threshold: call only if |gap| &gt; 1.96·c·√(SE<sub>a</sub>² + SE<sub>b</sub>²), c² = 2.69 fit on 150M only (plan named 150M to 300M), tested at 300M. Forecasts fit up to 6×10²⁰ FLOPs, scored at 10²¹ and 10²². Policy: Bayesian stopping MDP, ≤ 3 seed pairs.</span><span class="pg">5 / 8</span></footer>
-  <aside class="notes"><b>~40 s.</b> Scaling the item error by a seed ratio fitted at 150M cuts same-recipe false positives at 300M from 31 percent to 1.4 percent, in an exploratory check.<br><br><b>Click.</b> The cost: it abstains more, so it gets fewer pairs right overall.<br><br><b>Click.</b> In blind forecasts at the two largest Delphi budgets, a power law in compute scored last.<br><br><b>Click.</b> An exploratory stopping rule buys another seed pair only when the gap is close. With 1.34 pairs it nearly matches three seeds. The gain at 1B is not established.</aside>
+  <aside class="notes"><b>~40 s.</b> Scaling the item error by a seed ratio fitted at 150M cuts same-recipe false positives at 300M from 31 percent to 1.4 percent, mostly one task, BoolQ. Exploratory.<br><br><b>Click.</b> The cost: it abstains more, so it gets fewer pairs right overall.<br><br><b>Click.</b> In blind forecasts at the two largest Delphi budgets, a power law in compute scored last.<br><br><b>Click.</b> An exploratory stopping rule buys another seed pair only when the gap is close. With 1.34 pairs it nearly matches three seeds. The gain at 1B is not established.</aside>
 </section>
 
 <!-- 6 -->

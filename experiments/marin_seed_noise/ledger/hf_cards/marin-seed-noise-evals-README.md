@@ -14,7 +14,7 @@ tags:
 
 Author: Deepak Buddha (Stanford CS221 / Marin training-seed noise study, Dec 2026).
 
-This public dataset archives all **688** compact evaluation outputs, per-question log-likelihoods, generative rollouts, and training trajectories from Parts 4 to 7 of the Marin training-seed noise study.
+This public dataset archives the compact evaluation outputs, per-question log-likelihoods, generative rollouts, and training trajectories from Parts 4 to 7 and Part 9 of the Marin training-seed noise study.
 
 ## Directory Layout
 
@@ -26,12 +26,14 @@ This public dataset archives all **688** compact evaluation outputs, per-questio
 | `part6b_sft_gen/` | 12 | 12-seed `Qwen2.5-1.5B` SFT per-item greedy (Pass A/B) and `K=16` rollout outcomes on GSM8K (1,319) and MATH-500 (500) |
 | `part7_pretrain/` | 404 | 202 controlled Llama pretraining runs (`72` 7A + `90` 7B50 + `40` 7C): full configs, step trajectories (`10/25/50/75/90/100%`), final Paloma-16 subsets, cryptographic weight/batch hashes, and sketches |
 | `part7c_obe_easy/` | 162 | Exact 51-task OBE Easy BPB (`OLMo-Eval@b0cb464f`) scored on 162 Part 7 BF16 checkpoints |
+| `part9_ppl_vs_acc/` | 609 + 2 manifests + 4 summaries | Part 9 (corpus perplexity against downstream accuracy): per-question results of 78 OLMo-Eval task variants (`OLMo-Eval@b0cb464f`, 68,830 instances per checkpoint) on 290 Qwen3 360M/1.6B swarm checkpoints, 119 Llama swarm checkpoints (160M/1.2B and 200M/6B), 33 Delphi checkpoints and 167 Part 7 checkpoints. Each file keeps per-task metrics and, per question, doc id, label (the choice index for multiple-choice tasks; empty where the label was reference text, which was removed on December 8, 2026), instance metrics and per-choice sum log-probability, token and character counts and BPB; prompt and choice text are dropped. `summary/` holds the per-task accuracies and analysis outputs used in the report |
 
 ## Known Limits
 
 - `part6a_paloma16/` was scored with `--no-reset-doc-attn`. 9 of the 14 multi-document Paloma subsets fail the fidelity gate against Marin W&B. Use only `ptb`, `wikitext_103`, `m2d2_s2orc_unsplit` and `m2d2_wikipedia_unsplit`.
 - The CountSketch weight sketches in `part7_pretrain/` are affected by a period-8192 hash cancellation bug. Do not use them as weight distances.
 - Part 7 models are PyTorch dense Llama trained with AdamW. Their noise levels do not transfer directly to Marin's JAX runs.
+- `part9_ppl_vs_acc/`: Llama swarm files come from the official OLMo-Eval harness; Qwen3, Delphi and Part 7 files come from a batched scorer that agreed with the official harness on 99.35% to 99.59% of instances on samples (98.5% on a full Llama set). The `scorer` field in each file names the scorer. The Llama swarms cover only the first 49 (160M) and 50 (200M/6B) mixtures of a fixed random order, plus the 10 seed repeats per size, because the run was cut at the deadline; the analysis uses the 48 mixtures scored at both sizes. Each file was checked against `summary/p9_units.json` before upload (`manifest.json`, `verified`).
 
 ## Linked Checkpoints
 
