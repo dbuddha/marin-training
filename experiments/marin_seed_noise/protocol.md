@@ -472,3 +472,30 @@ Primary metric: `eval/paloma/macro_loss` (Belay's gate metric). Secondary: `eval
 Reading: with 8 runs per arm and 1 to 3 df per component, report point values and say plainly that the split is uncertain. "Consistent with Q6" if the residual is the largest component in both arms; "differs" if a main effect is larger than the residual in both arms; else "mixed". The arm comparison is a check of pairing, not a judgment of Calvin's mixtures.
 
 Part 13 correction after review: the arms do not differ in per-device parallelism. Only run `sdrep_b1_d10230000_t0` used 16 (TPU v6e-8); the other 15 used 32 (v5p-8). The rule above was written after the trainer effect was seen, so Part 13 is exploratory.
+
+## Part 14: hinted GSM8K across the Llama swarm sizes (GPU, cap $500 for the whole study)
+
+Written December 8 before any Llama hinted cell is run. Question: does a hinted GSM8K score at Llama 160M/1.2B rank mixtures the way the same score at Llama 200M/6B does? These are the only public swarms with the same 238 mixtures at two sizes, and both use the teacher's Llama 3 vocabulary.
+
+Method: the Part 10 runner (`pod/p14/hinted_p14.py`), one level H = 0.7, teacher Tulu 3 8B, 256 problems, 16 rollouts, checkpoints from `Calvin-Xu/mariner-swarm-llama-160m-1p2b@718721b6` and `...-llama-200m-6b@e211cb4b`, loaded with their saved config (transformers 4.57.5, the version that saved them). Outputs return over the pod's HTTP port; nothing is uploaded.
+
+Stage 1 (about $35, two pods): at each size, the 10 proportional repeats and the 20 mixtures of Part 10 (seed 221). Gate per size, the Part 10 rule: repeat mean between 10% and 90%, and mixture SD over repeat SD at least 2. Also report the ratio without `run_00101` and `run_00196`, the F interval, and the share of capped generations.
+
+Stage 2 runs only if both sizes pass: 100 more mixtures, the first 100 of `np.random.default_rng(14).permutation` over the remaining sampled runs, at both sizes (about $140). Primary: decision accuracy (Kendall, as in Part 3) of 160M hinted against 200M/6B hinted, each scored on a different half of the 256 problems (odd and even problem index), with a mixture bootstrap interval; compared with 0.5 and with the repeat noise ceiling (the same statistic for two independent halves at 200M/6B). Secondary: the same for 160M math BPB, 160M OlmoBaseEval Easy BPB and 160M Uncheatable BPB against the 200M/6B hinted score, and their paired differences from hinted. Mirrors at $0: each BPB at 160M against itself at 200M/6B.
+
+Outcomes: "hinted transfers" if the primary interval is above 0.5 and the point is at least half the noise ceiling; "no transfer" if the interval includes 0.5; otherwise "weak". Hinted beats BPB only if the paired difference interval is above 0. Stage 3 (Qwen3 column) is dropped: its repeats vary only the data seed, so it has no valid noise floor.
+
+Stop rules: any stage 1 size fails, stop and report. Spend past $250 needs a written reason in this file first.
+
+### Part 14 amendments (filed December 8 after a red-team review, before any stage 1 score was read)
+
+- 14.1 Stage 1 gate per size: mixture mean and repeat mean both between 10% and 90%, mixture SD over repeat SD at least 2, all 30 cells present. Missing cells are rerun unchanged. A fail is not evidence of no signal; report the F interval with it.
+- 14.2 The two Part 10 labels name different mixtures here (Llama and Qwen3 swarms share no mixture). Replace that clause: report the lowest ratio after removing any one and any two mixtures, and the ratio on the logit scale.
+- 14.3 Stage 2 set: `rest` = sampled runs not in stage 1, ascending; take `np.random.default_rng(14).permutation(rest)[:100]`. The primary uses only these 100. Stage 1 cross-size agreement (20 mixtures) is exploratory.
+- 14.4 Problem halves by 0-based row parity. The primary is the mean over both assignments (160M on even and 200M/6B on odd, and the reverse). Decision accuracy as in `swarm_select.py` (Kendall, (1 + tau) / 2); intervals from 2000 mixture resamples, seed 221.
+- 14.5 Noise ceiling = 0.5 + asin(sqrt(r160 * r200)) / pi, with r = max(0, 1 - var(repeats) / var(mixtures)) on that size's half, interval from resampled repeats. Labels: "transfers" if the interval is above 0.5 and the point is at least 0.5 + (ceiling - 0.5) / 2; "weak" if the interval is above 0.5 but the point is lower; "no transfer" if the interval includes 0.5; "reversed" if it is below 0.5. Also report the value without halves.
+- 14.6 The BPB comparison is renamed "predicts the 200M/6B hinted score better than BPB does". Add the full table: 160M predictors (hinted, minus math BPB, minus OlmoBaseEval Easy BPB, minus Uncheatable BPB) against 200M/6B targets (the same four), each with its ceiling. Only this table can show a stronger small-size signal for a target other than hinted itself.
+- 14.7 Always state with any result: repeats vary the trainer seed while sampled runs use trainer seed 0 and data seed equal to the run index at both sizes, so cross-size agreement includes a shared data seed; one task (GSM8K), one teacher (Tulu 3 8B), our own mixing rule, shared rollout seeds across runs; archived Llama swarms; a size step of 1.3 times the parameters and 5 times the tokens. A true ratio of 2.13 at both sizes passes both gates only about 38% of the time.
+- 14.8 No student-only anchor exists in this runner. If a size fails, check its repeat mean against the Part 10 Qwen3 repeat mean before reading it as no signal.
+
+Part 14 record, December 8, 17:30 UTC. The 200M/6B pod scored all 30 cells. The 160M pod stopped after 13 cells: Hugging Face rate-limited its anonymous download of `run_00219`, and the runner did not retry. Under 14.1 the 17 missing 160M cells are rerun unchanged on one pod, with a download retry added to the runner (no change to scoring). Stage 2 does not run whatever the 160M result is, because 200M/6B fails the gate with all cells present.

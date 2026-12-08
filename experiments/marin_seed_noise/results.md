@@ -512,3 +512,17 @@ Limits. The teacher is Tulu 3 8B, not the paper's, and our mixing gives 80.6% fo
 - Trainer seed 1 is lower than trainer seed 0 in all 8 matched pairs per arm (about 0.004 and 0.003 Paloma loss).
 - Pairing gives no gain here: the SD of the 8 seed-matched differences is 0.00426 against 0.00428 unpaired (variance ratio 1.01), because the data-seed effects are opposite in the two arms (r = -0.92). Pairing cancels the trainer part and adds the data-seed part back.
 - The mixture gap (`c` minus `b1`) is -0.0077 Paloma loss, the same sign in all 8 matched pairs, and above Belay's 0.005 band. A t test with power 0.8 needs 4 runs per arm, or 5 pairs. This checks noise, not Calvin's mixtures.
+
+## Part 14: hinted GSM8K on the Llama swarms (stage 1)
+
+Protocol Part 14 and amendments 14.1 to 14.8. `analyze_p14.py`, `results/p14_stage1.json`. Spend about $25, plus about $10 for the 160M rerun.
+
+Stage 1 failed at Llama 200M/6B. Over all 30 cells the SD of 20 mixtures was 4.2 points and the SD of 10 trainer-seed repeats was 3.9 points: ratio 1.08 (F interval 0.56 to 1.83, bootstrap 0.57 to 3.83) against a rule of 2. Split-half reliability was 0.91, so each model's score is stable. Stage 2 did not run, so nothing here tests transfer across sizes.
+
+The fail rests on one repeat. `proportional_repeat_04` scored 71.1% because 15.5% of its generations gave no final number (1.5% to 2.8% for the other nine repeats). Without it the ratio is 2.03. This is post hoc; the gate result stands.
+
+Scope: one task, one teacher (Tulu 3 8B), H = 0.7 and our mixing rule. It does not show that hinted scores carry no mixture signal. Part 10 (Qwen3 360M, ratio 2.13, F interval 1.11 to 3.62) used another model family and repeats that change only the data seed. The intervals overlap, so the two results do not conflict and do not show which seed adds more noise. Scores sit near 81% at all three sizes, so the teacher sets most of the score.
+
+160M passed, narrowly: all 30 cells (17 rerun unchanged after a download failure), mixture SD 5.2 points, repeat SD 2.3 points, ratio 2.21 (F interval 1.15 to 3.75, bootstrap 1.05 to 3.88), split-half reliability 0.92. Without the one most influential mixture the ratio is 1.48. Stage 1 fails as a whole because 200M/6B fails, so stage 2 did not run.
+
+Separate finding ($0, `results/p14_bpb_mirrors.json`, 100 stage 2 mixtures): same-skill BPB at 160M ranks the same BPB at 200M/6B at 0.85 to 0.91 decision accuracy; cross-skill BPB to math gives 0.54 and 0.65. Sampled runs share a data seed across sizes. This is not a comparison with hinted, which never reached the cross-size test.
