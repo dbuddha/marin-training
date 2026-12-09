@@ -665,3 +665,32 @@ Stage 1 (100, in order): `run_00020,run_00085,run_00114,run_00221,run_00181,run_
 Stage 2 (118, in order): `run_00231,run_00079,run_00148,run_00155,run_00213,run_00160,run_00183,run_00163,run_00034,run_00044,run_00167,run_00143,run_00097,run_00081,run_00022,run_00111,run_00118,run_00038,run_00064,run_00042,run_00102,run_00073,run_00052,run_00030,run_00050,run_00185,run_00131,run_00151,run_00217,run_00234,run_00187,run_00209,run_00089,run_00009,run_00117,run_00166,run_00033,run_00008,run_00210,run_00106,run_00067,run_00080,run_00159,run_00021,run_00026,run_00227,run_00156,run_00003,run_00046,run_00168,run_00133,run_00031,run_00053,run_00090,run_00013,run_00201,run_00061,run_00103,run_00224,run_00006,run_00225,run_00192,run_00098,run_00226,run_00193,run_00109,run_00137,run_00238,run_00158,run_00062,run_00060,run_00173,run_00099,run_00153,run_00023,run_00100,run_00032,run_00125,run_00048,run_00144,run_00011,run_00149,run_00015,run_00177,run_00223,run_00190,run_00216,run_00236,run_00083,run_00057,run_00174,run_00017,run_00152,run_00230,run_00214,run_00059,run_00162,run_00104,run_00019,run_00208,run_00075,run_00018,run_00029,run_00169,run_00171,run_00123,run_00237,run_00141,run_00028,run_00116,run_00235,run_00005,run_00002,run_00188,run_00036,run_00070,run_00179,run_00066`
 
 Analysis script: `analyze_p16.py <look> <repo> <root> <problems> <out>`, look in 1, 2, dry; spec as in the draft analysis section, kept with the script.
+
+## Part 17: seed noise against mixture gaps on Calvin's ladder (CPU, $0)
+
+Written December 9, 2026, before the script below existed or ran. Deepak approved this $0 step on December 9.
+
+**Question.** A first step suggested in Marin discussion for small-scale mixture and batch-order work is 3 to 4 seeds of one fixed mixture at 1e19 or 3e19 FLOPs, because signal may be very expensive; the data-mixing team names strong signal from small runs as the hard part. On Calvin's own mixing ladder, how large is training-seed noise for a fixed mixture next to the gaps between the mixtures his optimizer produces, and does the small-rung ranking match the large rungs?
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Runs | Calvin's mixing ladder, `Calvin-Xu/mariner-data` `ladder/ladder.csv` (revision `836a894`): 6 mixtures (mariner and olmix, each optimized for Uncheatable or OBE Easy; proportional; unimax8) at 3e18, 2e19, 3e20 and 1e21 FLOPs | Same rows, no new runs |
+| Seeds | 3e18: three trainer seeds for each of the 6 mixtures, plus 10 data seeds of proportional (`proportional_noise_3e18_*`). One run per mixture at 2e19 and above | Same |
+| Metrics | Calvin's objectives (#6602): `bpb__uncheatable` and `bpb__obe_easy`, as stored | Same columns |
+| Suggested step | 3 to 4 seeds of one fixed mixture at 1e19 or 3e19 | Not available: no repeats above 3e18 on this ladder. 3e18 repeats stand in, and Delphi seeds 42 and 62746 (Uncheatable, `results/delphi_ppl_coupling.json`) show how seed noise changes from 3e18 to 1e22 on another recipe |
+
+Deviations approved by Deepak on 2026-12-09: no new runs; 3e18 repeats stand in for the suggested 1e19 to 3e19 repeats.
+
+**Seen before writing.** I printed the two objective columns for all 44 rows while checking the data. I saw that the 3e18 order of the 6 mixtures looks the same as at 1e21 on both objectives, and that trainer-seed spread at 3e18 looks near 0.001 to 0.004. This part is therefore descriptive. It confirms and sizes what was seen; it does not test a hypothesis blind.
+
+**Analysis** (`ladder_seed_signal.py`, output `results/ladder_seed_signal.json`):
+- Seed SD at 3e18, per mixture (trainer seeds, n = 3) and for proportional (data seeds, n = 11 including the base run), on each objective. Pooled trainer-seed SD over the 6 mixtures (12 df).
+- Mixture gaps: every pair of the 6 mixtures at each rung (15 pairs), in units of the pooled 3e18 SD.
+- Seeds per arm for 80% power at two-sided 0.05 to detect a gap g: n = 2 (1.96 + 0.84)^2 SD^2 / g^2, for the observed 2e19 and 1e21 gaps and for gaps of 0.001, 0.002 and 0.005 BPB.
+- Rank transfer: Kendall decision accuracy of the 3e18 order (mean over seeds, and single seed 0) against 2e19, 3e20 and 1e21. Bootstrap over the three seeds is not meaningful with n = 3, so the single-seed accuracy is shown for each of the three seeds.
+- Delphi: |seed 42 minus seed 62746| / sqrt(2) on Uncheatable at each of 11 rungs, as the change of seed SD with scale. Another recipe and data; context only.
+- Limits to state: 6 mixtures chosen to differ, so gaps are large by design; one run per mixture above 3e18; the target rungs carry their own seed noise; this says nothing about small effects such as batch order, which need the seed counts in the table.
+
+Correction, December 9, 2026, after the first run: proportional has one trainer-seed run at 3e18 (its other 10 runs vary the data seed), so the pooled trainer-seed SD uses the other 5 mixtures, 10 df, not 6 mixtures and 12 df. Proportional's single-seed rank uses its one run.
