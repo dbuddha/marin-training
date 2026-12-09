@@ -525,3 +525,143 @@ Prespecified readings:
 Not tested: transfer to 1e21 or any Marin ladder; architectures beyond Llama and Qwen3; whether the optimizer's chosen mixture is better. All results exploratory in the sense that no Marin decision rule is fixed by them.
 
 Part 15 correction after review (December 8). "Not yet computed: any cell with M" was false: Part 3 (November 22) reported S to M and M to L for the OBE Easy aggregate, and `transfer_checks.py` had S to L for QA and code. Seen before this protocol: both aggregates for all three steps, and S to L math, QA and code. The ceilings have no interval, which 14.5 asked for. The QA family includes 6 `basic_skills` tasks. S, M and L are ordered by FLOPs only (parameters 157M, 358M, 201M; tokens 1.2B, 1.6B, 6.0B), so R2 is not a size effect.
+
+## Part 16: does the Llama 160M hinted score rank a larger swarm's accuracy better than BPB does? (GPU, cap $250)
+
+Written December 8, 2026, before any Part 16 cell is run. Deepak approved the run on December 8. A design review on the same day forecast a null and advised holding the run; the forecast is in 16.17.
+
+Relation to Part 14. The Part 14 stop stands. Its test of hinted against hinted across sizes is not run, and no 200M/6B cell is scored here. Part 16 asks another question at the size that passed its gate, with the same runner, teacher, level and score.
+
+### Claim and sizes
+
+- 16.1 Claim. On mixtures never scored with a hint, the Llama 160M/1.2B hinted GSM8K score ranks the Qwen3 360M/1.6B accuracy average better than Llama 160M OBE Easy BPB does.
+- 16.2 Sizes. S = Llama 160M/1.2B (1.1e18 FLOPs), `Calvin-Xu/mariner-swarm-llama-160m-1p2b@718721b6`. M = Qwen3 360M/1.6B (3e18). L = Llama 200M/6B (7.2e18). A run label names the same mixture in all three swarms (Part 14 correction). Only S is scored with a hint.
+
+### Mixtures
+
+- 16.3 Calibration set: the 20 mixtures of Parts 10 and 14, `default_rng(221).permutation(arange(2, 240))[:20]`. Their hinted scores have been read at all three sizes. They are used for calibration only (reliability, the sentinel, the choice in 16.6). They enter no Part 16 test.
+- 16.4 Fresh set: the other 218 sampled runs. No hinted score exists for them at any size. Order:
+
+```python
+CAL = [f"run_{i:05d}" for i in np.random.default_rng(221).permutation(np.arange(2, 240))[:20]]
+rest = sorted(set(f"run_{i:05d}" for i in range(2, 240)) - set(CAL))
+perm = [str(x) for x in np.random.default_rng(14).permutation(rest)]
+U = json.load(open("results/p9_units.json"))
+PRI = [k for k in perm if f"llama_160m_1p2b/{k}" in U or f"llama_200m_6b/{k}" in U]
+ORDER = PRI + [k for k in perm if k not in set(PRI)]
+STAGE1, STAGE2 = ORDER[:100], ORDER[100:]
+```
+
+  `perm` is the permutation of amendment 14.3. `PRI` has 31 mixtures: the fresh mixtures with Part 9 accuracy at S (29), at L (30) or both (28). They are positions 20 to 50 (0-based) of the rng-221 queue of Part 9, a random subset fixed by the Part 9 clock cut. They go first so that the L accuracy target and the S accuracy comparator are complete after stage 1. Stage 1 is `ORDER[:100]`, stage 2 is `ORDER[100:]` (118). sha256 of the comma-joined lists: `ORDER` `ecf4de645389ea3497783b7b53096ebdb54915791c107b7a9948ec1855357463`, `STAGE1` `228a723e3abb246f3b8e7b437d38501e4b829e96bfa0aa97fea7037373aa5cda`, `STAGE2` `3a4ca54cbcb40595e63c1d4ab023e735267b7d39f7aadcfaffa50c1f8c004fa9`. The lists are at the end of this part.
+
+### Runner and scores
+
+- 16.5 Runner: `pod/p14/hinted_p14.py`, byte for byte (sha256 `c7d8a84d190784fcc14dfe4697cc32b68b35938142bfa9a80561b6d50ed7080f`), with `P14_SIZE=160m` and `P14_RUNS` set to a comma list. One level, H = 0.7. Teacher `allenai/Llama-3.1-Tulu-3-8B@66694379`. 256 problems from `tatsu-lab/hinted-scaling-laws@c0490e5`, 16 rollouts, temperature 0.4, union of each side's top 16 tokens, at most 512 new tokens, transformers 4.57.5. Rollout seeds are the runner's: the same for every checkpoint. No other level, teacher, temperature, rollout count or task is run.
+- 16.6 Scores, from the 4,096 saved generations of a run.
+  - A generation has a final number if the runner's `correct` reaches a float: `STRICT = r"####\s*(-?[$0-9.,]+)"` matches the text before the first `Question:`, and the match, with `$` and `,` removed, stripped, and trailing `.` removed, parses as a float. It is correct if that float equals the gold answer.
+  - Strict accuracy = correct / 4,096. This is the runner's `acc` and the score of Parts 10 and 14. Primary.
+  - Answered share = generations with a final number / 4,096.
+  - Conditional accuracy = correct / generations with a final number, pooled over the run (0 if none). Secondary.
+  - Change from the design review, made before any fresh cell. The review named conditional accuracy as the score, because the answered share at S varies as much over repeats (SD 0.030) as over mixtures (SD 0.026). Three checks on the calibration cells on December 8 moved it to secondary. (a) Non-answers fall on hard problems: over the 30 Part 14 cells at S, the hardest third of problems is answered 88% of the time and the easiest third 97%. So conditional accuracy rises when a model answers less (r = -0.52 over the 10 repeats, -0.64 over the 20 mixtures). (b) Strict accuracy is the score that Parts 10 and 14 registered (the paper's grading by the number after `####`), and the one that passed the S gate in Part 14 (ratio 2.21). (c) On the calibration mixtures strict accuracy ranks the target at 0.68 and conditional accuracy at 0.48 (paired difference 0.20, interval 0.04 to 0.39; 20 mixtures, exploratory). The cost is a lower repeat reliability: 0.80 against 0.90.
+
+### Target, comparator, statistic
+
+- 16.7 Primary target T: the Part 9 accuracy macro at M. For run `r` it is the mean of `units[u][0]` over the 20 `kept_units` of `results/p9_swarm.json`, from `results/p9_units.json` key `qwen3_360m_1p6b/r`. Part 9 scored all 238 mixtures at M, so T exists for every fresh mixture. It is the only accuracy target that does. The unit filter was fixed in Part 9 from the L repeats. No math unit is in the macro.
+- 16.8 Primary comparator C: minus `bpb__obe_easy` at S, from `mariner-data@836a894`.
+- 16.9 Statistic. Decision accuracy A(p, t) is the share of mixture pairs that p and t order the same way, with a tie counted 0.5 (`kendall_acc` in `size_transfer.py`). Primary: D = A(strict, T) - A(C, T). Interval: 2,000 mixture resamples from `default_rng(221)`, pairs of one mixture with itself dropped, the same resamples for both terms, percentiles 2.5 and 97.5.
+
+### Known before data
+
+- 16.10 All values below use public data or calibration cells. They were computed on December 8 before any Part 16 cell.
+
+| Predictor at S | A against T, 218 fresh | A against T, stage 1 list |
+|---|---|---|
+| OBE Easy BPB (C) | 0.696 (0.653 to 0.735) | 0.689 (0.626 to 0.752) |
+| QA BPB, 25 tasks | 0.793 (0.762 to 0.821) | 0.795 |
+| Uncheatable BPB | 0.673 | 0.672 |
+| Math BPB, 7 tasks | 0.562 | 0.563 |
+
+  - On the 29 fresh mixtures with S accuracy: the S accuracy macro ranks T at 0.805, C at 0.781, QA BPB at 0.845.
+  - Calibration, 20 mixtures, seen: strict 0.679, conditional 0.479, C 0.689, QA BPB 0.779. D = -0.011 (-0.256 to 0.253) for strict and -0.211 (-0.525 to 0.118) for conditional.
+  - Reliability, 1 - var(repeats) / var(mixtures): strict 0.80 and conditional 0.90 (calibration cells), T 0.885 (238 mixtures; the M repeats change only the data seed, so this is an upper bound). Ceiling 0.5 + asin(sqrt(r1 r2)) / pi: about 0.82 for strict and 0.85 for conditional.
+
+### Stages and gates
+
+- 16.11 Stage 1: the 100 mixtures of `STAGE1` at S, plus 4 sentinel cells. Look 1 is run once, when stage 1 is complete (16.19). It computes D1, the primary statistic on the stage 1 mixtures. Futility rule: if D1 <= 0, the study stops. If D1 > 0, stage 2 runs. Look 1 never supports the claim, whatever its interval.
+  Stage 2: the 118 mixtures of `STAGE2` at S, plus 5 sentinel cells. The final test uses every fresh mixture with a complete cell (up to 218). The claim is supported only if the interval of D is above 0. Stopping for futility cannot raise the false-positive rate of this test.
+  There is no stage 3.
+- 16.12 Why no 200M/6B stage. Hinted cells at L could serve three tests. (a) S hinted against L hinted: the hinted score predicts itself. BPB does that at 0.85 to 0.91, and a pass would change no decision. It is also the Part 14 test, which stopped when L failed its gate. (b) L hinted against L accuracy: same size, so not a transfer claim, and L accuracy exists for 30 fresh mixtures only. (c) L hinted against M accuracy: a larger model predicting a smaller one. The one useful L claim, S hinted against L accuracy, needs no L hinted cell: it uses the stage 1 cells and those 30 mixtures, and is reported as descriptive (16.15). Making L a full accuracy target would need 188 more checkpoints on the official harness at about 1,440 s each, about $330, which is over the cap. So the $104 planned for L cells is not spent.
+
+### Readings
+
+- 16.13 Primary labels at the final test: "supported" if the interval of D is above 0; "comparator better" if it is below 0; "not shown" if it includes 0. Add "advantage below 0.05" if the upper bound is under 0.05. At look 1 the label is "continue to stage 2" or "stopped for futility", with D1, its interval and the same 0.05 flag. The margin 0.05 is the half-width the full sample gives.
+- 16.14 Secondary readings. Each is labelled secondary in every report. None can change the primary label. A secondary interval that excludes 0 when the primary is not supported is a lead, not a finding. No multiplicity correction is applied.
+  - K1, strong comparator. D_QA = A(strict, T) - A(QA BPB, T). QA BPB is minus the mean of the 25 OBE Easy question answering task BPBs at S (the `qa` score of Part 15). These are the BPB forms of the tasks in T. Wording rule: "the hinted score beats BPB" with no qualifier is allowed only if D and D_QA both have intervals above 0. If only D does, the text says "beats the OBE Easy aggregate, not same-task BPB".
+  - K2, score. The primary statistic with conditional accuracy in place of strict accuracy.
+  - K3, math target. T_math is accuracy on `basic_skills_arithmetic` at M (1,047 items, chance 0.10). It is the only math unit in `p9_units.json` with a mixture signal: `mmlu_stem` sits at chance (mean 0.250 at M, reliability 0.41). The Part 9 filter dropped the arithmetic unit because the proportional repeats score below chance (0.080 at L, 0.077 at M). Over the 238 M mixtures its mean is 0.136, its range 0.050 to 0.262, 77% are above chance, and its reliability is 0.94. Comparator: minus the mean of the 7 `minerva_math` BPBs at S, which ranks T_math at 0.846 on the fresh set (known). Report A(strict, T_math) with its interval and a rank label ("ranks" if the interval is above 0.5, "reversed" if below, else "no ranking shown"), and D_math = A(strict, T_math) - A(math BPB, T_math). The same for conditional accuracy.
+  - K4, adds to BPB. Partial Kendall tau of strict accuracy with T given C: (t_hT - t_hC t_CT) / sqrt((1 - t_hC^2)(1 - t_CT^2)), with t = 2A - 1 and the resamples of 16.9. "Adds to the aggregate" if the interval is above 0. The same given QA BPB.
+  - K5, final test only. D on the stage 2 mixtures alone, which the futility look did not select.
+- 16.15 Descriptive, no labels beyond the interval. A table of A with intervals for predictors at S (strict, conditional, answered share, C, QA BPB, Uncheatable BPB, math BPB, math data share) against targets (T, T_math, OBE Easy BPB and math BPB at M and at L). The same predictors against the L accuracy macro and L arithmetic accuracy on the fresh mixtures that have them (up to 30; known: C 0.634, QA BPB 0.687 for the macro, math BPB 0.838 for arithmetic). The S accuracy macro as a predictor of T on the fresh mixtures that have it (up to 29). Reliability of each hinted score (10 Part 14 repeats against the fresh mixtures) and the ceilings, as point values: with 10 repeats they are context, not a bar. Split-half correlation over problems. Range of the answered share, its correlation with conditional accuracy, and the largest capped share.
+
+### Power and forecast
+
+- 16.16 Power, from a simulation with the real T and C on the 218 fresh mixtures and a synthetic predictor (T plus independent noise; a version that also loads on C gives the same picture).
+  - Half-width of the interval of D: 0.07 to 0.08 at 100 mixtures, 0.045 to 0.05 at 218. The design review gave 0.08 and 0.05.
+  - Chance of "supported" with the futility rule: 0.01 at a true D of 0; about 0.1 at +0.02; 0.7 to 0.8 at +0.054; 0.97 or more at +0.074 and above.
+  - Chance of a stop at look 1: 0.99 at D = -0.10; 0.87 at -0.05; about 0.3 at 0; 0.07 at +0.02; 0 at +0.05 and above.
+  - A null on 218 mixtures gives "advantage below 0.05" in about half of runs at D = 0 and in all runs at D = -0.05.
+  - 80% power needs a true D near +0.06, so A(strict, T) near 0.755 against a ceiling near 0.82. Under a bivariate normal model that is a true-score correlation of about 0.86 with T. Same-task BPB has 0.85 and the OBE Easy aggregate 0.62.
+- 16.17 Forecast, written before data. These are judgments, not rules. Primary: not supported. A stop at look 1 has a chance of about 0.5; "supported" is under 0.05. K1: same-task BPB ranks T better than the hinted score. K3: math BPB is better by 0.3 or more, and the hinted score may rank T_math in reverse (calibration: strict 0.41, conditional 0.26, math BPB 0.84; D_math = -0.43, interval -0.62 to -0.19). K4: a small positive partial tau is possible (calibration: 0.37, interval 0.03 to 0.64).
+
+### Reporting
+
+- 16.18 Every outcome, a null included, reports: the number of mixtures and pairs; A(strict, T) and A(C, T) with intervals; D with its interval and label; K1 to K4 (and K5 at the final test); the 16.15 table; each score's mean and SD; sentinel differences; missing and excluded cells by name; spend; the 16.17 forecast beside the outcome; and the 16.21 list. A null is written as "not supported" with the interval, never as "no signal". Per-run scores go into the results JSON. Generations stay local.
+
+### Integrity
+
+- 16.19 Rules.
+  1. Order of work: commit this part; commit `analyze_p16.py` with its dry run on the calibration cells; then launch stage 1.
+  2. No decision accuracy of any fresh hinted score is computed before its stage is complete. While pods run, only cell counts, `sec`, `capped`, the `PADDING_OK` lines and the sentinel are read. The run log prints each cell's accuracy; no such value is set against a target before the look.
+  3. A cell is complete if its JSON has the right `run`, `h` = 0.7, `k` = 16 and 256 `hits`, its text file has 4,096 generations, and the hits recomputed from the texts equal the saved hits.
+  4. Sentinel. Each pod first scores `proportional_repeat_00` at S, which Part 14 scored at 3,449 of 4,096 (0.8420). The seeds are the same, so the value should repeat. If a pod's sentinel differs by more than 0.02, all cells of that pod are held out and go to the rerun pod (item 5). One fresh draw of the rollouts has an SD of about 0.005, so 0.02 is about 3 SD of a difference. Sentinel differences are reported.
+  5. Missing or held cells get one rerun pod per stage, with the runner unchanged and the sentinel first. A cell that is still missing is excluded and named. A checkpoint that fails the runner's own assertions twice is excluded and named.
+  6. A look needs at least 90 of 100 complete cells (look 1) or 197 of 218 (final test). Otherwise the result is "incomplete": the complete cells are reported with intervals and no label, and no further stage runs.
+  7. Each look is run once. Its JSON is committed before any later pod starts.
+  8. No level, teacher, task, score, target or comparator is added after data. Any change is an amendment dated before the cells it affects.
+
+### Pods and budget
+
+- 16.20 Pods.
+  - One H100 80 GB per pod, with the image and settings of `pod/p14/launch.py`. `P14_HARD_SEC=18000` (5 h) inside the pod, and a local watchdog that removes the pod by API at the same time.
+  - Stage 1: 4 pods. Pod j (0 to 3) runs `proportional_repeat_00`, then `STAGE1[j::4]` (25 mixtures). Stage 2: 5 pods. Pod j (0 to 4) runs the sentinel, then `STAGE2[j::5]` (24, 24, 24, 23, 23 mixtures).
+  - Time: 26 cells at 431 s (mean of the 30 Part 14 cells at S; range 395 to 501 s) is 3.1 h, plus startup.
+  - Outputs leave by the pod's HTTP port to `local/p16/s<stage>_pod<j>/` (rerun pods: `local/p16/s<stage>_rerun/`). Nothing is uploaded to Hugging Face.
+  - When `FINISHED` appears and every file is pulled, the pod is removed by API and checked gone.
+  - Cost. Generation alone is $0.51 per cell (7 min at $4.39 per hour): $51 for stage 1 and $60 for stage 2. With startup and sentinels the plan is $0.58 per cell (Part 14 stage 1: $35 for 60 cells): about $60 for stage 1 (104 cells) and $71 for stage 2 (123 cells), $131 and about 30 H100-hours in all. Worst case at the hard stops: $88 and $110, plus $22 for each of two rerun pods, $242.
+  - Cap $250. No pod starts unless the spend so far, plus every running and requested pod at its hard stop, is at most $250. Spend is rate times uptime per pod and goes in the ledger.
+
+### State with any result
+
+- 16.21
+  - The hint is logit mixing with a teacher (Tulu 3 8B, H = 0.7, my own implementation). Marin's hinted evals (PR 11905) use masking and truncation with no teacher. A result here does not describe them.
+  - One task (GSM8K, 256 problems), one teacher, one level. Scores sit near 80%, so the teacher sets most of the score.
+  - All runs share the same rollout seeds.
+  - Seeds. S sampled runs use trainer seed 0 and data seed equal to the run index. M sampled runs use trainer seed 0 and data seed 7141000 plus the index, so the predictor and the primary target share no data seed. The L targets do share it with S. Each mixture has one run per size, so every ranking carries seed noise on both sides. The S repeats change the trainer seed; the M repeats change only the data seed, so target reliability and ceilings are upper bounds.
+  - S and L are archived Llama swarms. M is the main swarm. S to M is 2.7 times the FLOPs with a change of family (Llama 157M to Qwen3 358M parameters, 1.2B to 1.6B tokens). It is not a size effect and says nothing about 1e21.
+  - T is a question answering macro of 20 units. The math target is one unit of 1,047 items that sits below chance for the proportional mixture.
+  - The comparator's value was known before data. The OBE Easy aggregate is the weaker BPB comparator: same-task BPB ranks T at 0.79.
+  - The calibration mixtures were used to choose the primary score. M accuracy comes from the batched scorer, S and L accuracy from the official harness.
+
+### Not tested
+
+- 16.22 Hinted against hinted across sizes (Part 14, stopped). L accuracy beyond 30 mixtures. Any size above 7.2e18 FLOPs. Marin's own hinted protocol. Another task, teacher or level. Whether the hint adds to the student alone (the runner has no student-only cell).
+
+### Lists
+
+Calibration (20): `run_00130,run_00211,run_00112,run_00146,run_00139,run_00128,run_00195,run_00027,run_00219,run_00007,run_00205,run_00010,run_00101,run_00087,run_00108,run_00196,run_00175,run_00126,run_00096,run_00120`
+
+Stage 1 (100, in order): `run_00020,run_00085,run_00114,run_00221,run_00181,run_00176,run_00203,run_00164,run_00157,run_00115,run_00047,run_00229,run_00071,run_00147,run_00218,run_00127,run_00184,run_00150,run_00084,run_00215,run_00094,run_00194,run_00016,run_00138,run_00107,run_00129,run_00086,run_00051,run_00189,run_00025,run_00054,run_00119,run_00037,run_00069,run_00095,run_00199,run_00165,run_00222,run_00065,run_00055,run_00239,run_00012,run_00113,run_00197,run_00172,run_00091,run_00092,run_00105,run_00043,run_00207,run_00040,run_00180,run_00004,run_00200,run_00056,run_00058,run_00035,run_00161,run_00068,run_00124,run_00154,run_00082,run_00132,run_00178,run_00206,run_00076,run_00024,run_00228,run_00191,run_00140,run_00134,run_00110,run_00014,run_00145,run_00204,run_00074,run_00045,run_00135,run_00039,run_00077,run_00186,run_00063,run_00182,run_00072,run_00122,run_00170,run_00220,run_00121,run_00136,run_00198,run_00232,run_00088,run_00202,run_00041,run_00078,run_00212,run_00233,run_00049,run_00142,run_00093`
+
+Stage 2 (118, in order): `run_00231,run_00079,run_00148,run_00155,run_00213,run_00160,run_00183,run_00163,run_00034,run_00044,run_00167,run_00143,run_00097,run_00081,run_00022,run_00111,run_00118,run_00038,run_00064,run_00042,run_00102,run_00073,run_00052,run_00030,run_00050,run_00185,run_00131,run_00151,run_00217,run_00234,run_00187,run_00209,run_00089,run_00009,run_00117,run_00166,run_00033,run_00008,run_00210,run_00106,run_00067,run_00080,run_00159,run_00021,run_00026,run_00227,run_00156,run_00003,run_00046,run_00168,run_00133,run_00031,run_00053,run_00090,run_00013,run_00201,run_00061,run_00103,run_00224,run_00006,run_00225,run_00192,run_00098,run_00226,run_00193,run_00109,run_00137,run_00238,run_00158,run_00062,run_00060,run_00173,run_00099,run_00153,run_00023,run_00100,run_00032,run_00125,run_00048,run_00144,run_00011,run_00149,run_00015,run_00177,run_00223,run_00190,run_00216,run_00236,run_00083,run_00057,run_00174,run_00017,run_00152,run_00230,run_00214,run_00059,run_00162,run_00104,run_00019,run_00208,run_00075,run_00018,run_00029,run_00169,run_00171,run_00123,run_00237,run_00141,run_00028,run_00116,run_00235,run_00005,run_00002,run_00188,run_00036,run_00070,run_00179,run_00066`
+
+Analysis script: `analyze_p16.py <look> <repo> <root> <problems> <out>`, look in 1, 2, dry; spec as in the draft analysis section, kept with the script.

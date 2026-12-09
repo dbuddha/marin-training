@@ -537,3 +537,24 @@ Protocol Part 15 and its correction. `size_transfer.py`, `results/size_transfer.
 - M ranks L worse than S does (-0.05 to -0.16). This is not a size effect: M differs from L in architecture, parameters and tokens. S and L share each mixture's data seed; if seed noise equals the repeat SD this explains at most 0.02.
 - Accuracy (48 to 50 mixtures, descriptive): M accuracy ranks L accuracy at 0.63 (0.53 to 0.71); OBE Easy, Uncheatable, QA, math and code BPB at M give 0.42 to 0.56; broad-language BPB 0.61 (post hoc).
 - Not tested: M to a larger model of its own family, which is the step Calvin's optimizer takes (Qwen3 swarm, then the Delphi ladder).
+
+## Part 16: hinted GSM8K at 160M against BPB, ranking Qwen3 360M accuracy (stage 1)
+
+Protocol Part 16 (`c3b20fe`, committed locally before launch). `analyze_p16.py`, `results/p16_look1.json` (`c5f2722`). Four H100 pods, about $60 from rate times uptime. Study total about $95.
+
+Not supported; stopped for futility at look 1, as forecast. Stage 2 did not run.
+
+- 100 fresh mixtures (ORDER[:100]), 4,950 pairs. All 100 cells complete, none excluded. The sentinel `proportional_repeat_00` scored 0.8420 on all four pods, identical hit for hit with Part 14.
+- Primary: 160M hinted strict accuracy ranks the M accuracy macro (T) at 0.518 (0.442 to 0.588). The comparator, 160M OBE Easy BPB, gives 0.689 (0.626 to 0.752). D = -0.172 (-0.279 to -0.073).
+- K1: QA BPB ranks T at 0.795 (0.746 to 0.836); D = -0.277 (-0.369 to -0.190).
+- K2: conditional accuracy ranks T at 0.505 (0.433 to 0.576); D = -0.184 (-0.294 to -0.073).
+- K3: against M arithmetic, strict gives 0.460 (0.392 to 0.530), conditional 0.361 (0.298 to 0.429, reversed), math BPB 0.863 (0.828 to 0.896).
+- K4: partial tau of strict with T given OBE Easy BPB is 0.065 (-0.072 to 0.192); given QA BPB 0.076 (-0.039 to 0.182).
+- Scores: strict mean 0.786, SD 0.049 (0.647 to 0.864); conditional 0.846, SD 0.056; answered share 0.85 to 0.98 (median 0.94, r with conditional -0.39); largest capped share 0.090. Ten repeats: mean 0.825, SD 0.023. Split-half r 0.93. Reliability: strict 0.77, T 0.90; ceiling for strict against T 0.81 (point values).
+- Forecast (16.17): "not supported", a stop at look 1 with chance about 0.5. The outcome matches.
+
+Independent adversarial review: every cell was rescored from the saved generations with the runner's rule and matched; the analysis rerun is byte-identical; joins are by run label (weights agree within 0.0004). No sign flip helps (1 - 0.518 = 0.482).
+
+Exploratory, post hoc: the teacher prompt holds the gold solution. In 7.9% of correct generations the gold number never appears in the working before `####`. Problem identity explains 59% of per-problem accuracy variance, the run 3.3%. Strict accuracy ranks the synthetic math data share in reverse (0.362, 0.308 to 0.425). So this score mostly measures how little the student disturbs a teacher that holds the answer, not the student's math.
+
+Scope (16.21): logit mixing with a teacher (Tulu 3 8B, H = 0.7, my implementation), one task, one level, a 160M Llama student, a 360M Qwen3 target at 3e18 FLOPs. It does not test Marin's no-teacher hinted evals (PR 11905), larger runs, or whether hinted evals carry signal in general. The line is closed: stage 2 is barred by 16.11 and another H, teacher or task by 16.19.
