@@ -14,3 +14,4 @@ experiments/marin_mixture_research/data/
 *.ckpt
 local/
 notes/marin/final/video/records/
+experiments/marin_seed_noise/local/

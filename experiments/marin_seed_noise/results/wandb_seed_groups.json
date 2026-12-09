@@ -1,0 +1,2859 @@
+{
+ "groups": [
+  {
+   "project": "marin",
+   "user": "held",
+   "key": "adamh-scaling-ladder-nemotron-optimal-1e+21-v5-##",
+   "n": 2,
+   "runs": [
+    "adamh-scaling-ladder-nemotron-optimal-1e+21-v5-seed62746-659a1b",
+    "adamh-scaling-ladder-nemotron-optimal-1e+21-v5-seed42-e251d0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.000005513819445e+21,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.7439399361610413,
+     0.7435868978500366
+    ],
+    "mean": 0.7437634170055389,
+    "sd": 0.0002496357837300253
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     0.9968473315238952,
+     0.997244656085968
+    ],
+    "mean": 0.9970459938049316,
+    "sd": 0.0002809508921736981
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "held",
+   "key": "adamh-scaling-ladder-nemotron-optimal-1e+22-v5-##",
+   "n": 2,
+   "runs": [
+    "adamh-scaling-ladder-nemotron-optimal-1e+22-v5-seed62746-10f597",
+    "adamh-scaling-ladder-nemotron-optimal-1e+22-v5-seed42-deeff4"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 9.999954550919371e+21,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.6637059450149536,
+     0.6647558212280273
+    ],
+    "mean": 0.6642308831214905,
+    "sd": 0.0007423745896708875
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     0.9165496230125428,
+     0.9177284240722656
+    ],
+    "mean": 0.9171390235424042,
+    "sd": 0.0008335382229998728
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "kevinxli",
+   "key": "qwen2.5-7b-instruct-aime24-#",
+   "n": 3,
+   "runs": [
+    "qwen2.5-7b-instruct-aime24-seed43",
+    "qwen2.5-7b-instruct-aime24-seed42",
+    "qwen2.5-7b-instruct-aime24-seed44"
+   ],
+   "config_diff": [
+    "cli_configs.value.model_args"
+   ],
+   "same_step": true,
+   "flops": null,
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "kevinxli",
+   "key": "qwen2.5-7b-instruct-aime25-#",
+   "n": 3,
+   "runs": [
+    "qwen2.5-7b-instruct-aime25-seed44",
+    "qwen2.5-7b-instruct-aime25-seed42",
+    "qwen2.5-7b-instruct-aime25-seed43"
+   ],
+   "config_diff": [
+    "cli_configs.value.model_args"
+   ],
+   "same_step": true,
+   "flops": null,
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "kevinxli",
+   "key": "qwen2.5-7b-instruct-run1-aime24-#",
+   "n": 4,
+   "runs": [
+    "qwen2.5-7b-instruct-run1-aime24-seed44",
+    "qwen2.5-7b-instruct-run1-aime24-seed43",
+    "qwen2.5-7b-instruct-run1-aime24-seed43",
+    "qwen2.5-7b-instruct-run1-aime24-seed42"
+   ],
+   "config_diff": [
+    "cli_configs.value.batch_size",
+    "cli_configs.value.batch_sizes",
+    "cli_configs.value.bootstrap_iters",
+    "cli_configs.value.gen_kwargs.do_sample",
+    "cli_configs.value.gen_kwargs.temperature",
+    "cli_configs.value.gen_kwargs.top_p",
+    "cli_configs.value.model",
+    "cli_configs.value.model_args",
+    "task_configs.value.aime24.description",
+    "task_configs.value.aime24.doc_to_target",
+    "task_configs.value.aime24.doc_to_text",
+    "task_configs.value.aime24.fewshot_delimiter"
+   ],
+   "same_step": false,
+   "flops": null,
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "kevinxli",
+   "key": "qwen2.5-7b-instruct-run1-aime25-#",
+   "n": 3,
+   "runs": [
+    "qwen2.5-7b-instruct-run1-aime25-seed42",
+    "qwen2.5-7b-instruct-run1-aime25-seed43",
+    "qwen2.5-7b-instruct-run1-aime25-seed44"
+   ],
+   "config_diff": [
+    "cli_configs.value.model_args"
+   ],
+   "same_step": true,
+   "flops": null,
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "curation-fineweb_edu_10k-expfm_natural-2e+19-d512-l6-b64-#",
+   "n": 3,
+   "runs": [
+    "curation-fineweb_edu_10k-expFM_natural-2e+19-d512-L6-B64-seed13",
+    "curation-fineweb_edu_10k-expFM_natural-2e+19-d512-L6-B64-seed21",
+    "curation-fineweb_edu_10k-expFM_natural-2e+19-d512-L6-B64-seed7"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.800003651680128e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.491432547569275,
+     1.5003869533538818,
+     1.459750771522522
+    ],
+    "mean": 1.4838567574818928,
+    "sd": 0.02135109517200211
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.5789217948913574,
+     1.5842329263687134,
+     1.5043020248413086
+    ],
+    "mean": 1.5558189153671265,
+    "sd": 0.04469389820187167
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "stackexchange-qa-vote-geq-5-rm-duplicate-200k-#",
+   "n": 2,
+   "runs": [
+    "stackexchange-qa-vote-geq-5-rm-duplicate-200k--752c35",
+    "stackexchange-qa-vote-geq-5-rm-duplicate-200k--48889a"
+   ],
+   "config_diff": [
+    "eval_harness_steps.value",
+    "supervised_data.value.mbpp.input_field",
+    "supervised_data.value.mbpp.train_urls",
+    "supervised_data.value.mbpp.validation_urls",
+    "supervised_data.value.openai_humaneval.input_field",
+    "supervised_data.value.openai_humaneval.train_urls",
+    "supervised_data.value.openai_humaneval.validation_urls",
+    "update_hessian_steps.value"
+   ],
+   "same_step": true,
+   "flops": 3.620109840752019e+20,
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.236455321311951,
+     1.2303071022033691
+    ],
+    "mean": 1.23338121175766,
+    "sd": 0.004347447423898876
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_fit079_#_data0#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_fit079_seed2_data0-5481f1",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_fit079_seed1_data0-4afa20",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_fit079_seed0_data0-81ee89"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9876638054847716,
+     0.9843429327011108,
+     0.9870482087135316
+    ],
+    "mean": 0.9863516489664713,
+    "sd": 0.0017666198295709242
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_fit079_#_data1#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_fit079_seed2_data1-22beef",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_fit079_seed1_data1-addba5",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_fit079_seed0_data1-118a25"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9870679974555968,
+     0.983524203300476,
+     0.9867585301399232
+    ],
+    "mean": 0.985783576965332,
+    "sd": 0.001962783615926953
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_fit079_#_data2#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_fit079_seed2_data2-787171",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_fit079_seed1_data2-db1aac",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_fit079_seed0_data2-9ae0dc"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.986806333065033,
+     0.9832323789596558,
+     0.9865272641181946
+    ],
+    "mean": 0.9855219920476278,
+    "sd": 0.001987766570483541
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_novel_#_data0#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_novel_seed2_data0-9fe16d",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_novel_seed1_data0-70475a",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_novel_seed0_data0-06a55f"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9969930648803712,
+     0.9930666089057922,
+     0.9967321753501892
+    ],
+    "mean": 0.9955972830454508,
+    "sd": 0.002195506669903879
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_novel_#_data1#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_novel_seed2_data1-76a99a",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_novel_seed1_data1-e08957",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_novel_seed0_data1-a6abed"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9976298213005066,
+     0.9940599799156188,
+     0.9971550703048706
+    ],
+    "mean": 0.996281623840332,
+    "sd": 0.0019385879972613242
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_novel_#_data2#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_novel_seed2_data2-09209c",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_novel_seed1_data2-3edd07",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_novel_seed0_data2-5acf57"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.997584342956543,
+     0.9937120079994202,
+     0.9970489740371704
+    ],
+    "mean": 0.9961151083310446,
+    "sd": 0.002098290583510141
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_tied_#_data0#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_tied_seed2_data0-3bfcff",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_tied_seed1_data0-c2d3d7",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_tied_seed0_data0-d5c201"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.988357424736023,
+     0.985117256641388,
+     0.9877050518989564
+    ],
+    "mean": 0.9870599110921224,
+    "sd": 0.0017137173967297665
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_tied_#_data1#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_tied_seed2_data1-d305a8",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_tied_seed1_data1-16e22b",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_tied_seed0_data1-7d9356"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.98805969953537,
+     0.983900547027588,
+     0.9877809286117554
+    ],
+    "mean": 0.9865803917249044,
+    "sd": 0.00232499548564391
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_cap4_shared_bounded_ensemble_kl0_#_cross_tied_#_data2#",
+   "n": 3,
+   "runs": [
+    "branch_cap4_shared_bounded_ensemble_kl0_seed2_cross_tied_seed2_data2-57628d",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed1_cross_tied_seed1_data2-ff267e",
+    "branch_cap4_shared_bounded_ensemble_kl0_seed0_cross_tied_seed0_data2-88585b"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9886868596076964,
+     0.9850826263427734,
+     0.9878200888633728
+    ],
+    "mean": 0.9871965249379476,
+    "sd": 0.0018812890085824557
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_observed_cap10_best_#_fit_maximin_00#",
+   "n": 2,
+   "runs": [
+    "branch_observed_cap10_best_seed0_fit_maximin_00-01e3e1",
+    "branch_observed_cap10_best_seed0_fit_maximin_00-df9911"
+   ],
+   "config_diff": [
+    "trainer.value.per_device_eval_parallelism",
+    "trainer.value.per_device_parallelism"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0222076177597046,
+     1.0221538543701172
+    ],
+    "mean": 1.0221807360649109,
+    "sd": 3.801645735682642e-05
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_fit079_#_data0#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_fit079_seed2_data0-b9d218",
+    "branch_proportional_control_seed1_cross_fit079_seed1_data0-50500a",
+    "branch_proportional_control_seed0_cross_fit079_seed0_data0-b86ce2"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9968347549438475,
+     0.9928005933761596,
+     0.9951760172843932
+    ],
+    "mean": 0.9949371218681334,
+    "sd": 0.002027663224868752
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_fit079_#_data1#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_fit079_seed2_data1-c19884",
+    "branch_proportional_control_seed1_cross_fit079_seed1_data1-031e9d",
+    "branch_proportional_control_seed0_cross_fit079_seed0_data1-9aa47a"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9959810376167296,
+     0.992676854133606,
+     0.9941735863685608
+    ],
+    "mean": 0.9942771593729655,
+    "sd": 0.0016545249009815087
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_fit079_#_data2#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_fit079_seed2_data2-cc8e32",
+    "branch_proportional_control_seed1_cross_fit079_seed1_data2-3ee5e4",
+    "branch_proportional_control_seed0_cross_fit079_seed0_data2-c4c359"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9953230619430542,
+     0.9915174245834352,
+     0.9935197234153748
+    ],
+    "mean": 0.9934534033139547,
+    "sd": 0.0019036852930884608
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_novel_#_data0#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_novel_seed2_data0-b72790",
+    "branch_proportional_control_seed1_cross_novel_seed1_data0-e4998d",
+    "branch_proportional_control_seed0_cross_novel_seed0_data0-b045ec"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0125871896743774,
+     1.0087286233901978,
+     1.0101232528686523
+    ],
+    "mean": 1.0104796886444092,
+    "sd": 0.0019538214578183936
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_novel_#_data1#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_novel_seed2_data1-021fd5",
+    "branch_proportional_control_seed1_cross_novel_seed1_data1-dbef2d",
+    "branch_proportional_control_seed0_cross_novel_seed0_data1-4ca795"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.012891173362732,
+     1.0091047286987305,
+     1.0105775594711304
+    ],
+    "mean": 1.0108578205108643,
+    "sd": 0.0019087169738284486
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_novel_#_data2#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_novel_seed2_data2-685e83",
+    "branch_proportional_control_seed1_cross_novel_seed1_data2-4d44f2",
+    "branch_proportional_control_seed0_cross_novel_seed0_data2-cfc88d"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0115445852279663,
+     1.007778525352478,
+     1.00940203666687
+    ],
+    "mean": 1.0095750490824382,
+    "sd": 0.0018889816617416524
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_tied_#_data0#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_tied_seed2_data0-8ed45e",
+    "branch_proportional_control_seed1_cross_tied_seed1_data0-9b3934",
+    "branch_proportional_control_seed0_cross_tied_seed0_data0-7c2a7d"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0360848903656006,
+     1.0322538614273071,
+     1.0340683460235596
+    ],
+    "mean": 1.0341356992721558,
+    "sd": 0.0019164023655231744
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_tied_#_data1#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_tied_seed2_data1-8ed915",
+    "branch_proportional_control_seed1_cross_tied_seed1_data1-5f8c27",
+    "branch_proportional_control_seed0_cross_tied_seed0_data1-94c8ca"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0360510349273682,
+     1.0318692922592163,
+     1.033616304397583
+    ],
+    "mean": 1.0338455438613892,
+    "sd": 0.002100275216366905
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_proportional_control_#_cross_tied_#_data2#",
+   "n": 3,
+   "runs": [
+    "branch_proportional_control_seed2_cross_tied_seed2_data2-eac114",
+    "branch_proportional_control_seed1_cross_tied_seed1_data2-0405db",
+    "branch_proportional_control_seed0_cross_tied_seed0_data2-44c5fa"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0368894338607788,
+     1.032426118850708,
+     1.0347203016281128
+    ],
+    "mean": 1.0346786181132,
+    "sd": 0.0022319494520132953
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_control_incumbent_planned#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_control_incumbent_planned-bc0587",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_control_incumbent_planned-01dd33"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0022814273834229,
+     1.0017058849334717
+    ],
+    "mean": 1.0019936561584473,
+    "sd": 0.00040696996922119275
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_control_proportional#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_control_proportional-c23737",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_control_proportional-7eb2b0"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0090841054916382,
+     1.0079104900360107
+    ],
+    "mean": 1.0084972977638245,
+    "sd": 0.0008298714471795035
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_fit_maximin_26#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_fit_maximin_26-1f6bb4",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_fit_maximin_26-955648"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0385342836380005,
+     1.0355297327041626
+    ],
+    "mean": 1.0370320081710815,
+    "sd": 0.0021245383397371464
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_tied_#_repeat1#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_tied_seed1_repeat1-666396",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_tied_seed0_repeat1-a7e026"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9878258109092712,
+     0.9867985844612122
+    ],
+    "mean": 0.9873121976852417,
+    "sd": 0.0007263587872367478
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_tied_#_repeat2#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_tied_seed1_repeat2-a56948",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_tied_seed0_repeat2-7af6f4"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9884149432182312,
+     0.9875579476356506
+    ],
+    "mean": 0.9879864454269409,
+    "sd": 0.0006059873878896344
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_tied_#_repeat3#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_tied_seed1_repeat3-6967b9",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_tied_seed0_repeat3-7881c8"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9882979393005372,
+     0.9871355295181274
+    ],
+    "mean": 0.9877167344093323,
+    "sd": 0.0008219478396595339
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "branch_shared_bounded_ensemble_kl0p05_#_tied_#_repeat4#",
+   "n": 2,
+   "runs": [
+    "branch_shared_bounded_ensemble_kl0p05_seed1_tied_seed1_repeat4-542908",
+    "branch_shared_bounded_ensemble_kl0p05_seed0_tied_seed0_repeat4-f3a95b"
+   ],
+   "config_diff": [
+    "trainer.value.initialize_from"
+   ],
+   "same_step": true,
+   "flops": 3.000443799135584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.987815260887146,
+     0.9867632985115052
+    ],
+    "mean": 0.9872892796993256,
+    "sd": 0.0007438497293686902
+   },
+   "clean": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "fiberrep_i03_#",
+   "n": 4,
+   "runs": [
+    "fiberrep_i03_seed20260715",
+    "fiberrep_i03_seed20260714",
+    "fiberrep_i03_seed20260713",
+    "fiberrep_i03_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.109123468399048,
+     1.1068660020828247,
+     1.1057473421096802,
+     1.1072391271591189
+    ],
+    "mean": 1.1072439849376678,
+    "sd": 0.0014041951992436253
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3672508001327517,
+     1.3654658794403076,
+     1.3655281066894531,
+     1.364555597305298
+    ],
+    "mean": 1.3657000958919525,
+    "sd": 0.0011253145174104368
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "fiberrep_i06_#",
+   "n": 4,
+   "runs": [
+    "fiberrep_i06_seed20260715",
+    "fiberrep_i06_seed20260714",
+    "fiberrep_i06_seed20260713",
+    "fiberrep_i06_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.101606369018555,
+     1.1000235080718994,
+     1.0998634099960327,
+     1.1010712385177612
+    ],
+    "mean": 1.100641131401062,
+    "sd": 0.0008372544317838943
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3676977157592771,
+     1.3655415773391724,
+     1.3645713329315186,
+     1.365716814994812
+    ],
+    "mean": 1.365881860256195,
+    "sd": 0.0013112138750943265
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "fiberrep_i09_#",
+   "n": 4,
+   "runs": [
+    "fiberrep_i09_seed20260715",
+    "fiberrep_i09_seed20260714",
+    "fiberrep_i09_seed20260713",
+    "fiberrep_i09_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1006700992584229,
+     1.1012762784957886,
+     1.1000547409057615,
+     1.1016796827316284
+    ],
+    "mean": 1.1009202003479004,
+    "sd": 0.0007106747356191164
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3713215589523315,
+     1.3699337244033811,
+     1.36898672580719,
+     1.3695493936538696
+    ],
+    "mean": 1.3699478507041931,
+    "sd": 0.000994954436472685
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "fiberrep_i12_#",
+   "n": 4,
+   "runs": [
+    "fiberrep_i12_seed20260715",
+    "fiberrep_i12_seed20260714",
+    "fiberrep_i12_seed20260713",
+    "fiberrep_i12_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.106691598892212,
+     1.104176044464111,
+     1.1041014194488523,
+     1.1044760942459106
+    ],
+    "mean": 1.1048612892627716,
+    "sd": 0.001230903612369579
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.376238226890564,
+     1.3752450942993164,
+     1.374892234802246,
+     1.3750414848327637
+    ],
+    "mean": 1.3753542602062225,
+    "sd": 0.0006067976605146463
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "fiberrep_i15_#",
+   "n": 4,
+   "runs": [
+    "fiberrep_i15_seed20260715",
+    "fiberrep_i15_seed20260714",
+    "fiberrep_i15_seed20260713",
+    "fiberrep_i15_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1120905876159668,
+     1.1092441082000732,
+     1.1091758012771606,
+     1.1110002994537354
+    ],
+    "mean": 1.110377699136734,
+    "sd": 0.0014202353060373545
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3840540647506714,
+     1.3816328048706057,
+     1.3830795288085938,
+     1.3829857110977173
+    ],
+    "mean": 1.382938027381897,
+    "sd": 0.0009952288853984116
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "optfiberrep_i03_#",
+   "n": 4,
+   "runs": [
+    "optfiberrep_i03_seed20260714",
+    "optfiberrep_i03_seed20260712",
+    "optfiberrep_i03_seed20260715",
+    "optfiberrep_i03_seed20260713"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.106865167617798,
+     1.106512188911438,
+     1.1086061000823977,
+     1.10513174533844
+    ],
+    "mean": 1.1067788004875183,
+    "sd": 0.0014294935568520625
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.362045407295227,
+     1.3584442138671875,
+     1.3629339933395386,
+     1.3597534894943235
+    ],
+    "mean": 1.3607942759990692,
+    "sd": 0.0020615324712048616
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "optfiberrep_i05_#",
+   "n": 4,
+   "runs": [
+    "optfiberrep_i05_seed20260714",
+    "optfiberrep_i05_seed20260715",
+    "optfiberrep_i05_seed20260712",
+    "optfiberrep_i05_seed20260713"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0994938611984253,
+     1.101712346076965,
+     1.0990580320358276,
+     1.0974366664886477
+    ],
+    "mean": 1.0994252264499664,
+    "sd": 0.0017630304756709246
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3594954013824463,
+     1.3606204986572266,
+     1.358273983001709,
+     1.3571467399597168
+    ],
+    "mean": 1.3588841557502747,
+    "sd": 0.0015032667013034284
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "optfiberrep_i06_#",
+   "n": 4,
+   "runs": [
+    "optfiberrep_i06_seed20260712",
+    "optfiberrep_i06_seed20260713",
+    "optfiberrep_i06_seed20260714",
+    "optfiberrep_i06_seed20260715"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0987709760665894,
+     1.0969387292861938,
+     1.0967072248458862,
+     1.0999910831451416
+    ],
+    "mean": 1.0981020033359528,
+    "sd": 0.0015614908037956442
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3588449954986572,
+     1.358978033065796,
+     1.3591866493225098,
+     1.361070990562439
+    ],
+    "mean": 1.3595201671123505,
+    "sd": 0.0010434004539414039
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "optfiberrep_i07_#",
+   "n": 4,
+   "runs": [
+    "optfiberrep_i07_seed20260714",
+    "optfiberrep_i07_seed20260715",
+    "optfiberrep_i07_seed20260713",
+    "optfiberrep_i07_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.097988486289978,
+     1.0985229015350342,
+     1.095622420310974,
+     1.096652865409851
+    ],
+    "mean": 1.0971966683864594,
+    "sd": 0.0013114684692167387
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3614263534545898,
+     1.3608629703521729,
+     1.359687089920044,
+     1.3580682277679443
+    ],
+    "mean": 1.3600111603736877,
+    "sd": 0.0014841788375019303
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "optfiberrep_i09_#",
+   "n": 4,
+   "runs": [
+    "optfiberrep_i09_seed20260712",
+    "optfiberrep_i09_seed20260714",
+    "optfiberrep_i09_seed20260713",
+    "optfiberrep_i09_seed20260715"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.096714973449707,
+     1.0959346294403076,
+     1.0927518606185913,
+     1.098685383796692
+    ],
+    "mean": 1.0960217118263245,
+    "sd": 0.0024681484495362445
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3611156940460205,
+     1.36275315284729,
+     1.3595006465911863,
+     1.362995982170105
+    ],
+    "mean": 1.3615913689136505,
+    "sd": 0.0016248145245961177
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "optfiberrep_i17_#",
+   "n": 4,
+   "runs": [
+    "optfiberrep_i17_seed20260713",
+    "optfiberrep_i17_seed20260715",
+    "optfiberrep_i17_seed20260712",
+    "optfiberrep_i17_seed20260714"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1008517742156982,
+     1.1046030521392822,
+     1.1032606363296509,
+     1.1019829511642456
+    ],
+    "mean": 1.1026746034622192,
+    "sd": 0.0016189953865530984
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3735431432724,
+     1.3770664930343628,
+     1.3752529621124268,
+     1.377672553062439
+    ],
+    "mean": 1.375883787870407,
+    "sd": 0.001868602926269071
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap4_observed_cap4_best_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap4_observed_cap4_best_seed2-06edf0",
+    "prefix_cap4_observed_cap4_best_seed1-03c83d",
+    "prefix_cap4_observed_cap4_best_seed0-297a23"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1240203380584717,
+     1.129608988761902,
+     1.130965232849121
+    ],
+    "mean": 1.1281981865564983,
+    "sd": 0.0036811225272159165
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap4_proportional_control_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap4_proportional_control_seed2-ed1202",
+    "prefix_cap4_proportional_control_seed0-0e569a",
+    "prefix_cap4_proportional_control_seed1-30b757"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.135096549987793,
+     1.1452181339263916,
+     1.1350688934326172
+    ],
+    "mean": 1.1384611924489338,
+    "sd": 0.005851699310337301
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap4_shared_bounded_ensemble_kl0_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap4_shared_bounded_ensemble_kl0_seed0-856708",
+    "prefix_cap4_shared_bounded_ensemble_kl0_seed1-32684b",
+    "prefix_cap4_shared_bounded_ensemble_kl0_seed2-992a85"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0813311338424685,
+     1.0776606798171997,
+     1.0838679075241089
+    ],
+    "mean": 1.0809532403945923,
+    "sd": 0.003120820652459226
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap4_shared_bounded_ensemble_kl0p05_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap4_shared_bounded_ensemble_kl0p05_seed1-8b90fe",
+    "prefix_cap4_shared_bounded_ensemble_kl0p05_seed0-9c322c",
+    "prefix_cap4_shared_bounded_ensemble_kl0p05_seed2-2248d0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0812289714813232,
+     1.0813032388687134,
+     1.079145073890686
+    ],
+    "mean": 1.0805590947469075,
+    "sd": 0.0012251408684635058
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap4_shared_bounded_ensemble_kl0p2_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap4_shared_bounded_ensemble_kl0p2_seed2-57e66f",
+    "prefix_cap4_shared_bounded_ensemble_kl0p2_seed1-cb9f06",
+    "prefix_cap4_shared_bounded_ensemble_kl0p2_seed0-9e1cb1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0905088186264038,
+     1.086072325706482,
+     1.0897284746170044
+    ],
+    "mean": 1.0887698729832966,
+    "sd": 0.0023685027287802542
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap4_shared_bounded_ensemble_kl0p5_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap4_shared_bounded_ensemble_kl0p5_seed0-253d48",
+    "prefix_cap4_shared_bounded_ensemble_kl0p5_seed1-7d502b",
+    "prefix_cap4_shared_bounded_ensemble_kl0p5_seed2-9fb4f6"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.103442907333374,
+     1.095616340637207,
+     1.0964577198028564
+    ],
+    "mean": 1.0985056559244792,
+    "sd": 0.004296430882846006
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap6_shared_bounded_ensemble_kl0_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap6_shared_bounded_ensemble_kl0_seed2-9fab79",
+    "prefix_cap6_shared_bounded_ensemble_kl0_seed1-42ee19",
+    "prefix_cap6_shared_bounded_ensemble_kl0_seed0-743001"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0837132930755615,
+     1.082371950149536,
+     1.0799626111984253
+    ],
+    "mean": 1.0820159514745076,
+    "sd": 0.0019005143851957519
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_cap6_shared_bounded_ensemble_kl0p05_##",
+   "n": 3,
+   "runs": [
+    "prefix_cap6_shared_bounded_ensemble_kl0p05_seed2-cef028",
+    "prefix_cap6_shared_bounded_ensemble_kl0p05_seed1-c308da",
+    "prefix_cap6_shared_bounded_ensemble_kl0p05_seed0-7540c9"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0787962675094604,
+     1.0780601501464844,
+     1.0779409408569336
+    ],
+    "mean": 1.0782657861709595,
+    "sd": 0.0004632607813663285
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_observed_cap10_best_##",
+   "n": 3,
+   "runs": [
+    "prefix_observed_cap10_best_seed1-a169bb",
+    "prefix_observed_cap10_best_seed2-fea6f0",
+    "prefix_observed_cap10_best_seed0-c3f2d8"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1038151979446411,
+     1.109305500984192,
+     1.1073999404907229
+    ],
+    "mean": 1.1068402131398518,
+    "sd": 0.002787620472196649
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_proportional_control_##",
+   "n": 3,
+   "runs": [
+    "prefix_proportional_control_seed2-0bd984",
+    "prefix_proportional_control_seed1-4d8226",
+    "prefix_proportional_control_seed0-105401"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1430065631866455,
+     1.1312310695648191,
+     1.1350176334381104
+    ],
+    "mean": 1.1364184220631917,
+    "sd": 0.006011424048304728
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_shared_bounded_ensemble_kl0p05_##",
+   "n": 3,
+   "runs": [
+    "prefix_shared_bounded_ensemble_kl0p05_seed2-ecb1e4",
+    "prefix_shared_bounded_ensemble_kl0p05_seed1-4640df",
+    "prefix_shared_bounded_ensemble_kl0p05_seed0-543050"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.082261562347412,
+     1.0814449787139893,
+     1.0788463354110718
+    ],
+    "mean": 1.0808509588241577,
+    "sd": 0.0017834204436455111
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_shared_bounded_ensemble_kl0p2_##",
+   "n": 3,
+   "runs": [
+    "prefix_shared_bounded_ensemble_kl0p2_seed0-a2f1a1",
+    "prefix_shared_bounded_ensemble_kl0p2_seed2-56430f",
+    "prefix_shared_bounded_ensemble_kl0p2_seed1-47dfb0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.086716890335083,
+     1.0887771844863892,
+     1.0888773202896118
+    ],
+    "mean": 1.0881237983703613,
+    "sd": 0.0012194463742083081
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "prefix_shared_bounded_ensemble_kl0p5_##",
+   "n": 3,
+   "runs": [
+    "prefix_shared_bounded_ensemble_kl0p5_seed0-d724b9",
+    "prefix_shared_bounded_ensemble_kl0p5_seed2-16c21a",
+    "prefix_shared_bounded_ensemble_kl0p5_seed1-7e17f6"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.394767249060659e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0937159061431885,
+     1.0952929258346558,
+     1.0919398069381714
+    ],
+    "mean": 1.0936495463053386,
+    "sd": 0.0016775441289425892
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "wsd80_repeat_boundary_#",
+   "n": 4,
+   "runs": [
+    "wsd80_repeat_boundary_seed20260715",
+    "wsd80_repeat_boundary_seed20260714",
+    "wsd80_repeat_boundary_seed20260713",
+    "wsd80_repeat_boundary_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.116977334022522,
+     1.114669919013977,
+     1.1139189004898071,
+     1.1149348020553589
+    ],
+    "mean": 1.1151252388954163,
+    "sd": 0.0013075538348612597
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3911007642745972,
+     1.388507843017578,
+     1.387515425682068,
+     1.389176368713379
+    ],
+    "mean": 1.3890751004219055,
+    "sd": 0.001513047208760185
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "wsd80_repeat_constant_#",
+   "n": 4,
+   "runs": [
+    "wsd80_repeat_constant_seed20260715",
+    "wsd80_repeat_constant_seed20260714",
+    "wsd80_repeat_constant_seed20260713",
+    "wsd80_repeat_constant_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1006700992584229,
+     1.1012762784957886,
+     1.1000547409057615,
+     1.1016796827316284
+    ],
+    "mean": 1.1009202003479004,
+    "sd": 0.0007106747356191164
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3713215589523315,
+     1.3699337244033811,
+     1.36898672580719,
+     1.3695493936538696
+    ],
+    "mean": 1.3699478507041931,
+    "sd": 0.000994954436472685
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "wsd80_repeat_global_#",
+   "n": 4,
+   "runs": [
+    "wsd80_repeat_global_seed20260715",
+    "wsd80_repeat_global_seed20260714",
+    "wsd80_repeat_global_seed20260713",
+    "wsd80_repeat_global_seed20260712"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1349088069044142e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1073033809661863,
+     1.1055039167404177,
+     1.1035358905792236,
+     1.1048239469528198
+    ],
+    "mean": 1.1052917838096619,
+    "sd": 0.0015698785368903447
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3806395530700684,
+     1.3801181316375732,
+     1.3779914379119873,
+     1.3769967555999756
+    ],
+    "mean": 1.3789364695549011,
+    "sd": 0.001727463822129681
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-2e19-#-#",
+   "n": 2,
+   "runs": [
+    "delphi-seed-repeats-2e19-seed62746-2026.09.22",
+    "delphi-seed-repeats-2e19-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.7999876855955456e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9485639333724976,
+     0.9469181895256042
+    ],
+    "mean": 0.9477410614490509,
+    "sd": 0.001163716634234295
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.1814191341400146,
+     1.181516170501709
+    ],
+    "mean": 1.1814676523208618,
+    "sd": 6.861506937573548e-05
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-2e20-#-#",
+   "n": 2,
+   "runs": [
+    "delphi-seed-repeats-2e20-seed62746-2026.09.22",
+    "delphi-seed-repeats-2e20-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.8000111058535685e+20,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.817338764667511,
+     0.8171029686927795
+    ],
+    "mean": 0.8172208666801453,
+    "sd": 0.00016673293270909678
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.0639822483062744,
+     1.063709735870361
+    ],
+    "mean": 1.0638459920883179,
+    "sd": 0.00019269539139196452
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-3e18-#-#",
+   "n": 3,
+   "runs": [
+    "delphi-seed-repeats-3e18-seed0-2026.09.22",
+    "delphi-seed-repeats-3e18-seed62746-2026.09.22",
+    "delphi-seed-repeats-3e18-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.9999967800131584e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0798274278640747,
+     1.0832606554031372,
+     1.079714059829712
+    ],
+    "mean": 1.0809340476989746,
+    "sd": 0.0020156985475525318
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.2921150922775269,
+     1.2942852973937988,
+     1.2928682565689087
+    ],
+    "mean": 1.2930895487467449,
+    "sd": 0.0011018961986738337
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-3e19-#-#",
+   "n": 2,
+   "runs": [
+    "delphi-seed-repeats-3e19-seed62746-2026.09.22",
+    "delphi-seed-repeats-3e19-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 2.999967833436822e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9151257872581482,
+     0.9163559079170228
+    ],
+    "mean": 0.9157408475875854,
+    "sd": 0.0008698266595679095
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.1526789665222168,
+     1.15338397026062
+    ],
+    "mean": 1.1530314683914185,
+    "sd": 0.0004985129241866975
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-3e20-#-#",
+   "n": 2,
+   "runs": [
+    "delphi-seed-repeats-3e20-seed62746-2026.09.22",
+    "delphi-seed-repeats-3e20-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 3.000003337783974e+20,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.7943862676620483,
+     0.7938600182533264
+    ],
+    "mean": 0.7941231429576874,
+    "sd": 0.0003721145255026834
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.0427970886230469,
+     1.0413345098495483
+    ],
+    "mean": 1.0420657992362976,
+    "sd": 0.0010341993687603178
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-5e19-#-#",
+   "n": 3,
+   "runs": [
+    "delphi-seed-repeats-5e19-seed0-2026.09.22",
+    "delphi-seed-repeats-5e19-seed62746-2026.09.22",
+    "delphi-seed-repeats-5e19-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 5.299984182052022e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8803654313087463,
+     0.879534125328064,
+     0.8802176117897034
+    ],
+    "mean": 0.8800390561421713,
+    "sd": 0.00044348505930728746
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.1220154762268066,
+     1.1226989030838013,
+     1.1217670440673828
+    ],
+    "mean": 1.1221604744593303,
+    "sd": 0.00048255432046176894
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-6e20-#-#",
+   "n": 3,
+   "runs": [
+    "delphi-seed-repeats-6e20-seed62746-2026.09.22",
+    "delphi-seed-repeats-6e20-seed0-2026.09.22",
+    "delphi-seed-repeats-6e20-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 5.499985845264045e+20,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.7658366560935974,
+     0.7655478715896606,
+     0.7653754949569702
+    ],
+    "mean": 0.7655866742134094,
+    "sd": 0.00023301637537126896
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.0163021087646484,
+     1.0162216424942017,
+     1.015594720840454
+    ],
+    "mean": 1.016039490699768,
+    "sd": 0.0003872775180481389
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-9e18-#-#",
+   "n": 3,
+   "runs": [
+    "delphi-seed-repeats-9e18-seed0-2026.09.22",
+    "delphi-seed-repeats-9e18-seed62746-2026.09.22",
+    "delphi-seed-repeats-9e18-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 8.99999207950123e+18,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.9909707307815552,
+     0.9896824955940248,
+     0.9905166029930116
+    ],
+    "mean": 0.9903899431228638,
+    "sd": 0.0006533907840085118
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.2191754579544067,
+     1.2199270725250244,
+     1.221544623374939
+    ],
+    "mean": 1.2202157179514568,
+    "sd": 0.001210670613384012
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "delphi-seed-repeats-9e19-#-#",
+   "n": 2,
+   "runs": [
+    "delphi-seed-repeats-9e19-seed62746-2026.09.22",
+    "delphi-seed-repeats-9e19-seed42-2026.09.22"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 9.000041285008805e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8516921401023865,
+     0.8526549935340881
+    ],
+    "mean": 0.8521735668182373,
+    "sd": 0.0006808401908449822
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.0960127115249634,
+     1.0948073863983154
+    ],
+    "mean": 1.0954100489616394,
+    "sd": 0.0008522935705872991
+   },
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-001-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-001-screen-seed-0",
+    "QD-001-screen-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.591229521666507e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-001-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-001-screen-eval-seed-1",
+    "QD-001-screen-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-002-extended-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-002-extended-eval-seed-1",
+    "QD-002-extended-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-002-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-002-screen-seed-1",
+    "QD-002-screen-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.591229521666507e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-002-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-002-screen-eval-seed-1",
+    "QD-002-screen-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-003-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-003-screen-seed-1",
+    "QD-003-screen-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.591229521666507e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-003-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-003-screen-eval-seed-1",
+    "QD-003-screen-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-004-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-004-screen-seed-1",
+    "QD-004-screen-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.591229521666507e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-004-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-004-screen-eval-seed-0",
+    "QD-004-screen-eval-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-005-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-005-screen-seed-0",
+    "QD-005-screen-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.186007355674853e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-005-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-005-screen-eval-seed-1",
+    "QD-005-screen-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c0-extended-#",
+   "n": 2,
+   "runs": [
+    "QD-C0-extended-seed-0",
+    "QD-C0-extended-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.768628575982584e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c0-extended-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C0-extended-eval-seed-1",
+    "QD-C0-extended-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c0-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-C0-screen-seed-1",
+    "QD-C0-screen-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 3.760623027360891e+17,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c0-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C0-screen-eval-seed-1",
+    "QD-C0-screen-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c1-extended-#",
+   "n": 2,
+   "runs": [
+    "QD-C1-extended-seed-1",
+    "QD-C1-extended-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.1863349281919548e+20,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c1-extended-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C1-extended-eval-seed-1",
+    "QD-C1-extended-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c1-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-C1-screen-seed-1",
+    "QD-C1-screen-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.591229521666507e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c1-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C1-screen-eval-seed-1",
+    "QD-C1-screen-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c2-extended-#",
+   "n": 2,
+   "runs": [
+    "QD-C2-extended-seed-1",
+    "QD-C2-extended-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.768628575982584e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c2-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-C2-screen-seed-0",
+    "QD-C2-screen-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 3.760623027360891e+17,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c2-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C2-screen-eval-seed-0",
+    "QD-C2-screen-eval-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c3-extended-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C3-extended-eval-seed-1",
+    "QD-C3-extended-eval-seed-0"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c3-screen-#",
+   "n": 2,
+   "runs": [
+    "QD-C3-screen-seed-0",
+    "QD-C3-screen-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 6.591229521666507e+18,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "russell-power",
+   "key": "qd-c3-screen-eval-#",
+   "n": 2,
+   "runs": [
+    "QD-C3-screen-eval-seed-0",
+    "QD-C3-screen-eval-seed-1"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": null,
+   "clean": true
+  },
+  {
+   "project": "marin",
+   "user": "when",
+   "key": "n02-faults-#",
+   "n": 4,
+   "runs": [
+    "n02-faults-seed1",
+    "n02-faults-seed2",
+    "n02-faults-seed2",
+    "n02-faults-seed0"
+   ],
+   "config_diff": [
+    "driver_commit.value"
+   ],
+   "same_step": true,
+   "flops": null,
+   "clean": false
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mix-baseline-#-from10pct#-rno2a",
+   "n": 3,
+   "runs": [
+    "h100-d512-mix-baseline-seed0-from10pct-20260826-rno2a",
+    "h100-d512-mix-baseline-seed2-from10pct-20260826-rno2a",
+    "h100-d512-mix-baseline-seed1-from10pct-20260826-rno2a"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0998780727386477,
+     1.0990054607391355,
+     1.097049355506897
+    ],
+    "mean": 1.0986442963282268,
+    "sd": 0.0014485303217679543
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3465325832366943,
+     1.3475050926208496,
+     1.3450101613998413
+    ],
+    "mean": 1.3463492790857952,
+    "sd": 0.0012575256491193984
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.877860426902771,
+     0.8776863813400269,
+     0.8767565488815308
+    ],
+    "mean": 0.8774344523747762,
+    "sd": 0.0005934962713391817
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mix-proportional-#-from10pct#-rno2a",
+   "n": 10,
+   "runs": [
+    "h100-d512-mix-proportional-seed4-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed3-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed2-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed0-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed1-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed9-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed8-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed7-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed6-from10pct-20260826-rno2a",
+    "h100-d512-mix-proportional-seed5-from10pct-20260826-rno2a"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.120117425918579,
+     1.1221246719360352,
+     1.1216052770614624,
+     1.12159264087677,
+     1.1182879209518433,
+     1.122675895690918,
+     1.1220405101776123,
+     1.1193376779556274,
+     1.1201927661895752,
+     1.1209204196929932
+    ],
+    "mean": 1.1208895206451417,
+    "sd": 0.0013867341815903375
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3632065057754517,
+     1.3621560335159302,
+     1.3636901378631592,
+     1.362179160118103,
+     1.360857009887695,
+     1.3610427379608154,
+     1.3629395961761477,
+     1.3611712455749512,
+     1.3593356609344482,
+     1.364990234375
+    ],
+    "mean": 1.36215683221817,
+    "sd": 0.0016314737610022615
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8792756199836731,
+     0.8795420527458191,
+     0.879327118396759,
+     0.8791101574897766,
+     0.8786352276802063,
+     0.8800204396247864,
+     0.8793306350708008,
+     0.8800016045570374,
+     0.8796754479408264,
+     0.8788491487503052
+    ],
+    "mean": 0.879376745223999,
+    "sd": 0.00045159374156495546
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mix-r-stem-high-pre-swap-#-from10pct#-rno2a",
+   "n": 2,
+   "runs": [
+    "h100-d512-mix-r-stem-high-pre-swap-seed0-from10pct-20260826-rno2a",
+    "h100-d512-mix-r-stem-high-pre-swap-seed1-from10pct-20260826-rno2a"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1002260446548462,
+     1.098246455192566
+    ],
+    "mean": 1.099236249923706,
+    "sd": 0.0013997811327438126
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3472788333892822,
+     1.3467490673065186
+    ],
+    "mean": 1.3470139503479004,
+    "sd": 0.00037460118956482614
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8771215081214905,
+     0.8760883212089539
+    ],
+    "mean": 0.8766049146652222,
+    "sd": 0.0007305734720878371
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mix-r-stem-low-pre-swap-#-from10pct#-rno2a",
+   "n": 2,
+   "runs": [
+    "h100-d512-mix-r-stem-low-pre-swap-seed1-from10pct-20260826-rno2a",
+    "h100-d512-mix-r-stem-low-pre-swap-seed0-from10pct-20260826-rno2a"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.101351022720337,
+     1.100476861000061
+    ],
+    "mean": 1.100913941860199,
+    "sd": 0.0006181256802607718
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3496370315551758,
+     1.347414255142212
+    ],
+    "mean": 1.3485256433486938,
+    "sd": 0.0015717402746682602
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8774294257164001,
+     0.8782845735549927
+    ],
+    "mean": 0.8778569996356964,
+    "sd": 0.0006046808355857966
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mix-u-math-high-pre-swap-#-from10pct#-rno2a",
+   "n": 2,
+   "runs": [
+    "h100-d512-mix-u-math-high-pre-swap-seed1-from10pct-20260826-rno2a",
+    "h100-d512-mix-u-math-high-pre-swap-seed0-from10pct-20260826-rno2a"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1000068187713623,
+     1.0981963872909546
+    ],
+    "mean": 1.0991016030311584,
+    "sd": 0.0012801683766698953
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3498187065124512,
+     1.3450626134872437
+    ],
+    "mean": 1.3474406599998474,
+    "sd": 0.0033630656300782783
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8768892884254456,
+     0.8775634765625
+    ],
+    "mean": 0.8772263824939728,
+    "sd": 0.0004767230035067224
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mix-u-math-low-pre-swap-#-from10pct#-rno2a",
+   "n": 2,
+   "runs": [
+    "h100-d512-mix-u-math-low-pre-swap-seed1-from10pct-20260826-rno2a",
+    "h100-d512-mix-u-math-low-pre-swap-seed0-from10pct-20260826-rno2a"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1014928817749023,
+     1.099762797355652
+    ],
+    "mean": 1.100627839565277,
+    "sd": 0.001223354424877053
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3492121696472168,
+     1.3477838039398191
+    ],
+    "mean": 1.348497986793518,
+    "sd": 0.0010100070777152217
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8765567541122437,
+     0.8775603175163269
+    ],
+    "mean": 0.8770585358142853,
+    "sd": 0.0007096264883779228
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mixprior-5c32d535fde96e01-#-from10pct#",
+   "n": 2,
+   "runs": [
+    "h100-d512-mixprior-5c32d535fde96e01-seed1-from10pct-20260829",
+    "h100-d512-mixprior-5c32d535fde96e01-seed0-from10pct-20260829"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.0991833209991455,
+     1.0995789766311646
+    ],
+    "mean": 1.099381148815155,
+    "sd": 0.0002797707804153146
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3609336614608765,
+     1.359525203704834
+    ],
+    "mean": 1.3602294325828552,
+    "sd": 0.0009959300303124259
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8635383248329163,
+     0.8645319938659668
+    ],
+    "mean": 0.8640351593494415,
+    "sd": 0.0007026301115251144
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mixprior-80a4d4891e8356d1-#-from10pct#",
+   "n": 2,
+   "runs": [
+    "h100-d512-mixprior-80a4d4891e8356d1-seed1-from10pct-20260829",
+    "h100-d512-mixprior-80a4d4891e8356d1-seed0-from10pct-20260829"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.102874994277954,
+     1.1037042140960691
+    ],
+    "mean": 1.1032896041870117,
+    "sd": 0.0005863469564834008
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.360450029373169,
+     1.360692024230957
+    ],
+    "mean": 1.360571026802063,
+    "sd": 0.00017111620495422977
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8655880689620972,
+     0.8663533329963684
+    ],
+    "mean": 0.8659707009792328,
+    "sd": 0.0005411233880313684
+   },
+   "clean": true
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "key": "h100-d512-mixprior-996f489106c7b922-#-from10pct#",
+   "n": 4,
+   "runs": [
+    "h100-d512-mixprior-996f489106c7b922-seed3-from10pct-20260829",
+    "h100-d512-mixprior-996f489106c7b922-seed2-from10pct-20260829",
+    "h100-d512-mixprior-996f489106c7b922-seed1-from10pct-20260829",
+    "h100-d512-mixprior-996f489106c7b922-seed0-from10pct-20260829"
+   ],
+   "config_diff": [],
+   "same_step": true,
+   "flops": 1.0016130022244352e+19,
+   "eval/uncheatable_eval/macro_bpb": {
+    "values": [
+     1.1005769968032837,
+     1.099448323249817,
+     1.105464220046997,
+     1.1007778644561768
+    ],
+    "mean": 1.1015668511390686,
+    "sd": 0.0026633285198461526
+   },
+   "eval/paloma/macro_bpb": {
+    "values": [
+     1.3605364561080933,
+     1.3614094257354736,
+     1.3645107746124268,
+     1.3606784343719482
+    ],
+    "mean": 1.3617837727069855,
+    "sd": 0.001857798570004778
+   },
+   "eval_dropless/uncheatable_eval/macro_bpb": {
+    "values": [
+     0.8648914694786072,
+     0.8648199439048767,
+     0.8644871115684509,
+     0.865385890007019
+    ],
+    "mean": 0.8648961037397385,
+    "sd": 0.0003710287413006971
+   },
+   "clean": true
+  }
+ ],
+ "experiments": {
+  "will_d512_mix": {
+   "metric": "eval_dropless/uncheatable_eval/macro_bpb",
+   "groups": 9,
+   "df": 20,
+   "pooled_sd": 0.0005181510144931636,
+   "flops": [
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19,
+    1.0016130022244352e+19
+   ],
+   "gap_min": 0.0001678466796875,
+   "gap_median": 0.006703022122383107,
+   "gap_median_in_sd": 12.93642574248312,
+   "seeds_for": {
+    "0.001": {
+     "z": 5,
+     "t": 6
+    },
+    "0.002": {
+     "z": 2,
+     "t": 3
+    },
+    "0.005": {
+     "z": 1,
+     "t": 2
+    }
+   }
+  },
+  "calvin_prefix": {
+   "metric": "eval/uncheatable_eval/macro_bpb",
+   "groups": 13,
+   "df": 26,
+   "pooled_sd": 0.003261890294187066,
+   "flops": [
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18,
+    2.394767249060659e+18
+   ],
+   "gap_min": 0.00010228157043457031,
+   "gap_median": 0.017800629138946644,
+   "gap_median_in_sd": 5.457151385706841,
+   "seeds_for": {
+    "0.001": {
+     "z": 167,
+     "t": 168
+    },
+    "0.002": {
+     "z": 42,
+     "t": 43
+    },
+    "0.005": {
+     "z": 7,
+     "t": 8
+    }
+   }
+  },
+  "calvin_fiberrep": {
+   "metric": "eval/uncheatable_eval/macro_bpb",
+   "groups": 11,
+   "df": 33,
+   "pooled_sd": 0.0014994800293425922,
+   "flops": [
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18
+   ],
+   "gap_min": 0.0002790689468383789,
+   "gap_median": 0.004619419574737549,
+   "gap_median_in_sd": 3.0806809589606954,
+   "seeds_for": {
+    "0.001": {
+     "z": 36,
+     "t": 37
+    },
+    "0.002": {
+     "z": 9,
+     "t": 10
+    },
+    "0.005": {
+     "z": 2,
+     "t": 3
+    }
+   }
+  },
+  "calvin_wsd80": {
+   "metric": "eval/uncheatable_eval/macro_bpb",
+   "groups": 3,
+   "df": 9,
+   "pooled_sd": 0.0012489027492825662,
+   "flops": [
+    1.1349088069044142e+18,
+    1.1349088069044142e+18,
+    1.1349088069044142e+18
+   ],
+   "gap_min": 0.004371583461761475,
+   "gap_median": 0.009833455085754395,
+   "gap_median_in_sd": 7.873675585551585,
+   "seeds_for": {
+    "0.001": {
+     "z": 25,
+     "t": 26
+    },
+    "0.002": {
+     "z": 7,
+     "t": 8
+    },
+    "0.005": {
+     "z": 1,
+     "t": 3
+    }
+   }
+  }
+ }
+}

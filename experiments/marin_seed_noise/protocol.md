@@ -694,3 +694,318 @@ Deviations approved by Deepak on 2026-12-09: no new runs; 3e18 repeats stand in 
 - Limits to state: 6 mixtures chosen to differ, so gaps are large by design; one run per mixture above 3e18; the target rungs carry their own seed noise; this says nothing about small effects such as batch order, which need the seed counts in the table.
 
 Correction, December 9, 2026, after the first run: proportional has one trainer-seed run at 3e18 (its other 10 runs vary the data seed), so the pooled trainer-seed SD uses the other 5 mixtures, 10 df, not 6 mixtures and 12 df. Proportional's single-seed rank uses its one run.
+
+## Part 18: public seed repeats in Marin's W&B (CPU, $0)
+
+Written December 9, 2026, after listing run names and before reading any metric value of these runs. Deepak approved this free check on December 9.
+
+**Question.** A first step suggested in Marin discussion is 3 to 4 seeds of one fixed mixture at 1e19 to 3e19 FLOPs before trusting small-scale mixture or batch-order signal. Which seed repeats of fixed mixtures already exist in Marin's public W&B, at what compute, and how large is their seed spread next to the mixture differences in the same experiments?
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Runs | Finished training runs in W&B `marin-community/marin` and `marin-community/marin_moe` whose names differ only by a seed token: Will Held's d512 MoE mixture runs (`h100-d512-mix-*-seed*`, `h100-d512-mixprior-*-seed*`), Calvin's mixture runs (`branch_*`, `prefix_*`, `fiberrep_*`, `optfiberrep_*`, `wsd80_repeat_*`, `propvar_*`), Michael Ryan's curation runs at 2e19, Rohith's Delphi seed repeats, David Lundgren's d768 duplicate | Same runs, read only |
+| Metrics | Each run's own logged final eval: Uncheatable macro BPB and Paloma macro BPB where logged (key names vary by code version) | Same keys; a group is used only if all its runs log the same key at the same final step |
+| Compute | From each run's config and summary (parameters, tokens) | 6 N D estimate when FLOPs are not logged, labeled as an estimate |
+
+Deviations: none.
+
+Sources checked: W&B `marin-community/marin` and `marin-community/marin_moe` (run names, 6,490 runs matching seed or repeat patterns); Hugging Face `Calvin-Xu/mariner-data`, `marin-community/delphi-*`, `open-athena/Marin-Mochi-Ladder-*`; GitHub #9541, #11870, #11871, #12553, PR 10555.
+
+**Analysis** (`wandb_seed_groups.py`, output `results/wandb_seed_groups.json`):
+- Groups: runs whose display names match after removing seed tokens, with the same user and project, finished, and with a config that differs only in seed fields, run id and paths. Groups with any other config difference are listed separately with the differing keys and are not used for the seed SD.
+- Per group: n, compute estimate, mean and SD of each metric.
+- Where one experiment has several mixture groups with repeats (Will's d512 runs, Calvin's branch and prefix runs), the gaps between group means in units of the pooled within-group SD, and seeds per arm for 80% power (known-SD formula as in Part 17, with the t-test count beside it).
+- Descriptive. No claim is made for a group with fewer than 3 runs beyond its listed values.
+
+## Part 19: OBE Easy BPB seed spread on the Delphi seed checkpoints (CPU, $0)
+
+Written December 9, 2026, before computing any OBE Easy aggregate from these files. This is plan item A. Deepak approved it as a GPU run (about $10); the per-task BPB of all 33 Delphi checkpoints is already in `results/p9_units.json` (Part 9 scorer), so no GPU is needed.
+
+**Question.** At the suggested scale (Delphi budgets 9e18 to 9e19, plus the rest of the ladder), how large is the seed spread of Calvin's OBE Easy objective, next to the Uncheatable spread already known? This gives the seed counts for OBE Easy that Part 17 could only take from 3e18.
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Models | Delphi ladder, seeds 42 and 62746 (same code), seed 0 (older code at 8 of 11 budgets), PR 10555 | Same 33 public checkpoints |
+| Objective | Calvin's `bpb__obe_easy`: mean of 51 task BPBs; the 4 MMLU groups are item-weighted means of their subjects | Same formula from Part 9 per-task BPB, MMLU weights from the test split counts (`mmlu_test_counts.json`) |
+| Scorer | Marin eval harness (Calvin's swarms) | Part 9 batched scorer, gated against Calvin's values within 0.002 BPB per task |
+
+Deviations: none in the target; the scorer is ours, as in Part 9.
+
+Sources checked: W&B `marin-community/marin` (`rohithk` `delphi-seed-repeats-*`); Hugging Face `marin-community/delphi-*`, `Calvin-Xu/mariner-data`; GitHub PR 10555, #6602.
+
+**Checks before use.** Recompute the same aggregate for the Part 7 checkpoints in `p9_units.json` and compare with their true 51-task OBE Easy BPB in the ledger; report the max absolute difference. If it exceeds 0.003, report it and do not use the Delphi values.
+
+**Analysis** (`delphi_obe_seed.py`, output `results/delphi_obe_seed.json`): per budget, the same-code SD (seeds 42 and 62746, 1 df) and the 3-seed SD; pooled same-code SD over 9e18 to 9e19 (5 budgets, 5 df) with a chi-square 95% interval; the ratio to the Uncheatable SD on the same pairs; seeds per arm for gaps of 0.002, 0.005 and 0.01 BPB.
+
+**Amendment 19.1 (December 9, before any Delphi aggregate was computed).** The preregistered check cannot run: the Part 7 rows of `p9_units.json` hold only 3 BPB tasks, not 51. Replacement check: the Part 9 scorer gate on Delphi `3e18-default` against the official harness (RC plus BPB51, max per-task BPB difference 0.0032, results.md Part 9). Sensitivity: report the pooled SD also with unweighted MMLU subject means, since the item-weighted group mean is our reading of Calvin's aggregate.
+
+## Part 20: BPB two-stage baseline against Marin's hinted fits (CPU, $0)
+
+Draft written December 9, 2026, before any two-stage forecast with a Paloma input, and before any Mix25 or Snowflake two-stage forecast, was computed. This is plan item C. Deepak approved it on December 9 as a GPU run on Delphi GSM8K (about $20 to $40). No GPU is needed. Part 20B changes the testbed and needs his yes.
+
+**Correction to the plan first.** The plan says that #11870 lists the BPB two-stage baseline on Delphi GSM8K as not done. That is wrong.
+
+- On Delphi GSM8K the baseline is done. The paper has it (`experiments/forecasting/two_stage.py`). Marin reproduced it on November 20 with `hinted_fit.py` (logbook 67, `scripts/reproduce_paper.py`), and the merged test `test_two_stage_baseline_reproduces_paper_on_delphi` pins it: absolute error at 1e23 of 0.1628, 0.2300, 0.2304, 0.2347 and 0.2364 for 9 down to 5 fitted rungs. The hinted ensemble has 0.017 at 9 fitted rungs.
+- "Not done" in the #11870 status of December 2 is about Marin's decision testbeds: OlympiadBench at H = 0 on Mix25 (target Mochi base) and Snowflake (target Snowball base). The logbook fit scripts pass `bits_per_byte=None` there, so `fit_ladder` skips the baseline.
+- Marin's logbook states that Delphi only validates code and that conclusions come from the hero ladders.
+
+**Question.** With `fit_two_stage_baseline` exactly as merged: (A) on Delphi GSM8K, does the baseline behave the same with the Paloma BPB input that #11867 and #11870 name as with the reference-solution BPB that Marin and the paper ran? (B) On Marin's #11870 testbeds, what does the baseline forecast for the held-out rung and for the big model, next to Marin's posted hinted and sigmoid forecasts?
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Fit code | `lib/marin/src/marin/scaling_laws/hinted_fit.py` at `608b301284` (PR [#11891](https://github.com/marin-community/marin/pull/11891), unchanged on main `74fcb047`): `fit_ladder`, `fit_joint_law` (162 starts), `fit_sigmoid_baseline`, `fit_two_stage_baseline` (power law with exponent 0 to 2 and L_inf 0 to 1, 4 starts; unbounded sigmoid link, 4 starts; unweighted least squares on cell accuracies), `bootstrap_forecasts` | The same file at the same commit, imported unchanged (numpy and scipy only) |
+| 20A data | Paper rollouts, `tatsu-lab/hinted-scaling-laws@c0490e53` (GitHub): `gsm8k__no_hint.csv`, `gsm8k__mask.csv`, `gsm8k__truncate.csv`, `models.csv`, `bpb_delphi.csv`. 12 rungs, 34 checkpoints, first 256 test problems, 64 rollouts at H = 0, 32 at each of H = 0.1 to 1.0 | The same files, fetched at run time (the repo has no license, so nothing is copied). Capability from `models.csv`, as Marin |
+| 20A target and rungs | Unhinted accuracy of the 1e23 rung (original seed, 0.2587). Hinted and sigmoid fits: 12 rungs, seed means, smallest t = 7 to 11 rungs fitted. Two-stage: original seed, the ten rungs with released BPB, smallest t = 5 to 9 fitted ([#11868](https://github.com/marin-community/marin/issues/11868), logbook `scripts/reproduce_paper.py`) | The same two ladders and the same t. Added: the two-stage fit on the 12-rung seed-mean ladder at t = 7 to 11, which W&B BPB allows |
+| 20A BPB input | Run: `bpb_delphi.csv` (BPB of the GSM8K reference solutions, ten original-seed models). Named but not run: Paloma BPB ([#11867](https://github.com/marin-community/marin/issues/11867), [#11870](https://github.com/marin-community/marin/issues/11870) body) | Step 1 reproduces Marin's run. Step 2 uses Paloma BPB from each training run's W&B summary |
+| 20B testbed | OlympiadBench at H = 0 (PR [#12569](https://github.com/marin-community/marin/pull/12569), draft). Mix25 d512, d768, d1024, d1536 fitted, target Mochi base step 390251. Held-out check: d512 to d1024 fitted, target d1536. Snowflake d512, d768, d1024 fitted, target Snowball base. Held-out check: d512 and d768 fitted, target d1024 (#11870 status of December 2; logbook `olympiadbench/fit_olymp.py`, `fit_snowflake.py`) | The same four forecasts, baseline column only |
+| 20B capability | log10 of logged training FLOPs, constants in the fit scripts: Mix25 1.00161e19, 5.48053e19, 2.73590e20, 1.83131e21; Mochi 2.79981e24; Snowflake 1.5639e20, 8.7136e20, 1.2120e21; Snowball 1.650e23 | The same constants. The Mix25 values equal W&B `throughput/total_gflops` of `h100-mix25-20260912-d*` |
+| 20B accuracy | Per-problem pass strings in Marin's S3 (not public), 655 or 658 problems, 32 rollouts | Posted cell accuracies, 3 decimals: Mix25 0.006, 0.012, 0.017, 0.035; Snowflake 0.008, 0.015, 0.026; observed Mochi base 0.3766 and Snowball base 0.3615 |
+| 20B BPB | Not run (`bits_per_byte=None`). Named input: Paloma BPB | W&B `eval/paloma/macro_bpb` at the evaluated step of the four Mix25 runs (`marin-community/marin_moe`). Snowflake: no public run found, so those rows do not run |
+| Intervals | `bootstrap_forecasts` over problems; #11870 plans paired intervals for baseline error minus hinted error | 20A: the same function. 20B: not possible without per-problem records; a rounding band and a sampling band replace it |
+| Use | Gate for Stage 2 in #11870: the hinted Mochi forecast must beat both baselines. Marin decided on December 2 (Stage 2 went ahead; levels are not forecast reliably) | Fill the missing baseline column. No new gate |
+
+Deviations: 20A has none in code, data, target or rungs. Deviations approved by Deepak on 2026-12-09 for 20B (chat: "1. approve"): (1) the testbed is Mix25 and Snowflake on OlympiadBench, not the Delphi GSM8K testbed he approved; (2) inputs are posted 3-decimal accuracies, not Marin's per-problem records; (3) no problem bootstrap, bands instead; (4) the BPB key is our choice, because Marin names "Paloma BPB" and has not run it (primary `eval/paloma/macro_bpb`). After his yes, replace this line with `Deviations approved by Deepak on YYYY-MM-DD` and the list.
+
+Sources checked: W&B `marin-community/marin` (Delphi `isoflop-*`, `delphi-seed-repeats-*` and `adamh-scaling-ladder-nemotron-optimal-1e+23-v5-27f2fb`: all log `eval/paloma/macro_bpb`) and `marin-community/marin_moe` (`h100-mix25-20260912-d512` to `d1536`, `h100-mix25-dup-seed1-d768`, `hinted-lce*`; no Snowflake rung under `snowflake`, `snowball-overtrained`, `overtrained`, `lce-262k`); Hugging Face `open-athena/Marin-Mochi-Ladder-Mix25-*`, `open-athena/Snowflake-d*-Base-262K-2026.10.19` (cards give a GCS path and no W&B link), and no Hugging Face dataset `tatsu-lab/hinted-scaling-laws` exists (the data is the GitHub repo); GitHub marin #9541, #11866 to #11871, #12552, #12553, PRs #11891 and #11905 (merged), #12569 (draft), #12530 (closed), `tests/scaling_laws/test_hinted_fit.py`, branch `dml/contam-hinted` (last commit December 3), marin-logbooks branch `codex/67-hinted-scaling-laws` at `939b2ed8`, `tatsu-lab/hinted-scaling-laws@c0490e53`.
+
+### Seen before writing
+
+- All of Marin's and the paper's numbers named above, and Marin's posted forecasts (20.6).
+- Inputs only: `eval/paloma/macro_bpb` of the four Mix25 runs (1.3635, 1.2628, 1.1441, 1.0358), of the duplicate d768 run (1.2694), of two Delphi 9e18 runs and of the 1e23 run (0.8549). No forecast was computed from them.
+- Cell accuracies of the public Delphi rollouts (Part 21 table).
+
+### 20A: Delphi GSM8K (code-validation testbed)
+
+- 20.1 Ladders. L10: original seed, rungs 3e18, 9e18, 2e19, 3e19, 9e19, 2e20, 3e20, 1e21, 1e22, 1e23. L12: all 12 rungs, score = mean over the rung's seeds, 1e23 has the original seed only. Target for both: unhinted accuracy at 1e23.
+- 20.2 Gate, before any new number is read. With `bpb_delphi.csv` on L10 the two-stage absolute errors must equal 0.1628, 0.2300, 0.2304, 0.2347, 0.2364 (t = 9 to 5) to 4 decimals. On L12 the sigmoid and ensemble absolute errors must equal `PAPER_DELPHI_FORECAST` of `reproduce_paper.py` (t = 7 to 11: sigmoid 0.1931, 0.2081, 0.2184, 0.2210, 0.1165; ensemble 0.0735, 0.0355, 0.0171, 0.0606, 0.0189). A miss stops the part until the code is fixed.
+- 20.3 BPB inputs from W&B summaries, one value per training run. Primary: `eval/paloma/macro_bpb`. Also reported: `eval/paloma/c4_en/bpb` (the default key of `isoflop_analysis.py`) and `eval/uncheatable_eval/macro_bpb`. L10 uses the original-seed run of each rung. L12 uses the mean over the same seeds as the accuracy. The target's BPB is not an input: the power law forecasts it.
+- 20.4 Table. For each ladder and t: absolute error at 1e23 of masking, truncation, the ensemble, the sigmoid baseline and the two-stage baseline with each BPB input (and with `bpb_delphi.csv` on L10).
+- 20.5 Primary metric. D = |two-stage error| minus |ensemble error| on L12 at t = 9 (Marin's headline row: rungs 3e18 to 6e20 fitted), two-stage with `eval/paloma/macro_bpb`. Interval: 100 problem resamples with seed 0 (the count and seed of `reproduce_paper.py`), the same draw for every cell and for the target, percentiles 2.5 and 97.5; the 90% interval that Marin prints is shown beside it. Labels: "two-stage worse" if the interval is above 0, "two-stage better" if below, else "not separated". Secondary, same rule: L10 at t = 9, L12 at t = 11, and D against masking alone, truncation alone and the sigmoid baseline. Stage split at t = 9: error of the power law against the observed 1e23 BPB, and error of the link at the observed BPB.
+
+### 20B: Mix25 and Snowflake on OlympiadBench (the item #11870 lists as not done)
+
+- 20.6 Marin's posted forecasts at H = 0 (observed; masking, truncation, ensemble, sigmoid). Mix25 held-out d1536: 0.035; 0.028, 0.010, 0.019, 0.028. Mochi base: 0.377; 0.333, 0.499, 0.416, 0.321. Snowflake held-out d1024: 0.026; 0.024, 0.010, 0.017, 0.017. Snowball base: 0.362; 0.117, 0.114, 0.116, 0.359 (interval 0.19 to 0.73).
+- 20.7 Input gate. Refit `fit_sigmoid_baseline` from the posted accuracies and constants. It must return Marin's posted sigmoid forecast within 0.003 for the held-out rungs and within 0.02 for the big models. If it does not, the posted precision is too coarse: report the two-stage rows with their bands, label them "inputs unverified", and give no comparison label.
+- 20.8 Forecasts. `fit_two_stage_baseline(capability, bits_per_byte, accuracy).predict(target)` for the four cases of the alignment table. Snowflake rows run only if `eval/paloma/macro_bpb` of the three rungs is found in public W&B; no other metric is substituted. Sensitivity for Mix25: `eval_dropless/paloma/macro_bpb`, `eval/paloma/c4_en-llama3/bpb`, `eval/uncheatable_eval/macro_bpb`, `eval/macro_bpb`.
+- 20.9 Identification. The power law has 3 parameters and the link has 2. Mix25 to Mochi has 4 rungs (1 degree of freedom in the power law), the Mix25 held-out fit and Snowflake to Snowball have 3 (none), the Snowflake held-out fit has 2 (fewer points than parameters). For each case print the forecast and cost of all 16 start pairs. Label a forecast "not identified" if two start pairs whose costs are within 1e-10 of the best differ by more than 0.01 in the forecast. A forecast that is not identified gets no comparison label.
+- 20.10 Bands, in place of Marin's bootstrap. Rounding band: each posted accuracy drawn uniformly within plus or minus 0.0005, 1,000 draws, minimum and maximum of the forecast. Sampling band: each accuracy drawn as Binomial(655, p) / 655, 1,000 draws, percentiles 2.5 and 97.5. One Bernoulli per problem is at least as wide as a problem bootstrap of 32-rollout pass rates, so this band is an upper bound. Both are labelled as not Marin's interval.
+- 20.11 Reading. For an identified forecast: "closer than the hinted ensemble" if the whole rounding band of the absolute error is below the ensemble's posted absolute error, "farther" if the whole band is above, else "not separated". The same against masking and against the sigmoid baseline. No significance is claimed.
+
+### Cells, cost, stop rules
+
+- No GPU cell. Every hinted cell that Marin's Delphi fit uses is public: masking and truncation at H = 0.1 to 1.0 and H = 0 for all 34 checkpoints. Our local copy lacks `gsm8k__truncate.csv` and `bpb_delphi.csv`; both are at the pinned commit.
+- A GPU path for 20B does not exist inside the cap: the per-problem OlympiadBench records are in Marin's S3, the Mix25 rungs need Marin's vLLM fork, and Mochi base was scored on 32 H100s.
+- Cost $0. About 300 bootstrap refits of `fit_ladder`; time measured on the first one. If one refit takes more than 60 s, cut to 50 resamples (Marin's count in `fit_olymp.py`) and record it.
+- Stop rules: 20.2 fails; or 20.7 fails (then 20.7 applies). Script `two_stage_baseline.py`, output `results/two_stage_baseline.json`; the script is committed with the 20.2 gate output before 20.3 runs.
+
+### Forecast, written before data
+
+Judgments, not rules. 20A: "two-stage worse" at t = 9 with Paloma BPB, absolute error 0.15 to 0.24, chance about 0.8. The link is fitted on unhinted accuracies below 0.08, so the BPB source matters little. 20B: the Mochi forecast is identified but moves by more than 0.1 inside the sampling band; the 2-rung Snowflake forecast is not identified.
+
+### What result would change what Marin does
+
+- 20A: nothing in Marin's plan depends on Delphi. It tells Marin whether the Paloma input of #11867 gives the same answer as the input its test pins.
+- 20B, identified and closer than the ensemble on Mochi (ensemble error 0.039): a second baseline that the hinted level forecast does not beat, on the testbed of the #11870 gate. It supports the logbook's planned refit with bits per byte in place of compute.
+- 20B, far off or not identified: the baseline cannot be used on 3-rung and 4-rung ladders. Marin can drop it from the gate or state the number of rungs it needs.
+- In both cases Marin's Stage 2 decision is already made. The result completes the record of #11870; it does not reopen the decision. Marin can run the same lines on its per-problem records in minutes, with the real bootstrap.
+
+### State with any result
+
+- 20B uses rounded public numbers and no problem bootstrap. Accuracies of 0.006 to 0.035 on 3 or 4 rungs carry little information for a 5-parameter baseline.
+- Delphi original seeds come from February runs and seeds 42 and 62746 from September at 8 of 11 budgets.
+- `models.csv` gives 1e21 and 1e22 as capability; W&B logs 9.39e20 and 9.35e21 for those runs. We keep Marin's values.
+- Not tested: BPB as the capability axis of the joint law (logbook next action (d)); MATH-500; agentic evals; the SFT recipe test of #11871.
+
+## Part 21: Marin's hinted GSM8K on swarm checkpoints, a floor and noise gate (GPU, cap $40)
+
+Draft written December 9, 2026, before any swarm checkpoint is scored with Marin's protocol. This is plan item D. Deepak approved on December 9: PR 11905 masking at H = 1, 10 repeats and 20 mixtures, stop if mixture spread is not above seed spread, on base swarm models. The other deviations below are new and need his yes.
+
+**Question.** For Calvin's use (ranking pretraining mixtures from small runs): with Marin's merged hinted GSM8K protocol, is masking at H = 1 off the floor on swarm checkpoints? If it is, do 20 mixtures differ more than 10 seed repeats?
+
+### Known before data ($0, public Delphi rollouts of the paper, computed December 9)
+
+Accuracy in percent, 256 problems. Seeds in the order 42, 62746, original (0 at 5e19).
+
+| Delphi rung (parameters, tokens) | Unhinted | Masking H = 1 by seed | Mean | Seed SD | Truncation H = 1 |
+|---|---|---|---|---|---|
+| 3e18 (447M, 1.2B) | 0.5 | 1.0, 1.9, 1.2 | 1.4 | 0.5 | 0.2 |
+| 9e18 (550M, 2.9B) | 0.9 | 8.6, 38.9, 23.6 | 23.7 | 15.2 | 3.3 |
+| 2e19 | 1.7 | 42.6, 44.3, 29.2 | 38.7 | 8.2 | 3.6 |
+| 3e19 | 1.5 | 43.2, 47.8, 52.6 | 47.9 | 4.7 | 4.3 |
+| 5e19 | 1.7 | 46.9, 35.5, 62.4 | 48.3 | 13.5 | 5.4 |
+| 1e21 | 2.1 | 79.7, 82.2, 80.7 | 80.9 | 1.3 | 11.7 |
+| 1e22 | 7.4 | 88.5, 98.7, 96.2 | 94.5 | 5.3 | 31.8 |
+
+- Masking at H = 1 shows the full reference solution (all words kept, no answer redaction). It is the easiest cell of the merged protocol. Truncation is lower at every rung, so it is not run.
+- Swarm sizes: Llama 160M/1.2B is 1.1e18 FLOPs, Qwen3 360M/1.6B is 3e18, Llama 200M/6B is 7.2e18. At equal FLOPs the swarm models have fewer parameters than Delphi.
+- So the main swarm (Qwen3, 3e18) is expected at the floor. Llama 200M/6B lies between a floor rung and a rung where three seeds span 8.6% to 38.9%.
+- Context. Marin serves with 4,096 tokens. Qwen3 360M has 4,096. The Llama swarm models have `max_position_embeddings` 2048. A masking H = 1 prompt has 3,083 to 6,755 characters (median 4,815), about 1,340 to 1,720 tokens at the median. With the 512-token output, an estimated 20% to 68% of the 256 problems pass 2,048 tokens, and for up to 13% the prompt alone may pass it. Step 21.2 measures the exact counts.
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Method | PR [#11905](https://github.com/marin-community/marin/pull/11905), merged December 3 at `a699d50007`: protocols `gsm8k-hinted-none`, `-masking`, `-truncation` (`experiments/evaluation/benchmarks/hinted.py`). Prompts from `taskcompendium.importers.tatsu_lab.hinted.gsm8k_rows`: a `Hint:` line on every exemplar and on the target; masking keeps a seeded random ceil(H x words) words; no teacher | The same functions at the same commit. Prompts built once on CPU and stored with their sha256. Cells: H = 0 and masking H = 1 |
+| Task | GSM8K `openai/gsm8k@740312ad`, first 256 test problems, 5-shot (lm-eval seed 1234 exemplars) | Same |
+| Sampling | Temperature 0.4, top-p 1, top-k 1000 with a hint and off at H = 0, 512 output tokens, stops `Question:`, `</s>`, `<|im_end|>`, 64 trials at H = 0 and 32 at H > 0, no seed. The client lowers `max_tokens` in steps of 64 (not below 64) when the prompt does not fit the context | The same values and the same rule |
+| Scorer | `taskcompendium/importers/tatsu_lab/gsm8k_grader.py`: first `####` number, numeric equality (the paper's rule) | The same file |
+| Serving | Marin's vLLM fork through `marin-serve iris`, bf16, `--max-model-len 4096`, one H100 per model; direct client `replication/sample_hinted_gsm8k.py` (logbook 67), one request per prompt with `n` rollouts | Stock vLLM (one pinned release) on one RunPod H100, bf16, a client with the same request fields. `--max-model-len` 4096 for Delphi and Qwen3, 2048 for Llama 200M/6B |
+| Models and sizes | Delphi base ladder, 3e18 to 1e23 (code gate #11868). Mix25 d512 to d1536, 1.0e19 to 1.8e21 FLOPs, and Snowflake rungs: base, LCE and SFT ([#11869](https://github.com/marin-community/marin/issues/11869), [#11871](https://github.com/marin-community/marin/issues/11871)) | Calvin's base swarm checkpoints: Qwen3 360M/1.6B (`mariner-swarm-qwen3-360m-1p6b@978e52e5`) and Llama 200M/6B (`mariner-swarm-llama-200m-6b@e211cb4b`). Delphi 9e18 as sentinel |
+| Use | Forecast a big model's unhinted level (#11870). Detect SFT data-recipe changes at one size (#11871): masking at H = 1 on OlympiadBench moves 2 to 17 points, one seed pair differs by 1.6 points | Rank pretraining mixtures at one small size |
+| Statistic | Change against clean SFT at the same size; forecast error | SD over 20 mixtures divided by SD over 10 repeats, the rule of Parts 10 and 14 |
+
+Deviations: needs Deepak's approval, except (1) and the masking cell of (2), which he approved on 2026-12-09. (1) Base swarm checkpoints at 3e18 and 7.2e18 and the mixture-ranking use; Marin uses ladder rungs of 1e19 and more and SFT recipe changes. (2) Two of the 21 cells: H = 0 and masking H = 1; no truncation and no other level. (3) GSM8K, the only merged hinted task; Marin's recipe signal is on OlympiadBench (#12569, draft). (4) Stock vLLM on RunPod, not Marin's fork and cluster; the sentinel covers this. (5) Llama 200M/6B is served at its own limit of 2,048 tokens, so Marin's `max_tokens` rule acts on many problems, and problems that leave fewer than 64 output tokens are dropped for that swarm. (6) The SD-ratio gate is ours, not a Marin statistic. After his yes, replace this line with `Deviations approved by Deepak on YYYY-MM-DD` and the list.
+
+Sources checked: W&B `marin-community/marin` (no run with a hinted metric) and `marin-community/marin_moe` (`hinted-lce*` training runs of the ladder rungs only; no swarm run); Hugging Face `Calvin-Xu/mariner-data`, `Calvin-Xu/mariner-swarm-llama-200m-6b@e211cb4b` (config: 2,048 positions), `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5`, `marin-community/delphi-9e18-550Mparams-2.9Btokens`; GitHub marin #9541, #11866, #11868, #11869, #11870, #11871, #12553, #6602, PRs #11905 (merged) and #12569 (draft), marin-logbooks `codex/67-hinted-scaling-laws` at `939b2ed8` (`replication/sample_hinted_gsm8k.py`, `serve_delphi.sh`, `delphi_compare.csv`), `tatsu-lab/hinted-scaling-laws@c0490e53`; no hinted result on swarm models).
+
+### Steps and gates
+
+- 21.1 Order of work: Deepak's yes on the deviations; this part committed; the analysis script committed with a dry run on the sentinel values of 21.3; then launch. Fable review before launch, as for Part 16.
+- 21.2 CPU, $0, before launch. Build the 512 prompts (256 at H = 0, 256 at masking H = 1) with Marin's `gsm8k_rows`. Each H = 0 prompt must equal the paper's `exemplar_prefix` plus question from `gsm8k_delphi.jsonl`, byte for byte, and each target hint must equal `full_hint` of `gsm8k_solution_hints.jsonl`. Count tokens with each model family's tokenizer. Write to this file, as amendment 21.A: prompt length quantiles, the number of problems with `max_tokens` below 512, and the number dropped (fewer than 64 output tokens). Rule: if more than 26 problems (10%) are dropped at Llama 200M/6B, its cells do not run and the part covers Qwen3 only. Dropped problems are dropped for every checkpoint of that swarm.
+- 21.3 Sentinel, first on every pod. `marin-community/delphi-9e18-550Mparams-2.9Btokens` (original seed), H = 0 with 64 trials and masking H = 1 with 32. Paper: 0.0067 and 0.2358. Marin's own rollouts: 0.0060 and 0.2264 (`delphi_compare.csv`). Pass: Marin's gate statistic, the paired z over the 256 problems against the paper's per-problem pass rates, is within plus or minus 3 for both cells. A fail stops the pod before any swarm cell. Timing rule: if the two sentinel cells take more than 20 minutes, stop and write a new cost before any swarm cell.
+- 21.4 Stage 0, one pod, 42 cells on 21 checkpoints (516,096 generations): the sentinel; `proportional_repeat_00` to `_09` of Qwen3 360M/1.6B; `proportional_repeat_00` to `_09` of Llama 200M/6B. Each checkpoint: H = 0 with 64 trials, then masking H = 1 with 32.
+- 21.5 Gate G0, per swarm: m = mean over the 10 repeats of masking H = 1 accuracy. "Floor" if m < 0.10, "ceiling" if m > 0.90, else "in range" (the bounds of Parts 10 and 14). Also reported: the mean at H = 0, the hint lift (H = 1 minus H = 0) with a problem bootstrap interval, the repeat SD, and the number of problems that any repeat solves.
+- 21.6 Stop rule. If no swarm is in range, the part stops. No other level, method, task, checkpoint set or serving setting is tried: masking at H = 1 is the easiest merged cell, so no merged cell is then off the floor at these sizes.
+- 21.7 Stage 1, only for a swarm that is in range: one pod, the sentinel plus 20 cells, masking H = 1 with 32 trials on the 20 mixtures of Parts 10, 14 and 16 (`run_00130, run_00211, run_00112, run_00146, run_00139, run_00128, run_00195, run_00027, run_00219, run_00007, run_00205, run_00010, run_00101, run_00087, run_00108, run_00196, run_00175, run_00126, run_00096, run_00120`). No H = 0 cell.
+- 21.8 Primary metric, per swarm: R = SD of the 20 mixture accuracies divided by SD of the 10 repeat accuracies, masking H = 1, Marin's scorer. Pass: R at least 2, mixture mean between 0.10 and 0.90, all 30 cells complete. Reported with it: the F interval (R times 0.52 to 1.70), a bootstrap interval, the lowest R after removing any one mixture and any one repeat, R on the logit scale, and split-half reliability over problems. A fail is "not shown", not "no signal".
+- 21.9 Power. A true SD ratio of 1 passes 2% of the time, 1.5 passes 19%, 2 passes 53%, 2.5 passes 80%, 3 passes 94% (F with 19 and 9 degrees of freedom).
+- 21.10 Seeds. Llama 200M/6B repeats change the trainer seed. Qwen3 repeats change only the data seed, so R at Qwen3 is an upper bound; a pass there is written "against data-seed noise only".
+- 21.11 A pass says that mixtures differ more than seeds at one size. It says nothing on transfer to a larger size. This part has no stage 2. Any next step is a new protocol.
+- 21.12 Integrity. A cell is complete if every kept problem has a pass string of exactly 64 or 32 characters and the hits recomputed from the saved completions equal the saved hits. Missing cells get one rerun pod per stage, runner unchanged, sentinel first. No swarm score is set against another before its stage is complete. The first token id of each family's prompt must equal the config's BOS id. Completions stay local; nothing is uploaded.
+
+### Cells and cost
+
+| Stage | Cells | Generations | Time | Cost at $4.39/h | Hard stop |
+|---|---|---|---|---|---|
+| 0: sentinel, 10 + 10 repeats, H = 0 and masking H = 1 | 42 | 516,096 | 3.0 h | $13 | 4.5 h, $20 |
+| 1: sentinel, 20 mixtures, masking H = 1, per swarm in range | 22 | 188,416 | 1.6 h | $7 | 3 h, $13 |
+
+- Time basis: Marin's Delphi runs took 38 to 46 minutes for 180,224 generations on one H100, 65 to 79 generations per second. That is about 6 minutes for both cells of a checkpoint and 2 minutes for masking alone, plus 2 minutes of download and server start per checkpoint and 12 minutes of pod start. The throughput is Marin's on its cluster; the 21.3 timing rule checks ours.
+- Expected spend: $13 if the part stops at stage 0, $20 with one stage 1. Cap $40 for the part: stage 0 at its hard stop ($20), one stage 1 at its hard stop ($13) and one rerun pod with a 1.5 h hard stop ($7). No pod starts unless spend so far plus every running pod at its hard stop is at most $40. Pods are removed by API when `FINISHED` appears and all files are pulled, and checked gone.
+- New code needed: `pod/p21/` (prompt build, vLLM runner, launcher) and `analyze_p21.py`. Building the prompts needs Marin's `taskcompendium` at the pinned commit in a throwaway environment: ask Deepak first.
+
+### Forecast, written before data
+
+Judgments, not rules. Qwen3 360M: floor, chance 0.95. Llama 200M/6B: floor, chance 0.65; if in range, the repeat SD is 5 points or more and R is below 2, chance 0.75. The part stops at stage 0 with chance about 0.6 to 0.65. A pass of 21.8 at Llama 200M/6B: chance about 0.08.
+
+### What result would change what Marin does
+
+- Floor at both swarms (expected): Marin's merged hinted eval cannot be a swarm objective at 3e18 to 7e18. With the Delphi table, a usable score starts near 2e19 per run, where the SD over three seeds is still 5 to 15 points at H = 1; 238 runs at 2e19 are 4.8e21 FLOPs. For Calvin this rules out a hinted column in `mariner-data` at the current sizes. Marin's logbook already notes that the 3e18 Delphi rung barely responds, so this mostly confirms.
+- In range but R below 2: seed noise is larger than mixture effects at this size; a hinted objective would need repeats per mixture.
+- Pass at Llama 200M/6B: a hinted score separates mixtures on an archived swarm, with a context deviation. Worth a note to Calvin; no column is offered without a target that he names.
+- The Delphi table above is new for Marin's noise floor in #12553, which rests on one SFT seed pair (1.6 points): on base Delphi models, the SD over three training seeds is 5 to 15 points at masking H = 1 from 9e18 to 5e19 (the original seed is older code at most budgets; the same-code pair at 9e18 is 8.6% against 38.9%). It costs $0 and does not need this part.
+
+### State with any result
+
+- One task, one cell, base models. Marin's reported signal is on SFT ladders and OlympiadBench.
+- Stock vLLM, checked on one Delphi checkpoint only.
+- Llama 200M/6B runs with a 2,048-token context; its levels do not compare with Marin's.
+- Llama swarms are archived. Sampled runs use trainer seed 0, so a mixture cell and a repeat cell differ in trainer seed as well as mixture.
+- Not tested: transfer across sizes, truncation, other hint levels, OlympiadBench, SFT, any size above 7.2e18.
+
+**Status (December 9).** 20A runs now (no deviations, $0, approved as item C). 20B and Part 21 wait for Deepak's approval of their listed deviations; nothing in them runs before that.
+
+**Amendment 18.1 and 19.1b (December 9, after results, from the Fable review).** Part 18 now reads `eval_dropless/uncheatable_eval/macro_bpb` for MoE runs (Marin's MoE recipe names the dropless eval as held-out; the capacity-limited `eval/` value carries eval jitter of about 0.0013). Will's d512 repeats branch from step 393 of one trunk run; they are reported as data-order branches, not full seeds. Part 19 adds the same-pair Uncheatable ratio that this protocol promised and the 2e20 to 1e22 window. These are post hoc corrections, labeled as such in results.md.
+
+## Part 22: four full seeds of one Calvin ladder mixture at 2e19 (GPU)
+
+Draft written December 9, 2026, from a CPU and reading scout. No pod was started and no model was trained. Deepak approved on December 9, on the condition that public runs do not contain the suggested first step (Part 18): a reproduction check (about $20), then 4 seeds of one mixture at 2e19 (about $250), cap $300, RunPod H100 at $4.39 per hour. The scout found costs and deviations that this approval does not cover. They are listed below and need his yes.
+
+**Question.** A first step suggested in Marin discussion is 3 to 4 seeds of one fixed mixture at 1e19 or 3e19 FLOPs. On Calvin's ladder recipe at his 2e19 rung, how large is the full-seed SD (trainer seed and data seed both changed) of `eval/uncheatable_eval/bpb` for the proportional mixture? Is it nearer the 3e18 value (0.0013 trainer seed, 0.0009 data seed, Part 17) or the Delphi pairs (about 0.001, Parts 17 and 18)?
+
+### Known before data ($0, read December 9)
+
+- Calvin's run `proportional_2e19-c5dbac` (W&B `marin-community/marin`, June 24, 2026): Qwen3-style model, hidden 1280, 13 layers, 10 heads, MLP 5120, 669,160,448 parameters; 9,902 steps of batch 128 at sequence length 4,096 (5,191,499,776 tokens); TPU v5p-16 (8 chips), 434k tokens per second, MFU 45%, 3.6 hours. Final `eval/uncheatable_eval/bpb` 0.9022358. This key equals `bpb__uncheatable` in `ladder.csv` to 7 decimals, and the per-set keys equal `bpb__uncheatable/<set>`.
+- Calvin's run `proportional_3e18-ebc4aa`: hidden 896, 10 layers, 7 heads, 358,306,688 parameters; 3,007 steps of batch 128 (1,576,534,016 tokens); TPU v5p-8, MFU 46%, 1.1 hours. Final value 1.038342. The 11 proportional runs at 3e18 (this run and `proportional_noise_3e18_a` to `_j`, data seeds 660700 and 669400 to 669409, trainer seed 0) have mean 1.03816 and SD 0.00087.
+- W&B stores no git commit for these runs (`commit` is empty, no `wandb-metadata.json`; the program is the Iris callable runner). The launcher `experiments/domain_phase_mix/launch_delphi_baseline_mixtures.py` is not on `main`. It is on branch `calvin/swarm-olmo3-regmix-test`, first committed in `e68866d43` (June 25, 14:41 PT), 39 hours after the runs started (June 24, 06:42 UTC). `lib/` is identical between `e68866d43` and the branch state at launch (`c8b623ef4`, which merges `main` at `468e4695`).
+- Installed versions in the run: jax and jaxlib 0.10.0, optax 0.2.6, equinox 0.13.2, marin-levanter 0.2.0, Python 3.12.13.
+- Data. The mixture has 39 top-level domains: 26 Dolma 3 Common Crawl domains (13 topics, low and high quality), `dolma3_stack_edu`, `dolma3_arxiv`, `dolma3_finemath_3plus`, `dolma3_wikipedia` and 9 Dolmino domains. Weights are proportional to token counts (largest: `dolmino_common_crawl_hq` 18.9%, `dolma3_cc/finance_and_business_high` 7.8%, `dolmino_synth_qa` 7.5%). At 2e19: Common Crawl 3,343M tokens, Dolmino 1,700M, Stack-Edu 100M, FineMath 25M, arXiv 21M, Wikipedia 3M. At 3e18: 1,015M, 516M, 30M, 8M, 6M, 1M.
+- Marin's caches are private (`gs://marin-us-east5/tokenized/...`). The sources are public: Hugging Face `allenai/dolma3_pool` (18.9 TB, `jsonl.zst` shards of about 70 MB and about 35M tokens, not parquet) and `allenai/dolma3_dolmino_pool` (4.6 TB), plus `allenai/dolma` (arXiv, Wikipedia), `HuggingFaceTB/finemath` and `HuggingFaceTB/stack-edu` (identifiers only; text needs hydration from Software Heritage).
+- Marin's data order cannot be rebuilt from a subset. With `simulated_epoch_subset_seed` empty, Levanter shuffles each full cache with a Feistel permutation keyed by the data seed and then keeps the first `experiment_budget / target_budget` part (0.082% at 2e19; `target_budget` is 6,325,183,647,689). A run therefore draws 4,096-token windows from all 8.8T tokens of the pool. An exact copy needs every cache (about 35 TB of token ids) in Marin's document order.
+- H100 speed for this code path (`train_lm` with the Qwen3 model) is not measured in public. Marin's public H100 runs log MFU from 8% to 84% by code path: 8% to 17% for MoE runs, 13% to 24% for canary and `pblk` runs, 55% to 84% for tuned dense Grug runs (`fasttrack-dense-d1280`, 126k tokens per second per H100 on a smaller model). The H100 peak in Marin's counter is 989 TFLOP/s, so one H100-hour gives 3.56e18 FLOPs times MFU.
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Runs | Calvin's baseline ladder, issue [#6607](https://github.com/marin-community/marin/issues/6607): `proportional` and `unimax8` at 3e18, 2e19, 3e20, 1e21. Reference rows in `Calvin-Xu/mariner-data` `ladder/ladder.csv` (revision `836a894`) | One 3e18 run and 4 runs at 2e19 of `proportional` |
+| Code | Branch `calvin/swarm-olmo3-regmix-test`, launcher `launch_delphi_baseline_mixtures.py`, Levanter `train_lm` through Iris; nearest commit `e68866d43` | Levanter `train_lm` at `e68866d43`, called directly with the config taken from each run's public W&B `config.yaml` |
+| Model | Qwen3-style: 3e18 hidden 896, 10 layers; 2e19 hidden 1280, 13 layers; SiLU, untied embeddings, `max_seq_len` 4096, gradient checkpointing, scan layers | Same fields |
+| Optimizer | AdamH (`adamh_scaling_v6`): 2e19 `learning_rate` 0.0071557, `adam_lr` 0.00064379, beta 0.9 and 0.9998, epsilon 1.885e-8, weight decay 0.1, clip 0.1; warmup 10%, constant to 80%, linear decay to 0. 3e18: 0.01, 0.0011683, epsilon 1.039e-8 | Same values |
+| Batch, length, precision | Batch 128, sequence 4,096, parameters f32, compute bf16; 3,007 steps (3e18), 9,902 steps (2e19) | Same; microbatches on the GPU sum to batch 128 |
+| Tokenizer | `marin-community/marin-tokenizer`; stored caches report `append_bos` false and `max_length` 131072; `enforce_eos` true | Same tokenizer; the two cache settings set to the stored values |
+| Mixture | 39 domains, weights proportional to tokens, two equal phases, `mixture_block_size` 2048, Feistel shuffle, restart strategy, hierarchical Dolmino domains | Same weights and settings |
+| Data | Private caches of the full pool; a 0.082% (2e19) or 0.025% (3e18) window sample chosen by the data seed | Shards from Hugging Face, chosen per partition with a fixed seed in proportion to tokens, tokenized with Marin's `marin.processing.tokenize`; each cache holds 1.25 times the need and `target_budget` is 1.25 times `experiment_budget` |
+| Seeds | 2e19: one run, trainer seed 0, data seed 660700. 3e18 repeats: trainer seeds 0 to 2 with the data seed fixed, and 10 data seeds for `proportional` | 2e19: trainer seeds 0 to 3 with data seeds 660700 to 660703 and four disjoint shard sets |
+| Evals | In training, every 1,000 steps and at the end: Paloma (16 sets) and Uncheatable Eval (7 sets), full sets. Reported: `eval/uncheatable_eval/bpb` and per-set `bpb`. OBE Easy (51 tasks) from a separate OLMoBaseEval job | Uncheatable Eval in training with the same keys. Paloma only if the gated data is on the pod. OBE Easy after training with the Part 9 scorer |
+| Hardware | TPU v5p-8 (3e18) and v5p-16 (2e19), Splash attention, MFU 45% | RunPod H100 80 GB, JAX CUDA build, Transformer Engine attention or the JAX fallback |
+| the suggested first step | 3 to 4 seeds of one fixed mixture at 1e19 or 3e19 | 4 seeds at 2e19, or 3 by rule 22.9 |
+
+Deviations: need Deepak's approval. He approved on 2026-12-09 only: RunPod H100 in place of Marin's TPUs, a reproduction check, then 4 seeds of one mixture at 2e19, cap $300. Not yet approved: (1) The data is a shard sample tokenized by us, not Marin's caches, so the reproduction check measures data sample, data order, tokenization and hardware together. (2) The launch path is `train_lm` with a config rebuilt from W&B, because Calvin's launcher reads a scaling-fit file from private storage. (3) The code is `e68866d43`; the true run-time tree is not recorded. (4) `dolma3_stack_edu` (1.9% of tokens) needs Software Heritage hydration with Marin's `hydrate_stack_edu`; if that fails in stage 0, the part stops and asks. (5) Uncheatable Eval uses the dumps that Marin's download step selects today (the latest per set); Marin's dump dates are not public. Gate E tests this. (6) OBE Easy comes from our scorer. (7) Both seeds change in each 2e19 run, so trainer-seed and data-seed parts cannot be split; Marin's 3e18 repeats change one at a time. (8) Logs stay local; nothing goes to Marin's W&B. (9) The seed count may fall to 3 by rule 22.9. (10) Cost: at the central speed estimate the full plan is about $390, above the approved $300. After his yes, replace this line with `Deviations approved by Deepak on YYYY-MM-DD` and the list.
+
+Sources checked: W&B `marin-community/marin` (`pinlinxu` ladder runs: config, summary, `requirements.txt`, `output.log`; all 17 runs tagged `FLOPs=2.0e+19` have `trainer_seed=0`; no `pinlinxu` run after November 21; no seed-named run at 1e19 to 3e19 after November 25 except Michael Ryan's isoflop sweep, which has no repeats) and `marin-community/marin_moe` (226 `belay-*-seed*` configs since November 1, none with two seeds; `h100-mix25-dup-seed1-d768`; H100 MFU values); Hugging Face `Calvin-Xu/mariner-data`, `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b` (`baseline_proportional`, `proportional_repeat_00` to `_09`), `allenai/dolma3_pool`, `allenai/dolma3_dolmino_pool`; GitHub marin #6607 and its comments, #6602, #6608, #11953, PR #10555, title searches for seed, seeds, noise, variance, replicate and data mixing since October 1 (no issue or PR plans this step), branches `calvin/swarm-olmo3-regmix-test` at `17d907ef` and `calvin/mariner-release`.
+
+### Steps and gates
+
+- 22.1 Order of work: Deepak's yes on the deviations and on the cost; this part committed; the analysis script committed with a dry run on Calvin's 3e18 values; an independent review; then stage 0. A person must be available for stages 0 to R. These stages are not run while Deepak is away.
+- 22.2 Stage 0, port and smoke, one H100 pod. Install the monorepo at `e68866d43` with the `gpu` extra (`jax[cuda13]==0.10.0`; the host driver must support CUDA 13). Download the 3e18 shard set (330 shards, about 23 GB) and the Uncheatable Eval dumps. Tokenize with Marin's pipeline on Fray's local backend. Run 50 training steps of the 3e18 config and one eval. Pass: finite loss, eval keys present, measured tokens per second recorded. Two failed attempts stop the part.
+- 22.3 Gate E, eval pipeline, no training. Load the public checkpoint `baseline_proportional` from `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b` and run Levanter's eval on our Uncheatable caches. First confirm on CPU which `mariner-data` row this checkpoint is. Pass: `eval/uncheatable_eval/bpb` within 0.001 of the row's `bpb__uncheatable`, and each of the 7 sets within 0.003. A fail stops the part: the eval data or tokenization differs from Marin's, and the fix needs Marin's dump list.
+- 22.4 Gate R, reproduction. Train `proportional` at 3e18 once: 3,007 steps, trainer seed 0, data seed 660700, shard set S0. Statistic: d = our final `eval/uncheatable_eval/bpb` minus 1.03816, the mean of Calvin's 11 proportional runs at 3e18.
+- 22.5 Pass rule. Under a faithful port, d has SD about 0.0016: full-seed SD sqrt(0.0013^2 + 0.0009^2) from Part 17, plus 0.0003 for the reference mean. |d| at most 0.002: match. |d| from 0.002 to 0.004: pass, and the bias is reported with every later number. |d| above 0.004 (2.5 SD, 0.4% of the level, about one quarter of the median mixture gap): fail and stop. Also required: every one of the 7 sets within 0.010 of Calvin's 11-run mean for that set, and the eval values at steps 1,000 and 2,000 inside Calvin's 11-run range widened by 0.010 on each side.
+- 22.6 What the gate can and cannot show. A faithful port fails by chance about 1 time in 100. A bias of 0.004 passes half the time; a bias of 0.006 fails 9 times in 10. A constant bias does not change an SD, so a weak pass still supports the SD at 2e19. The gate does not show that our seed SD equals Marin's: shard sampling can add spread that Marin's window sampling does not have.
+- 22.7 No rescue. After a fail of E or R, no setting is changed and no second reproduction is run. One rerun is allowed for a pod or storage failure with the runner unchanged.
+- 22.8 Speed. r = FLOPs per H100-hour measured over steps 500 to 3,007 of gate R (Levanter's counter). Projected cost of n seeds at 2e19: n times 2e19 / r times $4.39, plus $11 for data.
+- 22.9 Seed count. With S = spend so far: launch 4 seeds if S plus the projection for 4 is at most $285. Else launch 3 if S plus the projection for 3 is at most $285. Else stop and report r. With S near $24, 4 seeds need r of at least 1.40e18 (MFU 39%) and 3 seeds need 1.05e18 (MFU 30%). At the central estimate (MFU 28%) the rule gives 2 seeds. No other rung or model size runs without a new approval, because Calvin's ladder has no rung between 3e18 and 2e19.
+- 22.10 Stage S, seeds. `proportional` at 2e19, 9,902 steps, config from `proportional_2e19-c5dbac`. Seed i in 0 to 3: trainer seed i, data seed 660700 + i, shard set A to D (disjoint, 5.19B tokens needed each; with the 1.25 margin 26B tokens in all, about 70 GB of shards). One H100 per seed, pods in parallel, checkpoint every 10 minutes to the pod volume, resume on restart.
+- 22.11 Monitoring and stops per pod: loss finite (`crash_on_nan`), GPU use above 80% after step 50, tokens per second within 15% of gate R's rate scaled to the model, eval at each 1,000 steps present. A seed that fails is rerun once. Each pod has a hard stop at 1.25 times its projected time. No pod starts unless spend so far plus every running pod at its hard stop is at most $300. Pods are removed when `FINISHED` appears and files are pulled, and checked gone.
+- 22.12 Primary result: SD of the final `eval/uncheatable_eval/bpb` over the seeds, with the chi-square 95% interval (n = 4: 0.57 to 3.73 times the SD; n = 3: 0.52 to 6.28). Also: the 7 per-set SDs, the macro BPB, the mean against Calvin's 0.9022358, the SD at each 1,000-step eval, and the OBE Easy SD from the Part 9 scorer. Seeds per arm for gaps of 0.001, 0.002 and 0.005 BPB by the Part 17 formula.
+- 22.13 Integrity: each run logs 9,902 steps and 5,191,499,776 tokens; final learning rate near 0; realized mixture shares within 0.2% of the weights; configs diffed against the W&B config with only paths, seeds, tracker and device fields different. No run is compared with another before all are complete.
+
+### Cells and cost
+
+Speed basis: one H100-hour gives 3.56e18 FLOPs times MFU. Central assumption MFU 28% (1.0e18 FLOPs per H100-hour), range 20% to 45%. This is an assumption until stage 0 measures it.
+
+| Stage | Cells | H100-hours | Cost at $4.39/h | Hard stop |
+|---|---|---|---|---|
+| 0: install, 23 GB download, tokenize 1.6B tokens, 50 steps | 1 smoke | 2 | $9 | 3 h, $13 |
+| E: eval of one public checkpoint | 1 | 0.4 | $2 | 1 h, $4 |
+| R: `proportional` 3e18, 3,007 steps | 1 | 3.0 (1.9 to 4.2) | $13 ($8 to $19) | 5.5 h, $24 |
+| Data for seeds: 70 GB download, tokenize 26B tokens (assumed 3M tokens per second on 32 vCPU, not measured) | 4 shard sets | 2.5 | $11 | 3.5 h, $15 |
+| S: `proportional` 2e19, 9,902 steps | 4 seeds | 80 (50 to 112) | $352 ($219 to $493) | rule 22.9 |
+
+- Total at MFU 28%: about $387 with 4 seeds, $299 with 3 seeds, $211 with 2. At 20%: $534, $410, $287. At 45%: $249 with 4. The approved $300 holds 4 seeds only at MFU of about 39% or more.
+- Wall time with one H100 per seed in parallel: stages 0, E and R about 6 to 8 hours in sequence, data 2.5 hours, seeds 20 hours at MFU 28% (12.5 to 28). About 28 to 38 hours in all. This is not an overnight run. Two H100s per seed halves the seed time at the same cost if multi-GPU scaling holds, and needs 8 H100s at once.
+- Reproduction stages 0 to R: about $24 to $30, cap $40. This is above the $20 named in the approval.
+- At the community H100 price of $2.69 per hour (read November 18) the 4-seed plan is about $240 at MFU 28%.
+- New code needed: `pod/p22/` (shard choice, download, tokenize, config build from W&B YAML, runner) and `analyze_p22.py`. Disk: about 105 GB of token ids for the seeds plus 70 GB of shards.
+
+### Forecast, written before data
+
+Judgments, not rules. Stage 0 works within two attempts with a person present: 0.6; with no person: 0.25. Gate E passes given stage 0: 0.6 (the dump dates and the BOS setting are the main risks). Gate R passes given E: 0.75. Measured MFU at least 38%: 0.15; at least 28%: 0.45. All of it, 4 seeds at 2e19 inside $300 in one night with no person: about 0.02. Gate R passed inside $40 with a person present: about 0.3. If the seeds run: SD between 0.0008 and 0.0025, chance 0.7.
+
+### What result would change what Marin does
+
+- SD near 0.001 at 2e19: of the five adjacent gaps between Calvin's six mixtures at 2e19 (0.0006, 0.0065, 0.010, 0.013, 0.018), four are 6 SDs or more and one run each separates them; a gap of 0.002 needs about 4 seeds per arm (known-SD formula). This agrees with the Delphi pairs and gives Marin a first direct number on the mixing recipe.
+- SD of 0.003 or more: single-run ladder comparisons at 2e19 are not safe for gaps under 0.01, and the concern about cost holds more strongly.
+- With 4 or 3 seeds the interval spans a factor of 7 or 12, so the result sizes the SD and does not rank small effects.
+- Marin can get the same number at lower cost: the launcher already takes trainer seeds (`unimax8_3e18_t1`), and 4 seeds at 2e19 are about 4 runs of 3.6 hours on v5p-16 with the real caches.
+
+### State with any result
+
+- Our data is a shard sample of the public pool, not Marin's caches. Hardware, attention kernel and launch path differ. A pass of gate R bounds the bias at one size; it does not prove equal seed noise.
+- One mixture, one rung, 3 or 4 seeds, both seeds changed together.
+- OBE Easy values are from our scorer.
+- Not tested: other mixtures, 1e19 or 3e19, batch-order effects alone, downstream accuracy.
+
+**Status (December 9).** Draft only. Nothing in this part runs before Deepak approves the deviations and the cost, the part is committed, and the review is done.
+
+**Status (December 9).** Held. The feasibility scout found 10 deviations that need Deepak's approval, a likely cost above $300 for 4 seeds (about $387 at an assumed 28% MFU, range $249 to $534), and a wall time of 28 to 38 hours. Nothing launched.
+
+
+**Decisions (December 9, Deepak in chat).** 20B approved with its four listed deviations. Part 21 (D) dropped: nothing in it runs. Part 22 stays held.

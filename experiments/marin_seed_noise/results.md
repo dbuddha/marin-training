@@ -570,3 +570,43 @@ Protocol Part 17 and its correction. `ladder_seed_signal.py`, `results/ladder_se
 - Delphi seeds 42 and 62746, Uncheatable macro BPB, another recipe: the seed SD estimate is 0.0025 at 3e18 and 0.0002 to 0.0012 from 9e18 to 1e22 (one pair per rung). Pooled at 2e19 and 3e19: 0.0010, 2 df, interval 0.0005 to 0.0065. The point estimates do not grow with scale, but one pair per rung cannot exclude a larger SD at 1e19 to 3e19.
 
 For the suggested step: this part does not run it. The ladder has no repeats at 1e19 to 3e19, and the 3e18 trainer seeds keep the data seed fixed. If batch order moves BPB by 0.001 to 0.002, the table agrees that it is expensive: 7 to 28 seeds per arm on Uncheatable, 71 to 282 on OBE Easy. Calvin's six mixtures are an easier case: fitted at this 3e18 setting (the swarm and its validation runs, about 1.5e21 FLOPs in all), 0.014 BPB or more apart at the median, so one pair per objective tests the order. Among the 20 best swarm designs, 24% (Uncheatable) and 35% (OBE Easy) of pairs are within 2 SDs, so near-optimal mixtures need seeds. This covers BPB only, not downstream evals.
+
+## Part 18: seed repeats already in Marin's public W&B (December 9, CPU, $0; corrected after review)
+
+Script `wandb_seed_groups.py`, output `results/wandb_seed_groups.json`, protocol Part 18 and Amendment 18.1. Groups are runs whose names differ only by a seed token. Descriptive.
+
+**Correction.** The first version of this part said that public runs answer the suggested first step and that most of Will Held's mixtures sit within seed noise. A Fable review showed both were wrong: it read the MoE eval that drops routed tokens instead of Marin's held-out dropless eval, and it missed that Will's repeats branch from one shared checkpoint. The text below replaces it.
+
+- **Public runs do not contain the suggested first step.** There are no 3 to 4 full-seed repeats of one mixture at 1e19 to 3e19 in a normal training regime. What exists:
+  - Will's d512 MoE study (`marin_moe`, about 1.0e19 FLOPs logged, about 0.9e19 computed per run): 10 runs of the proportional mixture that share init, trainer seed and the first 10% of training (all start from step 393 of one trunk run trained on the baseline mixture) and differ only in data order after it. Dropless Uncheatable seed SD 0.00045 (95% interval 0.0003 to 0.0008). This is a lower bound on seed noise, not a full-seed repeat.
+  - Delphi dense (Rohith): two same-code full seeds per budget. Uncheatable SD on seeds 42 and 62746, pooled over 9e18 to 9e19: 0.0008.
+  - One public MoE full-seed pair, `h100-mix25-20260912-d768` against David Lundgren's `h100-mix25-dup-seed1-d768`, about 5.5e19: dropless Uncheatable 0.7607 against 0.7638, SD 0.0022 (1 df; the runs are 3 months apart, so code drift is possible). This is about 5 times the d512 branch SD.
+  - Michael Ryan's three full seeds at 1.8e19 (one corpus, `fineweb_edu_10k`, d512, 6 layers): SD 0.021. Their eval loss (4.0 to 4.2) is far above train loss (3.1), so this is not a normal regime; we do not use them.
+- **On the dropless metric, Will's mixtures are well separated.** Pooled branch SD 0.0005 (20 df). The three prior-draw mixtures with repeats are 0.011 to 0.013 better than the baseline cluster. Baseline and the four `pre-swap` arms are one mixture in a different order. Because the branch SD understates full-seed noise, seed counts from it are lower bounds.
+- **Calvin's groups.** `fiberrep` and `wsd80` (1.1e18, 4 seeds each) give pooled SD 0.0012 to 0.0015. His `prefix_*` runs stop at the learning-rate peak (step 2399 of 3007), so their SD (0.0033) is pre-decay. His `branch_*` triplets are finished 3e18 runs, each from a different prefix seed (SD 0.0017 to 0.0023); the script drops them because `initialize_from` differs.
+
+Limits: few runs per group; Uncheatable is Calvin's byte-weighted aggregate in Part 17 and the W&B macro mean here.
+
+## Part 19: OBE Easy seed spread on the Delphi seed checkpoints (December 9, CPU, $0; corrected after review)
+
+Script `delphi_obe_seed.py`, output `results/delphi_obe_seed.json`, protocol Part 19 and Amendment 19.1. Calvin's 51-task OBE Easy BPB, rebuilt from the Part 9 per-task BPB of the 33 Delphi seed checkpoints (the 51-task list and MMLU groups match Calvin's `tasks.csv`).
+
+- Same-code seeds 42 and 62746, pooled over 9e18 to 9e19 (5 budgets, 5 df): OBE Easy SD 0.0043 (95% interval 0.0027 to 0.0106). This is the same size as Calvin's 3e18 ladder repeats (0.0042, Part 17). The 3e19 pair carries 77% of it, mostly from the 17 MT-MBPP tasks; without that pair the SD is 0.0024.
+- On the same pairs Uncheatable SD is 0.0008. OBE Easy is 5.5 times noisier (95% interval 2.0 to 14.6), so it needs about 30 times more seeds for the same gap (4 to 213).
+- From 2e20 to 1e22 both SDs fall about 2 times (OBE Easy 0.0021, Uncheatable 0.0004), with the same ratio near 5. The single-pair SDs are too noisy to say whether either falls inside 9e18 to 9e19.
+- Seeds per arm for 80% power on OBE Easy at 9e18 to 9e19 (t-test): about 5 for a 0.01 gap, 13 for 0.005, 75 for 0.002, each with a wide interval.
+
+Limits: one same-code pair per budget; our scorer, gated against Marin's harness on one Delphi checkpoint (max per-task difference 0.0032 on a 100-item sample; a constant offset cancels in an SD).
+
+**What Parts 18 and 19 mean for the suggested first step.** It has not been run in public. The nearest data says: at 1e19 to 1e20 the full-seed Uncheatable SD is about 0.001 to 0.002 (Delphi dense pairs, one MoE pair), data-order alone gives about 0.0005 on Marin's MoE, and Calvin's OBE Easy objective is about 5 times noisier than Uncheatable. Mixture gaps of 0.01 or more are visible with one or two seeds on Uncheatable. Gaps of 0.002 need tens of seeds on OBE Easy. A run of 3 to 4 full seeds of one mixture at 1e19 to 3e19 would still be the first direct measurement.
+
+## Part 20A: BPB two-stage baseline on Delphi GSM8K, with Paloma BPB (December 9, CPU, $0)
+
+Script `two_stage_baseline.py` (imports Marin's `hinted_fit.py` at `608b301284` unchanged; fetches the paper data at run time), outputs `results/two_stage_baseline_gate.json` and `results/two_stage_baseline.json`, protocol Part 20. 20B (the Mix25 OlympiadBench gap that #11870 names) and Part 21 have not run; they wait for Deepak's approval of their deviations.
+
+- **Gate passed.** Our call of Marin's code reproduces Marin's and the paper's Delphi numbers to 4 decimals (15 of 15): two-stage error at 1e23 of 0.1628 to 0.2364, sigmoid and ensemble errors as in `reproduce_paper.py`.
+- **The BPB input does not matter.** With Paloma macro BPB (the input #11867 and #11870 name), c4_en BPB, Uncheatable BPB or the reference-solution BPB that Marin ran, the two-stage error at 1e23 differs by at most 0.02.
+- **Primary result: the two-stage baseline is worse than the hinted ensemble.** On the 12-rung seed-mean ladder with rungs up to 6e20 fitted (Marin's headline row), error minus ensemble error = 0.21 (95% interval 0.17 to 0.22, 100 problem resamples). It is also worse at the other two preregistered rows (0.14 and 0.13), worse than the sigmoid baseline by 0.009, not separated from masking alone, and better than truncation alone by 0.02.
+- **Where the error is.** The power law forecasts the 1e23 Paloma BPB almost exactly (0.8557 against 0.8549). Almost all of the error is in the link from BPB to accuracy, which is fitted on unhinted accuracies below 0.08 and so cannot see the rise to 0.26.
+
+What this means for Marin: on Delphi, swapping the BPB input to Paloma does not change Marin's conclusion that the hinted ensemble beats the two-stage baseline. The baseline fails in its link, not its loss forecast, so the BPB source is not the problem. This was the forecast written before the data. It does not cover the Mix25 and Snowflake testbeds, where the baseline column is still missing.
