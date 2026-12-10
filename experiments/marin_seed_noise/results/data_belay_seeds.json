@@ -1,0 +1,1589 @@
+{
+ "source": "W&B marin-community, projects searched: ['belay-wn', 'public-alchemy', 'amuse', 'speedrun', 'delphi-midtraining', 'marin_moe', '1e22+', 'dial_moe', 'SSO', 'MuonHT', 'Ramez', 'Lr_datasize', 'Switch-Optimizer', 'BatchSize', 'Hyperball', 'optimizer-scaling', 'marin']",
+ "projects_with_dbelay": {
+  "marin_moe": 3025
+ },
+ "states": {
+  "marin_moe": {
+   "finished": 3025
+  }
+ },
+ "groups": [
+  {
+   "group": "dbelay-d1024-control-s#",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 6,
+   "runs": [
+    "dbelay-d1024-control-s0",
+    "dbelay-d1024-control-s1",
+    "dbelay-d1024-control-s2",
+    "dbelay-d1024-control-s6",
+    "dbelay-d1024-control-s7",
+    "dbelay-d1024-control-s8"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+   ],
+   "model": {
+    "hidden_dim": 1024,
+    "num_layers": 12,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.05
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 2881,
+   "batch_size": 256,
+   "final_step": [
+    2880
+   ],
+   "flops": 3.9535035919431107e+18,
+   "tokens": 3020947456.0,
+   "config_diff_identity_or_path": [
+    "_wandb.value.python_version",
+    "_wandb.value.t.4",
+    "trainer.value.completion_marker_path",
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {
+    "data.value.components.eval_policy/code/cruxeval_o.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06"
+    },
+    "data.value.components.eval_policy/code/humaneval_plus.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06"
+    },
+    "data.value.components.eval_policy/code/mbpp_plus.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/boolq.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/piqa.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/winogrande.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/mmlu_pro.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/trivia_qa.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/truthful_qa.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06"
+    },
+    "data.value.components.eval_policy/math/gsm8k.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06"
+    },
+    "data.value.components.eval_policy/math/math500.cache_dir": {
+     "dbelay-d1024-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d1024-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d1024-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d1024-control-s6": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06",
+     "dbelay-d1024-control-s7": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06",
+     "dbelay-d1024-control-s8": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06"
+    }
+   },
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 6,
+     "values": [
+      0.9994536638259888,
+      1.003954291343689,
+      1.006858229637146,
+      1.0029088258743286,
+      1.0036650896072388,
+      1.0017346143722534
+     ],
+     "mean": 1.0030957857767742,
+     "sd": 0.00246454524666338,
+     "sd_ci95": [
+      0.00153838886489662,
+      0.006044578147376819
+     ],
+     "sd_pct_of_mean": 0.2456939089575472,
+     "last_logged_step": [
+      2880
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 6,
+     "values": [
+      2.6121020317077637,
+      2.6229941844940186,
+      2.6306345462799072,
+      2.6207120418548584,
+      2.6227452754974365,
+      2.6176700592041016
+     ],
+     "mean": 2.621143023173014,
+     "sd": 0.006165545749353923,
+     "sd_ci95": [
+      0.003848582995040574,
+      0.015121703751899924
+     ],
+     "sd_pct_of_mean": 0.2352235530394769,
+     "last_logged_step": [
+      2880
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.2980587482452393,
+      1.299440622329712,
+      1.3055989742279053,
+      1.300499439239502,
+      1.3045787811279297,
+      1.3014378547668457
+     ],
+     "mean": 1.3016024033228557,
+     "sd": 0.0029429848183608995,
+     "sd_ci95": [
+      0.0018370346741475717,
+      0.007218005733597211
+     ],
+     "sd_pct_of_mean": 0.22610474679885081,
+     "last_logged_step": [
+      2880
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 6,
+     "values": [
+      3.1383142471313477,
+      3.1405837535858154,
+      3.155832290649414,
+      3.1433804035186768,
+      3.1524550914764404,
+      3.1457409858703613
+     ],
+     "mean": 3.1460511287053428,
+     "sd": 0.006836115226328291,
+     "sd_ci95": [
+      0.004267157828638595,
+      0.016766351831420775
+     ],
+     "sd_pct_of_mean": 0.21729193031714894,
+     "last_logged_step": [
+      2880
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  },
+  {
+   "group": "dbelay-d512-control-s#",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 9,
+   "runs": [
+    "dbelay-d512-control-s0",
+    "dbelay-d512-control-s1",
+    "dbelay-d512-control-s2",
+    "dbelay-d512-control-s3",
+    "dbelay-d512-control-s4",
+    "dbelay-d512-control-s5",
+    "dbelay-d512-control-s6",
+    "dbelay-d512-control-s7",
+    "dbelay-d512-control-s8"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.05
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 720,
+   "batch_size": 128,
+   "final_step": [
+    719
+   ],
+   "flops": 9.02548722548736e+16,
+   "tokens": 377487360.0,
+   "config_diff_identity_or_path": [
+    "_wandb.value.python_version",
+    "_wandb.value.t.4",
+    "trainer.value.completion_marker_path",
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {
+    "data.value.components.eval_policy/code/cruxeval_o.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06"
+    },
+    "data.value.components.eval_policy/code/humaneval_plus.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06"
+    },
+    "data.value.components.eval_policy/code/mbpp_plus.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/boolq.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/piqa.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/winogrande.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/mmlu_pro.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/trivia_qa.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/truthful_qa.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06"
+    },
+    "data.value.components.eval_policy/math/gsm8k.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06"
+    },
+    "data.value.components.eval_policy/math/math500.cache_dir": {
+     "dbelay-d512-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d512-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d512-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d512-control-s3": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d512-control-s4": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d512-control-s5": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d512-control-s6": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06",
+     "dbelay-d512-control-s7": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06",
+     "dbelay-d512-control-s8": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06"
+    }
+   },
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 9,
+     "values": [
+      1.3429635763168335,
+      1.3504559993743896,
+      1.3486815690994263,
+      1.3344796895980835,
+      1.3403279781341553,
+      1.3484970331192017,
+      1.3523856401443481,
+      1.3431767225265503,
+      1.3447507619857788
+     ],
+     "mean": 1.3450798855887518,
+     "sd": 0.005591059457272677,
+     "sd_ci95": [
+      0.0037765204401701957,
+      0.010711188913044754
+     ],
+     "sd_pct_of_mean": 0.415667464600099,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 9,
+     "values": [
+      3.4703807830810547,
+      3.4898998737335205,
+      3.4857804775238037,
+      3.450591564178467,
+      3.4626922607421875,
+      3.4845516681671143,
+      3.4938297271728516,
+      3.4726579189300537,
+      3.4761478900909424
+     ],
+     "mean": 3.476281351513333,
+     "sd": 0.013895293776238849,
+     "sd_ci95": [
+      0.00938567392623177,
+      0.02662019922645416
+     ],
+     "sd_pct_of_mean": 0.3997171796865578,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 9,
+     "values": [
+      1.6198328733444214,
+      1.6288397312164307,
+      1.6271274089813232,
+      1.6129024028778076,
+      1.6164252758026123,
+      1.6207246780395508,
+      1.629157543182373,
+      1.6216270923614502,
+      1.6203579902648926
+     ],
+     "mean": 1.6218883328967624,
+     "sd": 0.005558691481597295,
+     "sd_ci95": [
+      0.003754657263310932,
+      0.010649179287706059
+     ],
+     "sd_pct_of_mean": 0.3427296052909656,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 9,
+     "values": [
+      3.9234414100646973,
+      3.944439649581909,
+      3.940824031829834,
+      3.906370162963867,
+      3.916088819503784,
+      3.9260740280151367,
+      3.945474624633789,
+      3.9277687072753906,
+      3.9251255989074707
+     ],
+     "mean": 3.9284007814195423,
+     "sd": 0.013139475847599216,
+     "sd_ci95": [
+      0.008875151389605585,
+      0.02517222524596024
+     ],
+     "sd_pct_of_mean": 0.33447391390781717,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  },
+  {
+   "group": "dbelay-d512-control-s#-rno",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 6,
+   "runs": [
+    "dbelay-d512-control-s0-rno",
+    "dbelay-d512-control-s1-rno",
+    "dbelay-d512-control-s2-rno",
+    "dbelay-d512-control-s3-rno",
+    "dbelay-d512-control-s4-rno",
+    "dbelay-d512-control-s5-rno"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.05
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 720,
+   "batch_size": 128,
+   "final_step": [
+    719
+   ],
+   "flops": 9.02548722548736e+16,
+   "tokens": 377487360.0,
+   "config_diff_identity_or_path": [
+    "_wandb.value.python_version",
+    "_wandb.value.t.3",
+    "_wandb.value.t.4",
+    "trainer.value.completion_marker_path",
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {},
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.3374700546264648,
+      1.3532636165618896,
+      1.3519645929336548,
+      1.3382118940353394,
+      1.3333743810653687,
+      1.3535650968551636
+     ],
+     "mean": 1.3446416060129802,
+     "sd": 0.00924463731664294,
+     "sd_ci95": [
+      0.00577057659103053,
+      0.022673526801854065
+     ],
+     "sd_pct_of_mean": 0.6875168279266898,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 6,
+     "values": [
+      3.4577529430389404,
+      3.4969449043273926,
+      3.4938883781433105,
+      3.458239793777466,
+      3.4464900493621826,
+      3.497138500213623
+     ],
+     "mean": 3.4750757614771524,
+     "sd": 0.02332214046580571,
+     "sd_ci95": [
+      0.01455786670856396,
+      0.05720020794932338
+     ],
+     "sd_pct_of_mean": 0.6711261010290076,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.6111763715744019,
+      1.6281068325042725,
+      1.6284334659576416,
+      1.6134706735610962,
+      1.6079127788543701,
+      1.6267515420913696
+     ],
+     "mean": 1.619308610757192,
+     "sd": 0.009446149742347877,
+     "sd_ci95": [
+      0.0058963622597101705,
+      0.023167758996004293
+     ],
+     "sd_pct_of_mean": 0.5833446249588482,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 6,
+     "values": [
+      3.903867244720459,
+      3.94356107711792,
+      3.943680763244629,
+      3.9072203636169434,
+      3.8965530395507812,
+      3.9399852752685547
+     ],
+     "mean": 3.922477960586548,
+     "sd": 0.022144151605575976,
+     "sd_ci95": [
+      0.01382255663543662,
+      0.054311055992369864
+     ],
+     "sd_pct_of_mean": 0.5645449592854984,
+     "last_logged_step": [
+      719
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  },
+  {
+   "group": "dbelay-d768-control-s#",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 6,
+   "runs": [
+    "dbelay-d768-control-s0",
+    "dbelay-d768-control-s1",
+    "dbelay-d768-control-s2",
+    "dbelay-d768-control-s6",
+    "dbelay-d768-control-s7",
+    "dbelay-d768-control-s8"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+   ],
+   "model": {
+    "hidden_dim": 768,
+    "num_layers": 8,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.05
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 2161,
+   "batch_size": 128,
+   "final_step": [
+    2160
+   ],
+   "flops": 6.415738158679327e+17,
+   "tokens": 1132986368.0,
+   "config_diff_identity_or_path": [
+    "_wandb.value.python_version",
+    "_wandb.value.t.4",
+    "trainer.value.completion_marker_path",
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {
+    "data.value.components.eval_policy/code/cruxeval_o.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/cruxeval_o",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/cruxeval_o/2026.11.06"
+    },
+    "data.value.components.eval_policy/code/humaneval_plus.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/humaneval_plus",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/humaneval_plus/2026.11.06"
+    },
+    "data.value.components.eval_policy/code/mbpp_plus.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mbpp_plus",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/code/mbpp_plus/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/boolq.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/boolq",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/boolq/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/piqa.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/piqa",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/piqa/2026.11.06"
+    },
+    "data.value.components.eval_policy/commonsense/winogrande.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/winogrande",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/commonsense/winogrande/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/mmlu_pro.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/mmlu_pro",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/mmlu_pro/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/trivia_qa.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/trivia_qa",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/trivia_qa/2026.11.06"
+    },
+    "data.value.components.eval_policy/knowledge/truthful_qa.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/truthful_qa",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/knowledge/truthful_qa/2026.11.06"
+    },
+    "data.value.components.eval_policy/math/gsm8k.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/gsm8k",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/math/gsm8k/2026.11.06"
+    },
+    "data.value.components.eval_policy/math/math500.cache_dir": {
+     "dbelay-d768-control-s0": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d768-control-s1": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d768-control-s2": "s3://marin-us-east-02a/marin/data_belay/eval/eval-policy-answer-bpb-v1/math500",
+     "dbelay-d768-control-s6": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06",
+     "dbelay-d768-control-s7": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06",
+     "dbelay-d768-control-s8": "s3://marin-us-east-02a/marin/eval_policy/math/math500/2026.11.06"
+    }
+   },
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.1225916147232056,
+      1.1309747695922852,
+      1.1224671602249146,
+      1.1273367404937744,
+      1.127542495727539,
+      1.1191649436950684
+     ],
+     "mean": 1.125012954076131,
+     "sd": 0.004333243232075069,
+     "sd_ci95": [
+      0.0027048451011958356,
+      0.010627772966769549
+     ],
+     "sd_pct_of_mean": 0.3851727410226632,
+     "last_logged_step": [
+      2160
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 6,
+     "values": [
+      2.922611713409424,
+      2.9432168006896973,
+      2.921429395675659,
+      2.9339754581451416,
+      2.9346771240234375,
+      2.914217233657837
+     ],
+     "mean": 2.9283546209335327,
+     "sd": 0.010707545881961671,
+     "sd_ci95": [
+      0.00668373582407569,
+      0.026261476813121905
+     ],
+     "sd_pct_of_mean": 0.3656505877197415,
+     "last_logged_step": [
+      2160
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.4114646911621094,
+      1.423919677734375,
+      1.4164841175079346,
+      1.4175174236297607,
+      1.420119047164917,
+      1.4088468551635742
+     ],
+     "mean": 1.4163919687271118,
+     "sd": 0.005532439960895058,
+     "sd_ci95": [
+      0.003453393295608068,
+      0.013568939638894812
+     ],
+     "sd_pct_of_mean": 0.3906009129568117,
+     "last_logged_step": [
+      2160
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 6,
+     "values": [
+      3.41618013381958,
+      3.4456965923309326,
+      3.427083969116211,
+      3.4306843280792236,
+      3.436614513397217,
+      3.409785270690918
+     ],
+     "mean": 3.427674134572347,
+     "sd": 0.01316261692582098,
+     "sd_ci95": [
+      0.008216210815766983,
+      0.03228281839817111
+     ],
+     "sd_pct_of_mean": 0.3840101599233035,
+     "last_logged_step": [
+      2160
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  },
+  {
+   "group": "dbelay-main-d1024-control-s#",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 3,
+   "runs": [
+    "dbelay-main-d1024-control-s0",
+    "dbelay-main-d1024-control-s1",
+    "dbelay-main-d1024-control-s2"
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "model": {
+    "hidden_dim": 1024,
+    "num_layers": 12,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.15
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 2760,
+   "batch_size": 256,
+   "final_step": [
+    2759
+   ],
+   "flops": 3.8892385718186803e+18,
+   "tokens": 2894069760.0,
+   "config_diff_identity_or_path": [
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {
+    "git_commit.value": {
+     "dbelay-main-d1024-control-s0": "c642e0a2de5",
+     "dbelay-main-d1024-control-s1": "c642e0a2de5",
+     "dbelay-main-d1024-control-s2": "cc816373402"
+    },
+    "git_tree_hash.value": {
+     "dbelay-main-d1024-control-s0": "97c1c43d41c",
+     "dbelay-main-d1024-control-s1": "97c1c43d41c",
+     "dbelay-main-d1024-control-s2": "93fcfdff70c"
+    }
+   },
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 3,
+     "values": [
+      0.9447742700576782,
+      0.9441413879394531,
+      0.9456222653388977
+     ],
+     "mean": 0.944845974445343,
+     "sd": 0.0007430380928688805,
+     "sd_ci95": [
+      0.00038686892552430613,
+      0.004669797283063381
+     ],
+     "sd_pct_of_mean": 0.07864118734326717,
+     "last_logged_step": [
+      2759
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 3,
+     "values": [
+      2.4738869667053223,
+      2.471874237060547,
+      2.476086139678955
+     ],
+     "mean": 2.473949114481608,
+     "sd": 0.0021066389525287487,
+     "sd_ci95": [
+      0.0010968389855838304,
+      0.013239666917925049
+     ],
+     "sd_pct_of_mean": 0.08515288128592631,
+     "last_logged_step": [
+      2759
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 3,
+     "values": [
+      1.2477567195892334,
+      1.243297815322876,
+      1.2464350461959839
+     ],
+     "mean": 1.2458298603693645,
+     "sd": 0.002290227985963607,
+     "sd_ci95": [
+      0.0011924261335169348,
+      0.014393475286247319
+     ],
+     "sd_pct_of_mean": 0.18383152136717917,
+     "last_logged_step": [
+      2759
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 3,
+     "values": [
+      3.005549907684326,
+      2.9946675300598145,
+      3.0018985271453857
+     ],
+     "mean": 3.0007053216298423,
+     "sd": 0.005538442041076274,
+     "sd_ci95": [
+      0.0028836356333186326,
+      0.03480763886002538
+     ],
+     "sd_pct_of_mean": 0.18457134064960606,
+     "last_logged_step": [
+      2759
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  },
+  {
+   "group": "dbelay-main-d512-control-s#",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 15,
+   "runs": [
+    "dbelay-main-d512-control-s0",
+    "dbelay-main-d512-control-s1",
+    "dbelay-main-d512-control-s2",
+    "dbelay-main-d512-control-s3",
+    "dbelay-main-d512-control-s4",
+    "dbelay-main-d512-control-s5",
+    "dbelay-main-d512-control-s6",
+    "dbelay-main-d512-control-s7",
+    "dbelay-main-d512-control-s8",
+    "dbelay-main-d512-control-s9",
+    "dbelay-main-d512-control-s10",
+    "dbelay-main-d512-control-s11",
+    "dbelay-main-d512-control-s12",
+    "dbelay-main-d512-control-s13",
+    "dbelay-main-d512-control-s14"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.15
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 690,
+   "batch_size": 128,
+   "final_step": [
+    689
+   ],
+   "flops": 9.409792309198848e+16,
+   "tokens": 361758720.0,
+   "config_diff_identity_or_path": [
+    "_wandb.value.t.3",
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {
+    "git_commit.value": {
+     "dbelay-main-d512-control-s0": "89a267e03d1",
+     "dbelay-main-d512-control-s1": "89a267e03d1",
+     "dbelay-main-d512-control-s2": "89a267e03d1",
+     "dbelay-main-d512-control-s3": "89a267e03d1",
+     "dbelay-main-d512-control-s4": "89a267e03d1",
+     "dbelay-main-d512-control-s5": "89a267e03d1",
+     "dbelay-main-d512-control-s6": "89a267e03d1",
+     "dbelay-main-d512-control-s7": "89a267e03d1",
+     "dbelay-main-d512-control-s8": "89a267e03d1",
+     "dbelay-main-d512-control-s9": "9be1e608da2",
+     "dbelay-main-d512-control-s10": "9be1e608da2",
+     "dbelay-main-d512-control-s11": "9be1e608da2",
+     "dbelay-main-d512-control-s12": "9be1e608da2",
+     "dbelay-main-d512-control-s13": "9be1e608da2",
+     "dbelay-main-d512-control-s14": "9be1e608da2"
+    },
+    "git_dirty.value": {
+     "dbelay-main-d512-control-s0": true,
+     "dbelay-main-d512-control-s1": true,
+     "dbelay-main-d512-control-s2": true,
+     "dbelay-main-d512-control-s3": true,
+     "dbelay-main-d512-control-s4": true,
+     "dbelay-main-d512-control-s5": true,
+     "dbelay-main-d512-control-s6": true,
+     "dbelay-main-d512-control-s7": true,
+     "dbelay-main-d512-control-s8": true,
+     "dbelay-main-d512-control-s9": false,
+     "dbelay-main-d512-control-s10": false,
+     "dbelay-main-d512-control-s11": false,
+     "dbelay-main-d512-control-s12": false,
+     "dbelay-main-d512-control-s13": false,
+     "dbelay-main-d512-control-s14": false
+    },
+    "git_tree_hash.value": {
+     "dbelay-main-d512-control-s0": "257e745f1f9",
+     "dbelay-main-d512-control-s1": "257e745f1f9",
+     "dbelay-main-d512-control-s2": "257e745f1f9",
+     "dbelay-main-d512-control-s3": "257e745f1f9",
+     "dbelay-main-d512-control-s4": "257e745f1f9",
+     "dbelay-main-d512-control-s5": "257e745f1f9",
+     "dbelay-main-d512-control-s6": "257e745f1f9",
+     "dbelay-main-d512-control-s7": "257e745f1f9",
+     "dbelay-main-d512-control-s8": "257e745f1f9",
+     "dbelay-main-d512-control-s9": "d07b4261d91",
+     "dbelay-main-d512-control-s10": "d07b4261d91",
+     "dbelay-main-d512-control-s11": "d07b4261d91",
+     "dbelay-main-d512-control-s12": "d07b4261d91",
+     "dbelay-main-d512-control-s13": "d07b4261d91",
+     "dbelay-main-d512-control-s14": "d07b4261d91"
+    }
+   },
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 15,
+     "values": [
+      1.2427655458450317,
+      1.243607521057129,
+      1.2383593320846558,
+      1.240752100944519,
+      1.2374827861785889,
+      1.239766001701355,
+      1.2403568029403687,
+      1.2372891902923584,
+      1.2386564016342163,
+      1.2378755807876587,
+      1.2430963516235352,
+      1.244167685508728,
+      1.238200068473816,
+      1.2452610731124878,
+      1.2426563501358032
+     ],
+     "mean": 1.2406861861546834,
+     "sd": 0.0026988660973873745,
+     "sd_ci95": [
+      0.0019759116184937487,
+      0.004256379056601665
+     ],
+     "sd_pct_of_mean": 0.21753011579439732,
+     "last_logged_step": [
+      689
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 15,
+     "values": [
+      3.2261226177215576,
+      3.2283053398132324,
+      3.2158865928649902,
+      3.221177339553833,
+      3.2123634815216064,
+      3.2184479236602783,
+      3.220165252685547,
+      3.2137813568115234,
+      3.2168049812316895,
+      3.2141764163970947,
+      3.226731061935425,
+      3.2301151752471924,
+      3.2155163288116455,
+      3.2338311672210693,
+      3.226562261581421
+     ],
+     "mean": 3.22133248647054,
+     "sd": 0.006781154321218272,
+     "sd_ci95": [
+      0.004964663353645103,
+      0.010694551782453448
+     ],
+     "sd_pct_of_mean": 0.2105077432925298,
+     "last_logged_step": [
+      689
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 15,
+     "values": [
+      1.5213065147399902,
+      1.5226852893829346,
+      1.5206056833267212,
+      1.521411418914795,
+      1.518117904663086,
+      1.519395112991333,
+      1.521918535232544,
+      1.5181770324707031,
+      1.5209836959838867,
+      1.5193874835968018,
+      1.5230159759521484,
+      1.5220842361450195,
+      1.517914056777954,
+      1.5298924446105957,
+      1.5234050750732422
+     ],
+     "mean": 1.5213533639907837,
+     "sd": 0.002967732473125462,
+     "sd_ci95": [
+      0.0021727558399086138,
+      0.0046804079522270595
+     ],
+     "sd_pct_of_mean": 0.19507187109644042,
+     "last_logged_step": [
+      689
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 15,
+     "values": [
+      3.6787919998168945,
+      3.6815221309661865,
+      3.67555570602417,
+      3.6775317192077637,
+      3.6708626747131348,
+      3.6729259490966797,
+      3.679105758666992,
+      3.670579433441162,
+      3.6768765449523926,
+      3.6724634170532227,
+      3.682185649871826,
+      3.680896282196045,
+      3.670499324798584,
+      3.6983447074890137,
+      3.6826610565185547
+     ],
+     "mean": 3.6780534903208415,
+     "sd": 0.007080532887633467,
+     "sd_ci95": [
+      0.00518384636101269,
+      0.011166701423859747
+     ],
+     "sd_pct_of_mean": 0.19250761051372917,
+     "last_logged_step": [
+      689
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  },
+  {
+   "group": "dbelay-main-d768-control-s#",
+   "project": "marin_moe",
+   "user": [
+    "ravwojdyla"
+   ],
+   "n": 6,
+   "runs": [
+    "dbelay-main-d768-control-s0",
+    "dbelay-main-d768-control-s1",
+    "dbelay-main-d768-control-s2",
+    "dbelay-main-d768-control-s3",
+    "dbelay-main-d768-control-s4",
+    "dbelay-main-d768-control-s5"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "model": {
+    "hidden_dim": 768,
+    "num_layers": 8,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "capacity_factor": 1.15
+   },
+   "expert_axis_size": 1,
+   "dropless_eval_config": true,
+   "train_steps": 2040,
+   "batch_size": 128,
+   "final_step": [
+    2039
+   ],
+   "flops": 6.269808720583066e+17,
+   "tokens": 1069547520.0,
+   "config_diff_identity_or_path": [
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "config_diff_other": {
+    "git_commit.value": {
+     "dbelay-main-d768-control-s0": "89a267e03d1",
+     "dbelay-main-d768-control-s1": "89a267e03d1",
+     "dbelay-main-d768-control-s2": "89a267e03d1",
+     "dbelay-main-d768-control-s3": "9be1e608da2",
+     "dbelay-main-d768-control-s4": "9be1e608da2",
+     "dbelay-main-d768-control-s5": "9be1e608da2"
+    },
+    "git_dirty.value": {
+     "dbelay-main-d768-control-s0": true,
+     "dbelay-main-d768-control-s1": true,
+     "dbelay-main-d768-control-s2": true,
+     "dbelay-main-d768-control-s3": false,
+     "dbelay-main-d768-control-s4": false,
+     "dbelay-main-d768-control-s5": false
+    },
+    "git_tree_hash.value": {
+     "dbelay-main-d768-control-s0": "257e745f1f9",
+     "dbelay-main-d768-control-s1": "257e745f1f9",
+     "dbelay-main-d768-control-s2": "257e745f1f9",
+     "dbelay-main-d768-control-s3": "d07b4261d91",
+     "dbelay-main-d768-control-s4": "d07b4261d91",
+     "dbelay-main-d768-control-s5": "d07b4261d91"
+    }
+   },
+   "metrics": {
+    "eval/uncheatable_eval/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.0634814500808716,
+      1.0595803260803223,
+      1.0620675086975098,
+      1.064529538154602,
+      1.062389612197876,
+      1.0615365505218506
+     ],
+     "mean": 1.0622641642888386,
+     "sd": 0.0016970871146794323,
+     "sd_ci95": [
+      0.0010593353575135093,
+      0.004162299597247844
+     ],
+     "sd_pct_of_mean": 0.15976130719006162,
+     "last_logged_step": [
+      2039
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/uncheatable_eval/macro_loss": {
+     "n": 6,
+     "values": [
+      2.7753963470458984,
+      2.766002655029297,
+      2.7716877460479736,
+      2.77759051322937,
+      2.7728264331817627,
+      2.7693634033203125
+     ],
+     "mean": 2.7721445163091025,
+     "sd": 0.00415605545501495,
+     "sd_ci95": [
+      0.0025942430728524285,
+      0.010193199746152123
+     ],
+     "sd_pct_of_mean": 0.1499220343876018,
+     "last_logged_step": [
+      2039
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_bpb": {
+     "n": 6,
+     "values": [
+      1.3607022762298584,
+      1.3577773571014404,
+      1.3594088554382324,
+      1.3606125116348267,
+      1.3607138395309448,
+      1.3566497564315796
+     ],
+     "mean": 1.359310766061147,
+     "sd": 0.0017344390483454986,
+     "sd_ci95": [
+      0.0010826507334077144,
+      0.004253909472256566
+     ],
+     "sd_pct_of_mean": 0.12759694778048106,
+     "last_logged_step": [
+      2039
+     ],
+     "summary_equals_last_logged": true
+    },
+    "eval/paloma/macro_loss": {
+     "n": 6,
+     "values": [
+      3.2821221351623535,
+      3.2759830951690674,
+      3.2787160873413086,
+      3.282271385192871,
+      3.2831029891967773,
+      3.2731118202209473
+     ],
+     "mean": 3.2792179187138877,
+     "sd": 0.004021250061186272,
+     "sd_ci95": [
+      0.002510096467276894,
+      0.009862574151516146
+     ],
+     "sd_pct_of_mean": 0.12262832665794318,
+     "last_logged_step": [
+      2039
+     ],
+     "summary_equals_last_logged": true
+    }
+   },
+   "metrics_absent": [
+    "eval_dropless/uncheatable_eval/macro_bpb",
+    "eval_dropless/uncheatable_eval/macro_loss",
+    "eval_dropless/paloma/macro_bpb",
+    "eval_dropless/paloma/macro_loss"
+   ]
+  }
+ ],
+ "same_seed_reruns": [
+  {
+   "groups": [
+    "dbelay-d512-control-s#",
+    "dbelay-d512-control-s#-rno"
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "same seed, different cluster (us-east vs rno)",
+   "config_diff_non_identity": [],
+   "cache_dirs_differ": 58,
+   "eval/uncheatable_eval/macro_bpb": {
+    "diffs": [
+     -0.005493521690368652,
+     0.0028076171875,
+     0.0032830238342285156,
+     0.0037322044372558594,
+     -0.006953597068786621,
+     0.005068063735961914
+    ],
+    "mean_abs_diff": 0.004556337992350261,
+    "rerun_sd": 0.003685261463851386
+   },
+   "eval/uncheatable_eval/macro_loss": {
+    "diffs": [
+     -0.012627840042114258,
+     0.00704503059387207,
+     0.008107900619506836,
+     0.0076482295989990234,
+     -0.016202211380004883,
+     0.012586832046508789
+    ],
+    "mean_abs_diff": 0.010703007380167643,
+    "rerun_sd": 0.008643497540004604
+   },
+   "eval/paloma/macro_bpb": {
+    "diffs": [
+     -0.008656501770019531,
+     -0.0007328987121582031,
+     0.0013060569763183594,
+     0.0005682706832885742,
+     -0.008512496948242188,
+     0.006026864051818848
+    ],
+    "mean_abs_diff": 0.004300514856974284,
+    "rerun_sd": 0.004118465190554948
+   },
+   "eval/paloma/macro_loss": {
+    "diffs": [
+     -0.01957416534423828,
+     -0.0008785724639892578,
+     0.002856731414794922,
+     0.0008502006530761719,
+     -0.01953577995300293,
+     0.013911247253417969
+    ],
+    "mean_abs_diff": 0.009601116180419922,
+    "rerun_sd": 0.009405146209512745
+   }
+  }
+ ],
+ "rungs": {
+  "marin_moe": {
+   "fast-track d1024": {
+    "runs": 276,
+    "min_flops": 3.8892385718186803e+18,
+    "max_flops": 3.8892385718186803e+18
+   },
+   "fast-track d512": {
+    "runs": 609,
+    "min_flops": 9.409792309198848e+16,
+    "max_flops": 9.409792309198848e+16
+   },
+   "fast-track d768": {
+    "runs": 561,
+    "min_flops": 6.269808720583066e+17,
+    "max_flops": 6.269808720583066e+17
+   },
+   "vanilla d1024": {
+    "runs": 373,
+    "min_flops": 2.744535641751552e+16,
+    "max_flops": 3.9535035919431107e+18
+   },
+   "vanilla d512": {
+    "runs": 613,
+    "min_flops": 2507079784857600.0,
+    "max_flops": 9.02548722548736e+16
+   },
+   "vanilla d768": {
+    "runs": 591,
+    "min_flops": 6.412769284010803e+17,
+    "max_flops": 6.415738158679327e+17
+   }
+  }
+ },
+ "metric_note": "Data Belay runs have expert_axis_size 1. In experiments/grug/fast_track/train.py the dropless evaluator runs only when mesh.shape['expert'] > 1 and then logs under 'eval'; at expert size 1 grug_moe falls back to the local scatter/sonic path, which drops no tokens. So eval_dropless/ is never logged and eval/ is already dropless here. The Data Belay README names eval/ keys as its metrics.",
+ "unfinished_controls": [],
+ "max_dbelay_flops": 3.9535035919431107e+18,
+ "any_rung_1e19_to_3e19": false
+}

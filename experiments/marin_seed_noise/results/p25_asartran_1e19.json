@@ -1,0 +1,557 @@
+{
+ "runs": {
+  "h100-schedab-d512-harrier-s0": {
+   "created": "2026-11-25T02:28:49Z",
+   "user": "asartran",
+   "group": "moe-hero-ep-h100-scaling-ladder",
+   "git_commit": "fcd37bb7d3",
+   "git_dirty": false,
+   "trainer_seed": 0,
+   "data_seed": null,
+   "initialize_from": null,
+   "load_checkpoint_path_is_own_run": true,
+   "final_step": 3929,
+   "num_train_steps": 3930,
+   "flops": 1.0016130022244352e+19,
+   "tokens": 16483614720,
+   "batch": 1024,
+   "seq_len": 4096,
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "num_shared_experts": 2,
+    "capacity_factor": 1.15
+   },
+   "mixture_phase_starts": [
+    0,
+    1104,
+    3120
+   ],
+   "eval_dropless/uncheatable_eval/macro_bpb": 0.8656031489372253,
+   "eval_dropless/paloma/macro_bpb": 1.186703085899353,
+   "eval_dropless/paloma/macro_loss": 3.3067245483398438,
+   "eval_dropless/uncheatable_eval/macro_loss": 2.715728759765625,
+   "eval/uncheatable_eval/macro_bpb": 1.1031107902526855,
+   "eval/paloma/macro_bpb": 1.360610008239746
+  },
+  "h100-schedab-d512-harrier-s1": {
+   "created": "2026-11-25T02:25:30Z",
+   "user": "asartran",
+   "group": "moe-hero-ep-h100-scaling-ladder",
+   "git_commit": "fcd37bb7d3",
+   "git_dirty": false,
+   "trainer_seed": 1,
+   "data_seed": null,
+   "initialize_from": null,
+   "load_checkpoint_path_is_own_run": true,
+   "final_step": 3929,
+   "num_train_steps": 3930,
+   "flops": 1.0016130022244352e+19,
+   "tokens": 16483614720,
+   "batch": 1024,
+   "seq_len": 4096,
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "num_shared_experts": 2,
+    "capacity_factor": 1.15
+   },
+   "mixture_phase_starts": [
+    0,
+    1104,
+    3120
+   ],
+   "eval_dropless/uncheatable_eval/macro_bpb": 0.8640353083610535,
+   "eval_dropless/paloma/macro_bpb": 1.1860214471817017,
+   "eval_dropless/paloma/macro_loss": 3.3047683238983154,
+   "eval_dropless/uncheatable_eval/macro_loss": 2.7110846042633057,
+   "eval/uncheatable_eval/macro_bpb": 1.1009269952774048,
+   "eval/paloma/macro_bpb": 1.3595454692840576
+  },
+  "h100-schedab-d512-harrier-s2": {
+   "created": "2026-11-24T23:19:42Z",
+   "user": "asartran",
+   "group": "moe-hero-ep-h100-scaling-ladder",
+   "git_commit": "fcd37bb7d3",
+   "git_dirty": false,
+   "trainer_seed": 2,
+   "data_seed": null,
+   "initialize_from": null,
+   "load_checkpoint_path_is_own_run": true,
+   "final_step": 3929,
+   "num_train_steps": 3930,
+   "flops": 1.0016130022244352e+19,
+   "tokens": 16483614720,
+   "batch": 1024,
+   "seq_len": 4096,
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "num_shared_experts": 2,
+    "capacity_factor": 1.15
+   },
+   "mixture_phase_starts": [
+    0,
+    1104,
+    3120
+   ],
+   "eval_dropless/uncheatable_eval/macro_bpb": 0.861896812915802,
+   "eval_dropless/paloma/macro_bpb": 1.1822259426116943,
+   "eval_dropless/paloma/macro_loss": 3.2939629554748535,
+   "eval_dropless/uncheatable_eval/macro_loss": 2.7047290802001953,
+   "eval/uncheatable_eval/macro_bpb": 1.0942832231521606,
+   "eval/paloma/macro_bpb": 1.354447603225708
+  },
+  "h100-schedab-d512-main0-s0": {
+   "created": "2026-11-25T01:30:02Z",
+   "user": "asartran",
+   "group": "moe-hero-ep-h100-scaling-ladder",
+   "git_commit": "fcd37bb7d3",
+   "git_dirty": false,
+   "trainer_seed": 0,
+   "data_seed": null,
+   "initialize_from": null,
+   "load_checkpoint_path_is_own_run": true,
+   "final_step": 3929,
+   "num_train_steps": 3930,
+   "flops": 1.0016130022244352e+19,
+   "tokens": 16483614720,
+   "batch": 1024,
+   "seq_len": 4096,
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "num_shared_experts": 2,
+    "capacity_factor": 1.15
+   },
+   "mixture_phase_starts": [
+    0,
+    3120
+   ],
+   "eval_dropless/uncheatable_eval/macro_bpb": 0.863884449005127,
+   "eval_dropless/paloma/macro_bpb": 1.1852436065673828,
+   "eval_dropless/paloma/macro_loss": 3.3022918701171875,
+   "eval_dropless/uncheatable_eval/macro_loss": 2.7105183601379395,
+   "eval/uncheatable_eval/macro_bpb": 1.0939970016479492,
+   "eval/paloma/macro_bpb": 1.3569011688232422
+  },
+  "h100-schedab-d512-main0-s1": {
+   "created": "2026-11-25T02:08:38Z",
+   "user": "asartran",
+   "group": "moe-hero-ep-h100-scaling-ladder",
+   "git_commit": "fcd37bb7d3",
+   "git_dirty": false,
+   "trainer_seed": 1,
+   "data_seed": null,
+   "initialize_from": null,
+   "load_checkpoint_path_is_own_run": true,
+   "final_step": 3929,
+   "num_train_steps": 3930,
+   "flops": 1.0016130022244352e+19,
+   "tokens": 16483614720,
+   "batch": 1024,
+   "seq_len": 4096,
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "num_shared_experts": 2,
+    "capacity_factor": 1.15
+   },
+   "mixture_phase_starts": [
+    0,
+    3120
+   ],
+   "eval_dropless/uncheatable_eval/macro_bpb": 0.8631574511528015,
+   "eval_dropless/paloma/macro_bpb": 1.184057354927063,
+   "eval_dropless/paloma/macro_loss": 3.2991561889648438,
+   "eval_dropless/uncheatable_eval/macro_loss": 2.7083194255828857,
+   "eval/uncheatable_eval/macro_bpb": 1.0923992395401,
+   "eval/paloma/macro_bpb": 1.3543950319290161
+  },
+  "h100-schedab-d512-main0-s2": {
+   "created": "2026-11-25T02:28:49Z",
+   "user": "asartran",
+   "group": "moe-hero-ep-h100-scaling-ladder",
+   "git_commit": "fcd37bb7d3",
+   "git_dirty": false,
+   "trainer_seed": 2,
+   "data_seed": null,
+   "initialize_from": null,
+   "load_checkpoint_path_is_own_run": true,
+   "final_step": 3929,
+   "num_train_steps": 3930,
+   "flops": 1.0016130022244352e+19,
+   "tokens": 16483614720,
+   "batch": 1024,
+   "seq_len": 4096,
+   "model": {
+    "hidden_dim": 512,
+    "num_layers": 6,
+    "num_experts": 384,
+    "num_experts_per_token": 8,
+    "num_shared_experts": 2,
+    "capacity_factor": 1.15
+   },
+   "mixture_phase_starts": [
+    0,
+    3120
+   ],
+   "eval_dropless/uncheatable_eval/macro_bpb": 0.862512469291687,
+   "eval_dropless/paloma/macro_bpb": 1.1840362548828125,
+   "eval_dropless/paloma/macro_loss": 3.2988390922546387,
+   "eval_dropless/uncheatable_eval/macro_loss": 2.7061314582824707,
+   "eval/uncheatable_eval/macro_bpb": 1.0946420431137085,
+   "eval/paloma/macro_bpb": 1.3570406436920166
+  }
+ },
+ "arms": {
+  "harrier": {
+   "runs": [
+    "h100-schedab-d512-harrier-s0",
+    "h100-schedab-d512-harrier-s1",
+    "h100-schedab-d512-harrier-s2"
+   ],
+   "config_keys_that_differ": [
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.seed",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "non_identity_differences": [
+    "trainer.value.trainer.seed"
+   ],
+   "same_mixture_schedule_parsed": true,
+   "metrics": {
+    "eval_dropless/uncheatable_eval/macro_bpb": {
+     "values": [
+      0.8656031489372253,
+      0.8640353083610535,
+      0.861896812915802
+     ],
+     "mean": 0.8638450900713602,
+     "sd": 0.0018604754564963766,
+     "sd_ci95": [
+      0.0009686719264150943,
+      0.011692594653402258
+     ]
+    },
+    "eval_dropless/paloma/macro_bpb": {
+     "values": [
+      1.186703085899353,
+      1.1860214471817017,
+      1.1822259426116943
+     ],
+     "mean": 1.184983491897583,
+     "sd": 0.0024123052011362895,
+     "sd_ci95": [
+      0.0012559866447721623,
+      0.015160698196093388
+     ]
+    },
+    "eval_dropless/paloma/macro_loss": {
+     "values": [
+      3.3067245483398438,
+      3.3047683238983154,
+      3.2939629554748535
+     ],
+     "mean": 3.301818609237671,
+     "sd": 0.0068731488815068145,
+     "sd_ci95": [
+      0.003578561783408253,
+      0.043195917249715575
+     ]
+    },
+    "eval_dropless/uncheatable_eval/macro_loss": {
+     "values": [
+      2.715728759765625,
+      2.7110846042633057,
+      2.7047290802001953
+     ],
+     "mean": 2.7105141480763755,
+     "sd": 0.005521983595723387,
+     "sd_ci95": [
+      0.0028750664076886414,
+      0.03470420189746588
+     ]
+    },
+    "eval/uncheatable_eval/macro_bpb": {
+     "values": [
+      1.1031107902526855,
+      1.1009269952774048,
+      1.0942832231521606
+     ],
+     "mean": 1.099440336227417,
+     "sd": 0.004597727871106593,
+     "sd_ci95": [
+      0.002393845024123202,
+      0.02889549987654148
+     ]
+    },
+    "eval/paloma/macro_bpb": {
+     "values": [
+      1.360610008239746,
+      1.3595454692840576,
+      1.354447603225708
+     ],
+     "mean": 1.358201026916504,
+     "sd": 0.0032938507630151533,
+     "sd_ci95": [
+      0.0017149706290360467,
+      0.020700978175366185
+     ]
+    }
+   },
+   "summary_equals_last_logged": true
+  },
+  "main0": {
+   "runs": [
+    "h100-schedab-d512-main0-s0",
+    "h100-schedab-d512-main0-s1",
+    "h100-schedab-d512-main0-s2"
+   ],
+   "config_keys_that_differ": [
+    "trainer.value.trainer.checkpointer.base_path",
+    "trainer.value.trainer.checkpointer.temporary_base_path",
+    "trainer.value.trainer.id",
+    "trainer.value.trainer.load_checkpoint_path",
+    "trainer.value.trainer.seed",
+    "trainer.value.trainer.tracker.name",
+    "trainer.value.trainer.tracker.replicate_path"
+   ],
+   "non_identity_differences": [
+    "trainer.value.trainer.seed"
+   ],
+   "same_mixture_schedule_parsed": true,
+   "metrics": {
+    "eval_dropless/uncheatable_eval/macro_bpb": {
+     "values": [
+      0.863884449005127,
+      0.8631574511528015,
+      0.862512469291687
+     ],
+     "mean": 0.8631847898165385,
+     "sd": 0.0006863983066877997,
+     "sd_ci95": [
+      0.000357378952625073,
+      0.004313831253649629
+     ]
+    },
+    "eval_dropless/paloma/macro_bpb": {
+     "values": [
+      1.1852436065673828,
+      1.184057354927063,
+      1.1840362548828125
+     ],
+     "mean": 1.1844457387924194,
+     "sd": 0.0006910542979466975,
+     "sd_ci95": [
+      0.00035980313296369557,
+      0.004343092923460957
+     ]
+    },
+    "eval_dropless/paloma/macro_loss": {
+     "values": [
+      3.3022918701171875,
+      3.2991561889648438,
+      3.2988390922546387
+     ],
+     "mean": 3.300095717112223,
+     "sd": 0.0019085213115958809,
+     "sd_ci95": [
+      0.0009936873980532649,
+      0.011994550105968423
+     ]
+    },
+    "eval_dropless/uncheatable_eval/macro_loss": {
+     "values": [
+      2.7105183601379395,
+      2.7083194255828857,
+      2.7061314582824707
+     ],
+     "mean": 2.708323081334432,
+     "sd": 0.002193453212577901,
+     "sd_ci95": [
+      0.0011420395477457625,
+      0.013785271510205662
+     ]
+    },
+    "eval/uncheatable_eval/macro_bpb": {
+     "values": [
+      1.0939970016479492,
+      1.0923992395401,
+      1.0946420431137085
+     ],
+     "mean": 1.093679428100586,
+     "sd": 0.0011546348712629132,
+     "sd_ci95": [
+      0.0006011701907417604,
+      0.007256573837197963
+     ]
+    },
+    "eval/paloma/macro_bpb": {
+     "values": [
+      1.3569011688232422,
+      1.3543950319290161,
+      1.3570406436920166
+     ],
+     "mean": 1.356112281481425,
+     "sd": 0.0014888159149778113,
+     "sd_ci95": [
+      0.000775164313725961,
+      0.009356813037540683
+     ]
+    }
+   },
+   "summary_equals_last_logged": true
+  }
+ },
+ "source": "W&B marin-community/marin_moe, user asartran, group moe-hero-ep-h100-scaling-ladder",
+ "schedule": {
+  "harrier_phases": [
+   0,
+   1104,
+   3120
+  ],
+  "main0_phases": [
+   0,
+   3120
+  ],
+  "harrier_phase_1104_equals_main0_phase_0": true,
+  "last_phase_same": true,
+  "first_phase_l1_distance": 0.6662228455113394,
+  "reading": "both arms run one fixed mixture schedule; they differ only in steps 0 to 1103 (28% of 3930 steps)"
+ },
+ "seed_code": {
+  "file": "experiments/grug/moe_hero_ep/train.py (marin main, read 2026-12-09)",
+  "rule": "data_key, model_key = split(PRNGKey(trainer.seed)); data_key is replaced only if trainer.data_seed is set",
+  "consequence": "data_seed is None in all six runs, so each seed changes both init and data order"
+ },
+ "pooled": {
+  "eval_dropless/uncheatable_eval/macro_bpb": {
+   "sd": 0.0014022324271762653,
+   "df": 4,
+   "sd_ci95": [
+    0.0008401239158898014,
+    0.004029392891399533
+   ],
+   "arm_gap_harrier_minus_main0": 0.0006603002548217773,
+   "gap_in_pooled_sd": 0.4708921588352167,
+   "welch_p": 0.6112931795045797,
+   "paired_by_seed_diffs": [
+    0.0017186999320983887,
+    0.0008778572082519531,
+    -0.0006156563758850098
+   ],
+   "paired_sd": 0.00118228723842594
+  },
+  "eval_dropless/paloma/macro_bpb": {
+   "sd": 0.0017743692437229344,
+   "df": 4,
+   "sd_ci95": [
+    0.0010630834149747933,
+    0.005098748737235146
+   ],
+   "arm_gap_harrier_minus_main0": 0.0005377531051635742,
+   "gap_in_pooled_sd": 0.3030671925057013,
+   "welch_p": 0.741637971835041,
+   "paired_by_seed_diffs": [
+    0.0014594793319702148,
+    0.001964092254638672,
+    -0.001810312271118164
+   ],
+   "paired_sd": 0.0020490770627042865
+  },
+  "eval_dropless/paloma/macro_loss": {
+   "sd": 0.005043938398918747,
+   "df": 4,
+   "sd_ci95": [
+    0.0030219906465434217,
+    0.014494037604156438
+   ],
+   "arm_gap_harrier_minus_main0": 0.0017228921254477392,
+   "gap_in_pooled_sd": 0.341576757919381,
+   "welch_p": 0.7114834495175222,
+   "paired_by_seed_diffs": [
+    0.00443267822265625,
+    0.00561213493347168,
+    -0.004876136779785156
+   ],
+   "paired_sd": 0.005745273396649186
+  },
+  "eval_dropless/uncheatable_eval/macro_loss": {
+   "sd": 0.004201400946541909,
+   "df": 4,
+   "sd_ci95": [
+    0.002517198537862805,
+    0.012072959360957066
+   ],
+   "arm_gap_harrier_minus_main0": 0.0021910667419433594,
+   "gap_in_pooled_sd": 0.5215086038733778,
+   "welch_p": 0.5744862039215008,
+   "paired_by_seed_diffs": [
+    0.005210399627685547,
+    0.002765178680419922,
+    -0.0014023780822753906
+   ],
+   "paired_sd": 0.0033435625683939344
+  },
+  "eval/uncheatable_eval/macro_bpb": {
+   "sd": 0.003352035446015353,
+   "df": 4,
+   "sd_ci95": [
+    0.0020083155192600886,
+    0.009632260341527312
+   ],
+   "arm_gap_harrier_minus_main0": 0.005760908126831055,
+   "gap_in_pooled_sd": 1.7186298353972325,
+   "welch_p": 0.15555191295552856,
+   "paired_by_seed_diffs": [
+    0.009113788604736328,
+    0.008527755737304688,
+    -0.00035881996154785156
+   ],
+   "paired_sd": 0.005307933923590029
+  },
+  "eval/paloma/macro_bpb": {
+   "sd": 0.002555975907330381,
+   "df": 4,
+   "sd_ci95": [
+    0.001531369868910085,
+    0.007344738969077403
+   ],
+   "arm_gap_harrier_minus_main0": 0.002088745435078865,
+   "gap_in_pooled_sd": 0.8172007525925703,
+   "welch_p": 0.39576860760324795,
+   "paired_by_seed_diffs": [
+    0.0037088394165039062,
+    0.005150437355041504,
+    -0.0025930404663085938
+   ],
+   "paired_sd": 0.004118117357958885
+  }
+ },
+ "david_step": {
+  "ask": "3 to 4 full seeds of one fixed mixture at 1e19 or 3e19",
+  "flops": 1.0016130022244352e+19,
+  "seeds_per_mixture": 3,
+  "mixtures": 2,
+  "full_seed": true,
+  "fixed_mixture": true,
+  "from_scratch": true,
+  "recipe": "Marin MoE hero EP recipe on H100 (d512, 384 experts, top 8)",
+  "reading": "partly: three full seeds per mixture (the low end of 3 to 4) at 1.0e19, on Marin's MoE stack, from scratch; df 2 per mixture and 4 pooled, so the SD is known only to a factor of about 0.6 to 2.9"
+ }
+}

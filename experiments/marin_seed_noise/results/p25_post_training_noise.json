@@ -1,0 +1,289 @@
+{
+ "mrcr_probe": {
+  "s119": {
+   "config_differences": [
+    "checkpoint_path.value",
+    "git_commit.value",
+    "git_tree_hash.value",
+    "mrcr.value.output_path",
+    "trainer.value.checkpointer.base_path",
+    "trainer.value.id",
+    "trainer.value.tracker.name",
+    "trainer.value.tracker.replicate_path"
+   ],
+   "headline": {
+    "micro_needle_recovery_ratio": {
+     "seed0": 0.8804507997468811,
+     "seed1": 0.8785443876067038,
+     "filtered": 0.908533278064677,
+     "seed1_minus_seed0": -0.0019064121401772827,
+     "filtered_minus_control_mean": 0.02903568438788451,
+     "seed0_source_ci95": [
+      0.8622060895407798,
+      0.8977065779532345
+     ]
+    },
+    "macro_needle_recovery_ratio": {
+     "seed0": 0.8801921907076626,
+     "seed1": 0.878105184748524,
+     "filtered": 0.9065903624842602,
+     "seed1_minus_seed0": -0.002087005959138688,
+     "filtered_minus_control_mean": 0.02744167475616688,
+     "seed0_source_ci95": [
+      0.8627810013678245,
+      0.896917354085132
+     ]
+    },
+    "micro_context_gain_nll": {
+     "seed0": 1.0698985579363032,
+     "seed1": 1.0777540374947,
+     "filtered": 1.111337092225862,
+     "seed1_minus_seed0": 0.007855479558396716,
+     "filtered_minus_control_mean": 0.037510794510360546,
+     "seed0_source_ci95": [
+      1.0299515123696998,
+      1.1117004315052614
+     ]
+    },
+    "micro_real_gain_nll": {
+     "seed0": 1.0794551665462209,
+     "seed1": 1.0830388834008953,
+     "filtered": 1.1170389866930597,
+     "seed1_minus_seed0": 0.0035837168546744014,
+     "filtered_minus_control_mean": 0.0357919617195015,
+     "seed0_source_ci95": [
+      1.0389338915878379,
+      1.1218879711656777
+     ]
+    },
+    "micro_oracle_gain_nll": {
+     "seed0": 1.2260255392539265,
+     "seed1": 1.2327651268153534,
+     "filtered": 1.2294970516352837,
+     "seed1_minus_seed0": 0.006739587561426896,
+     "filtered_minus_control_mean": 0.0001017186006435633,
+     "seed0_source_ci95": [
+      1.1910222504222756,
+      1.2619704760903512
+     ]
+    },
+    "micro_interaction_nll": {
+     "seed0": -0.14657037270770568,
+     "seed1": -0.14972624341445817,
+     "filtered": -0.11245806494222399,
+     "seed1_minus_seed0": -0.003155870706752495,
+     "filtered_minus_control_mean": 0.035690243118857934,
+     "seed0_source_ci95": [
+      -0.16848743121046,
+      -0.12592251423006715
+     ]
+    }
+   },
+   "needle_by_distance_cells": {
+    "cells": 12,
+    "seed_diff_rms": 0.01174957376641299,
+    "filtered_minus_mean_rms": 0.03594760197533147,
+    "cells_where_filtered_gap_exceeds_seed_gap": 12
+   }
+  },
+  "s238": {
+   "config_differences": [
+    "checkpoint_path.value",
+    "git_commit.value",
+    "git_tree_hash.value",
+    "mrcr.value.output_path",
+    "trainer.value.checkpointer.base_path",
+    "trainer.value.id",
+    "trainer.value.tracker.name",
+    "trainer.value.tracker.replicate_path"
+   ],
+   "headline": {
+    "micro_needle_recovery_ratio": {
+     "seed0": 0.9351156198416753,
+     "seed1": 0.9194624561624758,
+     "filtered": 0.9477925055382168,
+     "seed1_minus_seed0": -0.015653163679199555,
+     "filtered_minus_control_mean": 0.020503467536141295,
+     "seed0_source_ci95": [
+      0.9245294046110719,
+      0.9448240488991289
+     ]
+    },
+    "macro_needle_recovery_ratio": {
+     "seed0": 0.9333556375942537,
+     "seed1": 0.9185590376655768,
+     "filtered": 0.9433751930810124,
+     "seed1_minus_seed0": -0.014796599928676879,
+     "filtered_minus_control_mean": 0.017417855451097086,
+     "seed0_source_ci95": [
+      0.923370431303016,
+      0.9428931746328469
+     ]
+    },
+    "micro_context_gain_nll": {
+     "seed0": 1.1381331389538645,
+     "seed1": 1.1314465921738612,
+     "filtered": 1.1661665068024778,
+     "seed1_minus_seed0": -0.006686546780003244,
+     "filtered_minus_control_mean": 0.031376641238614944,
+     "seed0_source_ci95": [
+      1.1010570206189016,
+      1.1759316042173489
+     ]
+    },
+    "micro_real_gain_nll": {
+     "seed0": 1.1417466516267682,
+     "seed1": 1.1316828069464266,
+     "filtered": 1.1633662566037575,
+     "seed1_minus_seed0": -0.010063844680341605,
+     "filtered_minus_control_mean": 0.02665152731716014,
+     "seed0_source_ci95": [
+      1.1044410054073155,
+      1.1800327452928008
+     ]
+    },
+    "micro_oracle_gain_nll": {
+     "seed0": 1.2209684314973561,
+     "seed1": 1.2308091530672025,
+     "filtered": 1.227448254555594,
+     "seed1_minus_seed0": 0.009840721569846389,
+     "filtered_minus_control_mean": 0.0015594622733148267,
+     "seed0_source_ci95": [
+      1.1862403174810345,
+      1.2566095432262954
+     ]
+    },
+    "micro_interaction_nll": {
+     "seed0": -0.07922177987058787,
+     "seed1": -0.09912634612077587,
+     "filtered": -0.06408199795183656,
+     "seed1_minus_seed0": -0.019904566250187994,
+     "filtered_minus_control_mean": 0.025092065043845313,
+     "seed0_source_ci95": [
+      -0.09191557143557878,
+      -0.06767762238399816
+     ]
+    }
+   },
+   "needle_by_distance_cells": {
+    "cells": 12,
+    "seed_diff_rms": 0.023066425860743964,
+    "filtered_minus_mean_rms": 0.029923622397913414,
+    "cells_where_filtered_gap_exceeds_seed_gap": 9
+   }
+  }
+ },
+ "replay_loss": {
+  "all": {
+   "base-s0": 1.2599519888022346,
+   "control-s238": 1.2797618509798696,
+   "control-seed1-s238": 1.2743292927731322,
+   "filtered-s238": 1.273061172176123,
+   "documents": 2192,
+   "seed1_minus_seed0": -0.005432558206737381,
+   "filtered_minus_control_mean": -0.003984399700378116,
+   "base_minus_seed0": -0.01980986217763503
+  },
+  "kept": {
+   "base-s0": 1.3066802651922114,
+   "control-s238": 1.3221237808316684,
+   "control-seed1-s238": 1.3144449834760974,
+   "filtered-s238": 1.3150035402247617,
+   "documents": 2017,
+   "seed1_minus_seed0": -0.0076787973555709765,
+   "filtered_minus_control_mean": -0.0032808419291212587,
+   "base_minus_seed0": -0.015443515639457006
+  },
+  "flagged": {
+   "base-s0": 0.8400111163962022,
+   "control-s238": 0.8990607604816236,
+   "control-seed1-s238": 0.9138148579931805,
+   "filtered-s238": 0.8961306284058762,
+   "documents": 175,
+   "seed1_minus_seed0": 0.014754097511556874,
+   "filtered_minus_control_mean": -0.01030718083152593,
+   "base_minus_seed0": -0.05904964408542146
+  }
+ },
+ "sources": {
+  "wandb": "marin-community/marin_moe groups snowball-mrcr-eval and snowball-replay-loss-eval",
+  "notebook": "https://github.com/marin-community/marin-logbooks/blob/028da3f4b04b34ddb5ac85f7d8033263c3407001/logbooks/40-lce-replay-junk-filter/notebook.md"
+ },
+ "notebook_40": {
+  "what_varies": "seed: 0 against seed: 1 in the SFT training config; same base checkpoint (Snowball 67B-A2B), recipe, 238 updates, 16 x 8 H100 on cw-rno2a; seed 1 was preempted and resumed from its step-23 checkpoint",
+  "generative_mrcr_65k": {
+   "seed0": 0.219,
+   "seed1": 0.195,
+   "filtered": 0.203,
+   "seed1_minus_seed0_ci95": [
+    -0.042,
+    -0.005
+   ],
+   "filtered_minus_mean": -0.005
+  },
+  "bfcl_parity_one_attempt": {
+   "seed0": 0.77,
+   "seed1": 0.664,
+   "filtered": 0.691,
+   "seed_mcnemar_p": 0.011
+  },
+  "ds1000_five_attempts": {
+   "seed0": 0.23,
+   "seed1": 0.226,
+   "filtered": 0.244,
+   "seed1_minus_seed0_ci95": [
+    -0.032,
+    0.022
+   ]
+  },
+  "ds1000_one_attempt": {
+   "seed0": 0.235,
+   "seed1": 0.235,
+   "filtered": 0.206
+  },
+  "training_heldout_loss_step237_seed0_filtered": {
+   "all": [
+    0.5239,
+    0.5238
+   ],
+   "sft": [
+    0.4059,
+    0.4055
+   ],
+   "replay": [
+    0.846,
+    0.8464
+   ]
+  }
+ },
+ "rl": {
+  "groups_scanned": 77,
+  "same_config_repeats": 0,
+  "snowball_gate_controls": {
+   "pr": "marin-community/marin#10740 (MERGED, merge cb3dc147dc)",
+   "seed": 20261020,
+   "replicates_share_one_seed": true,
+   "n_controls": 21,
+   "wandb_project": "marin-community/marin-snowball-rl",
+   "wandb_project_public": false,
+   "public_runs_with_commit_in_name": {}
+  },
+  "hf_e6_pair": {
+   "repro_minus_original": [
+    -6.33,
+    -3.2,
+    -2.67
+   ],
+   "evidence_rows": [
+    "| E6 \u2014 `snowball-e6-s20-sftbias` (RLVR-MATH, step 20, query-bias transplant) | **26.00** \u00b1 2.20 | **76.80** \u00b1 1.89 | **22.67** \u00b1 1.03 | aime24/math500 `EVAL_RESULTS.md` (2026-08-07 snapshot); olympiadbench re-eval `20260818-192833-snowball-e6-s20-sftbias-olympiadbench-0f68` (10 reps, `accuracy_avg`) |",
+    "| E6 reproduction \u2014 `snowball-e6-repro-step20` (run A, `rl-snowball-e6-repro-a-\u2026-20260812-150653`, query bias unfrozen, no transplant) | 19.67 \u00b1 1.10 | 73.60 \u00b1 1.97 | 20.00 \u00b1 1.49 | aime24/math500 `s3://marin-us-east-02a/marin/evals/20260813-193006-snowball-e6-repro-step20-{aime24-5b71,math500-9be6}/`; olympiadbench re-eval `20260818-192837-snowball-e6-repro-step20-olympiadbench-b064` (10 reps) |",
+    "| E6 original step 5 (RLVR-MATH + unregularized GRPO, mutable router; repaired export) | 20.33 \u00b1 2.08 | 71.80 \u00b1 2.01 | 16.33 \u00b1 1.10 | `\u2026/20260822-152451-snowball-e6-step5-repaired-*/` |",
+    "| E6 original step 10 (as above) | 25.33 \u00b1 1.43 | 74.00 \u00b1 1.96 | 19.33 \u00b1 1.03 | `\u2026/20260822-152454-snowball-e6-step10-repaired-*/` |",
+    "| E6 original step 15 (as above) | 27.33 \u00b1 1.87 | 78.40 \u00b1 1.84 | 19.67 \u00b1 1.20 | `\u2026/20260822-152458-snowball-e6-step15-repaired-*/` |"
+   ],
+   "same_config_repeat": false,
+   "why": "the cards give different router-bias handling (original: SFT router-bias repaired by transplant; repro: frozen router bias), so the pair confounds run-to-run noise with the router fix; n=1 per arm, no seed spread"
+  }
+ },
+ "part6b": "see results.md Part 6B"
+}

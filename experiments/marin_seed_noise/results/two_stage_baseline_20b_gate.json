@@ -1,0 +1,28 @@
+{
+ "mix25_held_out_d1536": {
+  "ours": 0.02951604722112546,
+  "marin": 0.028,
+  "tolerance": 0.003,
+  "pass": true
+ },
+ "mochi_base": {
+  "ours": 0.30576353659518063,
+  "marin": 0.321,
+  "tolerance": 0.02,
+  "pass": true
+ },
+ "snowflake_held_out_d1024": {
+  "ours": 0.016915332744425096,
+  "marin": 0.017,
+  "tolerance": 0.003,
+  "pass": true
+ },
+ "snowball_base": {
+  "ours": 0.38548019993528354,
+  "marin": 0.359,
+  "tolerance": 0.02,
+  "pass": false
+ },
+ "mix25_pass": true,
+ "snowflake_pass": false
+}

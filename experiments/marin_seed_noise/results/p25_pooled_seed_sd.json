@@ -1,0 +1,3774 @@
+{
+ "full_seed": [
+  {
+   "source": "Data Belay vanilla dbelay-d1024-control-s#",
+   "kind": "full seed",
+   "flops": 3.9535035919431107e+18,
+   "metric": "uncheatable_bpb",
+   "n": 6,
+   "df": 5,
+   "sd": 0.00246454524666338,
+   "sd_ci95": [
+    0.00153838886489662,
+    0.006044578147376819
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d1024-control-s#",
+   "kind": "full seed",
+   "flops": 3.9535035919431107e+18,
+   "metric": "paloma_bpb",
+   "n": 6,
+   "df": 5,
+   "sd": 0.0029429848183608995,
+   "sd_ci95": [
+    0.0018370346741475717,
+    0.007218005733597211
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d1024-control-s#",
+   "kind": "full seed",
+   "flops": 3.9535035919431107e+18,
+   "metric": "paloma_loss",
+   "n": 6,
+   "df": 5,
+   "sd": 0.006836115226328291,
+   "sd_ci95": [
+    0.004267157828638595,
+    0.016766351831420775
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d512-control-s#",
+   "kind": "full seed",
+   "flops": 9.02548722548736e+16,
+   "metric": "uncheatable_bpb",
+   "n": 9,
+   "df": 8,
+   "sd": 0.005591059457272677,
+   "sd_ci95": [
+    0.0037765204401701957,
+    0.010711188913044754
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d512-control-s#",
+   "kind": "full seed",
+   "flops": 9.02548722548736e+16,
+   "metric": "paloma_bpb",
+   "n": 9,
+   "df": 8,
+   "sd": 0.005558691481597295,
+   "sd_ci95": [
+    0.003754657263310932,
+    0.010649179287706059
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d512-control-s#",
+   "kind": "full seed",
+   "flops": 9.02548722548736e+16,
+   "metric": "paloma_loss",
+   "n": 9,
+   "df": 8,
+   "sd": 0.013139475847599216,
+   "sd_ci95": [
+    0.008875151389605585,
+    0.02517222524596024
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d768-control-s#",
+   "kind": "full seed",
+   "flops": 6.415738158679327e+17,
+   "metric": "uncheatable_bpb",
+   "n": 6,
+   "df": 5,
+   "sd": 0.004333243232075069,
+   "sd_ci95": [
+    0.0027048451011958356,
+    0.010627772966769549
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d768-control-s#",
+   "kind": "full seed",
+   "flops": 6.415738158679327e+17,
+   "metric": "paloma_bpb",
+   "n": 6,
+   "df": 5,
+   "sd": 0.005532439960895058,
+   "sd_ci95": [
+    0.003453393295608068,
+    0.013568939638894812
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay vanilla dbelay-d768-control-s#",
+   "kind": "full seed",
+   "flops": 6.415738158679327e+17,
+   "metric": "paloma_loss",
+   "n": 6,
+   "df": 5,
+   "sd": 0.01316261692582098,
+   "sd_ci95": [
+    0.008216210815766983,
+    0.03228281839817111
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
+   "kind": "full seed",
+   "flops": 3.8892385718186803e+18,
+   "metric": "uncheatable_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0007430380928688805,
+   "sd_ci95": [
+    0.00038686892552430613,
+    0.004669797283063381
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
+   "kind": "full seed",
+   "flops": 3.8892385718186803e+18,
+   "metric": "paloma_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.002290227985963607,
+   "sd_ci95": [
+    0.0011924261335169348,
+    0.014393475286247319
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
+   "kind": "full seed",
+   "flops": 3.8892385718186803e+18,
+   "metric": "paloma_loss",
+   "n": 3,
+   "df": 2,
+   "sd": 0.005538442041076274,
+   "sd_ci95": [
+    0.0028836356333186326,
+    0.03480763886002538
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
+   "kind": "full seed",
+   "flops": 9.409792309198848e+16,
+   "metric": "uncheatable_bpb",
+   "n": 15,
+   "df": 14,
+   "sd": 0.0026988660973873745,
+   "sd_ci95": [
+    0.0019759116184937487,
+    0.004256379056601665
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
+   "kind": "full seed",
+   "flops": 9.409792309198848e+16,
+   "metric": "paloma_bpb",
+   "n": 15,
+   "df": 14,
+   "sd": 0.002967732473125462,
+   "sd_ci95": [
+    0.0021727558399086138,
+    0.0046804079522270595
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
+   "kind": "full seed",
+   "flops": 9.409792309198848e+16,
+   "metric": "paloma_loss",
+   "n": 15,
+   "df": 14,
+   "sd": 0.007080532887633467,
+   "sd_ci95": [
+    0.00518384636101269,
+    0.011166701423859747
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
+   "kind": "full seed",
+   "flops": 6.269808720583066e+17,
+   "metric": "uncheatable_bpb",
+   "n": 6,
+   "df": 5,
+   "sd": 0.0016970871146794323,
+   "sd_ci95": [
+    0.0010593353575135093,
+    0.004162299597247844
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
+   "kind": "full seed",
+   "flops": 6.269808720583066e+17,
+   "metric": "paloma_bpb",
+   "n": 6,
+   "df": 5,
+   "sd": 0.0017344390483454986,
+   "sd_ci95": [
+    0.0010826507334077144,
+    0.004253909472256566
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
+   "kind": "full seed",
+   "flops": 6.269808720583066e+17,
+   "metric": "paloma_loss",
+   "n": 6,
+   "df": 5,
+   "sd": 0.004021250061186272,
+   "sd_ci95": [
+    0.002510096467276894,
+    0.009862574151516146
+   ],
+   "note": "MoE; eval/ keys are dropless at expert axis 1"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 3e18",
+   "kind": "full seed",
+   "flops": 3e+18,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0025078217800952166,
+   "sd_ci95": [
+    0.001118862643115882,
+    0.08002499262334616
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 3e18",
+   "kind": "full seed",
+   "flops": 3e+18,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0032795305763296864,
+   "sd_ci95": [
+    0.001463159893552032,
+    0.10465034328271001
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 9e18",
+   "kind": "full seed",
+   "flops": 9e+18,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.000589802998061451,
+   "sd_ci95": [
+    0.0002631401268489068,
+    0.018820707653038657
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 9e18",
+   "kind": "full seed",
+   "flops": 9e+18,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0034366540275782994,
+   "sd_ci95": [
+    0.0015332603932585295,
+    0.10966417764961928
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 2e19",
+   "kind": "full seed",
+   "flops": 1.8e+19,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.001163716634234295,
+   "sd_ci95": [
+    0.0005191912278423014,
+    0.0371343832362477
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 2e19",
+   "kind": "full seed",
+   "flops": 1.8e+19,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.00016487847137461746,
+   "sd_ci95": [
+    7.3560395614758e-05,
+    0.005261298294889754
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 3e19",
+   "kind": "full seed",
+   "flops": 3e+19,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0008698266595679095,
+   "sd_ci95": [
+    0.0003880724551885257,
+    0.02775630731338051
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 3e19",
+   "kind": "full seed",
+   "flops": 3e+19,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0020766595198287705,
+   "sd_ci95": [
+    0.0009264999521294365,
+    0.0662665361926912
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 5e19",
+   "kind": "full seed",
+   "flops": 5.3e+19,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0004832979118744219,
+   "sd_ci95": [
+    0.00021562296945665387,
+    0.015422113381262991
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 5e19",
+   "kind": "full seed",
+   "flops": 5.3e+19,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0015322908244620635,
+   "sd_ci95": [
+    0.0006836303023952306,
+    0.04889564437858178
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 9e19",
+   "kind": "full seed",
+   "flops": 9e+19,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0006808401908449822,
+   "sd_ci95": [
+    0.00030375629620674866,
+    0.021725718981505392
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 9e19",
+   "kind": "full seed",
+   "flops": 9e+19,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.002417880405372969,
+   "sd_ci95": [
+    0.001078735372092903,
+    0.0771549490238332
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 2e20",
+   "kind": "full seed",
+   "flops": 1.8e+20,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.00016673293270909678,
+   "sd_ci95": [
+    7.438776202760292e-05,
+    0.005320474451580744
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 2e20",
+   "kind": "full seed",
+   "flops": 1.8e+20,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0006217503092327088,
+   "sd_ci95": [
+    0.0002773933936883717,
+    0.019840151443306153
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 3e20",
+   "kind": "full seed",
+   "flops": 3e+20,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0003721145255026834,
+   "sd_ci95": [
+    0.00016601859225017851,
+    0.011874233805107782
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 3e20",
+   "kind": "full seed",
+   "flops": 3e+20,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0027270696860488873,
+   "sd_ci95": [
+    0.0012166799176526843,
+    0.08702122823940354
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 6e20",
+   "kind": "full seed",
+   "flops": 5.5e+20,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0003260901669287871,
+   "sd_ci95": [
+    0.00014548486218593626,
+    0.010405589189049599
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 6e20",
+   "kind": "full seed",
+   "flops": 5.5e+20,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0012837930056418321,
+   "sd_ci95": [
+    0.0005727632030740103,
+    0.04096603938198924
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 1e21",
+   "kind": "full seed",
+   "flops": 9.39e+20,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0002496357837300253,
+   "sd_ci95": [
+    0.00011137480143819315,
+    0.007965917638198367
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 1e21",
+   "kind": "full seed",
+   "flops": 9.39e+20,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.000744144757308345,
+   "sd_ci95": [
+    0.0003319995769361368,
+    0.023745777784911427
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 1e22",
+   "kind": "full seed",
+   "flops": 9.35e+21,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0007423745896708875,
+   "sd_ci95": [
+    0.00033120981808751213,
+    0.023689291453524577
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense seeds 42, 62746 at 1e22",
+   "kind": "full seed",
+   "flops": 9.35e+21,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.002197873856146102,
+   "sd_ci95": [
+    0.0009805796294781186,
+    0.07013450498003858
+   ],
+   "note": "same code (Sept 2026); Paloma is the 16-subset macro loss"
+  },
+  {
+   "source": "Delphi dense pairs pooled 9e18 to 9e19",
+   "kind": "full seed",
+   "flops": [
+    9e+18,
+    9e+19
+   ],
+   "metric": "uncheatable_bpb",
+   "n": 10,
+   "df": 5,
+   "sd": 0.0007944586378286724,
+   "sd_ci95": [
+    0.0004959074391964281,
+    0.0019485003684616272
+   ],
+   "note": ""
+  },
+  {
+   "source": "Delphi dense pairs pooled 9e18 to 9e19",
+   "kind": "full seed",
+   "flops": [
+    9e+18,
+    9e+19
+   ],
+   "metric": "paloma_loss",
+   "n": 10,
+   "df": 5,
+   "sd": 0.0022065516718312137,
+   "sd_ci95": [
+    0.00137734721095498,
+    0.005411819496787866
+   ],
+   "note": ""
+  },
+  {
+   "source": "Delphi dense pairs pooled 2e20 to 1e22",
+   "kind": "full seed",
+   "flops": [
+    1.8e+20,
+    9.35e+21
+   ],
+   "metric": "uncheatable_bpb",
+   "n": 10,
+   "df": 5,
+   "sd": 0.00042096126753301904,
+   "sd_ci95": [
+    0.0002627673918351949,
+    0.0010324554933885046
+   ],
+   "note": ""
+  },
+  {
+   "source": "Delphi dense pairs pooled 2e20 to 1e22",
+   "kind": "full seed",
+   "flops": [
+    1.8e+20,
+    9.35e+21
+   ],
+   "metric": "paloma_loss",
+   "n": 10,
+   "df": 5,
+   "sd": 0.0017237173729061656,
+   "sd_ci95": [
+    0.0010759581778008592,
+    0.0042276133410933826
+   ],
+   "note": ""
+  },
+  {
+   "source": "Delphi dense pairs pooled 9e18 to 9e19 (Part 19)",
+   "kind": "full seed",
+   "flops": [
+    9e+18,
+    9e+19
+   ],
+   "metric": "obe_easy_bpb",
+   "n": 10,
+   "df": 5,
+   "sd": 0.004335945447541175,
+   "sd_ci95": [
+    0.0027065318457136067,
+    0.01063440045822179
+   ],
+   "note": ""
+  },
+  {
+   "source": "Calvin Delphi 3e18 grid (Part 13), 4 data x 2 trainer seeds per arm",
+   "kind": "full seed",
+   "flops": 3e+18,
+   "metric": "uncheatable_bpb",
+   "n": 16,
+   "df": 6,
+   "sd": 0.0011026246807904609,
+   "sd_ci95": [
+    0.0007105240757249089,
+    0.0024280524447293614
+   ],
+   "note": "SD from summed variance components; df 6 is a rough effective value (2 trainer seeds, shared across arms)"
+  },
+  {
+   "source": "Calvin Delphi 3e18 grid (Part 13), 4 data x 2 trainer seeds per arm",
+   "kind": "full seed",
+   "flops": 3e+18,
+   "metric": "paloma_bpb",
+   "n": 16,
+   "df": 6,
+   "sd": 0.0013334413871661662,
+   "sd_ci95": [
+    0.0008592608397540753,
+    0.002936326092112386
+   ],
+   "note": "SD from summed variance components; df 6 is a rough effective value (2 trainer seeds, shared across arms)"
+  },
+  {
+   "source": "Calvin Delphi 3e18 grid (Part 13), 4 data x 2 trainer seeds per arm",
+   "kind": "full seed",
+   "flops": 3e+18,
+   "metric": "paloma_loss",
+   "n": 16,
+   "df": 6,
+   "sd": 0.003540117404294091,
+   "sd_ci95": [
+    0.002281228318633772,
+    0.007795572571405834
+   ],
+   "note": "SD from summed variance components; df 6 is a rough effective value (2 trainer seeds, shared across arms)"
+  },
+  {
+   "source": "Mix25 d768 pair (held seed 0 Sep 12, david-m-lundgren seed 1 Dec 1)",
+   "kind": "full seed",
+   "flops": 5.480525398095692e+19,
+   "metric": "uncheatable_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0022135946306406653,
+   "sd_ci95": [
+    0.0009875934402051904,
+    0.07063615739925991
+   ],
+   "note": "3 months apart; code changed between runs"
+  },
+  {
+   "source": "Mix25 d768 pair (held seed 0 Sep 12, david-m-lundgren seed 1 Dec 1)",
+   "kind": "full seed",
+   "flops": 5.480525398095692e+19,
+   "metric": "paloma_bpb",
+   "n": 2,
+   "df": 1,
+   "sd": 0.0018595189563006447,
+   "sd_ci95": [
+    0.0008296228666981398,
+    0.05933754620923721
+   ],
+   "note": "3 months apart; code changed between runs"
+  },
+  {
+   "source": "Mix25 d768 pair (held seed 0 Sep 12, david-m-lundgren seed 1 Dec 1)",
+   "kind": "full seed",
+   "flops": 5.480525398095692e+19,
+   "metric": "paloma_loss",
+   "n": 2,
+   "df": 1,
+   "sd": 0.004513758888122707,
+   "sd_ci95": [
+    0.002013809848864551,
+    0.14403476538586737
+   ],
+   "note": "3 months apart; code changed between runs"
+  },
+  {
+   "source": "asartran h100-schedab-d512-harrier",
+   "kind": "full seed",
+   "flops": 1.0016130022244352e+19,
+   "metric": "uncheatable_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0018604754564963766,
+   "sd_ci95": [
+    0.0009686719264150943,
+    0.011692594653402258
+   ],
+   "note": "MoE hero recipe, dropless eval"
+  },
+  {
+   "source": "asartran h100-schedab-d512-main0",
+   "kind": "full seed",
+   "flops": 1.0016130022244352e+19,
+   "metric": "uncheatable_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0006863983066877997,
+   "sd_ci95": [
+    0.000357378952625073,
+    0.004313831253649629
+   ],
+   "note": "MoE hero recipe, dropless eval"
+  },
+  {
+   "source": "asartran 1.0e19, both arms pooled",
+   "kind": "full seed",
+   "flops": [
+    1.0016130022244352e+19,
+    1.0016130022244352e+19
+   ],
+   "metric": "uncheatable_bpb",
+   "n": 6,
+   "df": 4,
+   "sd": 0.0014022324271762653,
+   "sd_ci95": [
+    0.0008401239158898014,
+    0.004029392891399533
+   ],
+   "note": ""
+  },
+  {
+   "source": "asartran h100-schedab-d512-harrier",
+   "kind": "full seed",
+   "flops": 1.0016130022244352e+19,
+   "metric": "paloma_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0024123052011362895,
+   "sd_ci95": [
+    0.0012559866447721623,
+    0.015160698196093388
+   ],
+   "note": "MoE hero recipe, dropless eval"
+  },
+  {
+   "source": "asartran h100-schedab-d512-main0",
+   "kind": "full seed",
+   "flops": 1.0016130022244352e+19,
+   "metric": "paloma_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0006910542979466975,
+   "sd_ci95": [
+    0.00035980313296369557,
+    0.004343092923460957
+   ],
+   "note": "MoE hero recipe, dropless eval"
+  },
+  {
+   "source": "asartran 1.0e19, both arms pooled",
+   "kind": "full seed",
+   "flops": [
+    1.0016130022244352e+19,
+    1.0016130022244352e+19
+   ],
+   "metric": "paloma_bpb",
+   "n": 6,
+   "df": 4,
+   "sd": 0.0017743692437229344,
+   "sd_ci95": [
+    0.0010630834149747933,
+    0.005098748737235146
+   ],
+   "note": ""
+  },
+  {
+   "source": "asartran h100-schedab-d512-harrier",
+   "kind": "full seed",
+   "flops": 1.0016130022244352e+19,
+   "metric": "paloma_loss",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0068731488815068145,
+   "sd_ci95": [
+    0.003578561783408253,
+    0.043195917249715575
+   ],
+   "note": "MoE hero recipe, dropless eval"
+  },
+  {
+   "source": "asartran h100-schedab-d512-main0",
+   "kind": "full seed",
+   "flops": 1.0016130022244352e+19,
+   "metric": "paloma_loss",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0019085213115958809,
+   "sd_ci95": [
+    0.0009936873980532649,
+    0.011994550105968423
+   ],
+   "note": "MoE hero recipe, dropless eval"
+  },
+  {
+   "source": "asartran 1.0e19, both arms pooled",
+   "kind": "full seed",
+   "flops": [
+    1.0016130022244352e+19,
+    1.0016130022244352e+19
+   ],
+   "metric": "paloma_loss",
+   "n": 6,
+   "df": 4,
+   "sd": 0.005043938398918747,
+   "sd_ci95": [
+    0.0030219906465434217,
+    0.014494037604156438
+   ],
+   "note": ""
+  },
+  {
+   "source": "Part 7A PyTorch dense d512, crossed 6 x 6 init x data",
+   "kind": "full seed",
+   "flops": null,
+   "metric": "paloma16_loss",
+   "n": 36,
+   "df": 35,
+   "sd": 0.010354760761574171,
+   "sd_ci95": [
+    0.008398555722086939,
+    0.013507143889076739
+   ],
+   "note": "our runs, not Marin's stack"
+  },
+  {
+   "source": "scan: michaeljryan, 5 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d153",
+   "kind": "full seed",
+   "flops": 4.7e+19,
+   "metric": "uncheatable_bpb",
+   "n": 15,
+   "df": 10,
+   "sd": 0.001426249379348455,
+   "sd_ci95": [
+    0.0009965447505782712,
+    0.0025029728827960815
+   ],
+   "note": "key eval/uncheatable_eval/macro_bpb; median group SD 0.00136; group means 0.957 to 0.972"
+  },
+  {
+   "source": "scan: michaeljryan, 5 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d153",
+   "kind": "full seed",
+   "flops": 4.7e+19,
+   "metric": "paloma_bpb",
+   "n": 15,
+   "df": 10,
+   "sd": 0.0022056488687934367,
+   "sd_ci95": [
+    0.001541124458065751,
+    0.0038707671936599217
+   ],
+   "note": "key eval/paloma/macro_bpb; median group SD 0.00134; group means 1.143 to 1.187"
+  },
+  {
+   "source": "scan: michaeljryan, 5 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d153",
+   "kind": "full seed",
+   "flops": 4.7e+19,
+   "metric": "paloma_loss",
+   "n": 15,
+   "df": 10,
+   "sd": 0.0050284461501130424,
+   "sd_ci95": [
+    0.0035134610307419366,
+    0.008824588840194915
+   ],
+   "note": "key eval/paloma/macro_loss; median group SD 0.00374; group means 3.170 to 3.270"
+  },
+  {
+   "source": "scan: michaeljryan, 1 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d153",
+   "kind": "full seed",
+   "flops": 4.8e+19,
+   "metric": "uncheatable_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.001578000879276563,
+   "sd_ci95": [
+    0.000821599202653345,
+    0.009917316877073857
+   ],
+   "note": "key eval/uncheatable_eval/macro_bpb; median group SD 0.00158; group means 0.976 to 0.976"
+  },
+  {
+   "source": "scan: michaeljryan, 1 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d153",
+   "kind": "full seed",
+   "flops": 4.8e+19,
+   "metric": "paloma_bpb",
+   "n": 3,
+   "df": 2,
+   "sd": 0.016730227757801114,
+   "sd_ci95": [
+    0.008710731385853168,
+    0.1051450428695555
+   ],
+   "note": "key eval/paloma/macro_bpb; median group SD 0.01673; group means 1.224 to 1.224"
+  },
+  {
+   "source": "scan: michaeljryan, 1 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d153",
+   "kind": "full seed",
+   "flops": 4.8e+19,
+   "metric": "paloma_loss",
+   "n": 3,
+   "df": 2,
+   "sd": 0.0374316669826215,
+   "sd_ci95": [
+    0.01948910685081906,
+    0.23524809623296766
+   ],
+   "note": "key eval/paloma/macro_loss; median group SD 0.03743; group means 3.352 to 3.352"
+  },
+  {
+   "source": "scan: pinlinxu, 137 groups, largest n 32, e.g. gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+   "kind": "full seed",
+   "flops": 6.5e+18,
+   "metric": "uncheatable_bpb",
+   "n": 861,
+   "df": 724,
+   "sd": 0.0017520011613080281,
+   "sd_ci95": [
+    0.001666228322251735,
+    0.0018471537187919836
+   ],
+   "note": "key eval/uncheatable_eval/macro_bpb; median group SD 0.00134; group means 1.004 to 1.285"
+  },
+  {
+   "source": "scan: pinlinxu, 137 groups, largest n 32, e.g. gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+   "kind": "full seed",
+   "flops": 6.5e+18,
+   "metric": "paloma_bpb",
+   "n": 861,
+   "df": 724,
+   "sd": 0.0017797513209970835,
+   "sd_ci95": [
+    0.001692619915500675,
+    0.0018764110114232514
+   ],
+   "note": "key eval/paloma/macro_bpb; median group SD 0.00116; group means 1.281 to 1.595"
+  },
+  {
+   "source": "scan: pinlinxu, 137 groups, largest n 32, e.g. gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+   "kind": "full seed",
+   "flops": 6.5e+18,
+   "metric": "paloma_loss",
+   "n": 861,
+   "df": 724,
+   "sd": 0.004901034891145249,
+   "sd_ci95": [
+    0.004661094595321683,
+    0.005167213940856837
+   ],
+   "note": "key eval/paloma/macro_loss; median group SD 0.00319; group means 3.582 to 4.500"
+  },
+  {
+   "source": "scan: pinlinxu, 1 groups, largest n 10, e.g. pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_1",
+   "kind": "full seed",
+   "flops": 6.8e+18,
+   "metric": "uncheatable_bpb",
+   "n": 10,
+   "df": 9,
+   "sd": 0.0010486540448210045,
+   "sd_ci95": [
+    0.0007213011717276304,
+    0.0019144335021655636
+   ],
+   "note": "key eval/uncheatable_eval/macro_bpb; median group SD 0.00105; group means 1.042 to 1.042"
+  },
+  {
+   "source": "scan: pinlinxu, 1 groups, largest n 10, e.g. pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_1",
+   "kind": "full seed",
+   "flops": 6.8e+18,
+   "metric": "paloma_bpb",
+   "n": 10,
+   "df": 9,
+   "sd": 0.0016732593280695159,
+   "sd_ci95": [
+    0.0011509266758673877,
+    0.0030547192673195684
+   ],
+   "note": "key eval/paloma/macro_bpb; median group SD 0.00167; group means 1.332 to 1.332"
+  },
+  {
+   "source": "scan: pinlinxu, 1 groups, largest n 10, e.g. pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_1",
+   "kind": "full seed",
+   "flops": 6.8e+18,
+   "metric": "paloma_loss",
+   "n": 10,
+   "df": 9,
+   "sd": 0.004794350178629117,
+   "sd_ci95": [
+    0.0032977228463444623,
+    0.008752614504669853
+   ],
+   "note": "key eval/paloma/macro_loss; median group SD 0.00479; group means 3.715 to 3.715"
+  },
+  {
+   "source": "scan: pinlinxu, 3 groups, largest n 10, e.g. pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_1",
+   "kind": "full seed",
+   "flops": 8.6e+18,
+   "metric": "uncheatable_bpb",
+   "n": 30,
+   "df": 27,
+   "sd": 0.0008712837609065118,
+   "sd_ci95": [
+    0.0006888540578176842,
+    0.0011859361743111376
+   ],
+   "note": "key eval/uncheatable_eval/macro_bpb; median group SD 0.00075; group means 0.990 to 1.008"
+  },
+  {
+   "source": "scan: pinlinxu, 3 groups, largest n 10, e.g. pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_1",
+   "kind": "full seed",
+   "flops": 8.6e+18,
+   "metric": "paloma_bpb",
+   "n": 30,
+   "df": 27,
+   "sd": 0.0013887110441070708,
+   "sd_ci95": [
+    0.0010979422328198693,
+    0.0018902253625827407
+   ],
+   "note": "key eval/paloma/macro_bpb; median group SD 0.00140; group means 1.251 to 1.299"
+  },
+  {
+   "source": "scan: pinlinxu, 3 groups, largest n 10, e.g. pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_1",
+   "kind": "full seed",
+   "flops": 8.6e+18,
+   "metric": "paloma_loss",
+   "n": 30,
+   "df": 27,
+   "sd": 0.004184080632110223,
+   "sd_ci95": [
+    0.003308016344372989,
+    0.005695105085731708
+   ],
+   "note": "key eval/paloma/macro_loss; median group SD 0.00435; group means 3.488 to 3.623"
+  },
+  {
+   "source": "scan: pinlinxu, 11 groups, largest n 13, e.g. d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+   "kind": "full seed",
+   "flops": 9.1e+18,
+   "metric": "uncheatable_bpb",
+   "n": 63,
+   "df": 52,
+   "sd": 0.0015817016829342905,
+   "sd_ci95": [
+    0.0013276055147416349,
+    0.0019569983157207934
+   ],
+   "note": "key eval/uncheatable_eval/macro_bpb; median group SD 0.00145; group means 1.001 to 1.108"
+  },
+  {
+   "source": "scan: pinlinxu, 11 groups, largest n 13, e.g. d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+   "kind": "full seed",
+   "flops": 9.1e+18,
+   "metric": "paloma_bpb",
+   "n": 63,
+   "df": 52,
+   "sd": 0.0014588758188042636,
+   "sd_ci95": [
+    0.001224511298979392,
+    0.0018050290715688295
+   ],
+   "note": "key eval/paloma/macro_bpb; median group SD 0.00143; group means 1.278 to 1.434"
+  },
+  {
+   "source": "scan: pinlinxu, 11 groups, largest n 13, e.g. d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+   "kind": "full seed",
+   "flops": 9.1e+18,
+   "metric": "paloma_loss",
+   "n": 63,
+   "df": 52,
+   "sd": 0.004108210247566724,
+   "sd_ci95": [
+    0.0034482371987298835,
+    0.00508298158992917
+   ],
+   "note": "key eval/paloma/macro_loss; median group SD 0.00394; group means 3.572 to 4.026"
+  }
+ ],
+ "partial_seed": [
+  {
+   "source": "Calvin ladder 3e18, trainer seeds (Part 17)",
+   "kind": "trainer seed only",
+   "flops": 3e+18,
+   "metric": "uncheatable_bpb",
+   "n": 16,
+   "df": 10,
+   "sd": 0.0013208648005620085,
+   "sd_ci95": [
+    0.0009229107491881978,
+    0.0023180299501037206
+   ],
+   "note": ""
+  },
+  {
+   "source": "Calvin swarm proportional repeats, Qwen3 3e18 (Part 17)",
+   "kind": "data seed only",
+   "flops": 3e+18,
+   "metric": "uncheatable_bpb",
+   "n": 11,
+   "df": 10,
+   "sd": 0.0008681916742363066,
+   "sd_ci95": [
+    0.0006066203203896869,
+    0.0015236186947022623
+   ],
+   "note": ""
+  },
+  {
+   "source": "Calvin ladder 3e18, trainer seeds (Part 17)",
+   "kind": "trainer seed only",
+   "flops": 3e+18,
+   "metric": "obe_easy_bpb",
+   "n": 16,
+   "df": 10,
+   "sd": 0.004236964784303218,
+   "sd_ci95": [
+    0.002960439510312866,
+    0.007435591639182711
+   ],
+   "note": ""
+  },
+  {
+   "source": "Calvin swarm proportional repeats, Qwen3 3e18 (Part 17)",
+   "kind": "data seed only",
+   "flops": 3e+18,
+   "metric": "obe_easy_bpb",
+   "n": 11,
+   "df": 10,
+   "sd": 0.0035966294966993423,
+   "sd_ci95": [
+    0.0025130263308847495,
+    0.0063118457613740905
+   ],
+   "note": ""
+  },
+  {
+   "source": "Will d512 MoE branches from one trunk (Part 18)",
+   "kind": "data order after step 393 only",
+   "flops": 1e+19,
+   "metric": "uncheatable_bpb",
+   "n": 29,
+   "df": 20,
+   "sd": 0.0005181510144931636,
+   "sd_ci95": [
+    0.00039641616826212404,
+    0.0007482460712345769
+   ],
+   "note": "shared init, trainer seed and first 10% of training; a lower bound on full-seed noise"
+  },
+  {
+   "source": "Calvin fiberrep groups (Part 18), 1.1e18",
+   "kind": "varies: data.value.simulated_epoch_subset_seed, data_seed.value, trainer.value.seed",
+   "flops": 1.1349088069044142e+18,
+   "metric": "uncheatable_bpb",
+   "n": 44,
+   "df": 33,
+   "sd": 0.0014994800293425922,
+   "sd_ci95": [
+    0.0012094454509635512,
+    0.001973732190014229
+   ],
+   "note": "W&B eval/ macro; a seed key named in the kind column changes within each group"
+  },
+  {
+   "source": "Calvin wsd80 groups (Part 18), 1.1e18",
+   "kind": "varies: data.value.simulated_epoch_subset_seed, data_seed.value, trainer.value.seed",
+   "flops": 1.1349088069044142e+18,
+   "metric": "uncheatable_bpb",
+   "n": 12,
+   "df": 9,
+   "sd": 0.0012489027492825662,
+   "sd_ci95": [
+    0.000859039280762168,
+    0.0022800095760669432
+   ],
+   "note": "W&B eval/ macro; a seed key named in the kind column changes within each group"
+  },
+  {
+   "source": "scan: held, 9 groups, largest n 10, e.g. h100-d512-mixprior-996f489106c7b922-seed0-from10pct-20260829",
+   "kind": "data seed only",
+   "flops": 1e+19,
+   "metric": "uncheatable_bpb",
+   "n": 29,
+   "df": 20,
+   "sd": 0.0005181510144931636,
+   "sd_ci95": [
+    0.00039641616826212404,
+    0.0007482460712345769
+   ],
+   "note": "key eval_dropless/uncheatable_eval/macro_bpb; median group SD 0.00059; group means 0.864 to 0.879"
+  },
+  {
+   "source": "scan: held, 9 groups, largest n 10, e.g. h100-d512-mixprior-996f489106c7b922-seed0-from10pct-20260829",
+   "kind": "data seed only",
+   "flops": 1e+19,
+   "metric": "paloma_bpb",
+   "n": 29,
+   "df": 20,
+   "sd": 0.0005757776057529095,
+   "sd_ci95": [
+    0.0004405039184705094,
+    0.0008314628734846371
+   ],
+   "note": "key eval_dropless/paloma/macro_bpb; median group SD 0.00043; group means 1.186 to 1.194"
+  },
+  {
+   "source": "scan: held, 9 groups, largest n 10, e.g. h100-d512-mixprior-996f489106c7b922-seed0-from10pct-20260829",
+   "kind": "data seed only",
+   "flops": 1e+19,
+   "metric": "paloma_loss",
+   "n": 29,
+   "df": 20,
+   "sd": 0.001520278558283727,
+   "sd_ci95": [
+    0.001163103002616726,
+    0.0021953878822965696
+   ],
+   "note": "key eval_dropless/paloma/macro_loss; median group SD 0.00085; group means 3.304 to 3.325"
+  }
+ ],
+ "same_seed_rerun": [
+  {
+   "source": "Data Belay vanilla d512, same seed us-east against rno",
+   "kind": "same-seed rerun",
+   "flops": 9.03e+16,
+   "metric": "uncheatable_bpb",
+   "n": 12,
+   "df": 6,
+   "sd": 0.003685261463851386,
+   "sd_ci95": [
+    0.0023747581938130366,
+    0.008115189386434307
+   ],
+   "note": "sd = SD(diff)/sqrt(2) with mean-centered diffs; cluster and caches differ"
+  },
+  {
+   "source": "Data Belay vanilla d512, same seed us-east against rno",
+   "kind": "same-seed rerun",
+   "flops": 9.03e+16,
+   "metric": "paloma_bpb",
+   "n": 12,
+   "df": 6,
+   "sd": 0.004118465190554948,
+   "sd_ci95": [
+    0.0026539118195925485,
+    0.009069132632956231
+   ],
+   "note": "sd = SD(diff)/sqrt(2) with mean-centered diffs; cluster and caches differ"
+  },
+  {
+   "source": "Data Belay vanilla d512, same seed us-east against rno",
+   "kind": "same-seed rerun",
+   "flops": 9.03e+16,
+   "metric": "paloma_loss",
+   "n": 12,
+   "df": 6,
+   "sd": 0.009405146209512745,
+   "sd_ci95": [
+    0.006060614218050149,
+    0.020710753754100142
+   ],
+   "note": "sd = SD(diff)/sqrt(2) with mean-centered diffs; cluster and caches differ"
+  },
+  {
+   "source": "Part 7A, both seeds fixed, nondeterministic BF16 reruns",
+   "kind": "same-seed rerun",
+   "flops": null,
+   "metric": "paloma16_loss",
+   "n": 12,
+   "df": 6,
+   "sd": 0.008792334512116723,
+   "sd_ci95": [
+    0.005665722399944304,
+    0.019361301881723702
+   ],
+   "note": "variance share of the full-seed SD: 0.72"
+  },
+  {
+   "source": "Delphi seed 0, Feb run against Sept rerun at 3e18",
+   "kind": "same seed, code 7 months apart",
+   "metric": "uncheatable_bpb and paloma_loss",
+   "uncheatable_diff": -0.0007679462432861328,
+   "paloma_loss_diff": 0.002682209014892578
+  },
+  {
+   "source": "Delphi seed 0, Feb run against Sept rerun at 9e18",
+   "kind": "same seed, code 7 months apart",
+   "metric": "uncheatable_bpb and paloma_loss",
+   "uncheatable_diff": 0.0015020966529846191,
+   "paloma_loss_diff": 0.004799365997314453
+  }
+ ],
+ "scan_summary": [
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "kind": "full seed",
+   "flops": 1.8e+19,
+   "groups": 2,
+   "runs": 5,
+   "df": 3,
+   "max_n": 3,
+   "example": "curation-gc_cascade_c075_10k_mix_mmlu_social_sciences_clp_r100k20_lambda0p05-expFM_natural-2e+19-d1536-L16-B16",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.017441507677972402,
+    "df": 3,
+    "median_group_sd": 0.011144599863078796,
+    "mean_range": [
+     1.0262191891670227,
+     1.4838567574818928
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.036500708247489834,
+    "df": 3,
+    "median_group_sd": 0.023020750768079495,
+    "mean_range": [
+     1.2113240361213684,
+     1.5558189153671265
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.09773506296563594,
+    "df": 3,
+    "median_group_sd": 0.06141409138402835,
+    "mean_range": [
+     3.36933696269989,
+     4.286717414855957
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "kind": "full seed",
+   "flops": 4.7e+19,
+   "groups": 5,
+   "runs": 15,
+   "df": 10,
+   "max_n": 3,
+   "example": "curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d1536-L16-B32",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.001426249379348455,
+    "df": 10,
+    "median_group_sd": 0.0013644687939454749,
+    "mean_range": [
+     0.9574286739031473,
+     0.9722119569778442
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0022056488687934367,
+    "df": 10,
+    "median_group_sd": 0.001335339310181053,
+    "mean_range": [
+     1.143259088198344,
+     1.1865135431289673
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.0050284461501130424,
+    "df": 10,
+    "median_group_sd": 0.003742948179192838,
+    "mean_range": [
+     3.169651985168457,
+     3.2703448136647544
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "kind": "full seed",
+   "flops": 4.8e+19,
+   "groups": 1,
+   "runs": 3,
+   "df": 2,
+   "max_n": 3,
+   "example": "curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d1536-L16-B32",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.001578000879276563,
+    "df": 2,
+    "median_group_sd": 0.001578000879276563,
+    "mean_range": [
+     0.975844144821167,
+     0.975844144821167
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.016730227757801114,
+    "df": 2,
+    "median_group_sd": 0.016730227757801114,
+    "mean_range": [
+     1.223521629969279,
+     1.223521629969279
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.0374316669826215,
+    "df": 2,
+    "median_group_sd": 0.0374316669826215,
+    "mean_range": [
+     3.3524678548177085,
+     3.3524678548177085
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "kind": "full seed",
+   "flops": 6.5e+18,
+   "groups": 137,
+   "runs": 861,
+   "df": 724,
+   "max_n": 32,
+   "example": "gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0017520011613080281,
+    "df": 724,
+    "median_group_sd": 0.0013380285528307616,
+    "mean_range": [
+     1.003885202937656,
+     1.285202145576477
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0017797513209970835,
+    "df": 724,
+    "median_group_sd": 0.00116391051276949,
+    "mean_range": [
+     1.2809505939483643,
+     1.5950454711914062
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.004901034891145249,
+    "df": 724,
+    "median_group_sd": 0.003190197483597521,
+    "mean_range": [
+     3.5819052696228026,
+     4.499702262878418
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "kind": "full seed",
+   "flops": 6.8e+18,
+   "groups": 1,
+   "runs": 10,
+   "df": 9,
+   "max_n": 10,
+   "example": "pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_10009",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0010486540448210045,
+    "df": 9,
+    "median_group_sd": 0.0010486540448210045,
+    "mean_range": [
+     1.0416979312896728,
+     1.0416979312896728
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0016732593280695159,
+    "df": 9,
+    "median_group_sd": 0.0016732593280695159,
+    "mean_range": [
+     1.3317867279052735,
+     1.3317867279052735
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.004794350178629117,
+    "df": 9,
+    "median_group_sd": 0.004794350178629117,
+    "mean_range": [
+     3.7149182081222536,
+     3.7149182081222536
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "kind": "full seed",
+   "flops": 8.6e+18,
+   "groups": 3,
+   "runs": 30,
+   "df": 27,
+   "max_n": 10,
+   "example": "pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_10008",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0008712837609065118,
+    "df": 27,
+    "median_group_sd": 0.0007508576294787869,
+    "mean_range": [
+     0.9897423565387726,
+     1.0075242638587951
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0013887110441070708,
+    "df": 27,
+    "median_group_sd": 0.0013985424603984646,
+    "mean_range": [
+     1.251212239265442,
+     1.2986942410469056
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.004184080632110223,
+    "df": 27,
+    "median_group_sd": 0.0043494844310511,
+    "mean_range": [
+     3.4878413438797,
+     3.622688364982605
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "kind": "full seed",
+   "flops": 9.1e+18,
+   "groups": 11,
+   "runs": 63,
+   "df": 52,
+   "max_n": 13,
+   "example": "d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0015817016829342905,
+    "df": 52,
+    "median_group_sd": 0.0014466396987629616,
+    "mean_range": [
+     1.0005895376205445,
+     1.10845148563385
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0014588758188042636,
+    "df": 52,
+    "median_group_sd": 0.0014262340707273703,
+    "mean_range": [
+     1.278365135192871,
+     1.434403618176778
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.004108210247566724,
+    "df": 52,
+    "median_group_sd": 0.003940660736507741,
+    "mean_range": [
+     3.5722392559051515,
+     4.025973955790202
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "kind": "full seed",
+   "flops": 1.8e+19,
+   "groups": 1,
+   "runs": 2,
+   "df": 1,
+   "max_n": 2,
+   "example": "delphi-seed-repeats-2e19-seed42-2026.09.22",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.001163716634234295,
+    "df": 1,
+    "median_group_sd": 0.001163716634234295,
+    "mean_range": [
+     0.9477410614490509,
+     0.9477410614490509
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 6.861506937573548e-05,
+    "df": 1,
+    "median_group_sd": 6.861506937573548e-05,
+    "mean_range": [
+     1.1814676523208618,
+     1.1814676523208618
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.00016487847137461746,
+    "df": 1,
+    "median_group_sd": 0.00016487847137461746,
+    "mean_range": [
+     3.2805254459381104,
+     3.2805254459381104
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "kind": "full seed",
+   "flops": 3e+19,
+   "groups": 1,
+   "runs": 2,
+   "df": 1,
+   "max_n": 2,
+   "example": "delphi-seed-repeats-3e19-seed42-2026.09.22",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0008698266595679095,
+    "df": 1,
+    "median_group_sd": 0.0008698266595679095,
+    "mean_range": [
+     0.9157408475875854,
+     0.9157408475875854
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0004985129241866975,
+    "df": 1,
+    "median_group_sd": 0.0004985129241866975,
+    "mean_range": [
+     1.1530314683914185,
+     1.1530314683914185
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.0020766595198287705,
+    "df": 1,
+    "median_group_sd": 0.0020766595198287705,
+    "mean_range": [
+     3.20194935798645,
+     3.20194935798645
+    ]
+   }
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "kind": "full seed",
+   "flops": 9e+18,
+   "groups": 1,
+   "runs": 3,
+   "df": 2,
+   "max_n": 3,
+   "example": "delphi-seed-repeats-9e18-seed0-2026.09.22",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0006533907840085118,
+    "df": 2,
+    "median_group_sd": 0.0006533907840085118,
+    "mean_range": [
+     0.9903899431228638,
+     0.9903899431228638
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.001210670613384012,
+    "df": 2,
+    "median_group_sd": 0.001210670613384012,
+    "mean_range": [
+     1.2202157179514568,
+     1.2202157179514568
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.0031781904538695817,
+    "df": 2,
+    "median_group_sd": 0.0031781904538695817,
+    "mean_range": [
+     3.391179164250692,
+     3.391179164250692
+    ]
+   }
+  },
+  {
+   "project": "marin_moe",
+   "user": "asartran",
+   "kind": "full seed",
+   "flops": 1e+19,
+   "groups": 2,
+   "runs": 6,
+   "df": 4,
+   "max_n": 3,
+   "example": "h100-schedab-d512-harrier-s0",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0014022324271762653,
+    "df": 4,
+    "median_group_sd": 0.0012734368815920881,
+    "mean_range": [
+     0.8631847898165385,
+     0.8638450900713602
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0017743692437229344,
+    "df": 4,
+    "median_group_sd": 0.0015516797495414934,
+    "mean_range": [
+     1.1844457387924194,
+     1.184983491897583
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.005043938398918747,
+    "df": 4,
+    "median_group_sd": 0.004390835096551348,
+    "mean_range": [
+     3.300095717112223,
+     3.301818609237671
+    ]
+   }
+  },
+  {
+   "project": "marin_moe",
+   "user": "held",
+   "kind": "data seed only",
+   "flops": 1e+19,
+   "groups": 9,
+   "runs": 29,
+   "df": 20,
+   "max_n": 10,
+   "example": "h100-d512-mixprior-996f489106c7b922-seed0-from10pct-20260829",
+   "uncheatable_bpb": {
+    "pooled_sd": 0.0005181510144931636,
+    "df": 20,
+    "median_group_sd": 0.0005934962713391817,
+    "mean_range": [
+     0.8640351593494415,
+     0.879376745223999
+    ]
+   },
+   "paloma_bpb": {
+    "pooled_sd": 0.0005757776057529095,
+    "df": 20,
+    "median_group_sd": 0.00043242666572192975,
+    "mean_range": [
+     1.1858267784118652,
+     1.1942768096923828
+    ]
+   },
+   "paloma_loss": {
+    "pooled_sd": 0.001520278558283727,
+    "df": 20,
+    "median_group_sd": 0.0008479945920391879,
+    "mean_range": [
+     3.3040547966957092,
+     3.3253613710403442
+    ]
+   }
+  }
+ ],
+ "scan_excluded": [
+  {
+   "runs": [
+    "curation-gc_cascade_c075_10k_mix_mmlu_social_sciences_clp_r100k20_lambda0p05-expFM_natural-2e+19-d1536-L16-B16",
+    "curation-gc_cascade_c075_10k_mix_mmlu_social_sciences_clp_r100k20_lambda0p05-expFM_natural-2e+19-d1536-L16-B16-seed7"
+   ],
+   "eval_minus_train_loss": 0.8371574878692627,
+   "reason": "10k-document corpus repeated for many epochs, as in Part 18"
+  },
+  {
+   "runs": [
+    "curation-fineweb_edu_10k-expFM_natural-2e+19-d512-L6-B64-seed13",
+    "curation-fineweb_edu_10k-expFM_natural-2e+19-d512-L6-B64-seed21",
+    "curation-fineweb_edu_10k-expFM_natural-2e+19-d512-L6-B64-seed7"
+   ],
+   "eval_minus_train_loss": 1.069322109222412,
+   "reason": "10k-document corpus repeated for many epochs, as in Part 18"
+  }
+ ],
+ "seeds_per_arm": {
+  "rule": "two-sample t test, two-sided 0.05, power 0.8, SD treated as the true SD; paloma_loss uses Belay's 0.005 band only",
+  "rows": [
+   {
+    "source": "Data Belay vanilla dbelay-d1024-control-s#",
+    "flops": 3.9535035919431107e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.00246454524666338,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 97,
+      "at_ci95": [
+       39,
+       575
+      ]
+     },
+     "0.002": {
+      "at_sd": 25,
+      "at_ci95": [
+       11,
+       145
+      ]
+     },
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       24
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d1024-control-s#",
+    "flops": 3.9535035919431107e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.0029429848183608995,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 137,
+      "at_ci95": [
+       54,
+       819
+      ]
+     },
+     "0.002": {
+      "at_sd": 35,
+      "at_ci95": [
+       15,
+       206
+      ]
+     },
+     "0.005": {
+      "at_sd": 7,
+      "at_ci95": [
+       4,
+       34
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d1024-control-s#",
+    "flops": 3.9535035919431107e+18,
+    "metric": "paloma_loss",
+    "sd": 0.006836115226328291,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 31,
+      "at_ci95": [
+       13,
+       178
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d512-control-s#",
+    "flops": 9.02548722548736e+16,
+    "metric": "uncheatable_bpb",
+    "sd": 0.005591059457272677,
+    "df": 8,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 492,
+      "at_ci95": [
+       225,
+       1802
+      ]
+     },
+     "0.002": {
+      "at_sd": 124,
+      "at_ci95": [
+       57,
+       452
+      ]
+     },
+     "0.005": {
+      "at_sd": 21,
+      "at_ci95": [
+       11,
+       74
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d512-control-s#",
+    "flops": 9.02548722548736e+16,
+    "metric": "paloma_bpb",
+    "sd": 0.005558691481597295,
+    "df": 8,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 487,
+      "at_ci95": [
+       223,
+       1782
+      ]
+     },
+     "0.002": {
+      "at_sd": 123,
+      "at_ci95": [
+       57,
+       447
+      ]
+     },
+     "0.005": {
+      "at_sd": 21,
+      "at_ci95": [
+       10,
+       73
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d512-control-s#",
+    "flops": 9.02548722548736e+16,
+    "metric": "paloma_loss",
+    "sd": 0.013139475847599216,
+    "df": 8,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 110,
+      "at_ci95": [
+       51,
+       399
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d768-control-s#",
+    "flops": 6.415738158679327e+17,
+    "metric": "uncheatable_bpb",
+    "sd": 0.004333243232075069,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 296,
+      "at_ci95": [
+       116,
+       1775
+      ]
+     },
+     "0.002": {
+      "at_sd": 75,
+      "at_ci95": [
+       30,
+       445
+      ]
+     },
+     "0.005": {
+      "at_sd": 13,
+      "at_ci95": [
+       6,
+       72
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d768-control-s#",
+    "flops": 6.415738158679327e+17,
+    "metric": "paloma_bpb",
+    "sd": 0.005532439960895058,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 482,
+      "at_ci95": [
+       189,
+       2892
+      ]
+     },
+     "0.002": {
+      "at_sd": 122,
+      "at_ci95": [
+       48,
+       724
+      ]
+     },
+     "0.005": {
+      "at_sd": 21,
+      "at_ci95": [
+       9,
+       117
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay vanilla dbelay-d768-control-s#",
+    "flops": 6.415738158679327e+17,
+    "metric": "paloma_loss",
+    "sd": 0.01316261692582098,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 110,
+      "at_ci95": [
+       44,
+       656
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
+    "flops": 3.8892385718186803e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0007430380928688805,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 10,
+      "at_ci95": [
+       4,
+       344
+      ]
+     },
+     "0.002": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       87
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       15
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
+    "flops": 3.8892385718186803e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.002290227985963607,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 84,
+      "at_ci95": [
+       24,
+       3254
+      ]
+     },
+     "0.002": {
+      "at_sd": 22,
+      "at_ci95": [
+       7,
+       814
+      ]
+     },
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       132
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
+    "flops": 3.8892385718186803e+18,
+    "metric": "paloma_loss",
+    "sd": 0.005538442041076274,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 21,
+      "at_ci95": [
+       7,
+       762
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
+    "flops": 9.409792309198848e+16,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0026988660973873745,
+    "df": 14,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 116,
+      "at_ci95": [
+       63,
+       286
+      ]
+     },
+     "0.002": {
+      "at_sd": 30,
+      "at_ci95": [
+       17,
+       73
+      ]
+     },
+     "0.005": {
+      "at_sd": 6,
+      "at_ci95": [
+       4,
+       13
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
+    "flops": 9.409792309198848e+16,
+    "metric": "paloma_bpb",
+    "sd": 0.002967732473125462,
+    "df": 14,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 140,
+      "at_ci95": [
+       76,
+       345
+      ]
+     },
+     "0.002": {
+      "at_sd": 36,
+      "at_ci95": [
+       20,
+       87
+      ]
+     },
+     "0.005": {
+      "at_sd": 7,
+      "at_ci95": [
+       5,
+       15
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
+    "flops": 9.409792309198848e+16,
+    "metric": "paloma_loss",
+    "sd": 0.007080532887633467,
+    "df": 14,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 33,
+      "at_ci95": [
+       18,
+       80
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
+    "flops": 6.269808720583066e+17,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0016970871146794323,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 47,
+      "at_ci95": [
+       19,
+       273
+      ]
+     },
+     "0.002": {
+      "at_sd": 13,
+      "at_ci95": [
+       6,
+       69
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
+    "flops": 6.269808720583066e+17,
+    "metric": "paloma_bpb",
+    "sd": 0.0017344390483454986,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 49,
+      "at_ci95": [
+       20,
+       286
+      ]
+     },
+     "0.002": {
+      "at_sd": 13,
+      "at_ci95": [
+       6,
+       72
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       13
+      ]
+     }
+    }
+   },
+   {
+    "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
+    "flops": 6.269808720583066e+17,
+    "metric": "paloma_loss",
+    "sd": 0.004021250061186272,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 12,
+      "at_ci95": [
+       6,
+       63
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 3e18",
+    "flops": 3e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0025078217800952166,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 100,
+      "at_ci95": [
+       21,
+       null
+      ]
+     },
+     "0.002": {
+      "at_sd": 26,
+      "at_ci95": [
+       7,
+       25134
+      ]
+     },
+     "0.005": {
+      "at_sd": 6,
+      "at_ci95": [
+       3,
+       4023
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 3e18",
+    "flops": 3e+18,
+    "metric": "paloma_loss",
+    "sd": 0.0032795305763296864,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 8,
+      "at_ci95": [
+       3,
+       6878
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 9e18",
+    "flops": 9e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.000589802998061451,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 7,
+      "at_ci95": [
+       3,
+       5562
+      ]
+     },
+     "0.002": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       1392
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       224
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 9e18",
+    "flops": 9e+18,
+    "metric": "paloma_loss",
+    "sd": 0.0034366540275782994,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 9,
+      "at_ci95": [
+       3,
+       7553
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 2e19",
+    "flops": 1.8e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.001163716634234295,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 23,
+      "at_ci95": [
+       6,
+       21648
+      ]
+     },
+     "0.002": {
+      "at_sd": 7,
+      "at_ci95": [
+       3,
+       5413
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       867
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 2e19",
+    "flops": 1.8e+19,
+    "metric": "paloma_loss",
+    "sd": 0.00016487847137461746,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       19
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 3e19",
+    "flops": 3e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0008698266595679095,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 13,
+      "at_ci95": [
+       4,
+       12095
+      ]
+     },
+     "0.002": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       3025
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       485
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 3e19",
+    "flops": 3e+19,
+    "metric": "paloma_loss",
+    "sd": 0.0020766595198287705,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       2759
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 5e19",
+    "flops": 5.3e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0004832979118744219,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       3735
+      ]
+     },
+     "0.002": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       935
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       151
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 5e19",
+    "flops": 5.3e+19,
+    "metric": "paloma_loss",
+    "sd": 0.0015322908244620635,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       1503
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 9e19",
+    "flops": 9e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0006808401908449822,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 9,
+      "at_ci95": [
+       3,
+       7411
+      ]
+     },
+     "0.002": {
+      "at_sd": 4,
+      "at_ci95": [
+       2,
+       1854
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       298
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 9e19",
+    "flops": 9e+19,
+    "metric": "paloma_loss",
+    "sd": 0.002417880405372969,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       3739
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 2e20",
+    "flops": 1.8e+20,
+    "metric": "uncheatable_bpb",
+    "sd": 0.00016673293270909678,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       446
+      ]
+     },
+     "0.002": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       113
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       19
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 2e20",
+    "flops": 1.8e+20,
+    "metric": "paloma_loss",
+    "sd": 0.0006217503092327088,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       249
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 3e20",
+    "flops": 3e+20,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0003721145255026834,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 4,
+      "at_ci95": [
+       2,
+       2215
+      ]
+     },
+     "0.002": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       555
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       90
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 3e20",
+    "flops": 3e+20,
+    "metric": "paloma_loss",
+    "sd": 0.0027270696860488873,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 6,
+      "at_ci95": [
+       3,
+       4756
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 6e20",
+    "flops": 5.5e+20,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0003260901669287871,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 4,
+      "at_ci95": [
+       2,
+       1701
+      ]
+     },
+     "0.002": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       426
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       69
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 6e20",
+    "flops": 5.5e+20,
+    "metric": "paloma_loss",
+    "sd": 0.0012837930056418321,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       1055
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 1e21",
+    "flops": 9.39e+20,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0002496357837300253,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       998
+      ]
+     },
+     "0.002": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       250
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       41
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 1e21",
+    "flops": 9.39e+20,
+    "metric": "paloma_loss",
+    "sd": 0.000744144757308345,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       356
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 1e22",
+    "flops": 9.35e+21,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0007423745896708875,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 10,
+      "at_ci95": [
+       4,
+       8811
+      ]
+     },
+     "0.002": {
+      "at_sd": 4,
+      "at_ci95": [
+       2,
+       2204
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       354
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense seeds 42, 62746 at 1e22",
+    "flops": 9.35e+21,
+    "metric": "paloma_loss",
+    "sd": 0.002197873856146102,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       3090
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense pairs pooled 9e18 to 9e19",
+    "flops": [
+     9e+18,
+     9e+19
+    ],
+    "metric": "uncheatable_bpb",
+    "sd": 0.0007944586378286724,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 11,
+      "at_ci95": [
+       6,
+       61
+      ]
+     },
+     "0.002": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       16
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense pairs pooled 9e18 to 9e19",
+    "flops": [
+     9e+18,
+     9e+19
+    ],
+    "metric": "paloma_loss",
+    "sd": 0.0022065516718312137,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       20
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense pairs pooled 2e20 to 1e22",
+    "flops": [
+     1.8e+20,
+     9.35e+21
+    ],
+    "metric": "uncheatable_bpb",
+    "sd": 0.00042096126753301904,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       18
+      ]
+     },
+     "0.002": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       6
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       3
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense pairs pooled 2e20 to 1e22",
+    "flops": [
+     1.8e+20,
+     9.35e+21
+    ],
+    "metric": "paloma_loss",
+    "sd": 0.0017237173729061656,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       13
+      ]
+     }
+    }
+   },
+   {
+    "source": "Delphi dense pairs pooled 9e18 to 9e19 (Part 19)",
+    "flops": [
+     9e+18,
+     9e+19
+    ],
+    "metric": "obe_easy_bpb",
+    "sd": 0.004335945447541175,
+    "df": 5,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 297,
+      "at_ci95": [
+       116,
+       1777
+      ]
+     },
+     "0.002": {
+      "at_sd": 75,
+      "at_ci95": [
+       30,
+       445
+      ]
+     },
+     "0.005": {
+      "at_sd": 13,
+      "at_ci95": [
+       6,
+       72
+      ]
+     }
+    }
+   },
+   {
+    "source": "Calvin Delphi 3e18 grid (Part 13), 4 data x 2 trainer seeds per arm",
+    "flops": 3e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0011026246807904609,
+    "df": 6,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 21,
+      "at_ci95": [
+       9,
+       94
+      ]
+     },
+     "0.002": {
+      "at_sd": 6,
+      "at_ci95": [
+       4,
+       25
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       5
+      ]
+     }
+    }
+   },
+   {
+    "source": "Calvin Delphi 3e18 grid (Part 13), 4 data x 2 trainer seeds per arm",
+    "flops": 3e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.0013334413871661662,
+    "df": 6,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 29,
+      "at_ci95": [
+       13,
+       137
+      ]
+     },
+     "0.002": {
+      "at_sd": 9,
+      "at_ci95": [
+       5,
+       35
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       7
+      ]
+     }
+    }
+   },
+   {
+    "source": "Calvin Delphi 3e18 grid (Part 13), 4 data x 2 trainer seeds per arm",
+    "flops": 3e+18,
+    "metric": "paloma_loss",
+    "sd": 0.003540117404294091,
+    "df": 6,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 9,
+      "at_ci95": [
+       5,
+       40
+      ]
+     }
+    }
+   },
+   {
+    "source": "Mix25 d768 pair (held seed 0 Sep 12, david-m-lundgren seed 1 Dec 1)",
+    "flops": 5.480525398095692e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0022135946306406653,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 78,
+      "at_ci95": [
+       17,
+       78325
+      ]
+     },
+     "0.002": {
+      "at_sd": 21,
+      "at_ci95": [
+       5,
+       19582
+      ]
+     },
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       3134
+      ]
+     }
+    }
+   },
+   {
+    "source": "Mix25 d768 pair (held seed 0 Sep 12, david-m-lundgren seed 1 Dec 1)",
+    "flops": 5.480525398095692e+19,
+    "metric": "paloma_bpb",
+    "sd": 0.0018595189563006447,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 56,
+      "at_ci95": [
+       12,
+       55272
+      ]
+     },
+     "0.002": {
+      "at_sd": 15,
+      "at_ci95": [
+       4,
+       13819
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       2,
+       2212
+      ]
+     }
+    }
+   },
+   {
+    "source": "Mix25 d768 pair (held seed 0 Sep 12, david-m-lundgren seed 1 Dec 1)",
+    "flops": 5.480525398095692e+19,
+    "metric": "paloma_loss",
+    "sd": 0.004513758888122707,
+    "df": 1,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 14,
+      "at_ci95": [
+       4,
+       13028
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran h100-schedab-d512-harrier",
+    "flops": 1.0016130022244352e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0018604754564963766,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 56,
+      "at_ci95": [
+       16,
+       2148
+      ]
+     },
+     "0.002": {
+      "at_sd": 15,
+      "at_ci95": [
+       5,
+       538
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       87
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran h100-schedab-d512-main0",
+    "flops": 1.0016130022244352e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0006863983066877997,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 9,
+      "at_ci95": [
+       4,
+       294
+      ]
+     },
+     "0.002": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       75
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       13
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran 1.0e19, both arms pooled",
+    "flops": [
+     1.0016130022244352e+19,
+     1.0016130022244352e+19
+    ],
+    "metric": "uncheatable_bpb",
+    "sd": 0.0014022324271762653,
+    "df": 4,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 32,
+      "at_ci95": [
+       13,
+       256
+      ]
+     },
+     "0.002": {
+      "at_sd": 9,
+      "at_ci95": [
+       5,
+       65
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       12
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran h100-schedab-d512-harrier",
+    "flops": 1.0016130022244352e+19,
+    "metric": "paloma_bpb",
+    "sd": 0.0024123052011362895,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 93,
+      "at_ci95": [
+       26,
+       3610
+      ]
+     },
+     "0.002": {
+      "at_sd": 24,
+      "at_ci95": [
+       8,
+       903
+      ]
+     },
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       146
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran h100-schedab-d512-main0",
+    "flops": 1.0016130022244352e+19,
+    "metric": "paloma_bpb",
+    "sd": 0.0006910542979466975,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 9,
+      "at_ci95": [
+       4,
+       298
+      ]
+     },
+     "0.002": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       75
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       13
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran 1.0e19, both arms pooled",
+    "flops": [
+     1.0016130022244352e+19,
+     1.0016130022244352e+19
+    ],
+    "metric": "paloma_bpb",
+    "sd": 0.0017743692437229344,
+    "df": 4,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 51,
+      "at_ci95": [
+       19,
+       410
+      ]
+     },
+     "0.002": {
+      "at_sd": 14,
+      "at_ci95": [
+       6,
+       103
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       18
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran h100-schedab-d512-harrier",
+    "flops": 1.0016130022244352e+19,
+    "metric": "paloma_loss",
+    "sd": 0.0068731488815068145,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 31,
+      "at_ci95": [
+       10,
+       1173
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran h100-schedab-d512-main0",
+    "flops": 1.0016130022244352e+19,
+    "metric": "paloma_loss",
+    "sd": 0.0019085213115958809,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       92
+      ]
+     }
+    }
+   },
+   {
+    "source": "asartran 1.0e19, both arms pooled",
+    "flops": [
+     1.0016130022244352e+19,
+     1.0016130022244352e+19
+    ],
+    "metric": "paloma_loss",
+    "sd": 0.005043938398918747,
+    "df": 4,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 17,
+      "at_ci95": [
+       7,
+       133
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: michaeljryan, 5 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d153",
+    "flops": 4.7e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.001426249379348455,
+    "df": 10,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 33,
+      "at_ci95": [
+       17,
+       100
+      ]
+     },
+     "0.002": {
+      "at_sd": 10,
+      "at_ci95": [
+       6,
+       26
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       3,
+       6
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: michaeljryan, 5 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d153",
+    "flops": 4.7e+19,
+    "metric": "paloma_bpb",
+    "sd": 0.0022056488687934367,
+    "df": 10,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 78,
+      "at_ci95": [
+       39,
+       237
+      ]
+     },
+     "0.002": {
+      "at_sd": 21,
+      "at_ci95": [
+       11,
+       60
+      ]
+     },
+     "0.005": {
+      "at_sd": 5,
+      "at_ci95": [
+       3,
+       11
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: michaeljryan, 5 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_C-expFM_natural-5e+19-d153",
+    "flops": 4.7e+19,
+    "metric": "paloma_loss",
+    "sd": 0.0050284461501130424,
+    "df": 10,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 17,
+      "at_ci95": [
+       9,
+       50
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: michaeljryan, 1 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d153",
+    "flops": 4.8e+19,
+    "metric": "uncheatable_bpb",
+    "sd": 0.001578000879276563,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 41,
+      "at_ci95": [
+       12,
+       1545
+      ]
+     },
+     "0.002": {
+      "at_sd": 11,
+      "at_ci95": [
+       4,
+       387
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       63
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: michaeljryan, 1 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d153",
+    "flops": 4.8e+19,
+    "metric": "paloma_bpb",
+    "sd": 0.016730227757801114,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 4395,
+      "at_ci95": [
+       1193,
+       null
+      ]
+     },
+     "0.002": {
+      "at_sd": 1100,
+      "at_ci95": [
+       299,
+       43388
+      ]
+     },
+     "0.005": {
+      "at_sd": 177,
+      "at_ci95": [
+       49,
+       6943
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: michaeljryan, 1 groups, largest n 3, e.g. curation-sysprompt30b_998m_4p8e19_A-expFM_natural-5e+19-d153",
+    "flops": 4.8e+19,
+    "metric": "paloma_loss",
+    "sd": 0.0374316669826215,
+    "df": 2,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 881,
+      "at_ci95": [
+       240,
+       34751
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 137 groups, largest n 32, e.g. gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+    "flops": 6.5e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0017520011613080281,
+    "df": 724,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 50,
+      "at_ci95": [
+       45,
+       55
+      ]
+     },
+     "0.002": {
+      "at_sd": 14,
+      "at_ci95": [
+       12,
+       15
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       4,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 137 groups, largest n 32, e.g. gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+    "flops": 6.5e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.0017797513209970835,
+    "df": 724,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 51,
+      "at_ci95": [
+       46,
+       57
+      ]
+     },
+     "0.002": {
+      "at_sd": 14,
+      "at_ci95": [
+       13,
+       15
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       4,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 137 groups, largest n 32, e.g. gcfv9_gcf_b_h5d28160_m100a_boundary-tied-018_s2026084000",
+    "flops": 6.5e+18,
+    "metric": "paloma_loss",
+    "sd": 0.004901034891145249,
+    "df": 724,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 17,
+      "at_ci95": [
+       15,
+       18
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 1 groups, largest n 10, e.g. pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_1",
+    "flops": 6.8e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0010486540448210045,
+    "df": 9,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 19,
+      "at_ci95": [
+       10,
+       59
+      ]
+     },
+     "0.002": {
+      "at_sd": 6,
+      "at_ci95": [
+       4,
+       16
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       2,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 1 groups, largest n 10, e.g. pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_1",
+    "flops": 6.8e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.0016732593280695159,
+    "df": 9,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 45,
+      "at_ci95": [
+       22,
+       148
+      ]
+     },
+     "0.002": {
+      "at_sd": 13,
+      "at_ci95": [
+       7,
+       38
+      ]
+     },
+     "0.005": {
+      "at_sd": 4,
+      "at_ci95": [
+       3,
+       7
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 1 groups, largest n 10, e.g. pinlin_calvin_xu/data_m~2a2caea5/regmix60m_6b_trainer_seed_1",
+    "flops": 6.8e+18,
+    "metric": "paloma_loss",
+    "sd": 0.004794350178629117,
+    "df": 9,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 16,
+      "at_ci95": [
+       8,
+       50
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 3 groups, largest n 10, e.g. pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_1",
+    "flops": 8.6e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0008712837609065118,
+    "df": 27,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 13,
+      "at_ci95": [
+       9,
+       24
+      ]
+     },
+     "0.002": {
+      "at_sd": 5,
+      "at_ci95": [
+       4,
+       7
+      ]
+     },
+     "0.005": {
+      "at_sd": 2,
+      "at_ci95": [
+       2,
+       3
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 3 groups, largest n 10, e.g. pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_1",
+    "flops": 8.6e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.0013887110441070708,
+    "df": 27,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 32,
+      "at_ci95": [
+       20,
+       58
+      ]
+     },
+     "0.002": {
+      "at_sd": 9,
+      "at_ci95": [
+       6,
+       16
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       3,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 3 groups, largest n 10, e.g. pinlin_calvin_xu/dat~1cd2e6dc/propvar_300m_6b_trainer_seed_1",
+    "flops": 8.6e+18,
+    "metric": "paloma_loss",
+    "sd": 0.004184080632110223,
+    "df": 27,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 13,
+      "at_ci95": [
+       8,
+       22
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 11 groups, largest n 13, e.g. d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+    "flops": 9.1e+18,
+    "metric": "uncheatable_bpb",
+    "sd": 0.0015817016829342905,
+    "df": 52,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 41,
+      "at_ci95": [
+       29,
+       62
+      ]
+     },
+     "0.002": {
+      "at_sd": 11,
+      "at_ci95": [
+       9,
+       17
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       3,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 11 groups, largest n 13, e.g. d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+    "flops": 9.1e+18,
+    "metric": "paloma_bpb",
+    "sd": 0.0014588758188042636,
+    "df": 52,
+    "seeds_per_arm": {
+     "0.001": {
+      "at_sd": 35,
+      "at_ci95": [
+       25,
+       53
+      ]
+     },
+     "0.002": {
+      "at_sd": 10,
+      "at_ci95": [
+       7,
+       14
+      ]
+     },
+     "0.005": {
+      "at_sd": 3,
+      "at_ci95": [
+       3,
+       4
+      ]
+     }
+    }
+   },
+   {
+    "source": "scan: pinlinxu, 11 groups, largest n 13, e.g. d8b_bo1_rep49_p00p0200_p10p8200_s20260712",
+    "flops": 9.1e+18,
+    "metric": "paloma_loss",
+    "sd": 0.004108210247566724,
+    "df": 52,
+    "seeds_per_arm": {
+     "0.005": {
+      "at_sd": 12,
+      "at_ci95": [
+       9,
+       18
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

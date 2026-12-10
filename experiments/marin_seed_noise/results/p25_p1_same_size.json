@@ -1,0 +1,131 @@
+{
+ "mixtures": 238,
+ "pairs": 28203,
+ "target": "Qwen3 360M accuracy macro over the 20 kept Part 9 units",
+ "bootstrap": "2000 resamples of mixtures, seed 221",
+ "target_reliability": {
+  "value": 0.8846157199786236,
+  "f_interval95": [
+   0.6119757735160585,
+   0.9467738636768213
+  ],
+  "repeat_sd": 0.002458723145388539,
+  "mixture_sd": 0.007238295471185576,
+  "repeats": 10,
+  "note": "repeats change only the data seed, so this reliability is an upper bound"
+ },
+ "same_size": {
+  "uncheatable_bpb": {
+   "decision_accuracy": 0.7021948019714215,
+   "ci95": [
+    0.6621687767351176,
+    0.7373549613916753
+   ],
+   "predictor_reliability": 0.9984643261197058,
+   "ceiling": 0.8890053206883941,
+   "ceiling_at_target_reliability_ci": [
+    0.7856409949504664,
+    0.924871559093027
+   ],
+   "bpb_to_bpb_ceiling": 0.98235709005005
+  },
+  "obe_easy_bpb": {
+   "decision_accuracy": 0.7328652980179413,
+   "ci95": [
+    0.6962512633944259,
+    0.7665453080635749
+   ],
+   "predictor_reliability": 0.9942184909451264,
+   "ceiling": 0.8871565253381586,
+   "ceiling_at_target_reliability_ci": [
+    0.7847932444005359,
+    0.9221045226652111
+   ],
+   "bpb_to_bpb_ceiling": 0.9657551560005464
+  },
+  "qa_bpb_25": {
+   "decision_accuracy": 0.7956954933872283,
+   "ci95": [
+    0.7674013981527353,
+    0.8233531018754712
+   ],
+   "predictor_reliability": 0.990337319914775,
+   "ceiling": 0.8854881621584917,
+   "ceiling_at_target_reliability_ci": [
+    0.7840191823401947,
+    0.9196519253466275
+   ],
+   "bpb_to_bpb_ceiling": 0.9557142248331253
+  },
+  "obe_minus_uncheatable": {
+   "diff": 0.030670496046519835,
+   "ci95": [
+    0.00932596854003995,
+    0.05229628951374257
+   ]
+  },
+  "task_halves": {
+   "splits": 200,
+   "accuracy_half_ranks_other_half": 0.6883453887884267,
+   "uncheatable_ranks_half": 0.6776639010034394,
+   "obe_easy_ranks_half": 0.7013482608233166,
+   "split_range95_accuracy_minus_uncheatable": [
+    -0.05496046519873772,
+    0.06557901641669325
+   ],
+   "note": "accuracy on 10 units against accuracy on the other 10; descriptive, no mixture bootstrap"
+  }
+ },
+ "small_to_qwen3": {
+  "uncheatable_bpb": {
+   "decision_accuracy": 0.6710633620536822,
+   "ci95": [
+    0.6303496902669817,
+    0.7093887649505006
+   ],
+   "predictor_reliability": 0.9973319191511749,
+   "ceiling": 0.8885097413702213,
+   "ceiling_at_target_reliability_ci": [
+    0.7854147918011929,
+    0.9241244661910146
+   ],
+   "bpb_to_bpb_ceiling": 0.976742596575519
+  },
+  "obe_easy_bpb": {
+   "decision_accuracy": 0.6971953338297344,
+   "ci95": [
+    0.6564115788506236,
+    0.736364073929282
+   ],
+   "predictor_reliability": 0.9848374272235614,
+   "ceiling": 0.8831575519027851,
+   "ceiling_at_target_reliability_ci": [
+    0.7829236749672628,
+    0.9162890571582251
+   ],
+   "bpb_to_bpb_ceiling": 0.9444988658414513
+  },
+  "qa_bpb_25": {
+   "decision_accuracy": 0.7945608623196114,
+   "ci95": [
+    0.7668121547542263,
+    0.8211458926475299
+   ],
+   "predictor_reliability": 0.9841840981358372,
+   "ceiling": 0.8828832180592068,
+   "ceiling_at_target_reliability_ci": [
+    0.7827936464318775,
+    0.9158977118020728
+   ],
+   "bpb_to_bpb_ceiling": 0.9433126481389386
+  }
+ },
+ "review_values": {
+  "uncheatable": 0.7,
+  "obe_easy": 0.73,
+  "ceilings": [
+   0.86,
+   0.98
+  ]
+ }
+}

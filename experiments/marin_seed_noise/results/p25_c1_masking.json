@@ -1,0 +1,235 @@
+{
+ "source": "tatsu-lab/hinted-scaling-laws@c0490e53 data/results/rollouts",
+ "method": "PR 11905 masking at H = 1 (full reference solution shown), pass rate over rollouts, mean over problems",
+ "rungs": {
+  "3e18": {
+   "problems": 256,
+   "unhinted_mean": 0.005208333333333333,
+   "mask_h1_by_seed": {
+    "42": 0.010009765625,
+    "62746": 0.0186767578125,
+    "original": 0.011962890625
+   },
+   "mask_h1_mean": 0.0135498046875,
+   "mask_h1_seed_sd": 0.004546197375375018,
+   "mask_h1_sd_same_code_42_62746": 0.006128488948272079,
+   "mask_h1_problem_se_mean": 0.004154400950092579,
+   "truncate_h1_mean": 0.002197265625,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "9e18": {
+   "problems": 256,
+   "unhinted_mean": 0.009358723958333334,
+   "mask_h1_by_seed": {
+    "42": 0.0855712890625,
+    "62746": 0.3890380859375,
+    "original": 0.23583984375
+   },
+   "mask_h1_mean": 0.23681640625,
+   "mask_h1_seed_sd": 0.15173575536810838,
+   "mask_h1_sd_same_code_42_62746": 0.2145834299352731,
+   "mask_h1_problem_se_mean": 0.016754133511826013,
+   "truncate_h1_mean": 0.032877604166666664,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "2e19": {
+   "problems": 256,
+   "unhinted_mean": 0.016927083333333332,
+   "mask_h1_by_seed": {
+    "42": 0.4256591796875,
+    "62746": 0.442626953125,
+    "original": 0.292236328125
+   },
+   "mask_h1_mean": 0.3868408203125,
+   "mask_h1_seed_sd": 0.08236797794287319,
+   "mask_h1_sd_same_code_42_62746": 0.011998027659293226,
+   "mask_h1_problem_se_mean": 0.019992002996403965,
+   "truncate_h1_mean": 0.036295572916666664,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "3e19": {
+   "problems": 256,
+   "unhinted_mean": 0.015401204427083334,
+   "mask_h1_by_seed": {
+    "42": 0.431884765625,
+    "62746": 0.478271484375,
+    "original": 0.5255126953125
+   },
+   "mask_h1_mean": 0.4785563151041667,
+   "mask_h1_seed_sd": 0.04681461471378429,
+   "mask_h1_sd_same_code_42_62746": 0.03280036338511817,
+   "mask_h1_problem_se_mean": 0.0214874229942562,
+   "truncate_h1_mean": 0.042724609375,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "5e19": {
+   "problems": 256,
+   "unhinted_mean": 0.016947428385416668,
+   "mask_h1_by_seed": {
+    "0": 0.6239013671875,
+    "42": 0.4691162109375,
+    "62746": 0.3548583984375
+   },
+   "mask_h1_mean": 0.4826253255208333,
+   "mask_h1_seed_sd": 0.13502926309164465,
+   "mask_h1_sd_same_code_42_62746": 0.08079247402229107,
+   "mask_h1_problem_se_mean": 0.01990178182703045,
+   "truncate_h1_mean": 0.053629557291666664,
+   "seeds": [
+    "0",
+    "42",
+    "62746"
+   ]
+  },
+  "9e19": {
+   "problems": 256,
+   "unhinted_mean": 0.018778483072916668,
+   "mask_h1_by_seed": {
+    "42": 0.5933837890625,
+    "62746": 0.5877685546875,
+    "original": 0.49951171875
+   },
+   "mask_h1_mean": 0.5602213541666666,
+   "mask_h1_seed_sd": 0.05265099798284916,
+   "mask_h1_sd_same_code_42_62746": 0.003970570304514305,
+   "mask_h1_problem_se_mean": 0.01880082542604137,
+   "truncate_h1_mean": 0.06380208333333333,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "2e20": {
+   "problems": 256,
+   "unhinted_mean": 0.016682942708333332,
+   "mask_h1_by_seed": {
+    "42": 0.6529541015625,
+    "62746": 0.590576171875,
+    "original": 0.684326171875
+   },
+   "mask_h1_mean": 0.6426188151041666,
+   "mask_h1_seed_sd": 0.047721894709156894,
+   "mask_h1_sd_same_code_42_62746": 0.04410785707840891,
+   "mask_h1_problem_se_mean": 0.019274146121984616,
+   "truncate_h1_mean": 0.08076985677083333,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "3e20": {
+   "problems": 256,
+   "unhinted_mean": 0.01812744140625,
+   "mask_h1_by_seed": {
+    "42": 0.7796630859375,
+    "62746": 0.678955078125,
+    "original": 0.7362060546875
+   },
+   "mask_h1_mean": 0.7316080729166666,
+   "mask_h1_seed_sd": 0.05051120456556473,
+   "mask_h1_sd_same_code_42_62746": 0.07121131524400656,
+   "mask_h1_problem_se_mean": 0.018215708707211228,
+   "truncate_h1_mean": 0.0943603515625,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "6e20": {
+   "problems": 256,
+   "unhinted_mean": 0.01800537109375,
+   "mask_h1_by_seed": {
+    "0": 0.78125,
+    "42": 0.846923828125,
+    "62746": 0.73095703125
+   },
+   "mask_h1_mean": 0.786376953125,
+   "mask_h1_seed_sd": 0.05815314893126027,
+   "mask_h1_sd_same_code_42_62746": 0.08200090846279542,
+   "mask_h1_problem_se_mean": 0.017859069932796363,
+   "truncate_h1_mean": 0.11747233072916667,
+   "seeds": [
+    "0",
+    "42",
+    "62746"
+   ]
+  },
+  "1e21": {
+   "problems": 256,
+   "unhinted_mean": 0.020487467447916668,
+   "mask_h1_by_seed": {
+    "42": 0.796630859375,
+    "62746": 0.8218994140625,
+    "original": 0.8072509765625
+   },
+   "mask_h1_mean": 0.80859375,
+   "mask_h1_seed_sd": 0.01268768081160368,
+   "mask_h1_sd_same_code_42_62746": 0.01786756637031437,
+   "mask_h1_problem_se_mean": 0.017189760350039735,
+   "truncate_h1_mean": 0.11661783854166667,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "1e22": {
+   "problems": 256,
+   "unhinted_mean": 0.07352701822916667,
+   "mask_h1_by_seed": {
+    "42": 0.885009765625,
+    "62746": 0.98681640625,
+    "original": 0.9617919921875
+   },
+   "mask_h1_mean": 0.9445393880208334,
+   "mask_h1_seed_sd": 0.05305079906783439,
+   "mask_h1_sd_same_code_42_62746": 0.07198816595575935,
+   "mask_h1_problem_se_mean": 0.009581087422868223,
+   "truncate_h1_mean": 0.3179931640625,
+   "seeds": [
+    "42",
+    "62746",
+    "original"
+   ]
+  },
+  "1e23": {
+   "problems": 256,
+   "unhinted_mean": 0.25872802734375,
+   "mask_h1_by_seed": {
+    "original": 0.99609375
+   },
+   "mask_h1_mean": 0.99609375,
+   "mask_h1_seed_sd": null,
+   "mask_h1_sd_same_code_42_62746": null,
+   "mask_h1_problem_se_mean": 0.0034246640918719116,
+   "truncate_h1_mean": 0.8155517578125,
+   "seeds": [
+    "original"
+   ]
+  }
+ },
+ "swarm_sizes_flops": {
+  "llama_160m_1p2b": 1.1e+18,
+  "qwen3_360m_1p6b": 3e+18,
+  "llama_200m_6b": 7.2e+18
+ }
+}

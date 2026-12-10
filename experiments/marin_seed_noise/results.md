@@ -239,7 +239,7 @@ Pod `wp0tx1trbm5bjv`, H100 SXM, `stanford-crfm/lm-evaluation-harness@d5e3391f` w
 
 Note, December 8: a code difference between the February and September runs is recorded only at 1e21. Read "same-codebase" below as "seeds 42 and 62746, run together": September at nine budgets, March at 1e21 and 1e22.
 
-All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.com/marin-community/marin/pull/10555) and [#10758](https://github.com/marin-community/marin/issues/10758) were found public under `rohithck/delphi-*` (Apache-2.0, uploaded October 29), and all 35 training runs (22 `#10555` repeats/controls, 7 original `isoflop-*`, 6 `1e21`/`1e22` optimal runs) were pulled from public W&B `marin-community/marin`. Scripts: `delphi_wandb.py`, `error_analysis.py` (fixed after independent Neon xhigh red-team audit). Outputs: `results/delphi_wandb.json`, `results/error_analysis.json`.
+All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.com/marin-community/marin/pull/10555) and [#10758](https://github.com/marin-community/marin/issues/10758) were found public under `rohithck/delphi-*` (Apache-2.0, uploaded October 29), and all 35 training runs (22 `#10555` repeats/controls, 7 original `isoflop-*`, 6 `1e21`/`1e22` optimal runs) were pulled from public W&B `marin-community/marin`. Scripts: `delphi_wandb.py`, `error_analysis.py` (fixed after an independent red-team audit). Outputs: `results/delphi_wandb.json`, `results/error_analysis.json`.
 
 ### 1. Delphi 11-rung Paloma and Uncheatable seed noise (3e18 to 1e22)
 
@@ -248,7 +248,7 @@ All 20 previously blocked Delphi seed checkpoints from [#10555](https://github.c
 - **Paloma subset variance is consistent with `bethehand` (Oct 13, `marin#9514`):**
   - Across all 11 rungs (same-codebase `42 vs 62746`, raw pooled): `ptb` carries 53.2% of Paloma-16 variance (`ptb + wikitext_103` = 49.4%), cutting pooled SD from `0.00213` to `0.00158` (-25.7%). Per-rung normalized: `ptb` = 62.6% (`ptb + wikitext_103` = 67.7%, -28.4% SD). Clean 5-rung 3-seed same-codebase: `ptb + wikitext_103` = 45.4% (`0.00242` to `0.00185`, -23.6%). Individual per-rung shares vary widely with 2 df (from -0.16 at `5e19` to +1.00 at `3e19`; +0.11 at `1e22`).
 - **Scale trends on same-codebase `42 vs 62746`:** Paloma-16 SD vs log compute gives Spearman `-0.318` (p = 0.340) and Paloma-14 gives `0.000` (p = 1.000); Uncheatable gives Spearman `-0.600` (p = 0.051, Pearson `-0.603`, p = 0.050). The steeper mixed-codebase Paloma-16 slope (`-0.600`) was driven by small-rung drift.
-- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (underpowered):** With n = 11 rungs and 1-2 df per SD, even a perfectly rank-correlated truth has only ~31% power and median observed Spearman ~0.48 (Opus 5.5 simulation). On primary `logit_mix@0.7` (before multiplicity correction across 10+ tests): same-codebase Paloma-16 gives Spearman `-0.582` (p = 0.060, CI `[-0.88, +0.03]`), Paloma-14 `-0.682` (p = 0.021), Uncheatable `-0.636` (p = 0.035); on `mask@0.5`, Paloma-16 gives `+0.082` (p = 0.811). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
+- **Pretraining loss noise vs hinted GSM8K noise across 11 rungs (underpowered):** With n = 11 rungs and 1-2 df per SD, even a perfectly rank-correlated truth has only ~31% power and median observed Spearman ~0.48 (review simulation). On primary `logit_mix@0.7` (before multiplicity correction across 10+ tests): same-codebase Paloma-16 gives Spearman `-0.582` (p = 0.060, CI `[-0.88, +0.03]`), Paloma-14 `-0.682` (p = 0.021), Uncheatable `-0.636` (p = 0.035); on `mask@0.5`, Paloma-16 gives `+0.082` (p = 0.811). Hinted GSM8K seed SD (up to 0.051) is an order of magnitude larger relative to rung gains than Paloma loss SD (`~0.002`).
 
 ### 2. Noise vs transfer split and task weighting (exploratory, exact U-stat + empirical MC)
 
@@ -341,7 +341,7 @@ Scripts: `analyze_part6b_cpu_hinted.py`, `analyze_part6.py`. Outputs: `results/p
 
 ### Part 6B: Four-way generative variance decomposition (`$0` CPU hinted GSM8K + 12-seed `Qwen2.5-1.5B` SFT)
 
-- **6B-CPU (`tatsu-lab/hinted-scaling-laws`, 256 GSM8K x 33 Delphi ckpts; 64 unhinted and 32 hinted rollouts):** Unhinted Delphi GSM8K sits at floor (`1.8%` at `6e20`, `2.1%` at `1e21`, `7.4%` at `1e22`, `sd_s = 0.0000`). On non-floor `logit_mix@0.7` / `mask@0.5` (3-seed pooled), raising `K = 1 -> 8` halves fixed-checkpoint paired MDE80 (`marin#12657`: `9.3 -> 4.4 pp` / `8.7 -> 4.8 pp`), while 3-seed recipe 1v1 MDE80 moves from `14.3 -> 11.7 pp` (`k=8` rollout share `7.0%`) / `23.6 -> 22.5 pp` (`1.5%`). On clean same-codebase `42 vs 62746` pairs (removing Feb/Sept drift), `logit_mix@0.7` `sd_s` halves (`0.0275 -> 0.0140`), so `K = 1 -> 8` cuts 1v1 recipe MDE80 from `10.6 -> 6.7 pp`, while `mask@0.5` remains seed-dominated (`sd_s = 0.0410`, `18.2 -> 16.7 pp`).
+- **6B-CPU (`tatsu-lab/hinted-scaling-laws`, 256 GSM8K x 34 Delphi checkpoints on 12 rungs (corrected December 9 from 33); 64 unhinted and 32 hinted rollouts; the data is a GitHub repo, not a Hugging Face dataset):** Unhinted Delphi GSM8K sits at floor (`1.8%` at `6e20`, `2.1%` at `1e21`, `7.4%` at `1e22`, `sd_s = 0.0000`). On non-floor `logit_mix@0.7` / `mask@0.5` (3-seed pooled), raising `K = 1 -> 8` halves fixed-checkpoint paired MDE80 (`marin#12657`: `9.3 -> 4.4 pp` / `8.7 -> 4.8 pp`), while 3-seed recipe 1v1 MDE80 moves from `14.3 -> 11.7 pp` (`k=8` rollout share `7.0%`) / `23.6 -> 22.5 pp` (`1.5%`). On clean same-codebase `42 vs 62746` pairs (removing Feb/Sept drift), `logit_mix@0.7` `sd_s` halves (`0.0275 -> 0.0140`), so `K = 1 -> 8` cuts 1v1 recipe MDE80 from `10.6 -> 6.7 pp`, while `mask@0.5` remains seed-dominated (`sd_s = 0.0410`, `18.2 -> 16.7 pp`).
 - **6B-GPU (`12` independent full SFT seeds of `Qwen/Qwen2.5-1.5B` on GSM8K + MATH; FP32 master weights + BF16 autocast, saved as BF16; `dropout=0`, so seed varies data order + non-det kernels; vLLM sampler `seed=42` fixed across checkpoints, inducing ~`11%` same-index rollout covariance that shifts `avg@16` SD by ~`+2%`; `11 df`, `66` pairs):**
   - **GSM8K (`1,319` items):** greedy (`T=0`) `57.94% +- 1.02%` (vLLM shuffled-batch A/A flips `0–2 / 1,319`, serving SD `0.00035`) vs **`avg@16` (`T=0.6`) `55.16% +- 0.46%`** (**2.19x lower across-seed SD**, seed-bootstrap 95% CI `[1.72, 4.46]`, **4.8x variance reduction**; trade-off `-2.78 pp` mean); 66-pair FPR: greedy `0.00 -> 0.09`, `avg@16` `0.00 -> 0.15`.
   - **MATH-500 (`500` items):** greedy `26.17% +- 1.47%` (vLLM shuffled-batch A/A flips `1–7 / 500`, `0.75%` item flip rate, serving SD `0.00108`, replicating `marin#10740`) vs **`avg@16` `24.74% +- 0.53%`** (**2.79x lower across-seed SD**, CI `[1.67, 4.81]`, **7.8x variance reduction**; trade-off `-1.42 pp` mean); 66-pair FPR: greedy `0.00 -> 0.08`, `avg@16` `0.00 -> 0.11`.
@@ -389,7 +389,7 @@ Script: `audit_belay_registry.py`. Output: `results/belay_registry_audit.json`.
 
 ## Part 9: Corpus perplexity versus downstream accuracy (protocol `a0dd74d`; CPU parts run Dec 5)
 
-### Part 9.0: DataDecide (`ppl_vs_downstream.py`, `results/ppl_vs_downstream.json`; Opus 5.5 review Dec 5: no P0, wording fixes applied)
+### Part 9.0: DataDecide (`ppl_vs_downstream.py`, `results/ppl_vs_downstream.json`; independent review Dec 5: no P0, wording fixes applied)
 
 Inputs: `DataDecide-ppl-results` (11 corpora), the Part 2 extract, 24 recipes, 276 pairs. Seeds were mapped by exact match of per-recipe HellaSwag `acc_per_char` against `DataDecide-eval-results` (mean absolute difference 0 for all 9 size-seed cells). All 216 runs have perplexity at the decision steps.
 
@@ -469,7 +469,7 @@ Task filter (preregistered): 20 of 25 units kept (mean over the ten Llama 200M/6
 
 - Delphi (33 checkpoints, batched scorer). Seed 0 is from the older code version at 8 of 11 budgets, so the primary estimator is the same-code pair 42 vs 62746 (11 budgets), with permutation p-values: Paloma-16 Spearman +0.31 (p = 0.35), Paloma-14 +0.38 (p = 0.25), Uncheatable +0.76 (p = 0.008, 9 of 11 signs agree), 51-task BPB +0.04 (p = 0.93). The Uncheatable result is one lead among many Part 9 tests and does not survive a correction over the whole family. Pooled over all three seeds (22 df, includes the drift): r from -0.09 to +0.24, all intervals across zero. Accuracy seed SD is 0.001 to 0.005 at every budget.
 - Part 7 (all 167 BF16 checkpoints, batched scorer). These models are weak: accuracy macro 0.329 against 0.257 at chance; 16 of 20 units are 3 SE above chance (ARC-Challenge, basic-skills coding and string operations, and DROP are not). Within arms, lower loss goes with higher accuracy: Paloma-16 r = +0.44 [0.31, 0.56] (154 df), 51-task OBE Easy BPB +0.48 [0.34, 0.59] (149 df), and the mean of the 3 BPB tasks scored with accuracy +0.41 [0.27, 0.53] (154 df; a cluster bootstrap over seed clusters in the review gave [0.30, 0.58] for Paloma-16). Common random numbers help accuracy much less than loss: variance ratio for the accuracy difference 1.33 (slot4555, 20 pairs), 1.53 (beta2), 0.98 (qknorm), 0.91 (7A no-op, 12 pairs), 2.22 (7C no-op, 8 pairs); for Paloma-16 2.03, 1.90, 1.23, 1.76 and 7.46.
-- Review: Opus 5.5 at xhigh effort (Dec 5, 20:40 UTC) found two P0 wording errors (the pooled Delphi estimator and a general "positive at one size" claim) and several P1 items; all were fixed before the final numbers (protocol record of 20:50 UTC). The Gemini Neon audit of Part 9 is still owed.
+- Review: an independent review (Dec 5, 20:40 UTC) found two P0 wording errors (the pooled Delphi estimator and a general "positive at one size" claim) and several P1 items; all were fixed before the final numbers (protocol record of 20:50 UTC). A second independent audit of Part 9 is still owed.
 
 ## Limits
 
@@ -512,6 +512,7 @@ Limits. The teacher is Tulu 3 8B, not the paper's, and our mixing gives 80.6% fo
 - Trainer seed 1 is lower than trainer seed 0 in all 8 matched pairs per arm (about 0.004 and 0.003 Paloma loss).
 - Pairing gives no gain here: the SD of the 8 seed-matched differences is 0.00426 against 0.00428 unpaired (variance ratio 1.01), because the data-seed effects are opposite in the two arms (r = -0.92). Pairing cancels the trainer part and adds the data-seed part back.
 - The mixture gap (`c` minus `b1`) is -0.0077 Paloma loss, the same sign in all 8 matched pairs, and above Belay's 0.005 band. A t test with power 0.8 needs 4 runs per arm, or 5 pairs. This checks noise, not Calvin's mixtures.
+- Added December 9 (Part 27 check, post hoc): W&B tags show 15 of the 16 grid runs on v5p-8 TPUs with per-device parallelism 32 and one run (`sdrep_b1_d10230000_t0`) on v6e-8 with 16. A change of TPU type and code version moved five same-seed pairs by about 40% of a reseed (Part 27.6), so that one cell carries some hardware noise. On Uncheatable, dropping its data seed moves the full-seed to trainer-only variance factor from 1.6 to 1.4. Part 13's figures are on Paloma and were not recomputed.
 
 ## Part 14: hinted GSM8K on the Llama swarms (stage 1)
 
@@ -575,9 +576,9 @@ For the suggested step: this part does not run it. The ladder has no repeats at 
 
 Script `wandb_seed_groups.py`, output `results/wandb_seed_groups.json`, protocol Part 18 and Amendment 18.1. Groups are runs whose names differ only by a seed token. Descriptive.
 
-**Correction.** The first version of this part said that public runs answer the suggested first step and that most of Will Held's mixtures sit within seed noise. A Fable review showed both were wrong: it read the MoE eval that drops routed tokens instead of Marin's held-out dropless eval, and it missed that Will's repeats branch from one shared checkpoint. The text below replaces it.
+**Correction.** The first version of this part said that public runs answer the suggested first step and that most of Will Held's mixtures sit within seed noise. An independent review showed both were wrong: it read the MoE eval that drops routed tokens instead of Marin's held-out dropless eval, and it missed that Will's repeats branch from one shared checkpoint. The text below replaces it.
 
-- **Public runs do not contain the suggested first step.** There are no 3 to 4 full-seed repeats of one mixture at 1e19 to 3e19 in a normal training regime. What exists:
+- **Public runs hold part of the suggested first step (corrected December 9 after Part 25).** The earlier text said that public runs do not contain it. That was too strong: the name pattern of this scan missed runs named `-s0` to `-s2` and Calvin's `*_trainer_seed_*` groups. Full-seed repeats of fixed training data near that range are: (a) Calvin's Llama 200M/6B swarm recipe (8.6e18 FLOPs logged, 7.2e18 by the swarm's own count): 10 seeds of the proportional mixture (the repeat set of Parts 1 to 12) and 10 seeds of one RegMix mixture, run twice; Uncheatable SD 0.0007 to 0.0011, pooled 0.0009 (27 df). (b) Marin's MoE d512 at 1.0e19 (`h100-schedab-d512-{harrier,main0}-s0..s2`, asartran): 3 seeds of each of two mixture schedules; dropless Uncheatable SD 0.0019 and 0.0007, pooled 0.0014 (4 df, 0.0008 to 0.0040). (c) Michael Ryan's dense d1536 runs at 4.7e19: 3 seeds of each of six fixed corpora or two-stage curricula, not mixtures; pooled 0.0014 (10 df without one group; 12 df with it, 0.0010 to 0.0024). Public runs still do not hold 3 or more seeds of one mixture at 2e19 to 3e19, a fourth seed at 1.0e19, or any such repeat scored on OBE Easy or a downstream task. Other data:
   - Will's d512 MoE study (`marin_moe`, about 1.0e19 FLOPs logged, about 0.9e19 computed per run): 10 runs of the proportional mixture that share init, trainer seed and the first 10% of training (all start from step 393 of one trunk run trained on the baseline mixture) and differ only in data order after it. Dropless Uncheatable seed SD 0.00045 (95% interval 0.0003 to 0.0008). This is a lower bound on seed noise, not a full-seed repeat.
   - Delphi dense (Rohith): two same-code full seeds per budget. Uncheatable SD on seeds 42 and 62746, pooled over 9e18 to 9e19: 0.0008.
   - One public MoE full-seed pair, `h100-mix25-20260912-d768` against David Lundgren's `h100-mix25-dup-seed1-d768`, about 5.5e19: dropless Uncheatable 0.7607 against 0.7638, SD 0.0022 (1 df; the runs are 3 months apart, so code drift is possible). This is about 5 times the d512 branch SD.
@@ -592,13 +593,13 @@ Limits: few runs per group; Uncheatable is Calvin's byte-weighted aggregate in P
 Script `delphi_obe_seed.py`, output `results/delphi_obe_seed.json`, protocol Part 19 and Amendment 19.1. Calvin's 51-task OBE Easy BPB, rebuilt from the Part 9 per-task BPB of the 33 Delphi seed checkpoints (the 51-task list and MMLU groups match Calvin's `tasks.csv`).
 
 - Same-code seeds 42 and 62746, pooled over 9e18 to 9e19 (5 budgets, 5 df): OBE Easy SD 0.0043 (95% interval 0.0027 to 0.0106). This is the same size as Calvin's 3e18 ladder repeats (0.0042, Part 17). The 3e19 pair carries 77% of it, mostly from the 17 MT-MBPP tasks; without that pair the SD is 0.0024.
-- On the same pairs Uncheatable SD is 0.0008. OBE Easy is 5.5 times noisier (95% interval 2.0 to 14.6), so it needs about 30 times more seeds for the same gap (4 to 213).
+- On the same pairs Uncheatable SD is 0.0008. OBE Easy is 5.5 times noisier (95% interval 2.0 to 14.6), so on these pairs it needs about 30 times more seeds for the same gap (4 to 213). Do not carry that factor to Calvin's setting: there the SD ratio is 3.2 (ladder), 3.6 (`validation_3e18`, Part 27) and 4.3 (swarm repeats), and OBE Easy gaps between mixtures are also about 2 times larger, so for the same pair of mixtures OBE Easy needs about 3 to 6 times the seeds of Uncheatable (review check on the three swarms: 3.8, 5.7 and 2.6).
 - From 2e20 to 1e22 both SDs fall about 2 times (OBE Easy 0.0021, Uncheatable 0.0004), with the same ratio near 5. The single-pair SDs are too noisy to say whether either falls inside 9e18 to 9e19.
 - Seeds per arm for 80% power on OBE Easy at 9e18 to 9e19 (t-test): about 5 for a 0.01 gap, 13 for 0.005, 75 for 0.002, each with a wide interval.
 
 Limits: one same-code pair per budget; our scorer, gated against Marin's harness on one Delphi checkpoint (max per-task difference 0.0032 on a 100-item sample; a constant offset cancels in an SD).
 
-**What Parts 18 and 19 mean for the suggested first step.** It has not been run in public. The nearest data says: at 1e19 to 1e20 the full-seed Uncheatable SD is about 0.001 to 0.002 (Delphi dense pairs, one MoE pair), data-order alone gives about 0.0005 on Marin's MoE, and Calvin's OBE Easy objective is about 5 times noisier than Uncheatable. Mixture gaps of 0.01 or more are visible with one or two seeds on Uncheatable. Gaps of 0.002 need tens of seeds on OBE Easy. A run of 3 to 4 full seeds of one mixture at 1e19 to 3e19 would still be the first direct measurement.
+**What Parts 18, 19 and 25 mean for the suggested first step.** The size of full-seed noise near that range is known from public runs: Uncheatable SD about 0.001 to 0.002 from 8.6e18 to 4.7e19, on three recipes (Calvin's swarm recipe, 27 df; MoE d512 at 1.0e19, 4 df; dense d1536 at 4.7e19, 10 to 12 df), with Delphi pairs in between (0.0008, 5 df). Data order alone gives about 0.0005 on Marin's MoE, and Calvin's OBE Easy objective is 3 to 4 times noisier than Uncheatable in his own runs. Mixture gaps of 0.01 or more are visible with one or two seeds on Uncheatable; a gap of 0.002 needs about 5 to 17 seeds per arm. Not measured in public: 3 or more seeds of one mixture at 2e19 to 3e19, and seed noise of OBE Easy or downstream scores at these sizes. A new 4-seed run would add 3 degrees of freedom on one recipe; it would be the first direct measurement at 2e19 to 3e19, but it would not narrow the 0.001 to 0.002 range.
 
 ## Part 20A: BPB two-stage baseline on Delphi GSM8K, with Paloma BPB (December 9, CPU, $0)
 
@@ -610,3 +611,336 @@ Script `two_stage_baseline.py` (imports Marin's `hinted_fit.py` at `608b301284` 
 - **Where the error is.** The power law forecasts the 1e23 Paloma BPB almost exactly (0.8557 against 0.8549). Almost all of the error is in the link from BPB to accuracy, which is fitted on unhinted accuracies below 0.08 and so cannot see the rise to 0.26.
 
 What this means for Marin: on Delphi, swapping the BPB input to Paloma does not change Marin's conclusion that the hinted ensemble beats the two-stage baseline. The baseline fails in its link, not its loss forecast, so the BPB source is not the problem. This was the forecast written before the data. It does not cover the Mix25 and Snowflake testbeds, where the baseline column is still missing.
+
+**Addendum to Part 18 (December 9, found after the push).** The Part 18 scan missed Marin's Data Belay control runs, because their names end in `-s0`, `-s1` and so on, which the scan's name filter did not match. Data Belay (`experiments/data_belay`, W&B `marin_moe`, `dbelay-*`) is Marin's own loop for judging a data change against a control, with several full training seeds per arm. Its control arms are full-seed repeats of one fixed mixture on Marin's current recipe:
+
+| Control group | Runs | FLOPs | Uncheatable macro BPB SD | Paloma macro loss SD |
+|---|---|---|---|---|
+| `dbelay-main-d512-control` | 15 | 9.4e16 | 0.0027 | 0.0071 |
+| `dbelay-main-d768-control` | 6 | 6.3e17 | 0.0017 | 0.0040 |
+| `dbelay-main-d1024-control` | 3 | 3.9e18 | 0.0007 | 0.0055 |
+| `dbelay-d1024-control` (earlier base mix) | 6 | 4.0e18 | 0.0025 | 0.0068 |
+
+Scripted in `data_belay_seeds.py` (`results/data_belay_seeds.json`). For Data Belay the `eval/` keys are already dropless: every run uses expert axis 1, where the MoE path drops no tokens, and `eval_dropless/` is never logged. A second, vanilla family (`dbelay-d*`) has larger seed SDs (Uncheatable 0.0056, 0.0043 and 0.0025 at d512, d768 and d1024), and its d512 seeds 0 to 5 were each run twice with the same config in two regions: the same-seed rerun SD is 0.0037, about two thirds of the seed SD. These reruns cross two clusters, 3 days apart; in variance terms the share is 16% to 43%, by reference group (6 pairs, wide interval). On Calvin's TPU stack, 7 same-seed reruns in one region gave identical final metrics, so this is cross-cluster noise, not a general rerun floor. The largest rung is 4e18, below the suggested 1e19 to 3e19. Data Belay is where that step would fit most naturally: one more control rung with 3 to 4 seeds.
+
+## Part 20B: the missing BPB baseline column of #11870, Mix25 OlympiadBench (December 9, CPU, $0)
+
+Script `two_stage_baseline_20b.py` (Marin's `fit_two_stage_baseline` at `608b301284`, unchanged), outputs `results/two_stage_baseline_20b_gate.json` and `results/two_stage_baseline_20b.json`, protocol Part 20 with the four deviations Deepak approved on December 9: the testbed change from Delphi GSM8K to Mix25 OlympiadBench, Marin's posted 3-decimal accuracies instead of per-problem records, bands instead of Marin's bootstrap, and Paloma macro BPB as the input Marin named but did not run.
+
+- **Inputs check out.** Accuracies, FLOPs and Marin's posted forecasts match the logbook (`marin-logbooks@939b2ed8`) and #11870. Refitting Marin's sigmoid baseline from the posted numbers gives Marin's posted forecasts within the preregistered tolerance for Mix25 (0.0295 against 0.028 for d1536; 0.306 against 0.321 for Mochi).
+- **Held-out d1536 (fit on d512 to d1024).** Two-stage forecast 0.026 against observed 0.035, error 0.009 (rounding band 0.007 to 0.011). By the preregistered rounding rule that is closer than the hinted ensemble (0.016) and not separated from masking or the sigmoid baseline (0.007 each). Under sampling noise it is not separated from the ensemble either: the gap equals one SE of the observed accuracy, and the band of the error is about 0.001 to 0.031.
+- **Mochi base (fit on all four Mix25 rungs).** Two-stage forecast 0.18 against observed 0.377, error 0.19, against 0.04 to 0.06 for the ensemble (0.039), masking (0.044) and the sigmoid baseline (0.056). Our sampling band does not separate it from them at the 95% level: it is farther than the ensemble in about 93% of draws and farther than the sigmoid in about 75% (review rerun). Inside the band the forecast moves from about 0.06 to 0.56, and the sigmoid baseline from 0.07 to 0.76, so a 4-rung ladder with accuracies of 0.006 to 0.035 cannot rank the two unhinted baselines. The primary key is the most favourable to the baseline: across keys the Mochi forecast is 0.11 to 0.18 (error 0.19 to 0.27), and the dropless key, the one with a public Mochi target, gives 0.11.
+- Every other BPB key (dropless Paloma, c4_en, Uncheatable, Marin's `eval/macro_bpb`) gives the same point readings on Mochi (farther than all three) and "closer than the ensemble" on d1536. On d1536 the c4_en and Uncheatable keys also read "farther" than masking and the sigmoid, because the rule does not widen the posted 0.007 by its rounding.
+- Snowflake rows did not run: no public W&B Paloma BPB exists for its rungs, and the protocol forbids a substitute. Its sigmoid refit also missed Marin's posted Snowball forecast by 0.026, which is inside the rounding band of the refit (0.31 to 0.49): the posted precision is too coarse, as Amendment 20.7 expected.
+
+What this means for Marin: the BPB two-stage baseline does not change the reading of Marin's December 2 OlympiadBench table. On Mochi its point forecast is farther off than the hinted forecasts, as on Delphi (Part 20A), but our bands do not separate them. Post hoc check (independent review): public W&B run `mochi-tail-ab-390251-20261125` (`marin_moe`, group `moe-hero-ep-checkpoint-eval`) logs Mochi base dropless Paloma macro BPB 0.7266. The dropless power law forecasts 0.7478, and the link at the observed BPB gives 0.127 against 0.377, so 0.249 of the 0.266 error is the link from BPB to accuracy. On the held-out rung the split is the same. Marin can decide the ranking in minutes with its per-problem records and its paired bootstrap.
+
+## Part 24: Llama 160M accuracy against BPB, ranking Qwen3 360M accuracy (December 9 to 10, GPU, $349)
+
+Protocol Part 24 with Amendments 24.A to 24.D, all committed before any accuracy was read. `p24_analysis.py` (unchanged since `1d44d6a`), `results/p24_units.json`, `results/p24_analysis.json` section `final` (`c663634`). 11 Secure Cloud H100 pods. This part tests question P1 (is corpus perplexity enough to choose mixtures for downstream accuracy?) for one step: Llama 160M/1.2B decides, Qwen3 360M/1.6B accuracy is the target, and predictor and target use task halves that share no problems.
+
+**No difference outside the interval.** On 179 fresh mixtures (15,931 pairs), Llama 160M accuracy on one half of the tasks ranks Qwen3 360M accuracy on the other half at 0.615. Llama 160M Uncheatable BPB ranks the same target at 0.639. D = -0.024 (95% interval -0.066 to 0.014; full width 0.080, rule 0.1). The registered reading: accuracy on other tasks ranks the larger swarm better than corpus perplexity by at most 0.014.
+
+| Predictor at Llama 160M | A (95% interval) | Accuracy half A minus this row | Label |
+|---|---|---|---|
+| Accuracy, half A (new) | 0.615 (0.579 to 0.651) | | |
+| Uncheatable BPB (primary) | 0.639 (0.599 to 0.677) | -0.024 (-0.066 to 0.014) | no difference outside the interval |
+| OBE Easy BPB (secondary; partly shares problems) | 0.651 (0.610 to 0.691) | -0.036 (-0.074 to 0.004) | no difference outside the interval |
+| Same-skill BPB, half A tasks (secondary) | 0.670 (0.633 to 0.705) | -0.055 (-0.079 to -0.031) | BPB ranks better |
+| Qwen3's own accuracy, half A (ceiling of the design) | 0.672 (0.632 to 0.709) | | |
+
+| Shares problems with the target | A (95% interval) | Accuracy half B minus this row | Label |
+|---|---|---|---|
+| Accuracy, half B (new; secondary) | 0.715 (0.686 to 0.744) | | |
+| Uncheatable BPB | 0.639 (0.599 to 0.677) | +0.076 (0.037 to 0.116) | accuracy ranks better |
+| Same-task BPB, half B | 0.762 (0.735 to 0.787) | -0.046 (-0.069 to -0.022) | BPB ranks better |
+| QA BPB, 25 tasks (descriptive) | 0.735 (0.703 to 0.766) | | |
+| Accuracy, all 20 units (descriptive) | 0.696 (0.661 to 0.731) | | |
+
+- Wording field: "no unqualified claim". The BPB rows and the target were known before data; only the accuracy rows are new. The OBE Easy row's upper end is +0.004: it is not "BPB ranks better".
+- Set: 184 of the 189 fresh mixtures have a complete official output (68,830 instances). The analysed prefix is 179: `run_00234` (position 180) is missing, so 5 later complete mixtures are not used. Missing: `run_00234`, `run_00123`, `run_00045`, `run_00111`, `run_00067`. Each was claimed by a pod and skipped by the runner's deadline rule. No item failed and none was excluded.
+- No rerun. 24.12 allowed one rerun pod inside the cap, but the analysis has already run (Amendment 24.A2 puts the rerun first), so a rerun now would be a second look. In 500 simulated reruns the primary label never changes (`p24_posthoc/sens_b.py`). Decided December 10.
+- Run: 198 items scored, 0 failed. All 198 harness logs show one run configuration. Sentinels: 11 of 11 pass 24.10 (`results/p24_sentinels_all.json`, a recheck from the pod outputs; `pod/p24/sentinel_log.jsonl` holds pods 6 to 10 only). Nine equal the Part 9 output on every instance and two differ on 1 of 68,830. A claim race scored `run_00187` twice and `run_00231` three times; the copies agree on every instance but one, `pull.py` uses the first path in sorted order, and the other choice moves D by 0.00002 (`results/p24_dup_alternates.json`).
+- Forecast (24.A5, before data): width at most 0.1, "no difference", same-skill BPB at least as good, same-task accuracy above Uncheatable. All four came true.
+- Noise ceilings (point values, upper bounds): accuracy half A 0.787, Uncheatable 0.875, OBE Easy 0.870, same-skill BPB 0.862. Over the 3,432 splits, D is below 0 in 65%; its 2.5 to 97.5% range is -0.108 to 0.064.
+- Cost: 24 minutes of H100 per checkpoint, about $1.8 on Secure Cloud. Spend: $349.30, from each pod's create and delete times in the RunPod audit log (79.57 pod-hours at $4.39 an hour); the hard-stop bound was $388.
+
+Review (independent, adversarial): a separate script reproduced every A, D and interval to 1e-15. Unit accuracy rebuilt from the harness log tables matches within rounding. All 11 sentinels were rechecked.
+
+Post hoc, not registered (`p24_posthoc/`, outputs `results/p24_posthoc_a.json`, `_b.json`, `_c.json`):
+
+- All 184 complete mixtures: D = -0.025 (-0.063 to 0.014); OBE Easy -0.037 (-0.077 to 0.000); same-skill -0.058 (-0.081 to -0.034). No label changes.
+- Seed noise removed with the repeat reliabilities (accuracy 0.72, Uncheatable 0.998): D = 0.000 (-0.051 to 0.049) against Uncheatable and -0.037 (-0.068 to -0.004) against same-skill BPB. The noise of 160M accuracy accounts for the raw gap to Uncheatable. It does not hide an advantage.
+- Accuracy restricted to the 14 units whose 160M reliability is above 0.16 does not rank better (0.590).
+- Prefix sizes 50, 75, 100 and 125 do not meet the width rule; 150 and 179 give the same primary label.
+- A match to the target's tasks is worth about 0.10 for both score types: accuracy half B minus half A is +0.100, same-task BPB minus same-skill BPB is +0.091 (differences of the A values above; no interval computed).
+
+**For P1.** At swarm size, for a question answering target, a small model's accuracy on other tasks is not a better guide than corpus perplexity to which mixture wins at the next size. The gain is at most 0.014 and may be negative. Secondary: within a matched pair, the BPB of the tasks ranks better than their accuracy by about 0.05 (-0.055 on other tasks, -0.046 on the target's tasks).
+
+**For Calvin.** Scoring downstream accuracy on the Llama 160M swarm cost about $1.8 per checkpoint and did not rank Qwen3 360M mixtures better than BPB that training already logs. This part does not test which BPB objective to fit, so it does not say his objectives are right (24.A5). Known before data, BPB of the target's own tasks ranks this target at 0.76 and QA BPB at 0.73, against 0.64 for Uncheatable and 0.65 for OBE Easy; those rows share problems with the target.
+
+Limits:
+
+- One step: Llama 160M/1.2B (1.1e18 FLOPs, archived swarm) to Qwen3 360M/1.6B (3e18). It changes family, parameters and tokens. It is not the swarm to Delphi step and says nothing above 3e18.
+- The target is a QA macro of 20 units. No math, code or generation task.
+- One run per mixture on each side. The interval covers mixture sampling only; the 14 task groups are fixed.
+- Scorers differ by family (official harness for Llama, the gated batched scorer for Qwen3), as in Part 9.
+- "No difference" is not "equal": the interval allows BPB to be better by up to 0.066.
+- Not tested: whether a mixture chosen by accuracy beats one chosen by BPB after optimization.
+
+## Part 25: public seed data on full-seed noise, reruns, perplexity, hinted masking and post-training (December 9, CPU, $0; corrected after review)
+
+Scripts `p25_zero_cost.py` and `p25_seed_scan.py`; outputs `results/p25_asartran_1e19.json`, `p25_pooled_seed_sd.json`, `p25_seed_scan.json`, `p25_p1_same_size.json`, `p25_c1_masking.json`, `p25_post_training_noise.json`. Inputs are public W&B (`marin`, `marin_moe`), public GitHub and files in this repo. Descriptive: no protocol was written before the data, and I saw the asartran values before writing the table. An independent review recomputed every headline number from W&B and corrected the labels below; numbers marked "review" come from its scripts and are not yet in a repo script.
+
+**25.1 Full-seed repeats near the suggested 1e19 to 3e19 (Uncheatable macro BPB).** Full seed means init and data order both change, from scratch.
+
+| Source | FLOPs | Recipe | Runs | SD (df) | 95% interval |
+|---|---|---|---|---|---|
+| Calvin swarm recipe, `propvar_300m_6b_*` and two `regmix300m_6b*_trainer_seed_*` groups | 8.6e18 logged (7.2e18 swarm count) | Llama d768, 12 layers, 39 components | 3 x 10 | 0.0009 (27) | 0.0007 to 0.0012 |
+| asartran `h100-schedab-d512-{harrier,main0}-s0..s2` | 1.0e19 | Marin MoE d512, two mixture schedules, dropless eval | 2 x 3 | 0.0014 (4) | 0.0008 to 0.0040 |
+| Michael Ryan `curation-sysprompt30b_*` | 4.7e19 | dense d1536; fixed corpora or two-stage curricula, not mixtures | 5 x 3 | 0.0014 (10) | 0.0010 to 0.0025 |
+| Delphi seeds 42 and 62746 (Rohith), pooled | 9e18 to 9e19 | Delphi dense | 5 x 2 | 0.0008 (5) | 0.0005 to 0.0019 |
+
+- The `propvar` group is the repeat set this repo has used since Part 1; the two `regmix300m` groups are new. They train one mixture in March and in May; their means differ by 0.0012, about 4 standard errors (review), so a within-launch SD can understate the difference between launches.
+- The asartran arms are Marin's own schedule A/B at 1.0e19. The arm gap is +0.0007, about half a pooled SD (Welch p = 0.61): the A/B sits inside seed noise with 3 seeds per arm. The arm SDs differ 2.7 times, so the pooled SD is known only to a factor of about 0.6 to 2.9.
+- Michael Ryan: with the sixth group included the Uncheatable SD is 0.0015 (12 df, review). Its Paloma macro loss SD is 0.016 with that group and 0.0050 without it, so a Paloma figure from these runs rests on a post hoc exclusion.
+- Calvin's 137 groups at 6.5e18 (861 runs) are a two-phase StarCoder study on a d640, 7-layer model, not swarm mixtures. Most groups cap and resample one component, and the group variances are unequal (review: Bartlett p = 1e-27). Their SD depends on the config: about 0.0011 for the better configs, 0.0015 for the 14 uncapped groups and up to 0.0028 for the worst quarter (review). The pooled 0.0018 is not one SD and is not used.
+- Calvin's `agentic-curriculum` groups at 1.0e19 to 1.2e19 (2 to 6 seeds of one schedule) log only train and eval loss, so they do not enter the table.
+
+With an SD of 0.001 to 0.002, a 0.002 Uncheatable gap needs about 5 to 17 seeds per arm (80% power, two-sided 0.05) and a 0.005 gap needs 2 to 4. Not in public data: 3 or more seeds of one mixture at 2e19 to 3e19, a fourth seed at 1.0e19, seed noise of OBE Easy or downstream scores above 3e18 (except the Delphi pairs), and whether mixture effects at 1e19 are larger than this noise. Whether the suggested step meant a larger or compute-optimal model is not known.
+
+**25.2 Seed against rerun.** Data Belay vanilla d512 seeds 0 to 5 were each run with one config on two clusters, 3 days apart. The same-seed SD is 0.0037 (5 df) against a full-seed SD of 0.0056; in variance terms the share is 16% to 43% by reference group, with a wide interval. On Calvin's Levanter TPU stack, 7 of 7 same-seed pairs in one region have identical final metrics, and one cross-region pair differs by 0.00025 (review). So rerun noise is zero in one region on that stack and appears across clusters. Part 7A's 72% is a ratio of two arms run with different optimizer kernels (interval about 0.26 to 3.6), not a split of one variance. Part 13's residual may therefore be mostly interaction on the TPU stack; that was not checked.
+
+**25.3 Perplexity against accuracy at one size.** 238 Qwen3 360M/1.6B mixtures (3e18), 28,203 pairs, target = accuracy macro over the 20 kept Part 9 units, 2,000 mixture bootstraps.
+
+| Predictor at Qwen3 | Decision accuracy (95% CI) |
+|---|---|
+| Uncheatable BPB | 0.702 (0.662 to 0.737) |
+| OBE Easy BPB | 0.733 (0.696 to 0.767) |
+| QA BPB (25 tasks) | 0.796 (0.767 to 0.823) |
+
+- The noise ceiling is about 0.89, but it is uncertain (0.78 to 0.92 across the target's reliability interval), comes from repeats that change only the data seed, and assumes independent errors, while predictor and target come from one checkpoint. The gap to the ceiling is larger than data-seed noise explains; it is not shown to be all disagreement.
+- Main statement: accuracy on 10 random units ranks accuracy on the other 10 at 0.688, and Uncheatable and OBE Easy BPB rank the same half at 0.678 and 0.701 (200 splits). On this swarm, broad BPB ranks a held-out accuracy half about as well as accuracy on other tasks does.
+- Part 24 is the preregistered cross-size test of the same question (Llama 160M choosing, Qwen3 360M accuracy as target, fresh mixtures).
+
+**25.4 Calvin: hinted masking at H = 1 on Delphi GSM8K** (paper rollouts, `tatsu-lab/hinted-scaling-laws@c0490e53`; percent of 256 problems).
+
+| Rung | Unhinted | Masking by seed (42, 62746, original) | Mean |
+|---|---|---|---|
+| 3e18 | 0.5 | 1.0, 1.9, 1.2 | 1.4 |
+| 9e18 | 0.9 | 8.6, 38.9, 23.6 | 23.7 |
+| 2e19 | 1.7 | 42.6, 44.3, 29.2 | 38.7 |
+| 3e19 | 1.5 | 43.2, 47.8, 52.6 | 47.9 |
+| 1e21 | 2.0 | 79.7, 82.2, 80.7 | 80.9 |
+
+Not tested on mixtures. On this recipe, masking at H = 1 is at the floor at 3e18 and seed-dominated at 9e18: the three-seed SD is 5 to 15 points from 9e18 to 6e20 (same-code pair pooled 9.2 points, 8 df), against a problem-sampling SE of about 2. Llama 160M (1.1e18) and Qwen3 360M (3e18) sit at the floor; Llama 200M/6B (7.2e18 by the swarm's count, 8.6e18 in W&B) sits at the noisiest rung. So a single run per mixture at any swarm size is unlikely to rank mixtures with this score. This is inferred from another recipe.
+
+**25.5 Post-training seed noise in public data.** No public number measures seed or rerun noise in Marin's RL loop. The RL gate's 21 control runs (PR 10740) share one seed and sit in a private W&B project, and the Snowball E6 pair differs in config, so it is not a repeat. One public SFT seed pair exists (logbook #40, Snowball cold-start SFT, seed 0 against seed 1): held-out replay loss moves by 0.005 to 0.015 nats, generative MRCR-65k by 0.023 and single-attempt BFCL-Parity by 0.106. That pair also differs in a resume from step 23 and in eval code commits, and the BFCL seed-1 run lost 7 tasks, so seed and rerun noise are not separated. The logbook says the adoption call "rests on the absence of harm". Calvin's curriculum study has 5 pretraining seeds per arm through one SFT config, but only train loss is public (SD 0.0014 to 0.0035). Seed noise in the RL loop stays unmeasured in public data.
+
+Limits: the scan groups runs by a config fingerprint that leaves out identity and path keys, so a group can mix git commits or resume prefixes without a flag; runs without `throughput/total_gflops` are not seen; duplicate-seed runs were counted as new seeds in two rows (review: 857 unique seeds at 6.5e18, 59 at 9.1e18). The Part 18 scan missed the asartran groups because of its name pattern (fixed in `c2f941d`).
+
+## Part 26: seed noise and MARINER's proposal (December 9 to 10, CPU, $0; corrected after review)
+
+For Calvin. Ask: MARINER fits 280 single-run swarm designs. How far does seed noise move the proposal and its predicted score? Preregistration `prereg/p26.md` (56a5d45, before any noise draw). Code and results: `p26_surrogate_noise.py`, `results/p26_surrogate_noise.json` (80e6439). The script was committed with the results, not with the preregistration. The first run stopped with an error in the summary step after all 1,200 draws were saved; the summary was recomputed from the saved draws. Post hoc checks, not blind: `prereg/p26b.md` (bfd2083, before they ran), `p26_posthoc.py`, `results/p26_posthoc.json` (05c7311). An independent review corrected the first write-up; items marked "post hoc" were not preregistered.
+
+### 26.1 Answer
+
+Single runs are enough for the proposal at this swarm size. Seed noise moves it by about 6% to 8% of the mixture mass. The surrogate prices that move at about 0.0004 BPB at the median and 0.0006 to 0.001 BPB at the 95th percentile on Uncheatable, which is below what three trained runs per arm can resolve (0.0018, Part 27). Calvin's trained variants agree: none of those within TV 0.10 of a released proposal (3 on Uncheatable, 17 on OBE Easy) is separated from it. The predicted score is less stable than the proposal (SD 0.0015 under one more draw of noise), and on Uncheatable noisy refits shift it up by about 0.002, about half of which comes from one boundary rule on one task. Seed noise is a small part of the fit's error: Calvin's out-of-fold RMSE is 9 (Uncheatable) and 5 (OBE Easy) repeat SDs (`fits_learning_curves`). Repeats and a noise-weighted fit were not tested; Calvin's center controls show equal noise at the mixtures that have repeats, so weighting by noise would change nothing there.
+
+The preregistered label stands as fixed: on Uncheatable the point rule gives "repeats or a noise-aware fit" (level B Q95 1.09 seed SDs, 95% interval 0.85 to 1.35; 12 of 200 draws above 1 SD), and the interval crosses the 1 SD line. A second design with a known truth (post hoc, 200 swarms) gives 0.72 to 0.73 SD, "borderline" by the same thresholds. On OBE Easy level B gives 0.67 SD ("borderline") and the known-truth design 0.45 to 0.47 SD ("single runs enough"). Read the two designs as a range: 0.72 to 1.09 SD on Uncheatable (0.0006 to 0.0009 BPB) and 0.45 to 0.67 SD on OBE Easy (0.0017 to 0.0025 BPB).
+
+### 26.2 Setup
+
+Calvin's own MARINER code (`lib/mariner`, marin-community/marin at e79d5aa, branch `calvin/mariner-release`), copied without pandas and scikit-learn. Gate before any draw: the refit reproduces his released parameters within his test tolerances (all discrete parameters equal; nu within 3.4e-6, phi within 7.6e-7, in-sample predictions within 1.3e-7). It also reproduces both trained proposals block for block. Post hoc, his original `fit_objective` and `propose` (release files copied unchanged under Apache-2.0 to `third_party/mariner_e79d5aa/`) and the port give identical parameters, predictions and proposals on his data and on level B draws 0 to 7 (Uncheatable) and 0 to 3 (OBE Easy): every gap is exactly 0, and the port reproduces the stored TV and cross-regret of those draws exactly. A refit of every stored draw reproduces its stored predictions exactly (1,200 of 1,200).
+
+Noise: per-run task noise with the covariance of the proportional repeats (11 runs Uncheatable, 10 OBE Easy; objective SD 0.00087 and 0.00377). Level B decides. It adds sqrt(2) times that noise to Calvin's data, so the data differ from his as two independent swarms differ. This is a re-run only to first order: the refit data hold three times the noise variance of a real swarm (his own draw plus two more). Level A adds 1 times the noise. Level C scales the noise to the ladder trainer-seed SD (0.00132, 0.00424) times sqrt(2) and reports in that SD. 200 refits per level and objective, 1,200 in total, 0 failures.
+
+Cross-regret: the mean of (a) how much worse Calvin's fit scores the new proposal and (b) how much worse the new fit scores Calvin's proposal. Both are surrogate scores. No mixture was trained.
+
+### 26.3 Result (level B)
+
+| | Uncheatable | OBE Easy |
+|---|---|---|
+| Seed SD (one run) | 0.00087 | 0.00377 |
+| Cross-regret median | 0.00039 (0.45 SD) | 0.0016 (0.43 SD) |
+| Cross-regret Q95 | 0.00095 (1.09 SD; 95% CI 0.85 to 1.35 SD) | 0.0025 (0.67 SD; 0.63 to 0.72) |
+| Proposal label (preregistered point rule) | repeats or noise-aware fit (12 of 200 draws above 1 SD; interval crosses 1) | borderline (0 of 200 above 1 SD) |
+| TV to Calvin's proposal, median | 0.063 | 0.079 |
+| Share of draws with TV <= 0.10 | 0.94 (stable) | 0.94 (stable) |
+| SD of predicted score of own proposal | 0.0020 (2.3 SD, unstable) | 0.0032 (0.84 SD, between) |
+| For scale: TV Calvin's proposal to Olmix | 0.33 | 0.40 |
+| For scale: Calvin's fit, Olmix minus MARINER | 0.031 | 0.059 |
+
+Level A (1 times the noise): Uncheatable Q95 0.61 SD, OBE Easy 0.40 SD. Level C (noise at the ladder trainer-seed SD, reported in that SD): Uncheatable Q95 0.0017 BPB (1.26 ladder SDs) with 64% of draws within TV 0.10; OBE Easy 0.0030 BPB (0.72).
+
+### 26.4 Second design: known truth (post hoc, not blind)
+
+Level B stacks noise on noise. The second design does not. Truth is set to Calvin's fit. Each simulated swarm is the truth at the 280 swarm mixtures plus one draw of level A noise; the port refits it and proposes, and the regret of the proposal is read under the truth. 200 swarms per objective (seed 2026120927), 100 disjoint pairs of swarms for the disagreement of two re-runs, and the level B recipe applied on top of each simulated swarm.
+
+| Single-run SDs: median, Q95 (95% interval), count above 1 SD | Uncheatable | OBE Easy |
+|---|---|---|
+| Level B on Calvin's data (Part 26, 200 draws) | 0.45, 1.09 (0.85 to 1.35), 12 of 200 | 0.43, 0.67 (0.63 to 0.72), 0 of 200 |
+| Level A on Calvin's data (Part 26, 200 draws) | 0.28, 0.61 (0.54 to 0.71), 2 of 200 | 0.25, 0.40 (0.36 to 0.42), 0 of 200 |
+| Known truth: regret of one single-run swarm (200) | 0.44, 0.73 (0.65 to 0.77), 0 of 200 | 0.33, 0.45 (0.43 to 0.47), 0 of 200 |
+| Known truth: cross-regret of two independent swarms (100 pairs) | 0.38, 0.72 (0.67 to 0.87), 2 of 100 | 0.28, 0.47 (0.40 to 0.54), 0 of 100 |
+| Known truth: level B recipe on a simulated swarm (200) | 0.44, 0.99 (0.82 to 1.17), 10 of 200 | 0.36, 0.55 (0.51 to 0.64), 0 of 200 |
+| Known truth: proposals within TV 0.10 of the true optimum | 94% (median TV 0.070) | 99.5% (median TV 0.066) |
+| Known truth: pairs within TV 0.10 of each other | 93% (median TV 0.070) | 100% (median TV 0.061) |
+| Known truth: SD of the own-proposal prediction | 0.00083 (0.96 SD) | 0.0020 (0.54 SD) |
+| Refit of the noise-free truth: regret, TV to the true optimum | 0.24 SD, 0.060 | 0.04 SD, 0.027 |
+
+With the truth known, a single-run swarm loses 0.44 SD at the median and 0.73 SD at the 95th percentile on Uncheatable, and two independent swarms disagree by 0.72 SD at the 95th percentile. By the preregistered thresholds that is "borderline". The level B recipe applied to a simulated swarm reads higher (0.99) than a real pair of swarms (0.72) and close to the 1.09 on Calvin's data, so stacking noise on noise inflates the tail. On OBE Easy the known-truth design gives 0.45 SD (regret) and 0.47 SD (two swarms), "single runs enough" by the same thresholds, and the level B recipe on a simulated swarm reads 0.55, against 0.67 on Calvin's data. The second design has its own artifact: a refit of the noise-free truth does not return the truth (regret 0.24 SD at TV 0.06 on Uncheatable, 0.04 SD at TV 0.03 on OBE Easy), because the floor rule depends on the lowest observed value and on the boundary rule below. Its regrets include that offset. Neither design is clean. Together they put the 95th percentile between 0.72 and 1.09 SD on Uncheatable (0.0006 to 0.0009 BPB) and between 0.45 and 0.67 SD on OBE Easy (0.0017 to 0.0025 BPB).
+
+### 26.5 Reading
+
+1. The proposal stays near Calvin's. A simulated re-run moves about 6% to 8% of the mixture mass, and 94% of draws stay within TV 0.10. Olmix sits 0.33 to 0.40 away. With the truth known, 94% (Uncheatable) and 99.5% (OBE Easy) of single-run proposals are within TV 0.10 of the true optimum. Calvin's trained runs agree: the variants within TV 0.10 of a released proposal (3 on Uncheatable, 17 on OBE Easy) have trained gaps of +0.0001 to +0.0007 and -0.0065 to +0.0057, and none is separated from it (Part 27 calls).
+2. The cost of the move is small. On Uncheatable the median draw costs 0.0004 BPB (0.45 seed SD) and the 95th percentile 0.00095 BPB (1.09 SD; interval 0.85 to 1.35; 12 of 200 draws above 1 SD). The preregistered point rule gives the label "repeats or a noise-aware fit", but the result sits on the line, the known-truth design gives 0.72 SD, and neither remedy was tested. These are surrogate scores, not trained losses. 0.00095 BPB is about 1/33 of the MARINER to Olmix gap under the same fit and half of what three trained runs per arm can resolve (0.0018, Part 27). On OBE Easy the 95th percentile is 0.67 SD (borderline) on Calvin's data and 0.45 to 0.47 SD with the truth known.
+3. The predicted score is the least stable output. With one more draw of noise (level A) the predicted score of the proposal has an SD of 0.0015, 1.7 times one run's seed SD; at level B it is 0.0020. With the truth known it is 0.00083 (0.96 SD) on Uncheatable and 0.0020 (0.54 SD) on OBE Easy. The refits also predict a higher score for Calvin's proposal than his fit does (+0.0016 at level A, +0.0022 at level B, Uncheatable). About half of that shift comes from one boundary rule. The floor depth nu of `arxiv_computer_science` is 4.87 in his fit, just under the 5.02 cut at which the rule sets it to 1.5; the inner-CV profile is flat from 4 to 6, and 53% to 58% of noisy refits cross the cut. A single trained run of the proposal (trainer-seed SD 0.0011, Part 27) checks the prediction more exactly than the fit can state it.
+
+### 26.6 Where the noise enters the fit (post hoc, per-draw fit parameters)
+
+The floor depth nu is the parameter that moves under noise. The released fit sets nu per task by a bounded search on log nu in [1, 6] of the inner-CV error. When the search ends within 10% of the log upper bound (nu at or above 6^0.9 = 5.02), a boundary rule sets nu to the default 1.5 (`FLAT_PROFILE_FRACTION = 0.1` in `fit.py`; the docstring calls the default "a conservative default chosen on development data, not a curvature test"). For a task whose search ends near the cut, the rule makes nu a switch. This describes how the released fit responds to simulated noise. No other rule was run, and this study does not propose one.
+
+- Uncheatable. In the released fit 4 of 7 tasks are at the default (their search ends at 5.93 to 5.95), `github_cpp` and `github_python` are at 2.00 and 2.70, and `arxiv_computer_science` (objective weight 0.146) is at 4.87, just under the cut. Its inner-CV profile is flat at the top: RMSE 0.00617 at nu 4, 0.00613 at 4.87 and at 5.02, 0.00617 at 6. At the default 1.5 it is 0.00848, 38% higher. So the noise decides on which side of the cut the search ends. Over the 600 stored draws the task is set to the default in 53% (A), 58% (B) and 52% (C) of refits; `github_cpp` and `github_python` never are.
+- A reset raises that task's floor by about 0.028 BPB and adds about +0.0017 to the predicted objective at Calvin's proposal. Refits with a reset predict +0.0023 (A) and +0.0031 (B) for his proposal; refits without one predict +0.0008 and +0.0011. The task's mean contribution (+0.0010 at A and at B) is about half of the mean shift (+0.0016 and +0.0022).
+- The rest is spread over tasks. In refits that keep the deep floor the prediction still rises in 70% (A) and 79% (B) of draws. The next largest part is `github_cpp` (mean +0.0007 at level B; its nu falls below his 2.00 in 78% of level B refits; correlation of its contribution with the shift 0.67).
+- The switch also moves the label: at level B the 95th percentile of cross-regret is 0.89 SD over the 84 draws that keep the deep floor and 1.12 SD over the 116 that reset it; 8 of the 12 draws above 1 SD are resets.
+- The spread of the predicted score is not only the switch: inside each group its SD is still 1.2 to 1.7 seed SDs at level A and 1.9 to 2.2 at level B.
+- In the known-truth design the same task is at the default in 90% of refits, and in the refit of the noise-free truth.
+- OBE Easy. The rule acts on more tasks and matters less. Calvin's fit has 6 of 51 tasks at the default and 3 more whose search ends at 4.2 to 4.5. At level B, 9 tasks that are not at the default in his fit go to it in 8% to 72% of refits (most often `basic_skills_pattern`, `codex_humaneval`, `basic_skills_string_operations` and `mt_mbpp_haskell`), and 3 that are at the default leave it in 44% to 93% (`basic_skills_common_knowledge`, `basic_skills_logical_reasoning`, `csqa`; the other 3 in 1% to 14%). The predicted score of his proposal rises by +0.0015 (0.39 seed SD, in 71% of draws), much less than on Uncheatable in seed-SD units (2.6). The largest task contribution is `basic_skills_string_operations` (+0.0022 at level B, positive in 94% of draws), about the same whether or not its nu is reset; code tasks (`mt_mbpp_rust` -0.0012, `mt_mbpp_haskell` +0.0008, `mt_mbpp_scala` and `mt_mbpp_bash` -0.0005) move both ways. No single boundary case explains the OBE Easy shift.
+
+The arXiv CS case can be checked in a minute from `fits_task_parameters` and one call of `search_nu`.
+
+### 26.7 Post hoc (not preregistered)
+
+- The noisy refits predict a higher score for Calvin's proposal than his fit does: +0.0016 at level A and +0.0022 at level B (86% and 91% of draws); +0.0015 on OBE Easy. This is not evidence that his prediction is optimistic. The added noise has mean zero and his own draw stays in the data, so the shift shows how the fit's rules respond to more noise, not how far his prediction is from the truth. On Uncheatable about half of it is the boundary rule on `arxiv_computer_science` (26.6); the largest part of the rest is the floor of `github_cpp`. The known-truth design agrees on Uncheatable: there the refit of the noise-free truth already predicts +0.0019 at the true optimum, and noisy refits predict +0.0020 (99.5% of swarms), while the truth at each refit's own proposal is below its prediction (by 0.0012 on average). On OBE Easy the sign of the last number differs: the truth at each noisy refit's own proposal is above its prediction by 0.0015 on average (80% of swarms), while the refit of the noise-free truth is 0.0026 the other way, so in this design noise makes the OBE Easy fit's prediction for its own proposal optimistic. His own files hold the direct evidence: for the mixtures that the released MARINER surrogate proposed and that were trained (the released proposals and the KL series), the trained mean is above the proposal's own prediction for all 9 (Uncheatable, median +0.0041) and all 10 (OBE Easy, median +0.0075); for the released proposals the gaps are +0.0014 and +0.0047. Over all MARINER-family variants, each with its own surrogate, the counts are 15 of 19 and 23 of 30.
+- On OBE Easy, noise moves weight off `dolmino/synth_qa` in a consistent direction: 0.161 in Calvin's proposal, 0.119 mean over draws. The move is 3.9 SDs of the draw spread in one direction, so it is a shift of the noisier fit, not scatter. Pairs of level A draws are closer to each other (median TV 0.062) than level B draws are to Calvin's proposal (0.079). On Uncheatable the largest moves are `cc/literature_high`, `dolmino/common_crawl_hq` and `dolmino/olmocr_pdfs_hq` (SD 0.02 each).
+- TV and cross-regret correlate at 0.86 to 0.89.
+
+### 26.8 Limits
+
+- Noise is taken as equal at every mixture. Calvin's `heldout` center controls support that for the middle of the simplex: 20 data-seed repeats at each of two other mixtures give objective SDs of 0.00104 and 0.00109 (Uncheatable) and 0.00375 and 0.00340 (OBE Easy), against 0.00091 and 0.00377 at the proportional mixture (Bartlett p = 0.84 and 0.90). The 39 single-bucket removals and other extreme designs have no repeats; his June logbook found mixture-dependent noise at the extremes of the two-bucket StarCoder panel.
+- The swarm varies only the data seed (trainer seed 0 in all 290 runs, 290 distinct data seeds), so levels A and B match a re-run with new data seeds. Level C uses the ladder's trainer-seed SD as a larger noise scale; it is not a full-seed SD.
+- The noise is added to data that already carry one draw, so a level B refit sees three times the noise variance of a real swarm. The second design (26.4) avoids that, but has its own artifact (a refit of the noise-free truth already has a regret of 0.24 SD on Uncheatable), so the two designs are read as a range.
+- The surrogate scores its own proposals. No new mixture was trained, so the true loss of the moved proposals is not known.
+- This measures seed-noise sensitivity only. The fit's in-sample misfit (objective RMSE 0.0048 and 0.018) and design variability (Calvin's learning curves) are larger and separate.
+- Only the main Qwen3 swarm and the unconstrained MARINER proposal were tested. The noise is Gaussian.
+- The second design and the per-draw fit parameters are post hoc and not blind: a review ran a smaller version first.
+
+### 26.9 What Calvin's files already show
+
+- Repeat SD and SNR per task (`fits_reliability`).
+- Design-subsample variability of the proposals (`fits_learning_curves`).
+- Three trained runs of each MARINER proposal (`validation_3e18`).
+- 40 data-seed repeats at two more mixtures (`heldout`, `proposal_method = center_control`).
+- RMSE over repeat SD, selection optimism and regret at 1 for every swarm size (`fits_learning_curves`: `rmse_over_repeat_sd`, `selection_optimism`, `regret_at_1`). At the full swarm his out-of-fold RMSE is 8.9 (Uncheatable) and 5.3 (OBE Easy) repeat SDs, so seed noise is 1% to 4% of the out-of-fold error variance.
+- No release file refits MARINER under seed noise.
+- His June 2026 logbook (`mixture-noise-readiness-modeling.md`, branch `calvin/swarm-olmo3-regmix-test`) discusses noise-aware objectives and winner's curse for earlier surrogates.
+- His research branch has noise work for other surrogates and panels: `evaluate_fresh_seed_gain_20260816.py` (winner's curse on a single-seed panel), `analyze_heldout_band_noise_intervals_20260929.py` (noise intervals for rank accuracy), `diagnose_tpp40_noise_leverage_20261015.py`, `benchmark_noise_aware_rpl_heads_20260815.py`, `joint_floor_stability_20260908.py`, and `validate_mariner_refit_robustness_20260917.py` (repeated cross-validation and regularization sensitivity, not seed noise). None refits the released MARINER under seed noise.
+
+## Part 27: seed-noise audit of MARINER's 3e18 validation runs (December 9, CPU, $0; corrected after review)
+
+For Calvin. Preregistration `prereg/p27.md` (2f618fa). Script and output: `p27_validation_audit.py`, `results/p27_validation_audit.json` (50522cc). Post hoc checks: `p27_posthoc.py`, `results/p27_posthoc.json`, public W&B tags cached in `results/p27_wandb_tags.json` (a3df9b1). Items marked "post hoc" were not preregistered. An independent review corrected the first write-up: the "same-seed reruns are not deterministic" section was wrong (the reruns changed TPU type and code version), "beats every baseline" counted arms, not methods, and "about 7 seeds per arm" used example gaps larger than the real ones.
+
+### 27.1 Takeaway
+
+Measured against Calvin's own trainer-seed repeats at 3e18 (pooled SD 0.0011 Uncheatable and 0.0041 OBE Easy BPB, 39 mixtures, 77 df, one data seed per objective), MARINER's released proposal has lower BPB than all 27 trained baseline arms on Uncheatable and 29 of 30 on OBE Easy, separated from trainer-seed noise. The arms are six and seven methods; most are Olmix cells. The closest are spline on Uncheatable (+0.0032, t = 3.5) and RegMix's argmin-center proposal on OBE Easy (+0.0049, t = 1.4, not separated; that mixture is also 0.011 lower on Uncheatable). 10 of 18 Uncheatable variants and 24 of 29 OBE Easy variants are not separated from the released proposal. That describes the design more than the variants: most have one run, and a one-run arm is separated only above about 0.004 (Uncheatable) or 0.015 (OBE Easy). Their median gap is 0.0007 and 0.0024, which would need more than 40 seeds per arm (post hoc). Every "separated" call is conditional on the one data seed; with a data-seed term added, spline and quadratic become close calls on Uncheatable and spline on OBE Easy (post hoc).
+
+### 27.2 Scope
+
+- Data: `Calvin-Xu/mariner-data`, `validation_3e18` (218 runs, hash checked against MANIFEST commit e23a974). Qwen3 360M/1.6B at 3e18 FLOPs only.
+- Yardstick: 39 mixtures with 2 to 4 runs (116 runs, 77 df). Inside each, the data seed is fixed and only the trainer seed changes. So this is a lower bound on full seed noise. A "separated" call may not survive full seed noise; a "not separated" call holds a fortiori. 45 of the 218 runs (all of `olmix_cap_kl_sweep` and `per_bucket_threshold`) ran on v5p-8 TPUs with per-device parallelism 32; 170 ran on v6e-8 with 16; the three UniMax-8 runs have no TPU tag (W&B tags, post hoc). Five yardstick groups hold one run of each type.
+- Test: difference of arm means, SE from the pooled SD and the real run counts, t with 77 df, two-sided, Holm at 0.05 inside each family. Primary: each family on its own objective.
+
+### 27.3 Yardstick
+
+| Metric | Pooled SD | 95% interval | df | Group SD at 10%, 50%, 90% |
+|---|---|---|---|---|
+| Uncheatable BPB | 0.00114 | 0.00098 to 0.00135 | 77 | 0.00051, 0.00110, 0.00147 |
+| OBE Easy BPB | 0.00412 | 0.00356 to 0.00489 | 77 | 0.00134, 0.00308, 0.00581 |
+
+Variance does not differ detectably across mixtures (Bartlett p = 0.94 and 0.29), so no tiers. Group SD does not rise with group mean (Spearman 0.06 and -0.06, post hoc). The Brown-Forsythe test that the preregistration names gives p = 1.00 and 0.99, but with 2 to 4 runs per group it cannot reject. Calvin's `heldout` center controls agree: 20 data-seed repeats at each of two other mixtures give 0.00104 and 0.00109 (Uncheatable) and 0.0038 and 0.0034 (OBE Easy), against 0.00091 and 0.0038 at the proportional mixture (Bartlett p = 0.84 and 0.90, post hoc). Descriptive strata: on OBE Easy the SD is 0.0046 in groups proposed for Uncheatable (35 df) and 0.0036 in groups proposed for OBE Easy (40 df); the two strata also differ in data seed.
+
+On Uncheatable the trainer seed has an effect that all mixtures share: seed 1 is about 0.001 BPB lower than seeds 0 and 2 at both data seeds (two-way F = 6.3, p = 0.005 over 16 mixtures; F = 18.7, p = 3e-6 over 18), and Calvin's 4 by 2 seed grid shows the same sign (seed 1 lower than seed 0 by 0.0012 and 0.0008). It holds in the groups that ran on one TPU type (F = 4.1, p = 0.03; F = 19.6). It is about a third of the within-mixture variance (36%). Where arms share trainer seeds it cancels, and the SD that matters is 0.00088 (64 df) in place of 0.00110. No call changes: `add` goes from t = 1.9 to t = 2.5 and still fails Holm (p = 0.16). OBE Easy shows no such effect (p = 0.18 and 0.61). Every one-run arm (102) uses trainer seed 0 and is compared with a three-seed mean, which adds about +0.0002 to +0.0004 to its Uncheatable gap. (Post hoc, not preregistered.)
+
+**Calvin's center controls (post hoc).**
+
+`heldout`, `proposal_method = center_control`: two mixtures (`mix_db1d7fb7016cd2c7`, proposed for Uncheatable, and `mix_a1dd74a99c5a447b`, proposed for OBE Easy), each trained at the same 20 data seeds with trainer seed 0. Neither this part nor Part 26 used them before.
+
+| | Uncheatable | OBE Easy |
+|---|---|---|
+| Data-seed SD, `mix_db1d7fb7016cd2c7` (20 runs) | 0.00104 | 0.00375 |
+| Data-seed SD, `mix_a1dd74a99c5a447b` (20 runs) | 0.00109 | 0.00340 |
+| Data-seed SD, proportional repeats (10 runs) | 0.00091 | 0.00377 |
+| Pooled (47 df), with 95% interval | 0.00104 (0.00086 to 0.00130) | 0.00362 (0.00301 to 0.00453) |
+| Bartlett across the three mixtures | p = 0.84 | p = 0.90 |
+| Correlation of the two center controls across the 20 shared data seeds | r = 0.63 (p = 0.003) | r = -0.09 |
+| SD of the difference between the two mixtures at one data seed | 0.00092 (0.00150 if not shared) | 0.0053 (0.0051 if not shared) |
+
+So data-seed noise alone is about as large as trainer-seed noise alone. The variance is equal at three mixtures that are 0.21 to 0.38 TV apart. Sharing the data seed between arms removes about 60% of the data-seed variance of a difference on Uncheatable and none on OBE Easy. This is the best evidence in the release for the equal-variance assumption, and it rests on one pair of mixtures.
+
+### 27.4 Seeds per arm (two-sample t, two-sided 0.05, power 0.8; Part 25 rule)
+
+| Metric | Gap | Seeds per arm | At the SD interval ends |
+|---|---|---|---|
+| Uncheatable | 0.001 | 22 | 17 to 30 |
+| Uncheatable | 0.002 | 7 | 5 to 9 |
+| Uncheatable | 0.005 | 3 | 3 to 3 |
+| OBE Easy | 0.005 | 12 | 10 to 17 |
+| OBE Easy | 0.01 | 4 | 4 to 5 |
+
+Smallest gap that is significant (critical) and that has 80% power:
+
+| Runs | Uncheatable critical, power 0.8 | OBE Easy critical, power 0.8 |
+|---|---|---|
+| 1 against 1 | 0.0032, 0.0046 | 0.0116, 0.0165 |
+| 1 against 3 | 0.0026, 0.0037 | 0.0095, 0.0135 |
+| 3 against 3 | 0.0018, 0.0026 | 0.0067, 0.0095 |
+
+The gaps 0.002 and 0.005 are the preregistered examples. The gaps that the variants show are mostly smaller. Same rule, post hoc:
+
+| Case | Uncheatable | OBE Easy |
+|---|---|---|
+| Example gaps 0.002 and 0.005, per arm | 7 | 12 |
+| Median gap of the unseparated variants (0.0007 and 0.0024), per arm | 42 | 48 |
+| Example gaps, Bonferroni over the family (18 and 29) | 12 | 24 |
+| Example gaps, released arm kept at its 3 runs: runs of the other arm | 20 | not reachable |
+| Example gaps, full-seed variance 1.65 (Uncheatable) and 1.84 (OBE Easy) times larger | 10 | 21 |
+| Gap 0.001 (Uncheatable) and 0.005 (OBE Easy), arms paired by trainer seed against unpaired | 15 against 21 | 14 against 13 (no gain) |
+
+"Per arm" means both arms. Adding runs to a variant alone does not reach 80% power for a 0.005 OBE Easy gap while the released proposal has 3 runs. The honest reading is not "run 7 seeds" but "most of these variants differ from the released proposal by less than this design, or any affordable design, can resolve".
+
+### 27.5 Comparisons (primary families)
+
+| Family | Metric | Arms | Separated | Not separated |
+|---|---|---|---|---|
+| Released Uncheatable proposal against baselines | Uncheatable | 27 | 27 (all: released lower) | 0 |
+| Released OBE Easy proposal against baselines | OBE Easy | 30 | 29 (all: released lower) | 1 |
+| Uncheatable variants against released | Uncheatable | 18 | 8 (all: released lower) | 10 |
+| OBE Easy variants against released | OBE Easy | 29 | 5 (all: released lower) | 24 |
+
+The arms are mixtures, not methods: 20 (Uncheatable) and 22 (OBE Easy) of them are Olmix cap and KL cells. The others are RegMix (tuned, argmin-center and released endpoint), quadratic, spline, KRR, UniMax-8 and the best swarm run (OBE Easy only). 15 and 19 of the baseline arms have one run. Every baseline arm except UniMax-8 and the best swarm run shares the released proposal's data seed. These are Calvin's own fits and tunings of each baseline on Calvin's swarm, trained once or three times at 3e18, and scored on the two objectives that MARINER was fitted to. The audit cannot say if a baseline was tuned as well as MARINER.
+
+- Uncheatable baselines, closest arm per method (d, t): spline +0.0032 (3.5, 3 against 3 runs), quadratic +0.0038 (4.1), RegMix argmin-center +0.0050 (5.4), Olmix best cell +0.0133 (10.1, one run), KRR +0.0214, UniMax-8 +0.0389. All separated.
+- OBE Easy baselines, closest arm per method: RegMix's argmin-center proposal (`rgx_t9_argmin_center_cap12`, 3 runs) +0.0049 (t = 1.4, Holm p = 0.15, 95% interval -0.0018 to +0.0115): not separated. Then spline +0.0125 (3.7), Olmix best cell +0.0152 (4.5), KRR +0.0158 (4.7), quadratic +0.0228, best swarm run +0.0387, UniMax-8 +0.0654, all separated.
+- Uncheatable variants separated (all higher than released): KL 0.025 and above, `kf` and `kfk05`. Not separated: `bl`, `pbt`, `cvx`, `add`, the three `cwspu` kappa variants, `kff`, and KL 0.005 and 0.01. Largest gap among them: KL 0.01, +0.0024 with 1 run; the largest with 3 runs is `add`, +0.0018. All 10 have a 95% interval inside 0.005 BPB of the released proposal. The KL gap rises with every step from 0.005 to 0.5 (+0.0005, +0.0024, +0.0075, +0.0114, +0.0148, +0.0167, +0.0233, +0.0322; Spearman 1.0, exact p = 5e-5, post hoc), so the two unseparated KL values are the low end of a trend, not evidence that small KL is free.
+- OBE Easy variants separated (all higher than released): KL 0.05, 0.1, 0.2 and 0.5 at cap 8, and `kfk05_cap08`. Not separated: 24, including the other MARINER proposal at cap 6 (`lwspu_t9_snc_cap06`, -0.0020, 3 runs), `pbt` and `cvx` (-0.0019 to -0.0020, 3 runs) and `add` (+0.0028, 3 runs). Ten variants have a lower point estimate than the released proposal (to -0.0065, `lwspu_t9_kf_cap06`, one run); none is separated. A one-run arm is separated after Holm only above about 0.015 BPB, so this family cannot rank the variants. Two unseparated variants have an unadjusted p below 0.05 (KL 0.075, +0.0099; `kfk05_cap06`, +0.0121). All 24 have a 95% interval inside 0.022 BPB of the released proposal. The KL gap rises with KL (Spearman 0.90, exact p = 0.005 over the 8 KL variants, post hoc).
+- Link to Part 26 (post hoc): the variants within TV 0.10 of the released proposal (3 on Uncheatable, 17 on OBE Easy) have trained gaps of +0.0001 to +0.0007 and -0.0065 to +0.0057, and none is separated. Over all variants the trained gap rises with TV (Spearman 0.89 and 0.69). So Calvin's trained runs agree with Part 26's surrogate result that moves of TV 0.10 or less cost less than this design can see.
+
+Secondary families (the other metric): the released OBE Easy proposal is higher on Uncheatable than Olmix KL 0.005 cap 5 (-0.0023) and than RegMix's argmin-center proposal (-0.0113), both separated. For the Olmix cell that is a trade between objectives: the released proposal is 0.0152 lower on OBE Easy. For RegMix argmin-center no trade is shown: it is not separated from the released proposal on OBE Easy and is 0.0113 lower on Uncheatable. The released Uncheatable proposal is not separated on OBE Easy from spline and KRR.
+
+Sensitivity (counts of separated arms in the primary families, 27/29/8/5 above): collapsing the five cross-hardware reruns (72 df) gives 27/29/8/4; the 90% group SD as yardstick (0.00147, 0.00581) gives 27/29/8/3. The baseline calls do not move. With a data-seed term added to both arms (SD 0.00104 and 0.0036 per run, from Calvin's center controls and proportional repeats; post hoc): Uncheatable stays at 27 of 27 if data-seed effects are as correlated across mixtures as in the center controls (r = 0.63), and falls to 25 of 27 if they are independent (spline t = 1.9, quadratic t = 2.2). OBE Easy falls to 28 of 30 (spline t = 2.0), and to 26 of 30 with the proportional-repeat SD of 0.0038 (Olmix KL 0.005 cap 5 and KRR at t = 2.4 and 2.5).
+
+### 27.6 Exploratory: the same seeds on another TPU type and code version give another result
+
+Five Olmix proposals were trained twice with the same mixture, data seed and trainer seed (`matched_olmix`, Sep 9, and `olmix_cap_kl_sweep`, Sep 27). The W&B tags show that the launches differ in hardware: v6e-8 in us-east5-b with per-device parallelism 16, against v5p-8 in us-east5-a with 32. No other set training value differs in the logged configs. The config schema does differ: the reruns log one field that the originals do not (`train_component_shuffle_keys`, null), and the originals log one that the reruns do not (`save_xla_dumps`, false). So the code version also changed between the launches, and the logs cannot separate hardware from code. The pairs differ by up to 0.0017 Uncheatable and 0.0075 OBE Easy BPB. The SD of one run under that change is 0.00076 and 0.0026 (5 df, not preregistered). As a share of the trainer-seed variance that is 0.45 and 0.39, with 95% intervals of 0.16 to 2.7 and 0.14 to 2.4 (F with 5 and 77 df). This is not nondeterminism of one configuration. On this stack, same-seed runs inside one region gave identical final metrics in 7 of 7 pairs (Part 25.2). The practical reading: a run on another TPU type, or from another code version, is not seed-matched, even with equal seeds. 45 of the 218 runs are of that kind (all of `olmix_cap_kl_sweep` and `per_bucket_threshold`). They hold v5p-8 runs in 18 of the 27 Uncheatable and 21 of the 30 OBE Easy baseline arms, all Olmix cells with gaps of 0.013 or more, so no call changes. Among variants only `pbt` ran on v5p-8 (3 runs per objective, +0.0001 and -0.0020, not separated). Both released proposals ran on v6e-8. No shift of the mean is seen (+0.0004 Uncheatable, t = 0.7), and the pooled SD inside one TPU type is the same as the yardstick (0.00114 and 0.0042, 72 df).
+
+### 27.7 Limits
+
+- Trainer seed only. Data seed alone gives about the same SD (0.00104 and 0.0036, 47 df, from Calvin's 40 center-control runs and the proportional repeats). Calvin's 4 by 2 seed grid at this recipe (`delphi_3e18_seed_replicates_20261023`, 16 runs, Uncheatable only) gives a full-seed SD of 0.0011, and a full-seed variance 1.6 times its trainer-only variance (1.1 and 3.0 by arm). So for arms that do not share seeds the Uncheatable counts rise by a factor between 1 and about 1.8. No run varies both seeds on OBE Easy. (Post hoc. The grid numbers use the paper's byte-weighted Uncheatable objective. 15 of the 16 grid runs ran on v5p-8 and one on v6e-8; without that run's data seed the factor is 1.4.)
+- Both arms of a comparison share one data seed per objective (UniMax-8 and the best swarm run do not). The effect of that data seed on each mixture is not in the yardstick, and more trainer seeds do not average it out. In Calvin's center controls the SD of the difference between two mixtures at one data seed is 0.0009 on Uncheatable (0.0015 without sharing) and 0.0053 on OBE Easy (no gain from sharing).
+- One-run arms take the pooled SD; that assumes the same variance at every mixture, which the tests do not reject but cannot confirm.
+- 3e18 and one model size only. No claim about the ladder or 1e21.
+- Variant names are Calvin's internal labels; I read only `cvx`, `add`, `pbt`, `mk1` from the README. Factorial, subset and path-midpoint runs are out of scope.
+- The paper is not public. `figures_tables.csv` lists the tables built from `validation_3e18`: `tab:ablations`, `tab:a-kl-ablation`, `tab:a-olmix-cap-kl`, `tab:a-baseline-validation`, `tab:a-regmix-argmin`, `tab:a-unimax-cap`, `tab:a-snr-subset` and `tab:a-factorial-predictions`. I do not know which rows they show or what they claim.
+- Not blind: a feasibility pass by the reviewer had approximate counts before the prereg. Its counts differ a little from these (it had all baselines separated and 21 of 28 OBE Easy variants not separated).

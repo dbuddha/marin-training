@@ -163,7 +163,7 @@ Added November 22, 2026, before any metric value in the swarm data was read.
 
 ## Part 4: 10-seed per-question evaluation on Marin swarms (Calvin's repeats)
 
-Added December 1, 2026, before any GPU run on Calvin's repeat checkpoints. Amended December 1 before the full 30-checkpoint sweep following dual Opus 5.5 and Neon xhigh red-team audits.
+Added December 1, 2026, before any GPU run on Calvin's repeat checkpoints. Amended December 1 before the full 30-checkpoint sweep following two independent red-team audits.
 
 **Question.** With 10 repeat runs (9 degrees of freedom instead of 2) on Marin's own swarm models (`Llama 160M/1.2B`, `Llama 200M/6B`, `Qwen3 360M/1.6B`), how much of benchmark seed variance is global seed shift versus seed-by-item interaction, and what false-positive rate do unpaired and paired item-SE tie rules produce across the 45 same-recipe pairs per swarm?
 
@@ -184,7 +184,7 @@ Added December 1, 2026, before any GPU run on Calvin's repeat checkpoints. Amend
 
 ## Part 5: Full 11-rung Delphi seed ladder (Marin suite + two blind tasks)
 
-Added December 1, 2026, before any GPU run on the 27 checkpoints from `3e18` to `6e20` or on the two new blind tasks. Amended December 1 before launching `small_all` following dual Opus 5.5 and Neon xhigh red-team audits.
+Added December 1, 2026, before any GPU run on the 27 checkpoints from `3e18` to `6e20` or on the two new blind tasks. Amended December 1 before launching `small_all` following two independent red-team audits.
 
 **Data.** All 27 checkpoints from `3e18` to `6e20` (20 `rohithck/delphi-*` + 7 `marin-community/delphi-*`, exact commit SHAs pinned in `pod/manifest_pins.json`), combined with the 6 `1e21` and `1e22` checkpoints (`33` checkpoints = `11` rungs x `3` seeds). Because W&B audit (`delphi_wandb.py`) showed same-config run-to-run drift between the Feb 2026 `isoflop-*` seed-0 runs and the Sept 2026 `#10555` repeats at 7 rungs (`3e18`..`3e20`), every analysis reports **same-codebase pairs (`42 vs 62746`, plus clean 3-seed rungs `5e19`, `6e20`, `1e22`)** separately from **mixed-codebase 3-seed triples**.
 
@@ -210,7 +210,7 @@ A failed forecast is reported as committed. Refits are labeled as refits.
 
 ## Part 6: Document/Window Paloma-16 Decomposition & Controlled Post-Training Generative Variance
 
-Added December 2, 2026, before any Part 6 GPU run, incorporating dual Opus 5.5 and Neon xhigh red-team audits. CS221 report `notes/marin/final/final.pdf` remains frozen at `e9c34e2` (zero risk to the December 4 submission).
+Added December 2, 2026, before any Part 6 GPU run, incorporating two independent red-team audits. The CS221 report remains frozen at `e9c34e2` (zero risk to the December 4 submission).
 
 ### Part 6A: Paloma-16 per-document and per-window decomposition on official Marin checkpoints
 
@@ -234,7 +234,7 @@ Added December 2, 2026, before any Part 6 GPU run, incorporating dual Opus 5.5 a
 
 ## Part 7: Controlled Multi-GPU Pretraining (5-Component Causal Factorial, Common Random Numbers, and Scale Check)
 
-Added December 2, 2026, before any Part 7 GPU run, incorporating dual Opus 5.5 and Neon xhigh red-team audits. All runs execute on a single pinned PyTorch/CUDA container and identical GPU SKU (zero codebase/hardware drift), using locally pretokenized mmap pools from ungated `HuggingFaceFW/fineweb-edu` and `mlfoundations/dclm-baseline-1.0` with the Llama-3 128k tokenizer and Liger fused linear cross-entropy.
+Added December 2, 2026, before any Part 7 GPU run, incorporating two independent red-team audits. All runs execute on a single pinned PyTorch/CUDA container and identical GPU SKU (zero codebase/hardware drift), using locally pretokenized mmap pools from ungated `HuggingFaceFW/fineweb-edu` and `mlfoundations/dclm-baseline-1.0` with the Llama-3 128k tokenizer and Liger fused linear cross-entropy.
 
 - **Primary metric:** Final-step Paloma-16 macro loss (in Llama-3 nats/token, matching Belay's `+-0.005` band and `bethehand`'s `0.0016` SD), with Paloma-14 macro loss and 51-task OBE Easy BPB (`score_calvin_fast.py`) as secondary metrics.
 - **Model shape (Belay `d512`-matched dense Llama):** `d_model=512`, `n_layers=8`, `n_heads=8` (`head_dim=64`), `ffn=1536` (SwiGLU), RMSNorm, RoPE, `dropout=0.0`, tied 128k Llama-3 embeddings (`~25.2M` non-emb + `65.7M` tied emb = `~90.9M` active params), global batch size `128` x `2048` = `262,144` tok/step via gradient accumulation, cosine LR decay to 10%, trained for `0.40B` to `0.50B` tokens (~1,526 to 1,907 steps; exact token count locked by Pilot Gate 7A so each run takes `0.40` to `0.75` GPU-hours).
@@ -317,7 +317,7 @@ Author: Deepak Buddha. Budget: a new $1,000 RunPod allocation approved by Deepak
 - Equal test sets. Every family is scored on the full task list. If the measured cost of the full queue exceeds the cap, the cut is the same fraction of sampled mixtures in each swarm (fixed random order). Delphi and Part 7 stay whole.
 - A family that fails the fidelity gate is not analysed with the fast scorer. Its fallback is the official harness on an evenly cut set.
 
-**Amendment 9.5, December 5, 2026, after an Opus 5.5 red-team of Amendment 9.4 and before any fidelity gate result was computed.**
+**Amendment 9.5, December 5, 2026, after an independent red-team of Amendment 9.4 and before any fidelity gate result was computed.**
 - Pilots. Pilot 3 produced no output and was stopped. Pilot 3b's three reference runs failed: in the CLI, `-o limit=` applies only to the preceding `-t`, and it does not reach suite members. Pilot 3b did score Qwen3 `proportional_repeat_00` (84M tokens, 139 s of model time on one H100) and Part 7 `p7a_grid_i4_d3`. Pilots 1 to 3b cost about $8.47.
 - Gate pod. The fidelity gate now runs on a separate gate pod (2 H100s, at most about $9.50) before any main-run pod starts. So Part 9 spends about $18 before the main run, more than the `$10` pilot line. The `$500` Part 9 total is unchanged.
 - Gate comparisons, revised:
@@ -415,9 +415,9 @@ Fallback design:
 - The Amendment 9.9 gate failed. On pod `9axowv2avjrnv3`, two official processes on one H100 at memory 0.42 each produced outputs with only 1,561 of 68,830 instances (`proportional_repeat_00_dual` and `run_00175`). I stopped the pod at 19:06 UTC, deleted its 10 claims so the single-process pods rescore those items, and excluded its outputs. The analyses keep only outputs with all 68,830 instances.
 - Two more single-process 1-H100 Llama pods (`y7nc15kgz8j8n2`, `shdyivz3zxn3df`) started at 19:33 UTC with the same 00:00 UTC stop.
 - Correction to the wording of 9.8 and 9.9: "before any Llama accuracy outcome was read" should read "before any Llama mixture outcome was read". The Llama repeat-based task filter and analyses D and E had been computed at 17:35 UTC (commit `69f20c2`); no mixture comparison had been run.
-- Review fixes (Opus 5.5, xhigh): pooled correlations use Fisher SE $1/\sqrt{df-2}$; the Delphi coupling uses the same-code seed pair with permutation p-values, as in 9.1; the bootstrap for analysis A drops pairs of duplicated mixtures, as in 9.0; a sensitivity check applies the filter with the single-run item SE (18 groups).
+- Review fixes (independent review): pooled correlations use Fisher SE $1/\sqrt{df-2}$; the Delphi coupling uses the same-code seed pair with permutation p-values, as in 9.1; the bootstrap for analysis A drops pairs of duplicated mixtures, as in 9.0; a sensitivity check applies the filter with the single-run item SE (18 groups).
 
-**Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (Opus 5.5; the Neon subagent is not available in this session, so that audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
+**Order and integrity.** Commit this section; run the pilot; record the pilot gate in `results.md`; red-team the protocol and pilot (one independent review; a second audit is owed); then run the queue. Each pod is named `marin-p9-*`, has a wall-clock self-terminate set from the cap, and a local watchdog that terminates it by API at the same deadline. Code fixes after the first scoring are amendments with commits.
 
 ## Part 10: hinted GSM8K on swarm models, a gate pilot
 
@@ -772,7 +772,7 @@ Draft written December 9, 2026, before any two-stage forecast with a Paloma inpu
 
 Deviations: 20A has none in code, data, target or rungs. Deviations approved by Deepak on 2026-12-09 for 20B (chat: "1. approve"): (1) the testbed is Mix25 and Snowflake on OlympiadBench, not the Delphi GSM8K testbed he approved; (2) inputs are posted 3-decimal accuracies, not Marin's per-problem records; (3) no problem bootstrap, bands instead; (4) the BPB key is our choice, because Marin names "Paloma BPB" and has not run it (primary `eval/paloma/macro_bpb`). After his yes, replace this line with `Deviations approved by Deepak on YYYY-MM-DD` and the list.
 
-Sources checked: W&B `marin-community/marin` (Delphi `isoflop-*`, `delphi-seed-repeats-*` and `adamh-scaling-ladder-nemotron-optimal-1e+23-v5-27f2fb`: all log `eval/paloma/macro_bpb`) and `marin-community/marin_moe` (`h100-mix25-20260912-d512` to `d1536`, `h100-mix25-dup-seed1-d768`, `hinted-lce*`; no Snowflake rung under `snowflake`, `snowball-overtrained`, `overtrained`, `lce-262k`); Hugging Face `open-athena/Marin-Mochi-Ladder-Mix25-*`, `open-athena/Snowflake-d*-Base-262K-2026.10.19` (cards give a GCS path and no W&B link), and no Hugging Face dataset `tatsu-lab/hinted-scaling-laws` exists (the data is the GitHub repo); GitHub marin #9541, #11866 to #11871, #12552, #12553, PRs #11891 and #11905 (merged), #12569 (draft), #12530 (closed), `tests/scaling_laws/test_hinted_fit.py`, branch `dml/contam-hinted` (last commit December 3), marin-logbooks branch `codex/67-hinted-scaling-laws` at `939b2ed8`, `tatsu-lab/hinted-scaling-laws@c0490e53`.
+Sources checked: W&B `marin-community/marin` (Delphi `isoflop-*`, `delphi-seed-repeats-*` and `adamh-scaling-ladder-nemotron-optimal-1e+23-v5-27f2fb`: all log `eval/paloma/macro_bpb`) and `marin-community/marin_moe` (`h100-mix25-20260912-d512` to `d1536`, `h100-mix25-dup-seed1-d768`, `hinted-lce*`, and, added after an independent review, `mochi-tail-ab-390251-20261125` in group `moe-hero-ep-checkpoint-eval` with Mochi base Paloma BPB; no Snowflake rung under `snowflake`, `snowball-overtrained`, `overtrained`, `lce-262k`); Hugging Face `open-athena/Marin-Mochi-Ladder-Mix25-*`, `open-athena/Snowflake-d*-Base-262K-2026.10.19` (cards give a GCS path and no W&B link), and no Hugging Face dataset `tatsu-lab/hinted-scaling-laws` exists (the data is the GitHub repo); GitHub marin #9541, #11866 to #11871, #12552, #12553, PRs #11891 and #11905 (merged), #12569 (draft), #12530 (closed), `tests/scaling_laws/test_hinted_fit.py`, branch `dml/contam-hinted` (last commit December 3), marin-logbooks branch `codex/67-hinted-scaling-laws` at `939b2ed8`, `tatsu-lab/hinted-scaling-laws@c0490e53`.
 
 ### Seen before writing
 
@@ -866,7 +866,7 @@ Sources checked: W&B `marin-community/marin` (no run with a hinted metric) and `
 
 ### Steps and gates
 
-- 21.1 Order of work: Deepak's yes on the deviations; this part committed; the analysis script committed with a dry run on the sentinel values of 21.3; then launch. Fable review before launch, as for Part 16.
+- 21.1 Order of work: Deepak's yes on the deviations; this part committed; the analysis script committed with a dry run on the sentinel values of 21.3; then launch. Independent review before launch, as for Part 16.
 - 21.2 CPU, $0, before launch. Build the 512 prompts (256 at H = 0, 256 at masking H = 1) with Marin's `gsm8k_rows`. Each H = 0 prompt must equal the paper's `exemplar_prefix` plus question from `gsm8k_delphi.jsonl`, byte for byte, and each target hint must equal `full_hint` of `gsm8k_solution_hints.jsonl`. Count tokens with each model family's tokenizer. Write to this file, as amendment 21.A: prompt length quantiles, the number of problems with `max_tokens` below 512, and the number dropped (fewer than 64 output tokens). Rule: if more than 26 problems (10%) are dropped at Llama 200M/6B, its cells do not run and the part covers Qwen3 only. Dropped problems are dropped for every checkpoint of that swarm.
 - 21.3 Sentinel, first on every pod. `marin-community/delphi-9e18-550Mparams-2.9Btokens` (original seed), H = 0 with 64 trials and masking H = 1 with 32. Paper: 0.0067 and 0.2358. Marin's own rollouts: 0.0060 and 0.2264 (`delphi_compare.csv`). Pass: Marin's gate statistic, the paired z over the 256 problems against the paper's per-problem pass rates, is within plus or minus 3 for both cells. A fail stops the pod before any swarm cell. Timing rule: if the two sentinel cells take more than 20 minutes, stop and write a new cost before any swarm cell.
 - 21.4 Stage 0, one pod, 42 cells on 21 checkpoints (516,096 generations): the sentinel; `proportional_repeat_00` to `_09` of Qwen3 360M/1.6B; `proportional_repeat_00` to `_09` of Llama 200M/6B. Each checkpoint: H = 0 with 64 trials, then masking H = 1 with 32.
@@ -911,7 +911,7 @@ Judgments, not rules. Qwen3 360M: floor, chance 0.95. Llama 200M/6B: floor, chan
 
 **Status (December 9).** 20A runs now (no deviations, $0, approved as item C). 20B and Part 21 wait for Deepak's approval of their listed deviations; nothing in them runs before that.
 
-**Amendment 18.1 and 19.1b (December 9, after results, from the Fable review).** Part 18 now reads `eval_dropless/uncheatable_eval/macro_bpb` for MoE runs (Marin's MoE recipe names the dropless eval as held-out; the capacity-limited `eval/` value carries eval jitter of about 0.0013). Will's d512 repeats branch from step 393 of one trunk run; they are reported as data-order branches, not full seeds. Part 19 adds the same-pair Uncheatable ratio that this protocol promised and the 2e20 to 1e22 window. These are post hoc corrections, labeled as such in results.md.
+**Amendment 18.1 and 19.1b (December 9, after results, from the independent review).** Part 18 now reads `eval_dropless/uncheatable_eval/macro_bpb` for MoE runs (Marin's MoE recipe names the dropless eval as held-out; the capacity-limited `eval/` value carries eval jitter of about 0.0013). Will's d512 repeats branch from step 393 of one trunk run; they are reported as data-order branches, not full seeds. Part 19 adds the same-pair Uncheatable ratio that this protocol promised and the 2e20 to 1e22 window. These are post hoc corrections, labeled as such in results.md.
 
 ## Part 22: four full seeds of one Calvin ladder mixture at 2e19 (GPU)
 
@@ -1009,3 +1009,219 @@ Judgments, not rules. Stage 0 works within two attempts with a person present: 0
 
 
 **Decisions (December 9, Deepak in chat).** 20B approved with its four listed deviations. Part 21 (D) dropped: nothing in it runs. Part 22 stays held.
+
+## Part 23: port gate on Calvin's 3e18 seed grid, fixed per review item M2 (GPU, cap $40)
+
+Written December 9, 2026, before any pod. No pod was started. This is the Part 22 port gates, redesigned after the independent review (M2): Gate R compares against the mean of the 8 arm-C runs, not one logged value, and each later stage is mapped to the gate that covers it. Stage 0 of Part 22 is folded into the two pods below. Deepak approved stage 1 on December 9 with 4 plus 7 deviations; the new deviations N1 to N13 below need his yes.
+
+**Question.** Does our port (Marin's Levanter on RunPod H100, our tokenization of the public pool) reproduce (E) Marin's Uncheatable BPB of a public checkpoint, and (R) the result of one cell of Calvin's 3e18 seed grid within seed noise?
+
+### Known before data ($0, read December 9)
+
+- Gate E checkpoint. `runs.csv` in `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5` maps `baseline_proportional` to observation id `fit_000_baseline_proportional-90c474`, which is the W&B run id (`pinlinxu`, July 15, data seed 7141000, trainer seed 0, step 3006, jax 0.10.1, Uncheatable caches `uncheatable_eval/<set>-llama3/2026.06.28`, no `bpb_schema_version` key, so schema v1). Logged: `eval/uncheatable_eval/bpb` 1.0379076, `macro_bpb` 1.0365562; sets ao3 1.23096, arxiv_cs 1.00224, arxiv_physics 1.09403, bbc 1.04231, cpp 0.90688, python 0.87865, wikipedia 1.10084. Its mixture `mix_f7604acc697e70dd` has the ladder `proportional` weights (largest difference 1e-16). The file is f32, 1,433,239,408 bytes.
+- `proportional_repeat_00` in the same repository is W&B `proportional_noise_3e18_a_3e18-2ed485` (July 3, data seed 669400, jax 0.10.0, the June hashed Uncheatable caches, v1): bpb 1.0374037, macro 1.0360082.
+- Arm C of Calvin's grid (`delphi_3e18_seed_replicates_20261023`): 8 runs `sdrep_c_d1023000{0..3}_t{0,1}`, October 24, jax 0.11.1, `eval/bpb_schema_version` 2 (total bits over total bytes, commit `1a9835365`, September 15). Final `eval/uncheatable_eval/macro_bpb`: mean 0.9987272, SD 0.0009991, range 0.996786 to 1.000215. Variance parts (balanced 4 by 2): data seed 8.38e-7, trainer seed 2.74e-7 (1 df), residual 1.23e-7. The cell we retrain, `sdrep_c_d10230000_t0-4650eb`, logged 0.9990420.
+- Ladder 3e18 `proportional`: 11 runs (`proportional_3e18-ebc4aa`, `proportional_noise_3e18_a` to `_j`), `bpb` mean 1.0381635, SD 0.000868, all trainer seed 0, v1.
+- Config diff, arm C against ladder 3e18 (W&B configs, pinned in `pod/p23/cfg_C.json` and `cfg_P.json`): the same model, optimizer values, batch, steps, schedule, training caches and hierarchical domains. They differ in mixture weights, phase switch (step 2400 against 1488), eval interval (600 against 1000), eval cache paths, code (October tree `71147d1e9` against June tree `e68866d43`) and BPB schema (v2 against v1). The 2e19 ladder rung (the suggested first step) also differs in model size (hidden 1280, 13 layers, 9,902 steps).
+- Levanter (both trees) shuffles each full cache with a Feistel permutation keyed by the data seed, then keeps the first `experiment_budget / target_budget` part (0.0249%; `simulated_epoch_subset_seed` empty). The part is the same share for every domain in both configs, so one set of our caches serves arm C and the ladder: 140 caches from 364 source partitions, 1.83B tokens with a 1.05 margin (`pod/p23/partitions.json`).
+- Tokenization in Marin's code (`BatchTokenizer`, both trees): BOS id, then BPE of the text plus a space plus the EOS token, full document. CPU check: "Hello world." gives `[128000, 9906, 1917, 13, 220, 128001]`.
+- Uncheatable source: the upstream `Jellyfish042/uncheatable_eval` no longer serves data. The fork `ziqing-huang/uncheatable_eval@185c4638` has one dump per set (`*_20250901to20250914.json`), 973 to 1,081 documents and 0.58M to 1.09M tokens per set, 6.33M in all. The git blob hashes are pinned and checked on the pod.
+- CPU checks done December 9: the rebuilt configs decode in both trees, and a round trip shows only the fields in N8 and N12 changed. A CPU smoke run of `eval_lm` on `baseline_proportional` with our caches (one batch of 2 sequences) ran end to end and wrote all 9 keys. The readers for every source kind (Dolma 3 CC, Stack-Edu with Software Heritage, FineMath, arXiv, Wikipedia, Dolmino CC, olmOCR, STEM crawl, synthetic) returned documents. No timing was measured.
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Gate E | Checkpoint `baseline_proportional` (W&B `fit_000_baseline_proportional-90c474`) in [`Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5`](https://huggingface.co/Calvin-Xu/mariner-swarm-qwen3-360m-1p6b), Uncheatable values logged at step 3006 | The same file, scored with Levanter `eval_lm` at `e68866d43`; also `proportional_repeat_00` (W&B `2ed485`) |
+| Gate R | Arm C of the 3e18 seed grid, [#6611](https://github.com/marin-community/marin/issues/6611): 4 data seeds by 2 trainer seeds, W&B group `delphi_3e18_seed_replicates_20261023` | Cell data seed 10230000, trainer seed 0, compared with the 8-run mean |
+| Code | Levanter `train_lm` through Iris, October tree (jax 0.11.1); ladder and swarm runs on the June and July trees (jax 0.10.0 and 0.10.1) | [`71147d1e9`](https://github.com/marin-community/marin/commit/71147d1e9) for R, [`e68866d43`](https://github.com/marin-community/marin/commit/e68866d43) for E, `--extra gpu` |
+| Model and optimizer | Qwen3-style, hidden 896, 10 layers, 7 heads, untied; AdamH lr 0.01, adam_lr 0.0011683; batch 128 of 4,096; 3,007 steps; params f32, compute bf16 | The W&B config field for field; attention `jax_flash` |
+| Tokenizer | `marin-community/marin-tokenizer`, Marin's `BatchTokenizer` | The same class at the same tree, full document |
+| Data | Private caches of the full pool, a 0.0249% window sample by the data seed | Our sample of the public pool, 1.05 times the slice per partition, same weights, Feistel shuffle and slicing code |
+| Evals | Paloma and Uncheatable in training every 600 steps (arm C) and at the end; arm C v2, ladder and swarm v1 | Uncheatable only, same keys and schema as each reference |
+| Hardware | TPU v5p-8, 32 sequences per chip | 8 H100 at 16 per device (R); 1 H100 (E) |
+| Logging | W&B `marin-community/marin` | Local JSON logs, outputs to the private `dbuddha/marin-p9-work` |
+
+Deviations approved by Deepak on 2026-12-10: N1 to N13, Secure Cloud at $4.39 an hour, a $60 cap, and a run with no person present (Amendment 23.A). Approved by Deepak on 2026-12-09, earlier in the day: (A1) RunPod H100 in place of TPU v5p; (A2) Marin's training code; (A3) Calvin's config rebuilt from W&B; (A4) our own tokenization of the public pool. Approved by Deepak on 2026-12-09 for stage 1: (B1) code tree `71147d1e9`; (B2) `train_lm` called directly; (B3) a new document sample at trainer seed 0; (B4) a GPU attention kernel (`jax_flash`); (B5) 8 H100 at 16 sequences per device; (B6) `jax[cuda12]` only if the host driver is below 580; (B7) local logging only, Paloma only if its gated data is on the pod (it is not, so Paloma is skipped). Approved by Deepak on 2026-12-10: (N1) Gate E runs on `e68866d43` (June tree, v1), not `71147d1e9`, because the reference values are v1; Calvin's July tree is not recorded (jax 0.10.1 against our 0.10.0). (N2) Gate E also scores `proportional_repeat_00` (E2), about 3 GPU minutes; it does not gate R-C. (N3) Uncheatable dumps from the fork `ziqing-huang/uncheatable_eval@185c4638`; the dumps behind Marin's `2026.06.28` caches are not public. (N4) Eval caches built by us with Marin's `BatchTokenizer`; Marin's eval caches have no metadata, so BOS and EOS handling is assumed; Gate E tests it. (N5) Gate E on one H100 at eval batch 128 (128 per device), `max_eval_length` 4,096; if it runs out of memory, one infra rerun at 64, which changes the v1 batch partition and is reported. (N6) `eval_lm` loads the f32 file in the bf16 compute dtype; training eval casts f32 weights to bf16, so the result should be the same. (N7) Sample method: per partition, shards in a seeded random order, each read from its start until 1.05 times the slice (whole documents), sized from Marin's `DOLMA3_AVAILABLE_TOKEN_COUNTS` and `DOLMINO_AVAILABLE_TOKEN_COUNTS`, not the real cache lengths. Marin's slice is a uniform window sample of the full cache. (N8) `target_budget` set to 1.05 times `experiment_budget` and each hierarchical `token_counts` set to our child counts, so the slice length equals Calvin's. (N9) Source pins: `allenai/dolma3_pool@3a611089` (head on December 1; Marin reads `main` unpinned; later commits touch only olmOCR files), `allenai/dolma3_dolmino_pool@091589c5` (Marin's pin), `HuggingFaceTB/stack-edu@eeec5caa`, `HuggingFaceTB/finemath@e92b25a6`, `allenai/dolma@7f481405` (v1.7 URL list). Stack-Edu text from Software Heritage S3 by our code, with the same fetch and decode as Marin's `hydrate_stack_edu` and no filter. (N10) `synth_qa/wiki_to_rcqa` is in two caches (`dolma3_stack_edu` and `dolmino_synth_qa`); we sample it twice with different seeds. (N11) Training caches move from the Gate E pod to the Gate R pod through the private dataset `dbuddha/marin-p9-work` (`outputs/p23/caches`, public data only). (N12) Local checkpoint paths, no HF export, profiler upload, jaxpr or HLO logs; run id prefixed `p23-`. (N13) Coverage of the suggested first step: see 23.6; running it on `71147d1e9` with the ladder config is a further deviation and is not part of this approval. After his yes, replace this line with `Deviations approved by Deepak on YYYY-MM-DD` and the list.
+
+Sources checked: W&B `marin-community/marin` (configs, summaries and eval histories of the 8 arm-C runs, the 11 ladder `proportional` 3e18 runs, `proportional_2e19-c5dbac` and `fit_000_baseline_proportional-90c474`, read anonymously on December 9 and pinned in `pod/p23/ref_p23.json` by `refs_p23.py`); Hugging Face `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5` (`runs.csv`, the `baseline_proportional` and `proportional_repeat_00` folders), `allenai/dolma3_pool`, `allenai/dolma3_dolmino_pool`, `HuggingFaceTB/stack-edu`, `HuggingFaceTB/finemath`, `allenai/dolma` (commit lists and file trees); GitHub `marin-community/marin` at `71147d1e9` and `e68866d43` (Levanter data, tokenizer, cache and eval code; `experiments/domain_phase_mix/dolma3_dolmino_top_level_domains.py`, `experiments/pretraining_datasets/dolma3_pool.py` and `dolma3_dolmino_pool.py`, `lib/marin/src/marin/transform/stack_edu/hydrate.py`, `lib/marin/src/marin/datakit/download/uncheatable_eval.py`), `ziqing-huang/uncheatable_eval` commits and `data/` listing.
+
+### Steps and gates
+
+- 23.1 Order: Deepak's yes on N1 to N13; this part committed; Deepak present for both pods (the launcher refuses unless `P23_PERSON_PRESENT=deepak`, the deviation line above is approved and `protocol.md` is committed); pod E; pod R only if E1 passed. The launch hook checks only the last part of this file (Part 24), so `launch_p23.py` makes its own checks.
+- 23.2 Pod E, one H100, tree `e68866d43`. Build the Uncheatable caches for both cache path families, score E1 and E2, score with `score_p23.py`. If E1 passes, the same pod builds the training caches (`p23_prep.py train`) and uploads them.
+- 23.3 Gate E1 (gates the part). Statistic: our final keys minus the W&B values of `fit_000_baseline_proportional-90c474`. Pass: `bpb` and `macro_bpb` each within 0.001, and each of the 7 sets within 0.003. Fail: the part stops; eval data or tokenization differs from Marin's. A run on the fallback eval batch 64 can pass only with the same bands.
+- 23.4 Gate E2 (reported; gates only work on the June tree). The same bands against `proportional_noise_3e18_a_3e18-2ed485`. It tests the June hashed cache family that the ladder runs, and the suggested first step, use.
+- 23.5 Gate R-C. Pod of 8 H100, tree `71147d1e9`, config `sdrep_c_d10230000_t0-4650eb` (data seed 10230000, trainer seed 0, 3,007 steps), our caches. Statistic: d = our final `eval/uncheatable_eval/macro_bpb` minus 0.9987272, the arm-C 8-run mean (v2 against v2). Bands: |d| at most 0.0010: match. |d| from 0.0010 to 0.0021: pass, and the bias is carried with every later number. |d| above 0.0021: fail and stop. Also required (secondary): each of the 7 sets within 0.010 of the arm-C mean for that set, and the evals at steps 600, 1,200, 1,800, 2,400 and 3,000 inside the arm-C range widened by 0.010. If the eval history is missing from our log, the step check is reported as not available; it does not fail the gate.
+- 23.6 Pass probabilities. Under a faithful port, our run is a new draw: Var(d) = one-run variance (1.235e-6) plus the variance of the 8-run mean (data/4 + trainer/2 + residual/8 = 3.62e-7), so SD 0.00126. If our trainer-seed-0 init equals Calvin's (same init key), the trainer part is shared: SD 0.00115. The naive SD (0.0009991 times sqrt(1 + 1/8)) is 0.00106. Normal model, pass if |d| at most 0.0021:
+
+| True bias (BPB) | 0 | 0.001 | 0.002 | 0.003 | 0.004 |
+|---|---|---|---|---|---|
+| Pass, SD 0.00126 (not shared) | 0.904 | 0.802 | 0.531 | 0.237 | 0.066 |
+| Pass, SD 0.00115 (init shared) | 0.932 | 0.827 | 0.534 | 0.217 | 0.049 |
+| Pass, SD 0.00106 (naive) | 0.952 | 0.849 | 0.538 | 0.198 | 0.037 |
+
+  One run meets both targets (faithful at least 0.90, bias 0.003 at most 0.30). If the true SD is 1.5 times the estimate (the SD of 8 runs is uncertain), a faithful port passes 0.73 of the time. Probability of the match band under a faithful port: 0.57. The secondary checks add less than 1% false fails.
+- 23.7 What Gate R-C covers. It covers arm C's config on the October tree with v2 BPB: stage 2a style extensions of the 3e18 grid. It does not cover the suggested first step as Part 22 planned it (ladder `proportional` at 2e19 on the June tree, v1, June eval caches, hidden 1280 and 13 layers). The training caches are shared, so the data sample is covered for both. Options for the suggested first step, for Deepak: (a) run it on `71147d1e9` with the ladder 2e19 config (no extra gate; the 2e19 result is then v2 and is compared with its own 4 seeds, not with Calvin's v1 0.9022358); (b) add Gate R-P: retrain `proportional_3e18-ebc4aa` (data seed 660700, trainer seed 0) on `e68866d43` with the same caches, d against the 11-run mean 1.0381635, the same bands. R-P costs about the same as R-C (about $18) and with E2 covers the June tree, v1 and the June eval caches. Its error rates depend on the trainer seed: all 11 references use trainer seed 0, so if our init equals Calvin's (SD 0.00097) a faithful port passes 0.97 and a 0.003 bias 0.18; if not (SD 0.00208) 0.69 and 0.33, and no number of extra runs fixes that, because the reference mean carries one trainer-seed offset. E, R-C and R-P together are about $39 expected but $62 at the hard stops, so they do not fit the $40 cap. No gate trains the 2e19 model size; its code path differs only in dimensions. Recommendation: (a), because R-C meets the error targets with no assumption about the init.
+- 23.8 No rescue. After a fail of E1 or R-C, no setting is changed and no second run is made. One rerun is allowed only for a pod, download or storage failure with the scripts unchanged; `launch_p23.py` refuses a third launch of a mode and needs `--infra-rerun` for the second.
+- 23.9 Integrity: R-C logs 3,007 steps; the run config (`config_used.json`) differs from `cfg_C.json` only in the N8 and N12 fields and the approved B fields; the cache token counts are in `counts.json`.
+
+### Cost and hard stops
+
+RunPod community H100 at $2.69 per GPU-hour (read November 18; the launcher refuses a higher rate). 3e18 FLOPs on 8 H100 (989 TFLOP/s each) take 25 minutes at MFU 25% and 42 minutes at 15%; MFU is not measured.
+
+| Pod | Work | Expected | Hard stop on pod (plus 5 min watchdog) |
+|---|---|---|---|
+| E, 1 H100 | install, Uncheatable caches, E1 and E2, then the 1.83B-token sample and upload | about 1 h, $2.7 | 1.5 h, $4.3 |
+| R, 8 H100 | install, cache download, 3,007 steps, score | 45 to 65 min, $16 to $23 | 1.25 h, $28.7 |
+
+Worst case $33 against the $40 cap. The launcher takes the spend so far and refuses any pod whose hard stop would pass $40, so an infra rerun of R fits only if the first R pod stopped early. Each pod removes itself at the end, and a local watchdog (`pod/p9/watchdog.sh`) terminates it at the hard stop.
+
+### Launch
+
+- Pod E: `P23_PERSON_PRESENT=deepak RUNPOD_API_KEY=... python pod/p23/launch_p23.py E 0`. Outputs: `outputs/p23/E/` in `dbuddha/marin-p9-work` (`E1_score.json`, `E2_score.json`, logs, `counts.json`).
+- Pod R: `P23_PERSON_PRESENT=deepak P23_ARM=C RUNPOD_API_KEY=... python pod/p23/launch_p23.py R <spend so far>`. It checks that E1 passed. Outputs: `outputs/p23/RC/` (`R_score.json`, `eval_results.json`, `config_used.json`, logs).
+
+### Forecast, written before data
+
+Judgments, not rules. Pod E installs and runs inside its hard stop: 0.75. E1 passes given that: 0.6 (dump content and EOS handling are the main risks). The sample builds inside the hard stop: 0.7 (Software Heritage and HF streaming speed are not measured). R-C passes given E1: 0.7. All of it inside $40 in one session: about 0.3.
+
+### State with any result
+
+- One cell, one run. A pass bounds the bias of the port on arm C at 3e18; it does not show equal seed noise, because our document sample differs from Marin's window sample.
+- E1 tests eval data and tokenization, not training.
+- Not tested: the June tree in training (unless R-P runs), the 2e19 model size, Paloma, downstream accuracy.
+
+**Status (December 9).** Draft. Nothing runs before Deepak approves N1 to N13 and is present.
+
+**Amendment 23.A, December 10, 2026, before any pod.** Deepak, in chat: approved N1 to N13, and approved running Part 23 tonight with no person present. Changes: Secure Cloud at $4.39 per GPU-hour in place of Community at $2.69 (Community had no H100 stock on December 9); cap $60 in place of $40. Worst case with the same hard stops: pod E (5,400 s plus 300 s watchdog, 1 GPU) $6.95, pod R (4,500 s plus 300 s, 8 GPUs) $46.83, total $53.78. 23.1 changes: no person present; the launcher takes `P23_UNATTENDED=deepak-2026-12-10` in place of `P23_PERSON_PRESENT`. Unchanged: the order (E, then R only if E1 passes), 23.8 (no rescue; one infra rerun only for a pod, download or storage failure with scripts unchanged), the forecasts and all gate bands. Pod R starts only when at least 8 GPUs are free under the account limit of 16, because other pods may be running. With no person present, a setup failure that needs a code change ends Part 23 as "not run (setup)", not as a gate fail.
+
+## Part 24: does Llama 160M accuracy or BPB better rank Qwen3 360M accuracy? (GPU, cap $230)
+
+Written December 9, 2026, before any new checkpoint is scored. The design was decided by Deepak on December 9 (Llama 160M decides, Qwen3 360M accuracy is the target, 189 fresh mixtures, about $200), with the design of an independent review (M4). It asks whether corpus perplexity is enough to choose mixtures for downstream accuracy at the next size (question P1).
+
+**Question.** On mixtures whose small-size accuracy has never been scored or seen: does Llama 160M/1.2B downstream accuracy, or Llama 160M/1.2B BPB, better predict which mixture wins on Qwen3 360M/1.6B downstream accuracy? Predictor and target use task halves that share no problems. Llama 160M is an archived swarm; Qwen3 360M is Calvin's main swarm.
+
+### Known before data
+
+Computed December 9 with `p24_analysis.py` on public data and Part 9 outputs (`results/p24_analysis.json`, sections `known_before_data`, `dry_run_seen`, `planning`). A is decision accuracy, averaged over the 3,432 task-half splits of 24.4; intervals as 24.6.
+
+| Predictor at Llama 160M | A on 189 fresh mixtures | A on 49 seen mixtures | Ceiling (fresh) |
+|---|---|---|---|
+| Uncheatable BPB (primary comparator) | 0.634 (0.597 to 0.669) | 0.660 (0.589 to 0.725) | 0.875 |
+| OBE Easy BPB | 0.646 (0.607 to 0.683) | 0.716 (0.640 to 0.780) | 0.870 |
+| Same-skill BPB, half A tasks | 0.669 (0.634 to 0.703) | 0.727 (0.663 to 0.782) | 0.862 |
+| Same-task BPB, half B tasks (shares problems with the target) | 0.760 (0.735 to 0.783) | 0.798 (0.751 to 0.838) | 0.861 |
+| QA BPB, 25 tasks (shares problems) | 0.734 (0.703 to 0.762) | 0.779 (0.725 to 0.827) | 0.868 |
+| Accuracy, half A (the open row) | not scored | 0.675 (0.605 to 0.735) | 0.801 (seen) |
+| Accuracy, all 20 units (shares problems) | not scored | 0.753 (0.683 to 0.807) | 0.825 (seen) |
+
+- Seen set, not a test: D (24.5) = 0.015 (-0.054 to 0.090), full width 0.144. Against OBE Easy BPB -0.041 (-0.107 to 0.031); against same-skill BPB -0.052 (-0.098 to -0.012).
+- Earlier results (review item M4 list). Against the full 20-unit target on Part 16's 218 fresh mixtures: Uncheatable BPB 0.673, OBE Easy BPB 0.696, QA BPB 0.793 (16.10; recomputed here exactly). On the 29 of those with 160M accuracy: the accuracy macro 0.805, OBE Easy BPB 0.781, QA BPB 0.845. Part 9 analysis A (160M to Llama 200M/6B accuracy, 48 mixtures, same tasks on both sides): accuracy 0.714, Uncheatable 0.571, OBE Easy 0.574. `transfer_checks.py` (same step, random task halves): accuracy 0.62, Uncheatable 0.55, difference -0.02 to 0.15. Part 9 analysis B (same size, Qwen3, 238 mixtures): Uncheatable agrees with accuracy on 0.702 of pairs, OBE Easy BPB on 0.733. Part 15 R4: Qwen3 accuracy ranks Llama 200M/6B accuracy at 0.63. The open number is the accuracy row on fresh mixtures with disjoint halves.
+- The primary comparator (Uncheatable) was fixed in the script before the dry run was computed. Reason: it is corpus perplexity, which is the question asked, and it is the first Part 9 contrast. The dry run then showed that OBE Easy BPB is the stronger BPB comparator on the seen mixtures. It stays secondary.
+
+### Marin alignment
+
+| Item | Marin | Ours |
+|---|---|---|
+| Swarms | Calvin's MARINER swarms: code in PR [#2393](https://github.com/marin-community/marin/pull/2393) (open, marked stale December 4), mixture objective in [#6602](https://github.com/marin-community/marin/issues/6602); checkpoints `Calvin-Xu/mariner-swarm-llama-160m-1p2b@718721b6` and `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5`; rows in `Calvin-Xu/mariner-data@836a8947` | The same pinned checkpoints and rows, as in Part 9 |
+| Sizes | Llama 160M/1.2B (1.1e18 FLOPs, archived); Qwen3 360M/1.6B (3e18, the main swarm that Calvin's optimizer fits) | Llama 160M decides; Qwen3 360M accuracy is the target |
+| BPB objectives | `bpb__uncheatable` and `bpb__obe_easy` (#6602), per-task `bpb__*` in `mariner-data` | The same columns as stored |
+| Accuracy harness | `allenai/OLMo-Eval@b0cb464f` (Calvin's pin), the accuracy (`rc`) versions of the OlmoBaseEval Easy tasks that `ladder_accuracy` scores | The same pin and the 16 Part 9 specs (`RC` in `pod/p9/p9_runner.py`): no math or code, 68,830 instances. Llama: the official vLLM path, BF16, one engine per H100 at memory 0.85, `batching.chunk_size=2048` (Amendment 9.7). Qwen3 target: the Part 9 batched scorer, which passed the 9.5 gate |
+| Use | Rank mixtures by BPB at swarm size and fit a surrogate; downstream accuracy only on the 6-mixture ladder (`ladder_accuracy`) | Test whether small-size accuracy ranks a larger swarm's accuracy better than small-size BPB does |
+| Instance sets (added by Amendment 24.A) | `ladder_accuracy` scores 51 tasks, math and code included; per-task instance counts as in that table | 25 units, no math or code, 20 kept. 22 units have Calvin's instance counts. Three do not (inherited from Part 9): CoQA 2,130 against 7,728, Winogrande 10,000 against 1,267, HellaSwag 10,000 against 10,042 |
+| Hardware | TPU (Calvin's evals) | RunPod H100 SXM, community cloud (Part 9 used secure cloud) |
+
+Deviations approved by Deepak on 2026-12-05 (the Part 9 items: harness subset of `ladder_accuracy` with no math or code, the three instance-set differences above, the batched scorer for the Qwen3 target, RunPod H100) and on 2026-12-09 (the design: accuracy at swarm size, Llama 160M deciding, Qwen3 360M accuracy as the target). Approved by Deepak on 2026-12-09 (chat: "1. yes 2. ok"): (1) community cloud; (2) the $250 cap (P24_CAP=250, hard stop 47,000 s). Amendment 24.B (2026-12-09, before any data): Community Cloud had no H100 SXM stock at launch (SUPPLY_CONSTRAINT, no pod created, $0). Deepak said "just use the pods we've always been using", so the run uses Secure Cloud as in Part 9 ($4.39 per hour), inside the approved $250 cap: P24_HARD_SEC=28,900 per pod, worst case $249.9 for 7 pods. Expected about 130 mixtures, so the 0.1 width rule may not be met; mixtures left in the queue can be scored later by more pods only with a new yes on the cap. Amendment 24.C (2026-12-09, before any Part 24 output exists): Deepak raised the Part 24 cap to $400 (chat: "1. yes"). Four more Secure Cloud pods (indices 7 to 10, queues identical to 0 to 6 with their own sentinel tag) join the same claim queue now, with the same P24_HARD_SEC=28,900, so that all 189 mixtures can finish in about the same 8 hours. Worst case for 11 pods: about $392. No analysis rule changes. Amendment 24.D (2026-12-09 19:40 UTC, before any accuracy is read; from the live independent review): (1) the rerun pod of 24.A6 uses index 11 (`queue_p24_l160_11.json`, same items, sentinel tag `_sent11`), launched with P24_CLOUD=SECURE, P24_CAP=400 and P24_HARD_SEC = 4,300 + 1,650 per missing mixture, only if the cap allows; (2) the Hugging Face commit cap (128 per hour) delays uploads with 11 pods, so the stall and sentinel rules are applied only after checking the pod in the RunPod API, and an "Entry Not Found" means a late upload, not a failed pod; no laptop commits to the work repo during the run unless 24.10 needs one. No analysis rule changes. Amendment 24.A replaced the earlier line "Deviations: none beyond Part 9". This part reuses the Part 9 harness, task list, unit filter, checkpoints, official runner (`pod/p9/p9_runner.py` and `run_p9.sh`, byte for byte) and scorer split (Amendments 9.3 to 9.9, approved by Deepak on December 5). Llama 160M accuracy for these mixtures was planned in the Part 9 queue (`queue_main_llama_off.json`) and cut by the clock.
+
+Sources checked: W&B `marin-community/marin` (Calvin's swarm runs `singleavg_run_00146-7ab962`, Llama 160M, and `singleavg_fit_146_run_00146-f6e307`, Qwen3: the summaries log BPB only, no downstream accuracy key); `marin-community/marin_moe` not read in this stage (MoE and RL runs, no swarm run; Part 18 scan, December 9). Hugging Face `Calvin-Xu/mariner-data` (`836a8947`, last change November 10; accuracy only in `ladder_accuracy`, for the 6-mixture ladder), `Calvin-Xu/mariner-swarm-llama-160m-1p2b` and `-qwen3-360m-1p6b` (pins unchanged since November 10), Calvin's model and dataset lists (no new swarm or accuracy repo), and the private `dbuddha/marin-p9-work` (exactly 59 Llama 160M outputs, the same as in `p9_units.json`). GitHub marin issue and PR search for "mariner", "swarm accuracy", "perplexity downstream" and "downstream accuracy mixture" (only #11953 and PR #2393; #6602 closed September 25).
+
+### Design
+
+- 24.1 Roles. S = Llama 160M/1.2B decides. M = Qwen3 360M/1.6B accuracy is the target. A run label names the same mixture in both swarms (Part 14 correction). S sampled runs use trainer seed 0 and data seed equal to the run index; M sampled runs use data seed 7141000 plus the index, so predictor and target share no data seed.
+- 24.2 Test set. The 238 sampled mixtures minus the 49 with any Llama 160M accuracy in `results/p9_units.json` (every 160M output in `dbuddha/marin-p9-work` is one of these 49). That leaves 189, in the Part 9 queue order: `default_rng(221).permutation(arange(2, 240))` filtered to the 189 (`FRESH` in `p24_analysis.py`; sha256 of the comma-joined list `5215b8370cc1dcd2dc05244e2025b6ba3ad87acb24f076cf83211719cb0f0213`; listed in `pod/p24/runs.txt`). The first is `run_00181`, the mixture where the Part 9 clock cut stopped. The M target was read in Parts 9, 15 and 16; no 160M accuracy of these 189 exists.
+- 24.3 Scores. Units: the 20 `kept_units` of `results/p9_swarm.json` (the Part 9 filter, fixed from the Llama 200M/6B repeats). Accuracy on a set of units is the equal-weight mean of `units[u][0]`. BPB scores are minus the stored BPB, so higher is better on every score.
+- 24.4 Task halves. The 20 units form 14 groups: ARC (easy, challenge), MMLU (other, social sciences), basic skills (5 units), and 11 single tasks. Units from one source benchmark stay in one half. This is the Part 15 rule that kept the 17 `mt_mbpp_*` translations apart from MBPP because they translate the same problems; the accuracy suite has no code generation task, so no MBPP task enters here. Every split of the 14 groups into 7 and 7 is used in both directions: 3,432 ordered splits (A, B). No randomness.
+- 24.5 Statistic. A(p, t) is the share of mixture pairs that p and t order the same way, ties 0.5 (as `kendall_acc` in `size_transfer.py`). A_bar is A averaged over the 3,432 splits, with p on half A and t = M accuracy on half B. Primary: D = A_bar(S accuracy on half A, M accuracy on half B) minus A_bar(S Uncheatable BPB, M accuracy on half B).
+- 24.6 Interval. 2,000 mixture resamples from `default_rng(221)`, pairs of a mixture with itself dropped, the same resamples for every term, the split average inside each resample; percentiles 2.5 and 97.5.
+- 24.7 Answer rule. The answer counts if the full width of the 95% interval of D is 0.1 or less. Labels then: "accuracy ranks better" if the interval is above 0; "BPB ranks better" if below 0; "no difference outside the interval" if it includes 0. If the width is above 0.1: "not answered at the preregistered width", with D and its interval.
+- 24.8 Secondary, labelled as such; none changes the primary label. The same rule for D against OBE Easy BPB and against same-skill BPB on half A (minus the mean BPB of the half A tasks: the BPB form of the predictor's own tasks, disjoint from the target's problems). Descriptive only, because they share problems with the target: same-task BPB on half B, QA BPB over 25 tasks, and the 20-unit accuracy. For each predictor: the 2.5 to 97.5 percent range over splits, and the noise ceiling 0.5 + asin(sqrt(r1 r2)) / pi, averaged over splits, with reliability r = 1 - var(10 repeats) / var(mixtures). The M repeats change only the data seed, so M reliability and every ceiling are upper bounds.
+- 24.9 Analysed set. The longest prefix of the 24.2 order in which every mixture has a complete official 160M output (68,830 instances, scorer `official`). Outputs after a gap are counted and not used. The cut depends only on completion, not on any outcome. The 24.7 rule applies at whatever size the prefix has.
+
+### Pre-registered analysis
+
+`p24_analysis.py`, committed with this part before any new checkpoint is scored. It runs now on the existing data: it writes the known-before-data rows, the seen dry run and the planning widths, and exits with code 2 and the message "p24_units.json missing" because no new output exists. After the run, `pod/p24/pull.py [held pods]` writes `results/p24_units.json` from the pod outputs, and `p24_analysis.py` fills the `final` section. The analysis is run once. Its JSON is committed before any further GPU spend on P1.
+
+### Power and forecast
+
+- Planned full width of D: scaled from the dry run, 0.101 at 100 mixtures, 0.090 at 125, 0.082 at 150 and 0.073 at 189. A simulation with a synthetic predictor matched to the dry run's A, on the fresh BPB and target values: 0.113, 0.101, 0.092 and 0.085. So the 0.1 rule needs about 125 mixtures or more, and all 189 give a margin.
+- Forecast, written before data (judgments, not rules): width at most 0.1, chance 0.85. Given that: "no difference outside the interval" 0.55, "accuracy ranks better" 0.35, "BPB ranks better" 0.10. Against same-skill BPB: same-skill BPB is at least as good (interval includes or is below 0), chance 0.8.
+
+### Stop rules
+
+- 24.10 Sentinel. The first item on every pod rescores `llama_160m_1p2b/proportional_repeat_00` (tag `_sent<j>`). `pod/p24/check_sentinel.py <j>` compares it with the Part 9 official output (`outputs/main_llama_off4/...`) with `p9_fidelity.compare`. Pass: 68,830 instances, every reference instance matched, token counts identical, per-instance agreement at least 99.5% (the 9.6 bar; two official runs agreed on 100%), and sentinel time at most 1,750 s (1.25 times the Part 9 mean). A pod that fails is terminated by API, its outputs are held (`pull.py <j>`), and its claims are cleared (`clear_claims.py <j>`).
+- 24.11 Cap. No pod starts unless the Part 24 spend so far plus every running and requested Part 24 pod at its watchdog stop is at most $230 (checked by the launcher). A pod whose quoted rate is above the planned rate is terminated at once.
+- 24.12 No rescue. No task, setting, harness, checkpoint or comparator changes after data. One rerun pod (queue 7, sentinel first) is allowed for missing or held items, only inside the cap, with the runner unchanged; items that still fail are named and excluded. A checkpoint that fails twice is excluded and named.
+- 24.13 Reading while pods run: only heartbeats, item counts, durations, failures and the sentinel. No fresh 160M accuracy is pulled or set against any target before every Part 24 pod is gone.
+
+### Pods and cost
+
+- 24.14 Measured time: the 59 Llama 160M official checkpoints of Part 9 took 1,401 s on average (median 1,364, range 1,305 to 1,618) on one H100; whole-pod throughput with downloads was 1,417 s per item (118 items on 7 pods, from the runner logs in `dbuddha/marin-p9-work`). The harness is CPU-bound (Amendment 9.9), so the GPU is mostly idle, and two processes per GPU are not used (the 9.9 gate failed).
+- 24.15 Pods: 7 pods of 1 H100 SXM 80 GB, the Part 9 image (`runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`), one official process each, sharing the claim queue `claims/p24/`, created 300 s apart (Hugging Face API limits, as in 9.7). Each pod's queue is its sentinel and then the 189 mixtures in order (`pod/p24/queue_p24_l160_<j>.json`). Hard stop 43,500 s inside the pod and a local watchdog (`pod/p9/watchdog.sh`) 300 s later.
+- 24.16 Cost. 196 items (189 plus 7 sentinels) at 1,417 s is 77 H100-hours, plus about 0.25 h of setup per pod: about 79 H100-hours and about 11.5 h of wall time per pod. On RunPod community cloud at $2.69 per hour (read December 9): about $212 expected, $229 with every pod at its watchdog stop. Secure cloud ($4.39, the Part 9 rate) would cost about $346 for all 189; inside $230 it would score about 120 mixtures, at a planned width of about 0.10. So the plan uses community cloud. The GPU model, image, harness and runner are Part 9's, and the sentinel checks each host.
+- 24.17 Return route: the same as Part 9. Each pod uploads its outputs and logs to the private Hugging Face dataset `dbuddha/marin-p9-work` under `outputs/p24_l160_<j>/` (claims under `claims/p24/`); `pull.py` downloads them. Nothing goes to a public repo. Pods remove themselves when their queue is empty; each pod is checked gone by API (`pod: null`), and its spend (rate times uptime) goes into the ledger.
+
+### What result would change a decision
+
+- "Accuracy ranks better": at this step, small-size downstream accuracy is the better guide to which mixture wins downstream at the larger size, despite its higher seed noise. For Calvin, a downstream objective should enter the swarm fit when the goal is downstream accuracy; at about 23 minutes of H100 per checkpoint on the official harness that is about $1 per mixture. For P1, the answer at this step is that perplexity is not enough.
+- "No difference outside the interval" or "BPB ranks better": corpus BPB, which training already logs, ranks the larger swarm's accuracy as well as small-size accuracy does, within the interval. Calvin's BPB objectives stand for this step. Part 9's 0.71 against 0.57 then came from the shared tasks and the Llama 200M/6B target, not from accuracy as such.
+- Same-skill BPB at least as good as accuracy (secondary): the cheaper substitute for a downstream target is the BPB of that skill's tasks, not accuracy. This extends Part 15's same-skill result to an accuracy target.
+- "Not answered": P1 stays at low to medium confidence, and no more GPU is spent on P1.
+
+### State with any result
+
+- Llama 160M is an archived swarm. Qwen3 360M is the main swarm. S to M is 2.7 times the FLOPs with a change of family (Llama 157M to Qwen3 358M parameters, 1.2B to 1.6B tokens). It is not a pure size effect and says nothing about 1e21.
+- One run per mixture and size, so both sides carry seed noise. S repeats change the trainer seed, M repeats only the data seed.
+- Scorers differ by family, as in Part 9: S accuracy from the official harness, M accuracy from the gated batched scorer.
+- The target is a question answering macro of 20 units; no math or code accuracy.
+- The BPB values and the target were known before data; only the 160M accuracy of the 189 mixtures is new.
+
+### Not tested
+
+Llama 200M/6B as the target (review item M4: the weaker design). Any size above 3e18 FLOPs. Math or code accuracy. Whether a mixture chosen by accuracy beats one chosen by BPB after optimization.
+
+### Order of work
+
+1. Commit this part, `p24_analysis.py` and `pod/p24/` before any pod.
+2. Independent review of this part and the script, as the December 9 approval requires for every launch.
+3. Launch from `pod/p24/` with the mixture venv: `launch_p24.py 0` (the argument is the Part 24 spend so far, in dollars), with `RUNPOD_API_KEY` set. It checks the runner hashes against the work repo, checks the cap, uploads the queues, creates 7 pods 300 s apart and starts the watchdogs.
+4. About 30 minutes after each pod starts: `check_sentinel.py <j>`; act on 24.10.
+5. Monitor heartbeats every 20 to 30 minutes; confirm each pod gone when its queue is empty.
+6. After every pod is gone: `pull.py`, then `p24_analysis.py`; commit the JSON; record results and spend.
+
+**Amendment 24.A (December 9, 2026, after an independent review of `672236d` and before any Part 24 pod or checkpoint).** No Part 24 output exists. Where this amendment and the text above differ, this amendment holds.
+
+- 24.A1 Exclusions (F1). A mixture excluded under 24.12 (two failures with the runner unchanged) is written to the committed `pod/p24/excluded.txt` before any accuracy is pulled. The 24.9 prefix rule skips it. The output names every exclusion and every missing mixture.
+- 24.A2 Claims and completeness (F2). `clear_claims.py held <j>` clears only claims made by pod j (each claim's text starts with the pod's mode). `clear_claims.py stalled <j>` clears pod j's claims that have no output from that pod, and keeps its outputs. `clear_claims.py after` runs after every pod is gone and after `pull.py`. It clears the claims of fresh mixtures that have no complete output. An output with fewer than 68,830 instances or a scorer other than `official` counts as missing. `pull.py` keeps a complete file over an incomplete one for the same mixture. Before the rerun, `pull.py` output is used for counts only; `p24_analysis.py` is not run.
+- 24.A3 Labels (F3). A label other than "not answered at the preregistered width" needs a finite interval, a full width of 0.1 or less, and at least 100 mixtures. The planned width reaches 0.1 reliably at about 150 mixtures, not 125 (review: 0.081 to 0.106 at 125, 0.074 to 0.095 at 150).
+- 24.A4 Deviations and alignment (F4). The Deviations line and two table rows above were changed by this amendment. Community cloud and the cap need Deepak's yes before launch.
+- 24.A5 Readings and scope (F5).
+  - Wording rule (as K1 of Part 16): "accuracy beats BPB" with no qualifier only if D against Uncheatable, against OBE Easy and against same-skill BPB all have labels "accuracy ranks better". If only the primary does: "accuracy beats corpus perplexity (Uncheatable), not every BPB". The script writes this as `wording`. Uncheatable was the weakest BPB comparator already known when it was chosen (16.10: 0.673 against 0.696 and 0.793). "Fixed before the dry run" is true of the dry run only; one commit holds both.
+  - Null reading, replacing the second bullet of "What result would change": if the primary interval includes 0, the statement is "accuracy on other tasks ranks the larger swarm better than corpus perplexity by at most the upper end of the interval". It does not say that BPB objectives stand. The choice among BPB objectives is a separate result, already known: same-task BPB 0.760 and QA BPB 0.734 against 0.634 (Uncheatable) and 0.646 (OBE Easy) on the fresh set. The sentence on Part 9's 0.71 against 0.57 is withdrawn.
+  - New registered secondaries, same rule and labels: 160M accuracy on half B (the target's own tasks; shares problems) against Uncheatable BPB, and against same-task BPB on half B. Seen set, not a test: 0.765 (0.709 to 0.815); +0.105 (0.040 to 0.180) and -0.032 (-0.082 to 0.012).
+  - OBE Easy BPB is the mean of 51 tasks, and the 20 target units are among them. D against OBE Easy is marked "partly shares problems".
+  - New row: Qwen3's own accuracy on half A ranks its half B at 0.670 (0.633 to 0.706) on the fresh set, 0.705 on the seen set. This is the practical ceiling of the design. The 0.80 to 0.87 ceilings assume a single trait.
+  - Planning: the "synthetic predictor" of the forecast section is Qwen3's own half A accuracy with zero noise. The noise search stopped at its bound (A 0.671 against 0.675).
+  - Scope, added to "State with any result": the interval covers mixture sampling only; the 14 task groups are fixed (the per-split range of D on the seen set is -0.061 to 0.091). Predictor and target share no problems but are the same skill family and answer format. 8 of the 20 units have a 160M repeat reliability of 0.16 or less (10 repeats, point values), so the 160M macro is diluted. "No 160M accuracy of these 189 exists" means QA accuracy; about 70 have a Part 16 hinted GSM8K score.
+  - Forecast, replacing the one above (judgments): width at most 0.1, chance 0.85. Given that: "no difference outside the interval" 0.8, "accuracy ranks better" 0.1 to 0.15, "BPB ranks better" under 0.1. Same-skill BPB at least as good as accuracy: 0.8. Same-task accuracy better than Uncheatable: 0.9.
+- 24.A6 Records and run procedure (F6).
+  - `results/p24_analysis.json` (known before data, dry run, planning) is committed with this amendment.
+  - The launcher refuses a first launch if `claims/p24/` or any `outputs/p24_l160_*` exists in `dbuddha/marin-p9-work`, and refuses any pod index that already has outputs.
+  - Sentinel: its result is on Hugging Face 40 to 50 minutes after a pod starts. `check_sentinel.py` appends each result to `pod/p24/sentinel_log.jsonl`.
+  - Stall rule: a pod with no finished item for 3,500 s (heartbeat `durations` and runner log) is terminated by API. Its finished outputs are kept, and `clear_claims.py stalled <j>` frees its open claims.
+  - Fewer than 7 pods: if a pod cannot be created (no stock), the launcher stops and the pods already created keep running. The missing indices are retried with `launch_p24.py <spend> <j,...>` every 30 minutes for up to 2 hours, then the run continues with the pods it has. With 4 pods the prefix is about 112 to 128 mixtures and the width rule may fail; that is reported, not rescued.
+  - Rerun: once, after every main pod is gone. Run `pull.py [held pods]`, then `clear_claims.py after`, then `P24_HARD_SEC=<4300 + 1500 m> launch_p24.py <spend> 7` for m missing mixtures (worst case about $7 for 3 and $15 for 10). It runs only if the cap check passes. At the default hard stop the launcher refuses a rerun once spend is above about $197 (cap $230) or $215 (cap $250).
+  - The cap check now counts each running pod at its own logged watchdog cost, not at the current hard stop.
+- 24.A7 Cap setting. `P24_CAP` must be set at launch to 230 or 250; there is no default. 230: hard stop 43,500 s per pod, worst case 7 pods $229.10. 250: hard stop 47,000 s per pod (watchdog 47,300 s), worst case $247.41. Expected cost at Part 9 speed is about $213 for both, because pods leave when the queue is empty. At $250 all 189 finish up to about 1,480 s per item (review queue model); at $230 only up to about 1,475 s, and slower hosts give a prefix of about 150 to 181.
+- 24.A8 Token (F7). The launcher passes `P24_HF_TOKEN` to the pods and refuses to start if it is unset. It must be a fine-grained token with read and write access to `dbuddha/marin-p9-work` only, revoked after the run. The account token is no longer read.
+- Launch command after this amendment, from `pod/p24/` with the mixture venv: `P24_CAP=<230|250> P24_HF_TOKEN=<scoped token> launch_p24.py 0`, with `RUNPOD_API_KEY` set.

@@ -1,0 +1,2425 @@
+{
+ "projects_searched": [
+  "belay-wn",
+  "public-alchemy",
+  "amuse",
+  "speedrun",
+  "delphi-midtraining",
+  "marin_moe",
+  "1e22+",
+  "dial_moe",
+  "SSO",
+  "MuonHT",
+  "Ramez",
+  "Lr_datasize",
+  "Switch-Optimizer",
+  "BatchSize",
+  "Hyperball",
+  "optimizer-scaling",
+  "marin"
+ ],
+ "skipped": "eval-only runs (lmeval, evalchemy, mrcr) and Data Belay pretraining arms",
+ "groups": [
+  {
+   "project": "marin",
+   "user": "ahmedah",
+   "key": "llama3_2_1b_grpo",
+   "kind": "rl",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "finished": 1,
+    "failed": 1
+   },
+   "created": [
+    "2026-03-10T05:36:52Z",
+    "2026-03-10T05:40:53Z"
+   ],
+   "names": [
+    "llama3_2_1b_grpo"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "deepseek-r1-distill-qwen-1.5b-math-rl-test-chris#",
+   "kind": "rl",
+   "runs": 4,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 4
+   },
+   "created": [
+    "2025-10-10T20:58:48Z",
+    "2025-10-10T21:02:59Z"
+   ],
+   "names": [
+    "deepseek-r1-distill-qwen-1.5b-math-rl-test-chris-20251010-135604",
+    "deepseek-r1-distill-qwen-1.5b-math-rl-test-chris-20251010-140113"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "llama-1b-math-rl-test-chris#",
+   "kind": "rl",
+   "runs": 7,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 7
+   },
+   "created": [
+    "2025-10-10T17:07:31Z",
+    "2025-10-10T17:10:44Z"
+   ],
+   "names": [
+    "llama-1b-math-rl-test-chris-20251010-100532",
+    "llama-1b-math-rl-test-chris-20251010-100957"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "llama-3.1-8b-instruct-math-rl-test-chris#",
+   "kind": "rl",
+   "runs": 11,
+   "distinct_names": 3,
+   "states": {
+    "crashed": 11
+   },
+   "created": [
+    "2025-10-10T21:05:11Z",
+    "2025-10-10T22:38:35Z"
+   ],
+   "names": [
+    "llama-3.1-8b-instruct-math-rl-test-chris-20251010-140113",
+    "llama-3.1-8b-instruct-math-rl-test-chris-20251010-141541",
+    "llama-3.1-8b-instruct-math-rl-test-chris-20251010-143408"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "llama-3.1-8b-instruct-rl-math-sync",
+   "kind": "rl",
+   "runs": 424,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 424
+   },
+   "created": [
+    "2025-10-10T23:26:54Z",
+    "2025-10-19T20:49:40Z"
+   ],
+   "names": [
+    "llama-3.1-8b-instruct-rl-math-sync"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "llama-3.2-1b-instruct-math-rl-test-chris#",
+   "kind": "rl",
+   "runs": 14,
+   "distinct_names": 5,
+   "states": {
+    "crashed": 14
+   },
+   "created": [
+    "2025-10-10T20:58:53Z",
+    "2025-10-23T04:19:44Z"
+   ],
+   "names": [
+    "llama-3.2-1b-instruct-math-rl-test-chris-20251010-135604",
+    "llama-3.2-1b-instruct-math-rl-test-chris-20251010-140113",
+    "llama-3.2-1b-instruct-math-rl-test-chris-20251010-141541",
+    "llama-3.2-1b-instruct-math-rl-test-chris-20251010-143408",
+    "llama-3.2-1b-instruct-math-rl-test-chris-c2"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "llama-3.2-1b-instruct-rl-math-sync",
+   "kind": "rl",
+   "runs": 419,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 419
+   },
+   "created": [
+    "2025-10-10T23:26:55Z",
+    "2025-10-19T20:48:29Z"
+   ],
+   "names": [
+    "llama-3.2-1b-instruct-rl-math-sync"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "llama3.1_tulu3_sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "killed": 1,
+    "failed": 1
+   },
+   "created": [
+    "2025-11-03T23:33:09Z",
+    "2025-11-03T23:33:57Z"
+   ],
+   "names": [
+    "llama3.1_tulu3_sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "qwen3-1.7b-rl-math-sync",
+   "kind": "rl",
+   "runs": 7,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 7
+   },
+   "created": [
+    "2025-10-10T23:23:51Z",
+    "2025-10-10T23:24:22Z"
+   ],
+   "names": [
+    "qwen3-1.7b-rl-math-sync"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "qwen3-4b-instruct-2507-math-rl-test-chris#",
+   "kind": "rl",
+   "runs": 5,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 5
+   },
+   "created": [
+    "2025-10-10T20:57:51Z",
+    "2025-10-10T20:59:31Z"
+   ],
+   "names": [
+    "qwen3-4b-instruct-2507-math-rl-test-chris-20251010-135604"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "babychousr",
+   "key": "qwen3-8b-math-rl-test-chris#",
+   "kind": "rl",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2025-10-10T21:02:02Z",
+    "2025-10-10T21:02:03Z"
+   ],
+   "names": [
+    "qwen3-8b-math-rl-test-chris-20251010-140113"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-extract-commented-qwen3-0.6b-base-mbpp-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-17T00:14:28Z",
+    "2026-03-17T00:19:02Z"
+   ],
+   "names": [
+    "code-extract-commented-qwen3-0.6b-base-mbpp-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-extract-commented-qwen3-0.6b-base-mbpp-sft-hf",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 5
+   },
+   "created": [
+    "2026-03-17T01:41:59Z",
+    "2026-03-17T02:46:15Z"
+   ],
+   "names": [
+    "code-extract-commented-qwen3-0.6b-base-mbpp-sft-hf"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-extract-plaintext-qwen3-0.6b-base-sft-passk",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 4
+   },
+   "created": [
+    "2026-03-14T22:06:51Z",
+    "2026-03-14T23:48:29Z"
+   ],
+   "names": [
+    "code-extract-plaintext-qwen3-0.6b-base-sft-passk"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-resiliparse-qwen3-0.6b-base-mbpp-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-17T00:14:49Z",
+    "2026-03-17T00:19:28Z"
+   ],
+   "names": [
+    "code-resiliparse-qwen3-0.6b-base-mbpp-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-resiliparse-qwen3-0.6b-base-mbpp-sft-hf",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 5
+   },
+   "created": [
+    "2026-03-17T01:41:59Z",
+    "2026-03-17T02:48:17Z"
+   ],
+   "names": [
+    "code-resiliparse-qwen3-0.6b-base-mbpp-sft-hf"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-resiliparse-qwen3-0.6b-base-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-14T12:02:54Z",
+    "2026-03-14T14:56:12Z"
+   ],
+   "names": [
+    "code-resiliparse-qwen3-0.6b-base-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "code-resiliparse-qwen3-0.6b-base-sft-passk",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 5
+   },
+   "created": [
+    "2026-03-14T22:09:17Z",
+    "2026-03-14T23:42:00Z"
+   ],
+   "names": [
+    "code-resiliparse-qwen3-0.6b-base-sft-passk"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "gsm8k-sft-1e20-qwen3#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 2
+   },
+   "created": [
+    "2026-03-05T08:05:26Z",
+    "2026-03-05T09:14:48Z"
+   ],
+   "names": [
+    "gsm8k-sft-1e20-qwen3-5b47af",
+    "gsm8k-sft-1e20-qwen3-e89008"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "hf_save_steps.value",
+    "optimizer.value.min_lr_ratio",
+    "trainer.value.num_train_steps",
+    "trainer.value.profiler_num_steps",
+    "trainer.value.steps_per_eval"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    12,
+    467
+   ],
+   "metrics_logged": [
+    "mixture/weight/gsm8k_llama3_sft",
+    "train/loss"
+   ],
+   "n_metrics_logged": 2,
+   "spread": {
+    "train/loss": {
+     "n": 2,
+     "values": [
+      1.5611895322799685,
+      0.41388756036758423
+     ],
+     "mean": 0.9875385463237764,
+     "sd": 0.8112650044079448
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "math_multi_v2-gsm8k-qwen3-0.6b-base-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-16T09:16:24Z",
+    "2026-03-16T09:28:58Z"
+   ],
+   "names": [
+    "math_multi_v2-gsm8k-qwen3-0.6b-base-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "mathhelpforum-gsm8k-qwen3-0.6b-base-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-13T23:50:21Z",
+    "2026-03-14T00:00:40Z"
+   ],
+   "names": [
+    "mathhelpforum-gsm8k-qwen3-0.6b-base-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "mathhelpforum-qra-sft-1e20-qwen3#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-03-06T06:40:43Z",
+    "2026-03-06T07:26:22Z"
+   ],
+   "names": [
+    "mathhelpforum-qra-sft-1e20-qwen3-a94f98",
+    "mathhelpforum-qra-sft-1e20-qwen3-c06b54"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b#hraser-kimi-stripped-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T04:01:53Z",
+    "2026-04-01T08:11:28Z"
+   ],
+   "names": [
+    "qwen3-0.6b-rephraser-kimi-stripped-sft-2a6763",
+    "qwen3-0.6b-rephraser-kimi-stripped-sft-910aec"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b#hraser-kimi-think-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T04:06:51Z",
+    "2026-04-01T07:53:33Z"
+   ],
+   "names": [
+    "qwen3-0.6b-rephraser-kimi-think-sft-f7321d",
+    "qwen3-0.6b-rephraser-kimi-think-sft-f98012"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-base-gsm8k-plaintext-sft-vllm",
+   "kind": "sft",
+   "runs": 3,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-14T08:30:50Z",
+    "2026-03-14T11:27:25Z"
+   ],
+   "names": [
+    "qwen3-0.6b-base-gsm8k-plaintext-sft-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-base-qra-plaintext-sft-v2-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-14T08:50:03Z",
+    "2026-03-14T08:57:40Z"
+   ],
+   "names": [
+    "qwen3-0.6b-base-qra-plaintext-sft-v2-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-base-raw-qra-markdown-sft-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-14T14:55:56Z",
+    "2026-03-14T15:03:33Z"
+   ],
+   "names": [
+    "qwen3-0.6b-base-raw-qra-markdown-sft-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-base-resiliparse-sft-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-14T14:53:52Z",
+    "2026-03-14T15:02:57Z"
+   ],
+   "names": [
+    "qwen3-0.6b-base-resiliparse-sft-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-gsm8k-chat-sft-vllm",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 3,
+    "finished": 2
+   },
+   "created": [
+    "2026-03-11T04:56:52Z",
+    "2026-03-11T06:33:47Z"
+   ],
+   "names": [
+    "qwen3-0.6b-gsm8k-chat-sft-vllm"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "cli_configs.value.model_args",
+    "task_configs.value.gsm8k_cot.fewshot_config.samples",
+    "task_configs.value.gsm8k_cot.filter_list",
+    "task_configs.value.gsm8k_cot.metadata.base_url",
+    "task_configs.value.gsm8k_cot.metadata.tokenizer",
+    "task_configs.value.gsm8k_cot.metric_list"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [],
+   "final_steps": [
+    2
+   ],
+   "metrics_logged": [
+    "gsm8k_cot/exact_match,flexible-extract",
+    "gsm8k_cot/exact_match,strict-match",
+    "gsm8k_cot/exact_match_stderr,flexible-extract",
+    "gsm8k_cot/exact_match_stderr,strict-match"
+   ],
+   "n_metrics_logged": 4,
+   "spread": {},
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-gsm8k-plaintext-sft-0shot",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-12T02:15:43Z",
+    "2026-03-12T02:30:48Z"
+   ],
+   "names": [
+    "qwen3-0.6b-gsm8k-plaintext-sft-0shot"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-gsm8k-plaintext-sft-vllm",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 3,
+    "finished": 2
+   },
+   "created": [
+    "2026-03-11T00:49:10Z",
+    "2026-03-11T10:16:41Z"
+   ],
+   "names": [
+    "qwen3-0.6b-gsm8k-plaintext-sft-vllm"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "cli_configs.value.model_args",
+    "task_configs.value.gsm8k_cot.fewshot_config.samples",
+    "task_configs.value.gsm8k_cot.filter_list",
+    "task_configs.value.gsm8k_cot.metadata.base_url",
+    "task_configs.value.gsm8k_cot.metadata.tokenizer",
+    "task_configs.value.gsm8k_cot.metric_list"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [],
+   "final_steps": [
+    2
+   ],
+   "metrics_logged": [
+    "gsm8k_cot/exact_match,flexible-extract",
+    "gsm8k_cot/exact_match,strict-match",
+    "gsm8k_cot/exact_match_stderr,flexible-extract",
+    "gsm8k_cot/exact_match_stderr,strict-match"
+   ],
+   "n_metrics_logged": 4,
+   "spread": {},
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-qra-chat-sft-vllm",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2,
+    "finished": 2
+   },
+   "created": [
+    "2026-03-11T00:46:29Z",
+    "2026-03-11T08:19:17Z"
+   ],
+   "names": [
+    "qwen3-0.6b-qra-chat-sft-vllm"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "cli_configs.value.model_args",
+    "task_configs.value.gsm8k_cot.fewshot_config.samples",
+    "task_configs.value.gsm8k_cot.metadata.base_url",
+    "task_configs.value.gsm8k_cot.metadata.tokenizer",
+    "task_configs.value.gsm8k_cot.metric_list"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [],
+   "final_steps": [
+    2
+   ],
+   "metrics_logged": [
+    "gsm8k_cot/exact_match,flexible-extract",
+    "gsm8k_cot/exact_match,strict-match",
+    "gsm8k_cot/exact_match_stderr,flexible-extract",
+    "gsm8k_cot/exact_match_stderr,strict-match"
+   ],
+   "n_metrics_logged": 4,
+   "spread": {},
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-qra-plaintext-sft-0shot",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2,
+    "finished": 2
+   },
+   "created": [
+    "2026-03-12T02:17:08Z",
+    "2026-03-12T07:38:14Z"
+   ],
+   "names": [
+    "qwen3-0.6b-qra-plaintext-sft-0shot"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "cli_configs.value.model_args",
+    "task_configs.value.gsm8k_cot.fewshot_config.samples",
+    "task_configs.value.gsm8k_cot.filter_list",
+    "task_configs.value.gsm8k_cot.metadata.base_url",
+    "task_configs.value.gsm8k_cot.metadata.tokenizer"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [],
+   "final_steps": [
+    2
+   ],
+   "metrics_logged": [
+    "gsm8k_cot/exact_match,flexible-extract",
+    "gsm8k_cot/exact_match,strict-match",
+    "gsm8k_cot/exact_match_stderr,flexible-extract",
+    "gsm8k_cot/exact_match_stderr,strict-match"
+   ],
+   "n_metrics_logged": 4,
+   "spread": {},
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-qra-plaintext-sft-v2-0shot",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2,
+    "finished": 2
+   },
+   "created": [
+    "2026-03-12T08:15:48Z",
+    "2026-03-12T09:05:50Z"
+   ],
+   "names": [
+    "qwen3-0.6b-qra-plaintext-sft-v2-0shot"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "cli_configs.value.model_args",
+    "task_configs.value.gsm8k_cot.fewshot_config.samples",
+    "task_configs.value.gsm8k_cot.filter_list",
+    "task_configs.value.gsm8k_cot.metadata.base_url",
+    "task_configs.value.gsm8k_cot.metadata.tokenizer",
+    "task_configs.value.gsm8k_cot.metric_list"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [],
+   "final_steps": [
+    2
+   ],
+   "metrics_logged": [
+    "gsm8k_cot/exact_match,flexible-extract",
+    "gsm8k_cot/exact_match,strict-match",
+    "gsm8k_cot/exact_match_stderr,flexible-extract",
+    "gsm8k_cot/exact_match_stderr,strict-match"
+   ],
+   "n_metrics_logged": 4,
+   "spread": {},
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-qra-plaintext-sft-v2-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-12T08:16:23Z",
+    "2026-03-12T08:26:20Z"
+   ],
+   "names": [
+    "qwen3-0.6b-qra-plaintext-sft-v2-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-qra-plaintext-sft-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-11T00:44:10Z",
+    "2026-03-11T00:54:11Z"
+   ],
+   "names": [
+    "qwen3-0.6b-qra-plaintext-sft-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-raw-qra-markdown-sft-0shot",
+   "kind": "sft",
+   "runs": 7,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 4,
+    "finished": 3
+   },
+   "created": [
+    "2026-03-12T08:10:54Z",
+    "2026-03-12T11:24:17Z"
+   ],
+   "names": [
+    "qwen3-0.6b-raw-qra-markdown-sft-0shot"
+   ],
+   "finished_read": 3,
+   "config_diff": [
+    "cli_configs.value.model_args",
+    "task_configs.value.gsm8k_cot.fewshot_config.samples",
+    "task_configs.value.gsm8k_cot.filter_list",
+    "task_configs.value.gsm8k_cot.metadata.base_url",
+    "task_configs.value.gsm8k_cot.metadata.tokenizer",
+    "task_configs.value.gsm8k_cot.metric_list"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [],
+   "final_steps": [
+    2
+   ],
+   "metrics_logged": [
+    "gsm8k_cot/exact_match,flexible-extract",
+    "gsm8k_cot/exact_match,strict-match",
+    "gsm8k_cot/exact_match_stderr,flexible-extract",
+    "gsm8k_cot/exact_match_stderr,strict-match"
+   ],
+   "n_metrics_logged": 4,
+   "spread": {},
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-raw-qra-markdown-sft-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-12T08:04:53Z",
+    "2026-03-12T08:14:31Z"
+   ],
+   "names": [
+    "qwen3-0.6b-raw-qra-markdown-sft-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-resiliparse-sft-0shot",
+   "kind": "sft",
+   "runs": 3,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-12T02:15:40Z",
+    "2026-03-12T03:17:33Z"
+   ],
+   "names": [
+    "qwen3-0.6b-resiliparse-sft-0shot"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-0.6b-resiliparse-sft-vllm",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-03-11T00:45:13Z",
+    "2026-03-11T00:56:56Z"
+   ],
+   "names": [
+    "qwen3-0.6b-resiliparse-sft-vllm"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-1.7b#hraser-kimi-stripped-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T03:49:01Z",
+    "2026-04-01T07:47:26Z"
+   ],
+   "names": [
+    "qwen3-1.7b-rephraser-kimi-stripped-sft-019c8c",
+    "qwen3-1.7b-rephraser-kimi-stripped-sft-5b3958"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-1.7b#hraser-kimi-think-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T03:48:23Z",
+    "2026-04-01T07:46:49Z"
+   ],
+   "names": [
+    "qwen3-1.7b-rephraser-kimi-think-sft-777825",
+    "qwen3-1.7b-rephraser-kimi-think-sft-7f6189"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-4b#hraser-kimi-stripped-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T04:05:52Z",
+    "2026-04-01T07:55:31Z"
+   ],
+   "names": [
+    "qwen3-4b-rephraser-kimi-stripped-sft-2cd21d",
+    "qwen3-4b-rephraser-kimi-stripped-sft-72a21e"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-4b#hraser-kimi-think-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T04:03:44Z",
+    "2026-04-01T07:54:13Z"
+   ],
+   "names": [
+    "qwen3-4b-rephraser-kimi-think-sft-824f49",
+    "qwen3-4b-rephraser-kimi-think-sft-f301f6"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-4b-thinking#hraser-sft-32k-v5#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-02-19T01:03:22Z",
+    "2026-02-19T20:49:49Z"
+   ],
+   "names": [
+    "qwen3-4b-thinking-rephraser-sft-32k-v5-72fd0f",
+    "qwen3-4b-thinking-rephraser-sft-32k-v5-e17272"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-8b#hraser-kimi-stripped-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T03:07:01Z",
+    "2026-04-01T07:46:56Z"
+   ],
+   "names": [
+    "qwen3-8b-rephraser-kimi-stripped-sft-39d3c7",
+    "qwen3-8b-rephraser-kimi-stripped-sft-aa28a4"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "qwen3-8b#hraser-kimi-think-sft#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2026-04-01T02:48:51Z",
+    "2026-04-01T07:55:39Z"
+   ],
+   "names": [
+    "qwen3-8b-rephraser-kimi-think-sft-740315",
+    "qwen3-8b-rephraser-kimi-think-sft-d7222b"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "reeval7-gsm8k-chat-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-09T01:46:07Z",
+    "2026-03-09T01:50:32Z"
+   ],
+   "names": [
+    "reeval7-gsm8k-chat-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "reeval7-gsm8k-plaintext-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-09T01:41:57Z",
+    "2026-03-09T01:46:22Z"
+   ],
+   "names": [
+    "reeval7-gsm8k-plaintext-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "reeval7-qra-chat-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-09T01:40:47Z",
+    "2026-03-09T01:45:14Z"
+   ],
+   "names": [
+    "reeval7-qra-chat-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "reeval7-qra-plaintext-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-09T01:40:33Z",
+    "2026-03-09T01:44:57Z"
+   ],
+   "names": [
+    "reeval7-qra-plaintext-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "michaeljryan",
+   "key": "reeval7-resiliparse-sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-03-09T01:40:33Z",
+    "2026-03-09T01:44:58Z"
+   ],
+   "names": [
+    "reeval7-resiliparse-sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "moojink",
+   "key": "e3956z_sanity_sft_lr4e5_qwen3_1pt7b_chat_format_math#",
+   "kind": "sft",
+   "runs": 3,
+   "distinct_names": 3,
+   "states": {
+    "finished": 1,
+    "failed": 2
+   },
+   "created": [
+    "2026-05-06T08:31:40Z",
+    "2026-05-06T09:24:11Z"
+   ],
+   "names": [
+    "e3956z_sanity_sft_lr4e5_qwen3_1pt7b_chat_format_math-72a32a",
+    "e3956z_sanity_sft_lr4e5_qwen3_1pt7b_chat_format_math-c86895",
+    "e3956z_sanity_sft_lr4e5_qwen3_1pt7b_chat_format_math-e6dbe5"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "moojink",
+   "key": "e3956z_sft_lr4e5_qwen3_1pt7b_qwen3_30ba3b_thinking#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-05-06T00:18:36Z",
+    "2026-05-06T03:21:15Z"
+   ],
+   "names": [
+    "e3956z_sft_lr4e5_qwen3_1pt7b_qwen3_30ba3b_thinking-87a0c2",
+    "e3956z_sft_lr4e5_qwen3_1pt7b_qwen3_30ba3b_thinking-dd87a6"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "moojink",
+   "key": "e3956z_sft_lr8e5_qwen3_1pt7b_qwen3_30ba3b_thinking#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 1,
+    "finished": 1
+   },
+   "created": [
+    "2026-05-06T00:18:37Z",
+    "2026-05-06T03:17:54Z"
+   ],
+   "names": [
+    "e3956z_sft_lr8e5_qwen3_1pt7b_qwen3_30ba3b_thinking-351a62",
+    "e3956z_sft_lr8e5_qwen3_1pt7b_qwen3_30ba3b_thinking-bdbdca"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "moojink",
+   "key": "exp2199d_redo_sft_llama_3_1_8b_instruct_ot3_bsz512_lr4e_5#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-01-28T02:56:45Z",
+    "2026-02-27T16:54:59Z"
+   ],
+   "names": [
+    "exp2199d_redo_sft_llama_3_1_8b_instruct_ot3_bsz512_lr4e_5-378e09",
+    "exp2199d_redo_sft_llama_3_1_8b_instruct_ot3_bsz512_lr4e_5-a09971"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "llama3.1_tulu_mixture_docs_#_nogenericsft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2025-02-17T08:22:04Z",
+    "2025-02-17T08:22:58Z"
+   ],
+   "names": [
+    "llama3.1_tulu_mixture_docs_seed_0_nogenericsft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "llama3.1_tulu_sft_packed_#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2025-02-06T16:53:26Z",
+    "2025-02-06T23:03:46Z"
+   ],
+   "names": [
+    "llama3.1_tulu_sft_packed_seed_0",
+    "llama3.1_tulu_sft_packed_seed_1"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "llama3_tulu_sft_#_shuffle_fixed_tokenizer",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 1,
+   "states": {
+    "finished": 1,
+    "crashed": 2,
+    "failed": 1
+   },
+   "created": [
+    "2025-04-19T00:00:46Z",
+    "2025-04-19T00:24:08Z"
+   ],
+   "names": [
+    "llama3_tulu_sft_seed0_shuffle_fixed_tokenizer"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "olmo2_sft_1e#",
+   "kind": "sft",
+   "runs": 3,
+   "distinct_names": 1,
+   "states": {
+    "finished": 2,
+    "failed": 1
+   },
+   "created": [
+    "2025-03-21T18:14:11Z",
+    "2025-03-29T23:41:30Z"
+   ],
+   "names": [
+    "olmo2_sft_1e-5"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "hf_save_steps.value",
+    "trainer.value.num_train_steps"
+   ],
+   "init_checkpoint_differs": [],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    2999,
+    5999
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 2,
+     "values": [
+      0.433930903673172,
+      0.5655138492584229
+     ],
+     "mean": 0.4997223764657974,
+     "sd": 0.09304319311183136
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "olmo7_072024_sft_4096_3eps#",
+   "kind": "sft",
+   "runs": 3,
+   "distinct_names": 3,
+   "states": {
+    "crashed": 3
+   },
+   "created": [
+    "2024-11-22T18:33:41Z",
+    "2024-11-24T19:52:11Z"
+   ],
+   "names": [
+    "olmo7_072024_sft_4096_3eps-2009db",
+    "olmo7_072024_sft_4096_3eps-81ac89",
+    "olmo7_072024_sft_4096_3eps-d2504f"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "olmo_sft",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 1,
+   "states": {
+    "failed": 1,
+    "crashed": 1
+   },
+   "created": [
+    "2024-09-11T23:02:12Z",
+    "2024-09-12T01:06:21Z"
+   ],
+   "names": [
+    "olmo_sft"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "tulu3_sft_spoonbill_945_lr_1e#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2025-04-05T06:54:18Z",
+    "2025-04-05T06:54:19Z"
+   ],
+   "names": [
+    "tulu3_sft_spoonbill_945_lr_1e-04",
+    "tulu3_sft_spoonbill_945_lr_1e-05"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "tulu3_sft_spoonbill_945_lr_2e#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2025-04-05T06:54:12Z",
+    "2025-04-05T07:37:59Z"
+   ],
+   "names": [
+    "tulu3_sft_spoonbill_945_lr_2e-04",
+    "tulu3_sft_spoonbill_945_lr_2e-05"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "percyliang",
+   "key": "tulu3_sft_synthetic_instruction1#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2025-02-14T00:42:43Z",
+    "2025-02-20T16:42:26Z"
+   ],
+   "names": [
+    "tulu3_sft_synthetic_instruction1-791e8c",
+    "tulu3_sft_synthetic_instruction1-ce1a7f"
+   ]
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "b1-e4-f0.2#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 2
+   },
+   "created": [
+    "2026-11-20T19:32:55Z",
+    "2026-11-20T23:23:29Z"
+   ],
+   "names": [
+    "b1-e4-f0.2-s0-sft-lr1-2026.11.20-3d6423289f6c",
+    "b1-e4-f0.2-s1-sft-lr1-2026.11.20-0fe79cc3a878"
+   ],
+   "finished_read": 2,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 2,
+     "values": [
+      0.5552896857261658,
+      0.5474003553390503
+     ],
+     "mean": 0.551345020532608,
+     "sd": 0.005578599015750445
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "b1-e4-f1#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 2
+   },
+   "created": [
+    "2026-11-20T19:33:54Z",
+    "2026-11-20T23:48:47Z"
+   ],
+   "names": [
+    "b1-e4-f1-s0-sft-lr1-2026.11.20-0cb381b3422c",
+    "b1-e4-f1-s1-sft-lr1-2026.11.20-efc04f8a2ab3"
+   ],
+   "finished_read": 2,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 2,
+     "values": [
+      0.5386087894439697,
+      0.5338086485862732
+     ],
+     "mean": 0.5362087190151215,
+     "sd": 0.003394212151127829
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "cf-e6.9282-f0.8#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 5,
+   "states": {
+    "finished": 5
+   },
+   "created": [
+    "2026-11-21T12:53:31Z",
+    "2026-11-21T13:45:36Z"
+   ],
+   "names": [
+    "cf-e6.9282-f0.8-s3-sft-lr1-2026.11.20-ee9ddd900ffb",
+    "cf-e6.9282-f0.8-s4-sft-lr1-2026.11.20-b0fe9f65ed9d",
+    "cf-e6.9282-f0.8-s5-sft-lr1-2026.11.20-b00a927f4aa4",
+    "cf-e6.9282-f0.8-s6-sft-lr1-2026.11.20-a57cffa26e9d",
+    "cf-e6.9282-f0.8-s7-sft-lr1-2026.11.20-6b9c5e8646d9"
+   ],
+   "finished_read": 5,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 5,
+     "values": [
+      0.5293264389038086,
+      0.5328243970870972,
+      0.5343727469444275,
+      0.5316858291625977,
+      0.5335540175437927
+     ],
+     "mean": 0.5323526859283447,
+     "sd": 0.0019589043223062373
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "cf-e9.79796-f0.2#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 5,
+   "states": {
+    "finished": 5
+   },
+   "created": [
+    "2026-11-21T12:48:27Z",
+    "2026-11-21T13:55:19Z"
+   ],
+   "names": [
+    "cf-e9.79796-f0.2-s3-sft-lr1-2026.11.20-29a76bf4d583",
+    "cf-e9.79796-f0.2-s4-sft-lr1-2026.11.20-38413d20beca",
+    "cf-e9.79796-f0.2-s5-sft-lr1-2026.11.20-62d59172e68d",
+    "cf-e9.79796-f0.2-s6-sft-lr1-2026.11.20-a6fcb7f34c0a",
+    "cf-e9.79796-f0.2-s7-sft-lr1-2026.11.20-1d9a27f9d42a"
+   ],
+   "finished_read": 5,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 5,
+     "values": [
+      0.540550708770752,
+      0.5348418354988098,
+      0.5396172404289246,
+      0.5351231098175049,
+      0.5323947668075562
+     ],
+     "mean": 0.5365055322647094,
+     "sd": 0.0034504909817084702
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "cf1.2x-e9.79796-f0.2#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 5,
+   "states": {
+    "finished": 5
+   },
+   "created": [
+    "2026-11-21T13:22:47Z",
+    "2026-11-21T14:18:35Z"
+   ],
+   "names": [
+    "cf1.2x-e9.79796-f0.2-s3-sft-lr1-2026.11.20-0ea322a1463f",
+    "cf1.2x-e9.79796-f0.2-s4-sft-lr1-2026.11.20-3a14cf6c7387",
+    "cf1.2x-e9.79796-f0.2-s5-sft-lr1-2026.11.20-3d0c2188e860",
+    "cf1.2x-e9.79796-f0.2-s6-sft-lr1-2026.11.20-97de28b75596",
+    "cf1.2x-e9.79796-f0.2-s7-sft-lr1-2026.11.20-fd00de9ef1aa"
+   ],
+   "finished_read": 5,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 5,
+     "values": [
+      0.5315603017807007,
+      0.5260298848152161,
+      0.5300111174583435,
+      0.5310698747634888,
+      0.5321204662322998
+     ],
+     "mean": 0.5301583290100098,
+     "sd": 0.0024347560709448
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "cf32k-e6.9282-f0.8#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 5,
+   "states": {
+    "finished": 5
+   },
+   "created": [
+    "2026-11-21T14:16:43Z",
+    "2026-11-21T15:37:09Z"
+   ],
+   "names": [
+    "cf32k-e6.9282-f0.8-s3-sft-lr1-2026.11.20-52977ea5747a",
+    "cf32k-e6.9282-f0.8-s4-sft-lr1-2026.11.20-9c497e0158cb",
+    "cf32k-e6.9282-f0.8-s5-sft-lr1-2026.11.20-2d6a8f0172e1",
+    "cf32k-e6.9282-f0.8-s6-sft-lr1-2026.11.20-3f11313786ed",
+    "cf32k-e6.9282-f0.8-s7-sft-lr1-2026.11.20-6c5f21a19a91"
+   ],
+   "finished_read": 5,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 5,
+     "values": [
+      0.5351765751838684,
+      0.534473717212677,
+      0.5331603288650513,
+      0.533976137638092,
+      0.5315067768096924
+     ],
+     "mean": 0.5336587071418762,
+     "sd": 0.0014096198059866678
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "pinlinxu",
+   "key": "cf32k-e9.79796-f0.2#-sft-lr1-##",
+   "kind": "sft",
+   "runs": 5,
+   "distinct_names": 5,
+   "states": {
+    "finished": 5
+   },
+   "created": [
+    "2026-11-21T14:43:46Z",
+    "2026-11-21T15:52:41Z"
+   ],
+   "names": [
+    "cf32k-e9.79796-f0.2-s3-sft-lr1-2026.11.20-008d6614a83b",
+    "cf32k-e9.79796-f0.2-s4-sft-lr1-2026.11.20-0d59e2d7545b",
+    "cf32k-e9.79796-f0.2-s5-sft-lr1-2026.11.20-cb83e4e493ce",
+    "cf32k-e9.79796-f0.2-s6-sft-lr1-2026.11.20-26e88fbfb256",
+    "cf32k-e9.79796-f0.2-s7-sft-lr1-2026.11.20-6d83d3e24888"
+   ],
+   "finished_read": 5,
+   "config_diff": [],
+   "init_checkpoint_differs": [
+    "initialize_model_from_checkpoint_path.value"
+   ],
+   "seeds": [
+    "0",
+    "None"
+   ],
+   "final_steps": [
+    762
+   ],
+   "metrics_logged": [
+    "train/loss"
+   ],
+   "n_metrics_logged": 1,
+   "spread": {
+    "train/loss": {
+     "n": 5,
+     "values": [
+      0.5336235761642456,
+      0.5352106094360352,
+      0.537412166595459,
+      0.5367403626441956,
+      0.5375573635101318
+     ],
+     "mean": 0.5361088156700134,
+     "sd": 0.0016717547592542256
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "math500_sft-05)_warmup_versionedvalue(value=0.01)#",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 4,
+   "states": {
+    "crashed": 2,
+    "finished": 2
+   },
+   "created": [
+    "2026-02-20T15:26:14Z",
+    "2026-02-23T22:48:16Z"
+   ],
+   "names": [
+    "math500_sft-05)_warmup_VersionedValue(value=0.01)-059b27",
+    "math500_sft-05)_warmup_VersionedValue(value=0.01)-2fb424",
+    "math500_sft-05)_warmup_VersionedValue(value=0.01)-7265a2",
+    "math500_sft-05)_warmup_VersionedValue(value=0.01)-c7a484"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.train_urls",
+    "data.value.components.Qwen--Qwen3-0-6B.source.validation_urls",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.source.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.source.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.train_urls",
+    "data.value.components.marin-community--marin-8b-base.source.validation_urls"
+   ],
+   "init_checkpoint_differs": [
+    "initialize_from_hf.value"
+   ],
+   "seeds": [
+    "0"
+   ],
+   "final_steps": [
+    999
+   ],
+   "metrics_logged": [
+    "eval/bpb",
+    "eval/loading_time",
+    "eval/loss",
+    "eval/total_time",
+    "train/loss"
+   ],
+   "n_metrics_logged": 5,
+   "spread": {
+    "eval/bpb": {
+     "n": 2,
+     "values": [
+      0.927682101726532,
+      0.6457186937332153
+     ],
+     "mean": 0.7867003977298737,
+     "sd": 0.1993782378385434
+    },
+    "eval/loading_time": {
+     "n": 2,
+     "values": [
+      0.0869511119890376,
+      0.1390280309933587
+     ],
+     "mean": 0.11298957149119815,
+     "sd": 0.03682394257125804
+    },
+    "eval/loss": {
+     "n": 2,
+     "values": [
+      1.563546657562256,
+      1.1343883275985718
+     ],
+     "mean": 1.3489674925804138,
+     "sd": 0.3034607653200151
+    },
+    "eval/total_time": {
+     "n": 2,
+     "values": [
+      4.303824009999516,
+      27.40812483999616
+     ],
+     "mean": 15.855974424997838,
+     "sd": 16.337207791464603
+    },
+    "train/loss": {
+     "n": 2,
+     "values": [
+      0.012973571196198463,
+      0.003876066301018
+     ],
+     "mean": 0.008424818748608232,
+     "sd": 0.0064329074032599175
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "math500_sft-05)_warmup_versionedvalue(value=0.03)#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "finished": 2
+   },
+   "created": [
+    "2026-02-20T15:26:13Z",
+    "2026-02-20T15:35:23Z"
+   ],
+   "names": [
+    "math500_sft-05)_warmup_VersionedValue(value=0.03)-35f92f",
+    "math500_sft-05)_warmup_VersionedValue(value=0.03)-9b485a"
+   ],
+   "finished_read": 2,
+   "config_diff": [
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.train_urls",
+    "data.value.components.Qwen--Qwen3-0-6B.source.validation_urls",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.source.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.source.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.train_urls",
+    "data.value.components.marin-community--marin-8b-base.source.validation_urls"
+   ],
+   "init_checkpoint_differs": [
+    "initialize_from_hf.value"
+   ],
+   "seeds": [
+    "0"
+   ],
+   "final_steps": [
+    999
+   ],
+   "metrics_logged": [
+    "eval/bpb",
+    "eval/loading_time",
+    "eval/loss",
+    "eval/total_time",
+    "train/loss"
+   ],
+   "n_metrics_logged": 5,
+   "spread": {
+    "eval/bpb": {
+     "n": 2,
+     "values": [
+      0.9341119527816772,
+      0.6219523549079895
+     ],
+     "mean": 0.7780321538448334,
+     "sd": 0.22073016846895038
+    },
+    "eval/loading_time": {
+     "n": 2,
+     "values": [
+      0.13871648900112632,
+      0.12208178402215708
+     ],
+     "mean": 0.1303991365116417,
+     "sd": 0.011762512693666774
+    },
+    "eval/loss": {
+     "n": 2,
+     "values": [
+      1.5743380784988403,
+      1.092363953590393
+     ],
+     "mean": 1.3333510160446167,
+     "sd": 0.3408071720792151
+    },
+    "eval/total_time": {
+     "n": 2,
+     "values": [
+      4.289947943999778,
+      27.45068171499952
+     ],
+     "mean": 15.870314829499648,
+     "sd": 16.377111906730196
+    },
+    "train/loss": {
+     "n": 2,
+     "values": [
+      0.010277251712977886,
+      0.005300321150571108
+     ],
+     "mean": 0.007788786431774497,
+     "sd": 0.003519221350172411
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "math500_sft-06)_warmup_versionedvalue(value=0.01)#",
+   "kind": "sft",
+   "runs": 7,
+   "distinct_names": 7,
+   "states": {
+    "crashed": 3,
+    "finished": 4
+   },
+   "created": [
+    "2026-02-20T15:26:17Z",
+    "2026-02-23T22:57:30Z"
+   ],
+   "names": [
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-3f182d",
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-777065",
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-88e272",
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-b64575",
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-eb4c0d",
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-ec1039",
+    "math500_sft-06)_warmup_VersionedValue(value=0.01)-fd353d"
+   ],
+   "finished_read": 4,
+   "config_diff": [
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.train_urls",
+    "data.value.components.Qwen--Qwen3-0-6B.source.validation_urls",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.source.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.source.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.train_urls",
+    "data.value.components.marin-community--marin-8b-base.source.validation_urls"
+   ],
+   "init_checkpoint_differs": [
+    "initialize_from_hf.value"
+   ],
+   "seeds": [
+    "0"
+   ],
+   "final_steps": [
+    999
+   ],
+   "metrics_logged": [
+    "eval/bpb",
+    "eval/loading_time",
+    "eval/loss",
+    "eval/total_time",
+    "train/loss"
+   ],
+   "n_metrics_logged": 5,
+   "spread": {
+    "eval/bpb": {
+     "n": 4,
+     "values": [
+      0.7335484623908997,
+      0.469570517539978,
+      0.547225296497345,
+      0.9459238052368164
+     ],
+     "mean": 0.6740670204162598,
+     "sd": 0.21240825157206442
+    },
+    "eval/loading_time": {
+     "n": 4,
+     "values": [
+      0.16050064402224962,
+      0.10661697099203592,
+      0.10665499497554264,
+      0.08730533999550971
+     ],
+     "mean": 0.11526948749633448,
+     "sd": 0.03150093432142216
+    },
+    "eval/loss": {
+     "n": 4,
+     "values": [
+      1.2881635427474976,
+      0.7908575534820557,
+      0.9597316384315492,
+      1.5934507846832275
+     ],
+     "mean": 1.1580508798360825,
+     "sd": 0.35621334553934897
+    },
+    "eval/total_time": {
+     "n": 4,
+     "values": [
+      27.30887716900179,
+      4.252009985000768,
+      27.457090801995943,
+      4.633395848999498
+     ],
+     "mean": 15.9128434512495,
+     "sd": 13.245630810835362
+    },
+    "train/loss": {
+     "n": 4,
+     "values": [
+      0.004144239705055952,
+      0.3961215317249298,
+      0.338845819234848,
+      0.02583540230989456
+     ],
+     "mean": 0.1912367482436821,
+     "sd": 0.2050426169759327
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "math500_sft-06)_warmup_versionedvalue(value=0.03)#",
+   "kind": "sft",
+   "runs": 4,
+   "distinct_names": 4,
+   "states": {
+    "finished": 4
+   },
+   "created": [
+    "2026-02-20T15:26:08Z",
+    "2026-02-20T15:30:46Z"
+   ],
+   "names": [
+    "math500_sft-06)_warmup_VersionedValue(value=0.03)-1ce440",
+    "math500_sft-06)_warmup_VersionedValue(value=0.03)-3837f2",
+    "math500_sft-06)_warmup_VersionedValue(value=0.03)-3d2e8d",
+    "math500_sft-06)_warmup_VersionedValue(value=0.03)-5140d9"
+   ],
+   "finished_read": 4,
+   "config_diff": [
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.chat_template_kwargs",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.mask_user_turns",
+    "data.value.components.Qwen--Qwen3-0-6B.source.format.messages_field",
+    "data.value.components.Qwen--Qwen3-0-6B.source.train_urls",
+    "data.value.components.Qwen--Qwen3-0-6B.source.validation_urls",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template",
+    "data.value.components.marin-community--marin-8b-base.source.format.chat_template_kwargs",
+    "data.value.components.marin-community--marin-8b-base.source.format.mask_user_turns",
+    "data.value.components.marin-community--marin-8b-base.source.format.messages_field",
+    "data.value.components.marin-community--marin-8b-base.source.train_urls",
+    "data.value.components.marin-community--marin-8b-base.source.validation_urls"
+   ],
+   "init_checkpoint_differs": [
+    "initialize_from_hf.value"
+   ],
+   "seeds": [
+    "0"
+   ],
+   "final_steps": [
+    999
+   ],
+   "metrics_logged": [
+    "eval/bpb",
+    "eval/loading_time",
+    "eval/loss",
+    "eval/total_time",
+    "train/loss"
+   ],
+   "n_metrics_logged": 5,
+   "spread": {
+    "eval/bpb": {
+     "n": 4,
+     "values": [
+      0.4676348865032196,
+      0.5434924960136414,
+      0.937397003173828,
+      0.7135088443756104
+     ],
+     "mean": 0.6655083075165749,
+     "sd": 0.20838207165781322
+    },
+    "eval/loading_time": {
+     "n": 4,
+     "values": [
+      0.0999179400007506,
+      0.14970437998272246,
+      0.11678616901190252,
+      0.410047586001383
+     ],
+     "mean": 0.19411401874918965,
+     "sd": 0.14543270961536384
+    },
+    "eval/loss": {
+     "n": 4,
+     "values": [
+      0.7875898480415344,
+      0.9532397389411926,
+      1.57918381690979,
+      1.2531038522720337
+     ],
+     "mean": 1.1432793140411377,
+     "sd": 0.348666125467735
+    },
+    "eval/total_time": {
+     "n": 4,
+     "values": [
+      4.246776264000118,
+      27.351865286000248,
+      4.264963216999604,
+      27.70737355700021
+     ],
+     "mean": 15.892744581000045,
+     "sd": 13.437891484677063
+    },
+    "train/loss": {
+     "n": 4,
+     "values": [
+      0.3997287154197693,
+      0.3394758403301239,
+      0.028826545923948288,
+      0.004949616268277168
+     ],
+     "mean": 0.19324517948552966,
+     "sd": 0.2053513760789159
+    }
+   },
+   "same_config_repeat": false
+  },
+  {
+   "project": "marin",
+   "user": "rohithk",
+   "key": "math500_sft-07)_warmup_versionedvalue(value=0.01)#",
+   "kind": "sft",
+   "runs": 2,
+   "distinct_names": 2,
+   "states": {
+    "crashed": 2
+   },
+   "created": [
+    "2026-02-23T23:50:21Z",
+    "2026-02-24T01:55:29Z"
+   ],
+   "names": [
+    "math500_sft-07)_warmup_VersionedValue(value=0.01)-1dc261",
+    "math500_sft-07)_warmup_VersionedValue(value=0.01)-3c0303"
+   ]
+  }
+ ],
+ "keyword_singletons": {
+  "marin": [
+   "exp_repro_mini_coder_sft_qwen3_1_7b_v5p32-9dd26d",
+   "exp_repro_mini_coder_sft_qwen3_1_7b_v5p8-a57848",
+   "exp_repro_mini_coder_sft_qwen3_1_7b_v6e8-31e60b",
+   "llama3.1_8b_nemotron_post_training_v1_sft_seed1-11a61e",
+   "llama3_tulu_sft_seed0_1e-4_lr",
+   "train_lm_llama3_tulu_sft_seed0",
+   "train_lm_llama3_tulu_sft_seed0_shuffle_feistel",
+   "tulu3_llama3_sft_seed1-cf2360",
+   "tulu_sft_reprod-a30fa0",
+   "b1-e0-f0.2-s0-sft-lr1-2026.11.20-acbbd5884304",
+   "b1-e0.5-f0.2-s0-sft-lr1-2026.11.20-646323564fa9",
+   "b1-e1-f0.2-s0-sft-lr1-2026.11.20-1e8aedc89d55",
+   "b1-e1-f0.6-s0-sft-lr1-2026.11.20-83b0917e16d7",
+   "b1-e12-f0.2-s0-sft-lr1-2026.11.20-8e26c1f629fc",
+   "b1-e16-f0.2-s0-sft-lr1-2026.11.20-55f6b866b965",
+   "b1-e2-f0.2-s0-sft-lr1-2026.11.20-a09b95e1df25",
+   "b1-e2-f0.6-s0-sft-lr1-2026.11.20-692bb450fe07",
+   "b1-e3-f0.2-s0-sft-lr1-2026.11.20-9126eb536c33",
+   "b1-e4-f0-s0-sft-lr1-2026.11.20-cedfbbffe31b",
+   "b1-e4-f0.2-s0-sft-lr0.1-2026.11.20-c5d54c186b28",
+   "b1-e4-f0.2-s0-sft-lr0.3-2026.11.20-e6ea572d107f",
+   "b1-e4-f0.4-s0-sft-lr1-2026.11.20-981b9719a0bc",
+   "b1-e4-f1-s0-sft-lr0.1-2026.11.20-493b9fbe8a3c",
+   "b1-e4-f1-s0-sft-lr0.3-2026.11.20-ad020b9324d2",
+   "b1-e6-f0.2-s0-sft-lr1-2026.11.20-fbe0f75905f5",
+   "b1-e8-f0.2-s0-sft-lr1-2026.11.20-a3e3cfc894ed",
+   "b1-e8-f0.6-s0-sft-lr1-2026.11.20-ae5146a6f5f9",
+   "b1-e8-f0.85-s0-sft-lr1-2026.11.20-f3373b85fc35",
+   "b2-e16-f0-s0-sft-lr1-2026.11.20-31909ec909c6",
+   "b2-e6-f0.65-s0-sft-lr1-2026.11.20-c6d9b763e4c0",
+   "b2-e6.9282-f0.2-s0-sft-lr1-2026.11.20-dde452e16dd1",
+   "b2-e6.9282-f0.8-s0-sft-lr1-2026.11.20-c0b216d2f229",
+   "b2-e8-f0.2-s2-sft-lr1-2026.11.20-e6eb3e8b9144",
+   "b2-e8-f0.6-s2-sft-lr1-2026.11.20-ce246e5715bd",
+   "b2-e9.79796-f0.2-s0-sft-lr1-2026.11.20-0e55d92e93c5",
+   "b2-e9.79796-f0.65-s0-sft-lr1-2026.11.20-6bf9a7f2eb36"
+  ]
+ },
+ "snowball_controls": {
+  "pr": "marin-community/marin#10740 (MERGED, merge cb3dc147dc)",
+  "seed": 20261020,
+  "replicates_share_one_seed": true,
+  "control_commit": "648b5687f0",
+  "pin_revision": "2026.11.06.1",
+  "pins": {
+   "speed-short": 5,
+   "data-short": 4,
+   "speed-medium": 4,
+   "learning-medium": 4,
+   "speed-long": 4
+  },
+  "n_controls": 21,
+  "expected_names": [
+   "speed-short-648b5687f0-r0",
+   "speed-short-648b5687f0-r1",
+   "speed-short-648b5687f0-r2",
+   "speed-short-648b5687f0-r3",
+   "speed-short-648b5687f0-r4",
+   "data-short-648b5687f0-r0",
+   "data-short-648b5687f0-r1",
+   "data-short-648b5687f0-r2",
+   "data-short-648b5687f0-r3",
+   "speed-medium-648b5687f0-r0",
+   "speed-medium-648b5687f0-r1",
+   "speed-medium-648b5687f0-r2",
+   "speed-medium-648b5687f0-r3",
+   "learning-medium-648b5687f0-r0",
+   "learning-medium-648b5687f0-r1",
+   "learning-medium-648b5687f0-r2",
+   "learning-medium-648b5687f0-r3",
+   "speed-long-648b5687f0-r0",
+   "speed-long-648b5687f0-r1",
+   "speed-long-648b5687f0-r2",
+   "speed-long-648b5687f0-r3"
+  ],
+  "wandb_project": "marin-community/marin-snowball-rl",
+  "wandb_project_public": false,
+  "public_runs_with_commit_in_name": {}
+ },
+ "hf_e6_pair": {
+  "open-athena/Snowball-67B-A2B-Math-RL-E6-Step20-Repaired": {
+   "wandb_links": [],
+   "arm": "E6 original",
+   "step": "20",
+   "router_state": "SFT router-bias repaired; exact evaluated artifact",
+   "aime24_math500_olympiadbench": [
+    26.0,
+    76.8,
+    22.67
+   ],
+   "source_artifact": "s3://marin-us-east-02a/marin/diagnostics/snowball-bias-transplant-20260805/e6-s20-sftbias/policy/",
+   "issue": "https://github.com/marin-community/marin/issues/7786",
+   "evidence": "https://huggingface.co/datasets/penfever/snowball-67b-a2b-math-rl-artifacts"
+  },
+  "open-athena/Snowball-67B-A2B-Math-RL-E6-Repro-Step20": {
+   "wandb_links": [],
+   "arm": "E6 reproduction A",
+   "step": "20",
+   "router_state": "Frozen router bias",
+   "aime24_math500_olympiadbench": [
+    19.67,
+    73.6,
+    20.0
+   ],
+   "source_artifact": "s3://marin-us-east-02a/iris/rl-snowball-e6-rno2a-rlvrmath-grug-67b-a-20260812-150653-98cb43/exports/global_step_20/policy/",
+   "issue": "https://github.com/marin-community/marin/issues/7786",
+   "evidence": "https://huggingface.co/datasets/penfever/snowball-67b-a2b-math-rl-artifacts"
+  },
+  "comparison": {
+   "repro_minus_original": [
+    -6.33,
+    -3.2,
+    -2.67
+   ],
+   "evidence_rows": [
+    "| E6 \u2014 `snowball-e6-s20-sftbias` (RLVR-MATH, step 20, query-bias transplant) | **26.00** \u00b1 2.20 | **76.80** \u00b1 1.89 | **22.67** \u00b1 1.03 | aime24/math500 `EVAL_RESULTS.md` (2026-08-07 snapshot); olympiadbench re-eval `20260818-192833-snowball-e6-s20-sftbias-olympiadbench-0f68` (10 reps, `accuracy_avg`) |",
+    "| E6 reproduction \u2014 `snowball-e6-repro-step20` (run A, `rl-snowball-e6-repro-a-\u2026-20260812-150653`, query bias unfrozen, no transplant) | 19.67 \u00b1 1.10 | 73.60 \u00b1 1.97 | 20.00 \u00b1 1.49 | aime24/math500 `s3://marin-us-east-02a/marin/evals/20260813-193006-snowball-e6-repro-step20-{aime24-5b71,math500-9be6}/`; olympiadbench re-eval `20260818-192837-snowball-e6-repro-step20-olympiadbench-b064` (10 reps) |",
+    "| E6 original step 5 (RLVR-MATH + unregularized GRPO, mutable router; repaired export) | 20.33 \u00b1 2.08 | 71.80 \u00b1 2.01 | 16.33 \u00b1 1.10 | `\u2026/20260822-152451-snowball-e6-step5-repaired-*/` |",
+    "| E6 original step 10 (as above) | 25.33 \u00b1 1.43 | 74.00 \u00b1 1.96 | 19.33 \u00b1 1.03 | `\u2026/20260822-152454-snowball-e6-step10-repaired-*/` |",
+    "| E6 original step 15 (as above) | 27.33 \u00b1 1.87 | 78.40 \u00b1 1.84 | 19.67 \u00b1 1.20 | `\u2026/20260822-152458-snowball-e6-step15-repaired-*/` |"
+   ],
+   "same_config_repeat": false,
+   "why": "the cards give different router-bias handling (original: SFT router-bias repaired by transplant; repro: frozen router bias), so the pair confounds run-to-run noise with the router fix; n=1 per arm, no seed spread"
+  }
+ }
+}

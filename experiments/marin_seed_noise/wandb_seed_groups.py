@@ -12,7 +12,7 @@ HERE = Path(__file__).parent
 METRICS = ["eval/uncheatable_eval/macro_bpb", "eval/paloma/macro_bpb", "eval_dropless/uncheatable_eval/macro_bpb"]
 SKIP_USERS = {"moojink"}
 SKIP_PREFIX = ("evalchemy", "olmo-base-eval")
-SEED = r"(seed[_-]?\d+|trainer[_-]?\d+|dup[-_]seed\d+[-_]?|[-_]\d{8}\b|-[0-9a-f]{6}$|\d{4}\.\d{2}\.\d{2})"
+SEED = r"(seed[_-]?\d+|trainer[_-]?\d+|dup[-_]seed\d+[-_]?|[-_]\d{8}\b|-[0-9a-f]{6}$|\d{4}\.\d{2}\.\d{2}|-s\d+(?=(-[a-z]+)?$))"
 IGNORE = re.compile(r"seed|(^|\.)id$|path|name|wandb|git_|cache_dir|tmp|checkpoint|hf_|load_|tracker|run_id|tags|group|notes|_dirty|output|ray|resume|uuid", re.I)
 Z = 1.96 + 0.84
 
@@ -54,7 +54,7 @@ def compute(s, c):
 
 groups = collections.defaultdict(list)
 for project in ["marin_moe", "marin"]:
-    for pat in ["seed", "dup|repeat|replicate|rerun|noise|twin"]:
+    for pat in ["seed", "dup|repeat|replicate|rerun|noise|twin", "-s[0-9]+(-[a-z]+)?$"]:
         for r in runs(project, {"display_name": {"$regex": pat}, "state": "finished"}):
             u = (r["user"] or {}).get("username")
             if u in SKIP_USERS or r["displayName"].startswith(SKIP_PREFIX):
