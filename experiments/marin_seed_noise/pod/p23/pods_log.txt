@@ -1,0 +1,1 @@
+q7lal8ityfvn8v mode E arm C 1xH100 rate 4.39 start 2026-12-10T09:45:01Z hard 5400s watchdog to 1796901601 rerun False
