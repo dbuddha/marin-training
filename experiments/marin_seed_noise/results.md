@@ -635,6 +635,18 @@ Script `two_stage_baseline_20b.py` (Marin's `fit_two_stage_baseline` at `608b301
 
 What this means for Marin: the BPB two-stage baseline does not change the reading of Marin's December 2 OlympiadBench table. On Mochi its point forecast is farther off than the hinted forecasts, as on Delphi (Part 20A), but our bands do not separate them. Post hoc check (independent review): public W&B run `mochi-tail-ab-390251-20261125` (`marin_moe`, group `moe-hero-ep-checkpoint-eval`) logs Mochi base dropless Paloma macro BPB 0.7266. The dropless power law forecasts 0.7478, and the link at the observed BPB gives 0.127 against 0.377, so 0.249 of the 0.266 error is the link from BPB to accuracy. On the held-out rung the split is the same. Marin can decide the ranking in minutes with its per-problem records and its paired bootstrap.
 
+## Part 23: port gate on Calvin's 3e18 seed grid (December 10, GPU, under $1; not run, setup)
+
+Protocol Part 23 with Amendment 23.A (Secure Cloud, $60 cap, no person present). Launcher `pod/p23/launch_p23.py` (ba3b237); output `results/p23_gate_e.json` and `pod/p23/pods_log.txt` (18f4a01).
+
+**Label: not run (setup).** Gates E1 and E2 produced no score, pod R was not launched, and there was no rerun. This says nothing about whether the port reproduces Calvin's runs.
+
+- Pod E (1 H100, Secure Cloud, $4.39 an hour) installed Marin's tree `e68866d43` with its lockfile and `--extra gpu`, saw the GPU and built the Uncheatable caches. Both evals then stopped at trainer init with `JaxRuntimeError: INTERNAL: RET_CHECK failure ... dnn_support != nullptr`.
+- Cause, from the logs: the lockfile installs two cuDNN wheels, `nvidia-cudnn-cu12` 9.10.2 (pulled in by torch 2.10.0) and `nvidia-cudnn-cu13` 9.19 (for the jax CUDA 13 plugin). Both ship `libcudnn.so.9`; the pod loaded 9.10.2, and jax 0.10.0 was built against 9.12. The mismatch line was already in the setup log, but the setup check only tested that jax sees a GPU.
+- 23.8 allows a rerun only for a pod, download or storage failure with the scripts unchanged. This failure repeats with the same lockfile, and a fix is a code change, so Amendment 23.A ends the part here.
+- Spend: at most $0.88 (pod created 09:45:01 UTC, gone by 09:57:03 UTC). All Part 23 pods are gone.
+- A fix (install `nvidia-cudnn-cu12` 9.12 or later after `uv sync`, and fail the setup check on any cuDNN mismatch line) would need a new amendment and Deepak's yes. The method and gate bands would not change; pod E would cost about $1 to $7 again.
+
 ## Part 24: Llama 160M accuracy against BPB, ranking Qwen3 360M accuracy (December 9 to 10, GPU, $349)
 
 Protocol Part 24 with Amendments 24.A to 24.D, all committed before any accuracy was read. `p24_analysis.py` (unchanged since `1d44d6a`), `results/p24_units.json`, `results/p24_analysis.json` section `final` (`c663634`). 11 Secure Cloud H100 pods. This part tests question P1 (is corpus perplexity enough to choose mixtures for downstream accuracy?) for one step: Llama 160M/1.2B decides, Qwen3 360M/1.6B accuracy is the target, and predictor and target use task halves that share no problems.

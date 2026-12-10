@@ -1,0 +1,4639 @@
+{
+ "data": {
+  "auto_build_caches": false,
+  "block_cross_document_attention": true,
+  "cache_catalog": null,
+  "cache_dir": null,
+  "cache_options": {
+   "batch_size": 128
+  },
+  "chat_template": null,
+  "components": {
+   "dolma3_arxiv": {
+    "cache_dir": "gs://marin-us-east5/tokenized/dolma/arxiv-07a51f",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/dolma/arxiv-07a51f",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "arxiv",
+      "source_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "arxiv",
+     "source_runtime_cache"
+    ]
+   },
+   "dolma3_cc/art_and_design_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/art_and_design_high-8fd3f7",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/art_and_design_high-8fd3f7",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/art_and_design_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/art_and_design_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/art_and_design_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/art_and_design_low-f75d57",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/art_and_design_low-f75d57",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/art_and_design_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/art_and_design_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/crime_and_law_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/crime_and_law_high-d1e71b",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/crime_and_law_high-d1e71b",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/crime_and_law_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/crime_and_law_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/crime_and_law_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/crime_and_law_low-c5231a",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/crime_and_law_low-c5231a",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/crime_and_law_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/crime_and_law_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/education_and_jobs_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/education_and_jobs_high-fd5aa1",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/education_and_jobs_high-fd5aa1",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/education_and_jobs_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/education_and_jobs_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/education_and_jobs_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/education_and_jobs_low-6d3fc9",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/education_and_jobs_low-6d3fc9",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/education_and_jobs_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/education_and_jobs_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/electronics_and_hardware_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/electronics_and_hardware_high-c901ee",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/electronics_and_hardware_high-c901ee",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/electronics_and_hardware_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/electronics_and_hardware_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/electronics_and_hardware_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/electronics_and_hardware_low-35ef64",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/electronics_and_hardware_low-35ef64",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/electronics_and_hardware_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/electronics_and_hardware_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/entertainment_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/entertainment_high-a099bb",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/entertainment_high-a099bb",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/entertainment_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/entertainment_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/entertainment_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/entertainment_low-952a40",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/entertainment_low-952a40",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/entertainment_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/entertainment_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/finance_and_business_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/finance_and_business_high-71c684",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/finance_and_business_high-71c684",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/finance_and_business_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/finance_and_business_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/finance_and_business_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/finance_and_business_low-fe69a6",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/finance_and_business_low-fe69a6",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/finance_and_business_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/finance_and_business_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/food_and_dining_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/food_and_dining_high-103e51",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/food_and_dining_high-103e51",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/food_and_dining_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/food_and_dining_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/food_and_dining_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/food_and_dining_low-f491f1",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/food_and_dining_low-f491f1",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/food_and_dining_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/food_and_dining_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/games_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/games_high-4762ec",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/games_high-4762ec",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/games_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/games_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/games_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/games_low-a8fdde",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/games_low-a8fdde",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/games_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/games_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/health_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/health_high-d28699",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/health_high-d28699",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/health_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/health_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/health_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/health_low-d93c8a",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/health_low-d93c8a",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/health_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/health_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/history_and_geography_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/history_and_geography_high-b49626",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/history_and_geography_high-b49626",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/history_and_geography_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/history_and_geography_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/history_and_geography_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/history_and_geography_low-979799",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/history_and_geography_low-979799",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/history_and_geography_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/history_and_geography_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/industrial_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/industrial_high-818b37",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/industrial_high-818b37",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/industrial_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/industrial_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/industrial_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/industrial_low-dbd530",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/industrial_low-dbd530",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/industrial_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/industrial_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/literature_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/literature_high-bddf01",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/literature_high-bddf01",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/literature_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/literature_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/literature_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/literature_low-a7a06c",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/literature_low-a7a06c",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/literature_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/literature_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/science_math_and_technology_high": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/science_math_and_technology_high-8c6157",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/science_math_and_technology_high-8c6157",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/science_math_and_technology_high",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/science_math_and_technology_high",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_cc/science_math_and_technology_low": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/science_math_and_technology_low-f3e030",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/science_math_and_technology_low-f3e030",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_cc/science_math_and_technology_low",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_cc/science_math_and_technology_low",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_finemath_3plus": {
+    "cache_dir": "gs://marin-us-east5/tokenized/finemath_3_plus-a26b0f",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/finemath_3_plus-a26b0f",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "finemath_3plus",
+      "source_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "finemath_3plus",
+     "source_runtime_cache"
+    ]
+   },
+   "dolma3_stack_edu": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_stack_edu-a7297b",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_stack_edu-a7297b",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolma3_stack_edu",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolma3_stack_edu",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolma3_wikipedia": {
+    "cache_dir": "gs://marin-us-east5/tokenized/dolma/wiki-212315",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/dolma/wiki-212315",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "wikipedia",
+      "source_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "wikipedia",
+     "source_runtime_cache"
+    ]
+   },
+   "dolmino_common_crawl_hq": {
+    "components": {
+     "common_crawl_hq/19_adult_content": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_adult_content-986941",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_adult_content-986941",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_adult_content",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_adult_content",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_art_and_design": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_art_and_design-140701",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_art_and_design-140701",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_art_and_design",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_art_and_design",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_crime_and_law": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_crime_and_law-7d7fdc",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_crime_and_law-7d7fdc",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_crime_and_law",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_crime_and_law",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_education_and_jobs": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_education_and_jobs-90ee22",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_education_and_jobs-90ee22",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_education_and_jobs",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_education_and_jobs",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_electronics_and_hardware": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_electronics_and_hardware-39f802",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_electronics_and_hardware-39f802",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_electronics_and_hardware",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_electronics_and_hardware",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_entertainment": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_entertainment-ae89d3",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_entertainment-ae89d3",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_entertainment",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_entertainment",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_fashion_and_beauty": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_fashion_and_beauty-b5d2e1",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_fashion_and_beauty-b5d2e1",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_fashion_and_beauty",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_fashion_and_beauty",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_finance_and_business": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_finance_and_business-20e87b",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_finance_and_business-20e87b",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_finance_and_business",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_finance_and_business",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_food_and_dining": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_food_and_dining-d57db7",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_food_and_dining-d57db7",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_food_and_dining",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_food_and_dining",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_games": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_games-9e426a",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_games-9e426a",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_games",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_games",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_health": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_health-4a7919",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_health-4a7919",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_health",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_health",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_history_and_geography": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_history_and_geography-a181cb",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_history_and_geography-a181cb",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_history_and_geography",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_history_and_geography",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_home_and_hobbies": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_home_and_hobbies-52899e",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_home_and_hobbies-52899e",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_home_and_hobbies",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_home_and_hobbies",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_industrial": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_industrial-365cbc",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_industrial-365cbc",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_industrial",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_industrial",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_literature": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_literature-8f2b65",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_literature-8f2b65",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_literature",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_literature",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_politics": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_politics-f0c570",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_politics-f0c570",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_politics",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_politics",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_religion": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_religion-f71c2c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_religion-f71c2c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_religion",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_religion",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_science_math_and_technology": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_science_math_and_technology-9676a0",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_science_math_and_technology-9676a0",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_science_math_and_technology",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_science_math_and_technology",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_social_life": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_social_life-e01f54",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_social_life-e01f54",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_social_life",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_social_life",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_software": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_software-e41483",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_software-e41483",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_software",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_software",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_software_development": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_software_development-12bde0",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_software_development-12bde0",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_software_development",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_software_development",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_sports_and_fitness": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_sports_and_fitness-55671d",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_sports_and_fitness-55671d",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_sports_and_fitness",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_sports_and_fitness",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_transportation": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_transportation-8ef6d4",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_transportation-8ef6d4",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_transportation",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_transportation",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/19_travel_and_tourism": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_travel_and_tourism-0b507c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_travel_and_tourism-0b507c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/19_travel_and_tourism",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/19_travel_and_tourism",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_adult_content": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_adult_content-60c0fc",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_adult_content-60c0fc",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_adult_content",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_adult_content",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_art_and_design": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_art_and_design-f6c229",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_art_and_design-f6c229",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_art_and_design",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_art_and_design",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_crime_and_law": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_crime_and_law-08910c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_crime_and_law-08910c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_crime_and_law",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_crime_and_law",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_education_and_jobs": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_education_and_jobs-6b6514",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_education_and_jobs-6b6514",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_education_and_jobs",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_education_and_jobs",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_electronics_and_hardware": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_electronics_and_hardware-78eb1c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_electronics_and_hardware-78eb1c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_electronics_and_hardware",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_electronics_and_hardware",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_entertainment": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_entertainment-1c2777",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_entertainment-1c2777",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_entertainment",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_entertainment",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_fashion_and_beauty": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_fashion_and_beauty-ec1192",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_fashion_and_beauty-ec1192",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_fashion_and_beauty",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_fashion_and_beauty",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_finance_and_business": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_finance_and_business-edf4dd",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_finance_and_business-edf4dd",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_finance_and_business",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_finance_and_business",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_food_and_dining": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_food_and_dining-495c5e",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_food_and_dining-495c5e",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_food_and_dining",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_food_and_dining",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_games": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_games-a5427f",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_games-a5427f",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_games",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_games",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_health": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_health-50e664",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_health-50e664",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_health",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_health",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_history_and_geography": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_history_and_geography-40625e",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_history_and_geography-40625e",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_history_and_geography",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_history_and_geography",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_home_and_hobbies": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_home_and_hobbies-ea57b3",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_home_and_hobbies-ea57b3",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_home_and_hobbies",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_home_and_hobbies",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_industrial": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_industrial-89e820",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_industrial-89e820",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_industrial",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_industrial",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_literature": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_literature-1d4132",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_literature-1d4132",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_literature",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_literature",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_politics": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_politics-6b2fc1",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_politics-6b2fc1",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_politics",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_politics",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_religion": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_religion-553dce",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_religion-553dce",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_religion",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_religion",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_science_math_and_technology": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_science_math_and_technology-8be542",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_science_math_and_technology-8be542",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_science_math_and_technology",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_science_math_and_technology",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_social_life": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_social_life-f4a77b",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_social_life-f4a77b",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_social_life",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_social_life",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_software": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_software-2eaab8",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_software-2eaab8",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_software",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_software",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_software_development": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_software_development-bf8388",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_software_development-bf8388",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_software_development",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_software_development",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_sports_and_fitness": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_sports_and_fitness-32a5cd",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_sports_and_fitness-32a5cd",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_sports_and_fitness",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_sports_and_fitness",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_transportation": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_transportation-77fd33",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_transportation-77fd33",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_transportation",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_transportation",
+       "source_runtime_cache"
+      ]
+     },
+     "common_crawl_hq/20_travel_and_tourism": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_travel_and_tourism-9b2bb7",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_travel_and_tourism-9b2bb7",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "common_crawl_hq/20_travel_and_tourism",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "common_crawl_hq/20_travel_and_tourism",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "common_crawl_hq/19_adult_content": 8381037655,
+     "common_crawl_hq/19_art_and_design": 15937673069,
+     "common_crawl_hq/19_crime_and_law": 20391917102,
+     "common_crawl_hq/19_education_and_jobs": 30615268029,
+     "common_crawl_hq/19_electronics_and_hardware": 16526336822,
+     "common_crawl_hq/19_entertainment": 56934318529,
+     "common_crawl_hq/19_fashion_and_beauty": 20618718869,
+     "common_crawl_hq/19_finance_and_business": 58201301469,
+     "common_crawl_hq/19_food_and_dining": 19260774360,
+     "common_crawl_hq/19_games": 29277676675,
+     "common_crawl_hq/19_health": 54309609972,
+     "common_crawl_hq/19_history_and_geography": 20016567948,
+     "common_crawl_hq/19_home_and_hobbies": 54804861525,
+     "common_crawl_hq/19_industrial": 9576492233,
+     "common_crawl_hq/19_literature": 44638386888,
+     "common_crawl_hq/19_politics": 54812285796,
+     "common_crawl_hq/19_religion": 30999999638,
+     "common_crawl_hq/19_science_math_and_technology": 44917823508,
+     "common_crawl_hq/19_social_life": 31345026701,
+     "common_crawl_hq/19_software": 16584201955,
+     "common_crawl_hq/19_software_development": 16192310540,
+     "common_crawl_hq/19_sports_and_fitness": 40272829283,
+     "common_crawl_hq/19_transportation": 16763804995,
+     "common_crawl_hq/19_travel_and_tourism": 25095232417,
+     "common_crawl_hq/20_adult_content": 479608373,
+     "common_crawl_hq/20_art_and_design": 12000384386,
+     "common_crawl_hq/20_crime_and_law": 16617087516,
+     "common_crawl_hq/20_education_and_jobs": 25088986752,
+     "common_crawl_hq/20_electronics_and_hardware": 13557052917,
+     "common_crawl_hq/20_entertainment": 52217644862,
+     "common_crawl_hq/20_fashion_and_beauty": 16528701064,
+     "common_crawl_hq/20_finance_and_business": 50180102412,
+     "common_crawl_hq/20_food_and_dining": 15712460719,
+     "common_crawl_hq/20_games": 25785481876,
+     "common_crawl_hq/20_health": 40416327553,
+     "common_crawl_hq/20_history_and_geography": 13087198319,
+     "common_crawl_hq/20_home_and_hobbies": 44664885954,
+     "common_crawl_hq/20_industrial": 8361279734,
+     "common_crawl_hq/20_literature": 32994013793,
+     "common_crawl_hq/20_politics": 44278458224,
+     "common_crawl_hq/20_religion": 22007365839,
+     "common_crawl_hq/20_science_math_and_technology": 28756164218,
+     "common_crawl_hq/20_social_life": 25883299728,
+     "common_crawl_hq/20_software": 12799804093,
+     "common_crawl_hq/20_software_development": 12033705145,
+     "common_crawl_hq/20_sports_and_fitness": 33437104070,
+     "common_crawl_hq/20_transportation": 14323250744,
+     "common_crawl_hq/20_travel_and_tourism": 19901437416
+    },
+    "train_weights": {
+     "common_crawl_hq/19_adult_content": 0.0063609024309967226,
+     "common_crawl_hq/19_art_and_design": 0.012096113577124012,
+     "common_crawl_hq/19_crime_and_law": 0.015476722621501626,
+     "common_crawl_hq/19_education_and_jobs": 0.023235873748294517,
+     "common_crawl_hq/19_electronics_and_hardware": 0.01254288793271511,
+     "common_crawl_hq/19_entertainment": 0.04321107481508599,
+     "common_crawl_hq/19_fashion_and_beauty": 0.015648856904922244,
+     "common_crawl_hq/19_finance_and_business": 0.04417266873636725,
+     "common_crawl_hq/19_food_and_dining": 0.0146182264646326,
+     "common_crawl_hq/19_games": 0.022220690611602263,
+     "common_crawl_hq/19_health": 0.04121901658457334,
+     "common_crawl_hq/19_history_and_geography": 0.0151918462798798,
+     "common_crawl_hq/19_home_and_hobbies": 0.04159489448145323,
+     "common_crawl_hq/19_industrial": 0.007268208929829815,
+     "common_crawl_hq/19_literature": 0.0338789103879347,
+     "common_crawl_hq/19_politics": 0.04160052923282845,
+     "common_crawl_hq/19_religion": 0.023527871031651118,
+     "common_crawl_hq/19_science_math_and_technology": 0.03409099260837516,
+     "common_crawl_hq/19_social_life": 0.023789734010215238,
+     "common_crawl_hq/19_software": 0.012586805461823223,
+     "common_crawl_hq/19_software_development": 0.01228937414639737,
+     "common_crawl_hq/19_sports_and_fitness": 0.030565611113383153,
+     "common_crawl_hq/19_transportation": 0.012723117629931528,
+     "common_crawl_hq/19_travel_and_tourism": 0.019046367700363595,
+     "common_crawl_hq/20_adult_content": 0.0003640052928198045,
+     "common_crawl_hq/20_art_and_design": 0.009107854821325524,
+     "common_crawl_hq/20_crime_and_law": 0.01261176440527634,
+     "common_crawl_hq/20_education_and_jobs": 0.019041627468029954,
+     "common_crawl_hq/20_electronics_and_hardware": 0.010289309558876634,
+     "common_crawl_hq/20_entertainment": 0.03963129123342655,
+     "common_crawl_hq/20_fashion_and_beauty": 0.01254468230631231,
+     "common_crawl_hq/20_finance_and_business": 0.0380848706997195,
+     "common_crawl_hq/20_food_and_dining": 0.011925185603336561,
+     "common_crawl_hq/20_games": 0.019570241908126867,
+     "common_crawl_hq/20_health": 0.03067452107561704,
+     "common_crawl_hq/20_history_and_geography": 0.00993270702615204,
+     "common_crawl_hq/20_home_and_hobbies": 0.033899022214211726,
+     "common_crawl_hq/20_industrial": 0.006345906888333176,
+     "common_crawl_hq/20_literature": 0.02504125517429537,
+     "common_crawl_hq/20_politics": 0.033605737636770994,
+     "common_crawl_hq/20_religion": 0.016702789395250522,
+     "common_crawl_hq/20_science_math_and_technology": 0.02182488164473199,
+     "common_crawl_hq/20_social_life": 0.019644482096298613,
+     "common_crawl_hq/20_software": 0.009714585272489806,
+     "common_crawl_hq/20_software_development": 0.009133144064215311,
+     "common_crawl_hq/20_sports_and_fitness": 0.025377544561855734,
+     "common_crawl_hq/20_transportation": 0.010870825812711996,
+     "common_crawl_hq/20_travel_and_tourism": 0.015104466397933577
+    }
+   },
+   "dolmino_olmocr_pdfs_hq": {
+    "components": {
+     "olmocr_pdfs_hq/adult_content": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_adult_content-782fdf",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_adult_content-782fdf",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/adult_content",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/adult_content",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/art_and_design": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_art_and_design-f66e82",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_art_and_design-f66e82",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/art_and_design",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/art_and_design",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/crime_and_law": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_crime_and_law-6bcf3f",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_crime_and_law-6bcf3f",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/crime_and_law",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/crime_and_law",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/education_and_jobs": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_education_and_jobs-8c857e",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_education_and_jobs-8c857e",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/education_and_jobs",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/education_and_jobs",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/electronics_and_hardware": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_electronics_and_hardware-9efa57",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_electronics_and_hardware-9efa57",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/electronics_and_hardware",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/electronics_and_hardware",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/entertainment": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_entertainment-935e9d",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_entertainment-935e9d",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/entertainment",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/entertainment",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/fashion_and_beauty": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_fashion_and_beauty-9e33a9",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_fashion_and_beauty-9e33a9",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/fashion_and_beauty",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/fashion_and_beauty",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/finance_and_business": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_finance_and_business-1db9a9",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_finance_and_business-1db9a9",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/finance_and_business",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/finance_and_business",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/food_and_dining": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_food_and_dining-9c9ccd",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_food_and_dining-9c9ccd",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/food_and_dining",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/food_and_dining",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/games": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_games-2247ec",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_games-2247ec",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/games",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/games",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/health": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_health-6592c9",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_health-6592c9",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/health",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/health",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/history_and_geography": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_history_and_geography-0aa517",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_history_and_geography-0aa517",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/history_and_geography",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/history_and_geography",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/home_and_hobbies": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_home_and_hobbies-f2f3a6",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_home_and_hobbies-f2f3a6",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/home_and_hobbies",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/home_and_hobbies",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/industrial": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_industrial-fdf3cc",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_industrial-fdf3cc",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/industrial",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/industrial",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/literature": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_literature-b8288a",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_literature-b8288a",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/literature",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/literature",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/politics": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_politics-12e4e1",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_politics-12e4e1",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/politics",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/politics",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/religion": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_religion-79f07d",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_religion-79f07d",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/religion",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/religion",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/science_math_and_technology": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_science_math_and_technology-6b1eb9",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_science_math_and_technology-6b1eb9",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/science_math_and_technology",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/science_math_and_technology",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/software": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_software-07945d",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_software-07945d",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/software",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/software",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/software_development": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_software_development-6b0967",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_software_development-6b0967",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/software_development",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/software_development",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/sports_and_fitness": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_sports_and_fitness-7e7c4c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_sports_and_fitness-7e7c4c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/sports_and_fitness",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/sports_and_fitness",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/transportation": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_transportation-8bf699",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_transportation-8bf699",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/transportation",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/transportation",
+       "source_runtime_cache"
+      ]
+     },
+     "olmocr_pdfs_hq/travel_and_tourism": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_travel_and_tourism-35e5a9",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_travel_and_tourism-35e5a9",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "olmocr_pdfs_hq/travel_and_tourism",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "olmocr_pdfs_hq/travel_and_tourism",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "olmocr_pdfs_hq/adult_content": 18861709,
+     "olmocr_pdfs_hq/art_and_design": 1468806367,
+     "olmocr_pdfs_hq/crime_and_law": 7549087174,
+     "olmocr_pdfs_hq/education_and_jobs": 23853758087,
+     "olmocr_pdfs_hq/electronics_and_hardware": 1721626962,
+     "olmocr_pdfs_hq/entertainment": 701489491,
+     "olmocr_pdfs_hq/fashion_and_beauty": 120615956,
+     "olmocr_pdfs_hq/finance_and_business": 11771251347,
+     "olmocr_pdfs_hq/food_and_dining": 539297159,
+     "olmocr_pdfs_hq/games": 314604548,
+     "olmocr_pdfs_hq/health": 28139614976,
+     "olmocr_pdfs_hq/history_and_geography": 3357787565,
+     "olmocr_pdfs_hq/home_and_hobbies": 841956470,
+     "olmocr_pdfs_hq/industrial": 5876949084,
+     "olmocr_pdfs_hq/literature": 4473927184,
+     "olmocr_pdfs_hq/politics": 7851757650,
+     "olmocr_pdfs_hq/religion": 3318027266,
+     "olmocr_pdfs_hq/science_math_and_technology": 93807115671,
+     "olmocr_pdfs_hq/software": 775792563,
+     "olmocr_pdfs_hq/software_development": 4479963800,
+     "olmocr_pdfs_hq/sports_and_fitness": 1166579038,
+     "olmocr_pdfs_hq/transportation": 3195687882,
+     "olmocr_pdfs_hq/travel_and_tourism": 557827150
+    },
+    "train_weights": {
+     "olmocr_pdfs_hq/adult_content": 9.160510205324282e-05,
+     "olmocr_pdfs_hq/art_and_design": 0.007133508270405817,
+     "olmocr_pdfs_hq/crime_and_law": 0.0366634275283908,
+     "olmocr_pdfs_hq/education_and_jobs": 0.11584983862877968,
+     "olmocr_pdfs_hq/electronics_and_hardware": 0.008361374547323597,
+     "olmocr_pdfs_hq/entertainment": 0.0034069031821205792,
+     "olmocr_pdfs_hq/fashion_and_beauty": 0.000585791932143023,
+     "olmocr_pdfs_hq/finance_and_business": 0.057169086901738705,
+     "olmocr_pdfs_hq/food_and_dining": 0.0026191884991555604,
+     "olmocr_pdfs_hq/games": 0.0015279305669467348,
+     "olmocr_pdfs_hq/health": 0.13666483252474312,
+     "olmocr_pdfs_hq/history_and_geography": 0.016307667166582558,
+     "olmocr_pdfs_hq/home_and_hobbies": 0.004089104988245661,
+     "olmocr_pdfs_hq/industrial": 0.028542404116272388,
+     "olmocr_pdfs_hq/literature": 0.021728389313454964,
+     "olmocr_pdfs_hq/politics": 0.03813339824220489,
+     "olmocr_pdfs_hq/religion": 0.016114564503003005,
+     "olmocr_pdfs_hq/science_math_and_technology": 0.45559023333263754,
+     "olmocr_pdfs_hq/software": 0.003767768705675706,
+     "olmocr_pdfs_hq/software_development": 0.0217577071671413,
+     "olmocr_pdfs_hq/sports_and_fitness": 0.005665689775468588,
+     "olmocr_pdfs_hq/transportation": 0.01552040244926488,
+     "olmocr_pdfs_hq/travel_and_tourism": 0.002709182556247665
+    }
+   },
+   "dolmino_stack_edu_fim": {
+    "components": {
+     "stack_edu_fim/C": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_C-421921",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_C-421921",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/C",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/C",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/CSharp": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_CSharp-826de5",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_CSharp-826de5",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/CSharp",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/CSharp",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Cpp": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Cpp-acccdd",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Cpp-acccdd",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Cpp",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Cpp",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Go": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Go-d945e3",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Go-d945e3",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Go",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Go",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Java": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Java-f0c478",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Java-f0c478",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Java",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Java",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/JavaScript": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_JavaScript-f31610",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_JavaScript-f31610",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/JavaScript",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/JavaScript",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Markdown": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Markdown-b900ef",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Markdown-b900ef",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Markdown",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Markdown",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/PHP": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_PHP-6a476c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_PHP-6a476c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/PHP",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/PHP",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Python": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Python-b0c1be",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Python-b0c1be",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Python",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Python",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Ruby": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Ruby-12aa83",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Ruby-12aa83",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Ruby",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Ruby",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Rust": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Rust-d4ee4a",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Rust-d4ee4a",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Rust",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Rust",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/SQL": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_SQL-0724c4",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_SQL-0724c4",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/SQL",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/SQL",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Shell": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Shell-500b3c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Shell-500b3c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Shell",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Shell",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/Swift": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Swift-20bbbb",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Swift-20bbbb",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/Swift",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/Swift",
+       "source_runtime_cache"
+      ]
+     },
+     "stack_edu_fim/TypeScript": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_TypeScript-917f94",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_TypeScript-917f94",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "stack_edu_fim/TypeScript",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "stack_edu_fim/TypeScript",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "stack_edu_fim/C": 4794378523,
+     "stack_edu_fim/CSharp": 7280376665,
+     "stack_edu_fim/Cpp": 12537737094,
+     "stack_edu_fim/Go": 1416818637,
+     "stack_edu_fim/Java": 31129627881,
+     "stack_edu_fim/JavaScript": 8960779585,
+     "stack_edu_fim/Markdown": 25995237784,
+     "stack_edu_fim/PHP": 7480845163,
+     "stack_edu_fim/Python": 17795732931,
+     "stack_edu_fim/Ruby": 1420554277,
+     "stack_edu_fim/Rust": 1431212270,
+     "stack_edu_fim/SQL": 6978561755,
+     "stack_edu_fim/Shell": 2590981737,
+     "stack_edu_fim/Swift": 1531963169,
+     "stack_edu_fim/TypeScript": 2538259767
+    },
+    "train_weights": {
+     "stack_edu_fim/C": 0.03581019334190465,
+     "stack_edu_fim/CSharp": 0.05437862169722993,
+     "stack_edu_fim/Cpp": 0.093646921546188,
+     "stack_edu_fim/Go": 0.010582508051457792,
+     "stack_edu_fim/Java": 0.23251355472504803,
+     "stack_edu_fim/JavaScript": 0.06692989464508373,
+     "stack_edu_fim/Markdown": 0.19416374542561854,
+     "stack_edu_fim/PHP": 0.055875961892190004,
+     "stack_edu_fim/Python": 0.1329199673873997,
+     "stack_edu_fim/Ruby": 0.010610410310324923,
+     "stack_edu_fim/Rust": 0.010690017038941721,
+     "stack_edu_fim/SQL": 0.05212430443197433,
+     "stack_edu_fim/Shell": 0.019352572289026572,
+     "stack_edu_fim/Swift": 0.011442546100894702,
+     "stack_edu_fim/TypeScript": 0.018958781116717397
+    }
+   },
+   "dolmino_stem_heavy_crawl": {
+    "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolmino_stem_heavy_crawl-e1ec3b",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolmino_stem_heavy_crawl-e1ec3b",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "dolmino_stem_heavy_crawl",
+      "top_level_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "dolmino_stem_heavy_crawl",
+     "top_level_runtime_cache"
+    ]
+   },
+   "dolmino_synth_code": {
+    "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_code_cranecode-3d2447",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_code_cranecode-3d2447",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [
+      "synth_code/cranecode",
+      "source_runtime_cache"
+     ],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": [
+     "synth_code/cranecode",
+     "source_runtime_cache"
+    ]
+   },
+   "dolmino_synth_instruction": {
+    "components": {
+     "synth_instruction/dolmino_flan": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_instruction_dolmino_flan-183f12",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_instruction_dolmino_flan-183f12",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_instruction/dolmino_flan",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_instruction/dolmino_flan",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_instruction/tulu_3_sft": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_instruction_tulu_3_sft-00fa09",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_instruction_tulu_3_sft-00fa09",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_instruction/tulu_3_sft",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_instruction/tulu_3_sft",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "synth_instruction/dolmino_flan": 16442404921,
+     "synth_instruction/tulu_3_sft": 1538031598
+    },
+    "train_weights": {
+     "synth_instruction/dolmino_flan": 0.9144608310051452,
+     "synth_instruction/tulu_3_sft": 0.08553916899485481
+    }
+   },
+   "dolmino_synth_math": {
+    "components": {
+     "synth_math/cranemath": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_cranemath-2896f8",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_cranemath-2896f8",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/cranemath",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/cranemath",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_math/dolmino_math": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_dolmino_math-6a90af",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_dolmino_math-6a90af",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/dolmino_math",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/dolmino_math",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_math/megamatt": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_megamatt-862c18",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_megamatt-862c18",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/megamatt",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/megamatt",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_math/tinymath_mind": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_tinymath_mind-f01a63",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_tinymath_mind-f01a63",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/tinymath_mind",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/tinymath_mind",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_math/tinymath_pot": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_tinymath_pot-c60e19",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_tinymath_pot-c60e19",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/tinymath_pot",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/tinymath_pot",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_math/verifiable_gpt41": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_verifiable_gpt41-6e5533",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_verifiable_gpt41-6e5533",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/verifiable_gpt41",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/verifiable_gpt41",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_math/verifiable_o4mini": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_verifiable_o4mini-2cbec0",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_verifiable_o4mini-2cbec0",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_math/verifiable_o4mini",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_math/verifiable_o4mini",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "synth_math/cranemath": 5632856885,
+     "synth_math/dolmino_math": 10708619773,
+     "synth_math/megamatt": 3899255174,
+     "synth_math/tinymath_mind": 899172352,
+     "synth_math/tinymath_pot": 242255476,
+     "synth_math/verifiable_gpt41": 364813694,
+     "synth_math/verifiable_o4mini": 73921022
+    },
+    "train_weights": {
+     "synth_math/cranemath": 0.2581405137635134,
+     "synth_math/dolmino_math": 0.4907507267336401,
+     "synth_math/megamatt": 0.17869364595287385,
+     "synth_math/tinymath_mind": 0.041206943056787196,
+     "synth_math/tinymath_pot": 0.011101995721424136,
+     "synth_math/verifiable_gpt41": 0.016718549098576143,
+     "synth_math/verifiable_o4mini": 0.0033876256731851934
+    }
+   },
+   "dolmino_synth_qa": {
+    "components": {
+     "synth_qa/nemotron_synth_qa": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_nemotron_synth_qa-4c6ea5",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_nemotron_synth_qa-4c6ea5",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_qa/nemotron_synth_qa",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_qa/nemotron_synth_qa",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_qa/reddit_to_flashcards": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_reddit_to_flashcards-9acbf6",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_reddit_to_flashcards-9acbf6",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_qa/reddit_to_flashcards",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_qa/reddit_to_flashcards",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_qa/wiki_to_rcqa": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_wiki_to_rcqa-bd4afa",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_wiki_to_rcqa-bd4afa",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_qa/wiki_to_rcqa",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_qa/wiki_to_rcqa",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "synth_qa/nemotron_synth_qa": 488301926682,
+     "synth_qa/reddit_to_flashcards": 34597359285,
+     "synth_qa/wiki_to_rcqa": 4254057981
+    },
+    "train_weights": {
+     "synth_qa/nemotron_synth_qa": 0.9262995905991399,
+     "synth_qa/reddit_to_flashcards": 0.06563054124989633,
+     "synth_qa/wiki_to_rcqa": 0.00806986815096374
+    }
+   },
+   "dolmino_synth_thinking": {
+    "components": {
+     "synth_thinking/code_meta_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_code_meta_reasoning-89ea11",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_code_meta_reasoning-89ea11",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/code_meta_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/code_meta_reasoning",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/gemini_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_gemini_reasoning-fa77a6",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_gemini_reasoning-fa77a6",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/gemini_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/gemini_reasoning",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/general_reasoning_mix": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_general_reasoning_mix-cb5cb6",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_general_reasoning_mix-cb5cb6",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/general_reasoning_mix",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/general_reasoning_mix",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/llama_nemotron_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_llama_nemotron_reasoning-1e9de1",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_llama_nemotron_reasoning-1e9de1",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/llama_nemotron_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/llama_nemotron_reasoning",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/math_meta_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_math_meta_reasoning-c0fdb1",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_math_meta_reasoning-c0fdb1",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/math_meta_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/math_meta_reasoning",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/omr_rewrite_fullthoughts": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_omr_rewrite_fullthoughts-e0eb6c",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_omr_rewrite_fullthoughts-e0eb6c",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/omr_rewrite_fullthoughts",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/omr_rewrite_fullthoughts",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/openthoughts2_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_openthoughts2_reasoning-fd22f4",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_openthoughts2_reasoning-fd22f4",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/openthoughts2_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/openthoughts2_reasoning",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/program_verifiable": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_program_verifiable-bc5995",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_program_verifiable-bc5995",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/program_verifiable",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/program_verifiable",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/qwq_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_qwq_reasoning-467558",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_qwq_reasoning-467558",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/qwq_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/qwq_reasoning",
+       "source_runtime_cache"
+      ]
+     },
+     "synth_thinking/r1_reasoning": {
+      "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_r1_reasoning-b23788",
+      "flat_cache": false,
+      "format": {
+       "text_key": "text"
+      },
+      "pack": null,
+      "source": {
+       "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_r1_reasoning-b23788",
+       "format": {
+        "text_key": "text"
+       },
+       "tags": [
+        "synth_thinking/r1_reasoning",
+        "source_runtime_cache"
+       ],
+       "train_urls": [],
+       "validation_urls": []
+      },
+      "split": "validation",
+      "tags": [
+       "synth_thinking/r1_reasoning",
+       "source_runtime_cache"
+      ]
+     }
+    },
+    "tags": null,
+    "token_counts": {
+     "synth_thinking/code_meta_reasoning": 1267452019,
+     "synth_thinking/gemini_reasoning": 245803085,
+     "synth_thinking/general_reasoning_mix": 2468826907,
+     "synth_thinking/llama_nemotron_reasoning": 20818607573,
+     "synth_thinking/math_meta_reasoning": 1051507567,
+     "synth_thinking/omr_rewrite_fullthoughts": 849884028,
+     "synth_thinking/openthoughts2_reasoning": 5579818653,
+     "synth_thinking/program_verifiable": 391614940,
+     "synth_thinking/qwq_reasoning": 4755570038,
+     "synth_thinking/r1_reasoning": 2468826907
+    },
+    "train_weights": {
+     "synth_thinking/code_meta_reasoning": 0.03176737740035538,
+     "synth_thinking/gemini_reasoning": 0.006160800764298308,
+     "synth_thinking/general_reasoning_mix": 0.061878599674881324,
+     "synth_thinking/llama_nemotron_reasoning": 0.5217969231239101,
+     "synth_thinking/math_meta_reasoning": 0.02635495247115818,
+     "synth_thinking/omr_rewrite_fullthoughts": 0.02130146645339022,
+     "synth_thinking/openthoughts2_reasoning": 0.1398523986061784,
+     "synth_thinking/program_verifiable": 0.009815424495842417,
+     "synth_thinking/qwq_reasoning": 0.11919345733510436,
+     "synth_thinking/r1_reasoning": 0.061878599674881324
+    }
+   },
+   "paloma/4chan": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/4chan/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/4chan/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/c4_100_domains": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/c4_100_domains/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/c4_100_domains/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/c4_en": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/c4_en/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/c4_en/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/dolma-v1_5": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/dolma-v1_5/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/dolma-v1_5/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/dolma_100_programing_languages": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/dolma_100_programing_languages/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/dolma_100_programing_languages/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/dolma_100_subreddits": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/dolma_100_subreddits/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/dolma_100_subreddits/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/falcon-refinedweb": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/falcon-refinedweb/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/falcon-refinedweb/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/gab": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/gab/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/gab/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/m2d2_s2orc_unsplit": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/m2d2_s2orc_unsplit/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/m2d2_s2orc_unsplit/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/m2d2_wikipedia_unsplit": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/m2d2_wikipedia_unsplit/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/m2d2_wikipedia_unsplit/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/manosphere_meta_sep": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/manosphere_meta_sep/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/manosphere_meta_sep/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/mc4": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/mc4/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/mc4/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/ptb": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/ptb/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/ptb/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/redpajama": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/redpajama/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/redpajama/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/twitterAAE_HELM_fixed": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/twitterAAE_HELM_fixed/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/twitterAAE_HELM_fixed/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "paloma/wikitext_103": {
+    "cache_dir": "gs://marin-us-east5/tokenized/paloma/wikitext_103/2026.07.03",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/tokenized/paloma/wikitext_103/2026.07.03",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/ao3_english": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/ao3_english-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/ao3_english-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/arxiv_computer_science": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/arxiv_computer_science-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/arxiv_computer_science-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/arxiv_physics": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/arxiv_physics-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/arxiv_physics-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/bbc_news": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/bbc_news-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/bbc_news-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/github_cpp": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/github_cpp-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/github_cpp-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/github_python": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/github_python-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/github_python-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   },
+   "uncheatable_eval/wikipedia_english": {
+    "cache_dir": "gs://marin-us-east5/uncheatable_eval/wikipedia_english-llama3/2026.06.28",
+    "flat_cache": false,
+    "format": {
+     "text_key": "text"
+    },
+    "pack": null,
+    "source": {
+     "cache_dir": "gs://marin-us-east5/uncheatable_eval/wikipedia_english-llama3/2026.06.28",
+     "format": {
+      "text_key": "text"
+     },
+     "tags": [],
+     "train_urls": [],
+     "validation_urls": []
+    },
+    "split": "validation",
+    "tags": []
+   }
+  },
+  "enforce_eos": true,
+  "experiment_budget": 1576534016,
+  "max_train_batches": null,
+  "max_train_batches_start": null,
+  "max_train_batches_subset_seed": null,
+  "mixture_block_size": 2048,
+  "num_validation_sequences": null,
+  "permutation_type": "feistel",
+  "shuffle": true,
+  "shuffle_before_trainval_split": true,
+  "simulated_epoch_pool_fractions": null,
+  "simulated_epoch_subset_seed": null,
+  "stop_strategy": "restart",
+  "target_budget": 6325183647689,
+  "tokenizer": "marin-community/marin-tokenizer",
+  "train_component_shuffle_keys": null,
+  "train_holdout_partition": null,
+  "train_holdout_seed": null,
+  "train_holdout_sequences": null,
+  "train_weights": [
+   [
+    0,
+    {
+     "dolma3_arxiv": 0.0138482384443982,
+     "dolma3_cc/art_and_design_high": 0.0105178488670375,
+     "dolma3_cc/art_and_design_low": 0.0021732320768678,
+     "dolma3_cc/crime_and_law_high": 0.0072432876054359,
+     "dolma3_cc/crime_and_law_low": 0.0031894960299677,
+     "dolma3_cc/education_and_jobs_high": 0.0117318370596775,
+     "dolma3_cc/education_and_jobs_low": 0.0057744264383078,
+     "dolma3_cc/electronics_and_hardware_high": 0.0132165360428886,
+     "dolma3_cc/electronics_and_hardware_low": 0.0028711087536996,
+     "dolma3_cc/entertainment_high": 0.0239008781058691,
+     "dolma3_cc/entertainment_low": 0.007245751914319,
+     "dolma3_cc/finance_and_business_high": 0.0336242832986306,
+     "dolma3_cc/finance_and_business_low": 0.0121485263839216,
+     "dolma3_cc/food_and_dining_high": 0.0079950737610885,
+     "dolma3_cc/food_and_dining_low": 0.0114232147378442,
+     "dolma3_cc/games_high": 0.0161985901628212,
+     "dolma3_cc/games_low": 0.0039333670364087,
+     "dolma3_cc/health_high": 0.0307168302002409,
+     "dolma3_cc/health_low": 0.0086721569753792,
+     "dolma3_cc/history_and_geography_high": 0.0262723392743038,
+     "dolma3_cc/history_and_geography_low": 0.0017902733597362,
+     "dolma3_cc/industrial_high": 0.0154552717551464,
+     "dolma3_cc/industrial_low": 0.0059258669508395,
+     "dolma3_cc/literature_high": 0.0378059205047746,
+     "dolma3_cc/literature_low": 0.0055797795583645,
+     "dolma3_cc/science_math_and_technology_high": 0.0325866372140188,
+     "dolma3_cc/science_math_and_technology_low": 0.0170144955996257,
+     "dolma3_finemath_3plus": 0.0334277637998048,
+     "dolma3_stack_edu": 0.1031694162531456,
+     "dolma3_wikipedia": 0.0068997524901316,
+     "dolmino_common_crawl_hq": 0.1074597393551884,
+     "dolmino_olmocr_pdfs_hq": 0.0365627891334892,
+     "dolmino_stack_edu_fim": 0.0978362879660421,
+     "dolmino_stem_heavy_crawl": 0.007119723558061,
+     "dolmino_synth_code": 0.0207545745816421,
+     "dolmino_synth_instruction": 0.0152579434102077,
+     "dolmino_synth_math": 0.0307744279175155,
+     "dolmino_synth_qa": 0.1306572387086186,
+     "dolmino_synth_thinking": 0.0412250747145384,
+     "paloma/4chan": 0,
+     "paloma/c4_100_domains": 0,
+     "paloma/c4_en": 0,
+     "paloma/dolma-v1_5": 0,
+     "paloma/dolma_100_programing_languages": 0,
+     "paloma/dolma_100_subreddits": 0,
+     "paloma/falcon-refinedweb": 0,
+     "paloma/gab": 0,
+     "paloma/m2d2_s2orc_unsplit": 0,
+     "paloma/m2d2_wikipedia_unsplit": 0,
+     "paloma/manosphere_meta_sep": 0,
+     "paloma/mc4": 0,
+     "paloma/ptb": 0,
+     "paloma/redpajama": 0,
+     "paloma/twitterAAE_HELM_fixed": 0,
+     "paloma/wikitext_103": 0,
+     "uncheatable_eval/ao3_english": 0,
+     "uncheatable_eval/arxiv_computer_science": 0,
+     "uncheatable_eval/arxiv_physics": 0,
+     "uncheatable_eval/bbc_news": 0,
+     "uncheatable_eval/github_cpp": 0,
+     "uncheatable_eval/github_python": 0,
+     "uncheatable_eval/wikipedia_english": 0
+    }
+   ],
+   [
+    2400,
+    {
+     "dolma3_arxiv": 0.0138482384443982,
+     "dolma3_cc/art_and_design_high": 0.0105178488670375,
+     "dolma3_cc/art_and_design_low": 0.0021732320768678,
+     "dolma3_cc/crime_and_law_high": 0.0072432876054359,
+     "dolma3_cc/crime_and_law_low": 0.0031894960299677,
+     "dolma3_cc/education_and_jobs_high": 0.0117318370596775,
+     "dolma3_cc/education_and_jobs_low": 0.0057744264383078,
+     "dolma3_cc/electronics_and_hardware_high": 0.0132165360428886,
+     "dolma3_cc/electronics_and_hardware_low": 0.0028711087536996,
+     "dolma3_cc/entertainment_high": 0.0239008781058691,
+     "dolma3_cc/entertainment_low": 0.007245751914319,
+     "dolma3_cc/finance_and_business_high": 0.0336242832986306,
+     "dolma3_cc/finance_and_business_low": 0.0121485263839216,
+     "dolma3_cc/food_and_dining_high": 0.0079950737610885,
+     "dolma3_cc/food_and_dining_low": 0.0114232147378442,
+     "dolma3_cc/games_high": 0.0161985901628212,
+     "dolma3_cc/games_low": 0.0039333670364087,
+     "dolma3_cc/health_high": 0.0307168302002409,
+     "dolma3_cc/health_low": 0.0086721569753792,
+     "dolma3_cc/history_and_geography_high": 0.0262723392743038,
+     "dolma3_cc/history_and_geography_low": 0.0017902733597362,
+     "dolma3_cc/industrial_high": 0.0154552717551464,
+     "dolma3_cc/industrial_low": 0.0059258669508395,
+     "dolma3_cc/literature_high": 0.0378059205047746,
+     "dolma3_cc/literature_low": 0.0055797795583645,
+     "dolma3_cc/science_math_and_technology_high": 0.0325866372140188,
+     "dolma3_cc/science_math_and_technology_low": 0.0170144955996257,
+     "dolma3_finemath_3plus": 0.0334277637998048,
+     "dolma3_stack_edu": 0.1031694162531456,
+     "dolma3_wikipedia": 0.0068997524901316,
+     "dolmino_common_crawl_hq": 0.1074597393551884,
+     "dolmino_olmocr_pdfs_hq": 0.0365627891334892,
+     "dolmino_stack_edu_fim": 0.0978362879660421,
+     "dolmino_stem_heavy_crawl": 0.007119723558061,
+     "dolmino_synth_code": 0.0207545745816421,
+     "dolmino_synth_instruction": 0.0152579434102077,
+     "dolmino_synth_math": 0.0307744279175155,
+     "dolmino_synth_qa": 0.1306572387086186,
+     "dolmino_synth_thinking": 0.0412250747145384,
+     "paloma/4chan": 0,
+     "paloma/c4_100_domains": 0,
+     "paloma/c4_en": 0,
+     "paloma/dolma-v1_5": 0,
+     "paloma/dolma_100_programing_languages": 0,
+     "paloma/dolma_100_subreddits": 0,
+     "paloma/falcon-refinedweb": 0,
+     "paloma/gab": 0,
+     "paloma/m2d2_s2orc_unsplit": 0,
+     "paloma/m2d2_wikipedia_unsplit": 0,
+     "paloma/manosphere_meta_sep": 0,
+     "paloma/mc4": 0,
+     "paloma/ptb": 0,
+     "paloma/redpajama": 0,
+     "paloma/twitterAAE_HELM_fixed": 0,
+     "paloma/wikitext_103": 0,
+     "uncheatable_eval/ao3_english": 0,
+     "uncheatable_eval/arxiv_computer_science": 0,
+     "uncheatable_eval/arxiv_physics": 0,
+     "uncheatable_eval/bbc_news": 0,
+     "uncheatable_eval/github_cpp": 0,
+     "uncheatable_eval/github_python": 0,
+     "uncheatable_eval/wikipedia_english": 0
+    }
+   ]
+  ],
+  "vocab_size": null
+ },
+ "data_seed": 10230000,
+ "eval_harness": null,
+ "eval_harness_steps": 10000,
+ "hf_generation_eos_token_ids": null,
+ "hf_save_dtype": null,
+ "hf_save_path": "gs://marin-us-east5/pinlin_calvin_xu/data_mixture/delphi_seed_replicates_3e18_20261023/sdrep_c_d10230000_t0-4650eb/hf",
+ "hf_save_steps": 2400,
+ "hf_upload": null,
+ "initial_state_evidence_path": null,
+ "initialize_from_checkpoint_path": null,
+ "initialize_from_hf": false,
+ "initialize_model_from_checkpoint_path": null,
+ "labeled_eval": null,
+ "log_entropy": false,
+ "merged_hf_save_path": null,
+ "merged_hf_upload": null,
+ "minimum_initial_step": null,
+ "model": {
+  "activation_function": "silu",
+  "attn_backend": null,
+  "flash_attention_block_size": null,
+  "gradient_checkpointing": true,
+  "head_dim": null,
+  "hidden_dim": 896,
+  "hybrid_norm": false,
+  "initializer_range": 0.02,
+  "input_embedding_norm": false,
+  "intermediate_dim": 3584,
+  "layer_norm_epsilon": 1e-05,
+  "max_seq_len": 4096,
+  "num_heads": 7,
+  "num_kv_heads": 7,
+  "num_layers": 10,
+  "reference_checkpoint": "Qwen/Qwen3-0.6B",
+  "rope": {
+   "factor": 8,
+   "high_freq_factor": 4,
+   "low_freq_factor": 1,
+   "original_max_position_embeddings": 8192,
+   "theta": 500000
+  },
+  "scan_layers": true,
+  "sliding_window": 4096,
+  "tie_word_embeddings": false,
+  "tokenizer": null,
+  "upcast_attn": false,
+  "use_bias": false,
+  "use_layer_norm_weight": true,
+  "use_qk_norm": false,
+  "use_sliding_window": false
+ },
+ "optimizer": {
+  "adam_lr": 0.0011682537094800944,
+  "beta1": 0.9,
+  "beta2": 0.9998000100000001,
+  "cooldown": null,
+  "cycle_length": null,
+  "cycles": null,
+  "decay": 0.2,
+  "default_weight_decay_mask": null,
+  "epsilon": 1.0388154474939233e-08,
+  "haps": null,
+  "learning_rate": 0.01,
+  "lr_schedule": "linear",
+  "max_grad_norm": 0.1,
+  "min_lr_ratio": 0,
+  "rewarmup": 0,
+  "warmup": 0.1,
+  "weight_decay": 0.1,
+  "weight_decay_modules": null
+ },
+ "optimizer_schedule_num_train_steps": null,
+ "pad_tokenizer_to_match_model": false,
+ "peft_hf_upload": null,
+ "peft_save_path": null,
+ "train_seq_len": 4096,
+ "trainer": {
+  "allow_nondivisible_batch_size": true,
+  "allow_partial_checkpoint": false,
+  "checkpointer": {
+   "append_run_id_to_base_path": false,
+   "base_path": "gs://marin-us-east5/pinlin_calvin_xu/data_mixture/delphi_seed_replicates_3e18_20261023/sdrep_c_d10230000_t0-4650eb/checkpoints",
+   "debug": {
+    "dump_stacks_after": null,
+    "enabled": false,
+    "flush_logs": true,
+    "force_gc_before_serialize": true,
+    "log_interval": 60,
+    "top_allocations": 8,
+    "tracemalloc_frames": 25
+   },
+   "delete_old_temp_checkpoints": true,
+   "keep": [
+    {
+     "every": 5000
+    }
+   ],
+   "keep_last_temporary_checkpoints": 1,
+   "save_interval": "0:10:00",
+   "temporary_base_path": "gs://marin-us-east5/tmp/ttl=14d/checkpoints-temp/marin-us-east5/pinlin_calvin_xu/data_mixture/delphi_seed_replicates_3e18_20261023/sdrep_c_d10230000_t0-4650eb/checkpoints",
+   "write": {
+    "cache_pool_bytes": 1073741824,
+    "data_copy_concurrency": 16,
+    "max_chunk_bytes": 536870912,
+    "max_staged_host_bytes": 17179869184,
+    "max_write_replicas": 1024,
+    "min_replica_slice_bytes": 16777216
+   }
+  },
+  "crash_on_inf": true,
+  "crash_on_nan": true,
+  "distributed": {
+   "coordinator_address": null,
+   "initialize_jax_distributed": true,
+   "local_device_ids": null,
+   "num_processes": null,
+   "process_id": null
+  },
+  "id": "sdrep_c_d10230000_t0-4650eb",
+  "initialize_from": null,
+  "jax_compilation_cache_dir": null,
+  "jax_config": {
+   "jax_softmax_custom_jvp": true,
+   "jax_threefry_partitionable": true
+  },
+  "load_checkpoint": null,
+  "load_checkpoint_path": null,
+  "log_dir": "logs",
+  "log_jaxprs": true,
+  "log_xla_hlo": true,
+  "max_eval_batches": null,
+  "mesh": {
+   "axes": {
+    "data": -1,
+    "model": 1,
+    "replica": 1
+   },
+   "batch_axis_name": "batch",
+   "compute_mapping": {
+    "token": [
+     "replica_dcn",
+     "replica",
+     "data"
+    ],
+    "token_repeat": [
+     "replica_dcn",
+     "replica",
+     "data"
+    ]
+   },
+   "dcn_axes": {
+    "replica_dcn": -1
+   },
+   "param_mapping": {
+    "embed": "data"
+   }
+  },
+  "model_averaging": null,
+  "mp": {
+   "compute_dtype": "jax.numpy.bfloat16",
+   "output_dtype": "jax.numpy.bfloat16",
+   "param_dtype": "jax.numpy.float32"
+  },
+  "num_train_steps": 3007,
+  "per_device_eval_parallelism": 32,
+  "per_device_parallelism": 32,
+  "profiler": {
+   "create_perfetto_trace": false,
+   "enabled": false,
+   "num_steps": 25,
+   "perfetto_link": false,
+   "process_index": null,
+   "profile_options": {
+    "device_tracer_level": null,
+    "enable_hlo_proto": false,
+    "host_tracer_level": null,
+    "include_dataset_ops": null,
+    "python_tracer_level": null
+   },
+   "start_step": 5,
+   "upload": {
+    "enabled": true,
+    "service_url": "https://iris.oa.dev/proxy/xprof",
+    "ttl_days": 30
+   }
+  },
+  "progress_watchdog": {
+   "diagnostic_timeout": null,
+   "process_timeout": null,
+   "startup_grace_period": "1:00:00",
+   "startup_timeout": null,
+   "step_timeout": null
+  },
+  "quantization": null,
+  "require_accelerator": true,
+  "seed": 0,
+  "shutdown_at_exit": false,
+  "steps_per_eval": 600,
+  "tracker": {
+   "background": true,
+   "background_finish_timeout": 120,
+   "background_max_queue_size": 10000,
+   "entity": "marin-community",
+   "fork_from": null,
+   "group": "delphi_3e18_seed_replicates_20261023",
+   "id": null,
+   "mode": null,
+   "name": null,
+   "project": "marin",
+   "replicate_path": null,
+   "resume": "allow",
+   "save_code": true,
+   "service_teardown_timeout": 60,
+   "tags": [
+    "issue-6611",
+    "delphi-3e18",
+    "seed-replicates",
+    "two-phase-vs-tied",
+    "completed-adamh",
+    "panel_source=seed_replicate_C",
+    "source_run=dphase_t9b075_tied",
+    "FLOPs=3.0e+18",
+    "D=1.6e+09",
+    "D/N=4.400",
+    "label=adamh_scaling_v6",
+    "N=3.6e+08",
+    "data_seed=10230000",
+    "trainer_seed=0",
+    "tpu_type=v5p-8",
+    "tpu_zone=us-east5-a"
+   ]
+  },
+  "train_batch_size": 128,
+  "use_explicit_mesh_axes": false,
+  "wandb": null,
+  "watch": {
+   "include_histograms": false,
+   "include_norms": true,
+   "include_per_parameter_norms": true,
+   "interval": 10,
+   "split_scan_layers": true,
+   "watch_targets": [
+    "grads",
+    "params"
+   ]
+  },
+  "xla_dump_upload": {
+   "enabled": false,
+   "ttl_days": 30
+  }
+ },
+ "use_hf_model_config": false,
+ "z_loss_weight": 0
+}

@@ -1,0 +1,33 @@
+{
+ "part": 23,
+ "status": "not run (setup)",
+ "rule": "Amendment 23.A: a setup failure that needs a code change ends Part 23 as not run (setup), not as a gate fail; 23.8 allows no rescue and no rerun for a non-infra failure",
+ "pod_E": {
+  "id": "q7lal8ityfvn8v",
+  "cloud": "SECURE",
+  "gpus": 1,
+  "rate_usd_per_h": 4.39,
+  "created_utc": "2026-12-10T09:45:01Z",
+  "gone_utc": "between 2026-12-10T09:55:03Z and 09:57:03Z (watchdog polls)",
+  "cost_usd_upper": 0.88
+ },
+ "pod_R": "not launched (E1 has no PASS)",
+ "setup": {
+  "tree": "e68866d43bf8205bc2d7e12c12917f35851071b0",
+  "driver": 595,
+  "jax": "0.10.0 with jax-cuda13-plugin 0.10.0",
+  "setup_check": "SETUP_OK (jax.devices found 1 GPU)",
+  "uncheatable_caches": "built for both families (unc_E.json, unc_P.json)"
+ },
+ "E1": {
+  "eval_results": null,
+  "error": "jax.errors.JaxRuntimeError: INTERNAL: RET_CHECK failure (gpu_compiler.cc:2695) dnn_support != nullptr",
+  "cause": "Loaded runtime CuDNN library 9.10.2 but jax was compiled with 9.12.0; the Marin lockfile with --extra gpu installs nvidia-cudnn-cu12 9.10.2.21 (torch 2.10.0) next to nvidia-cudnn-cu13 9.19.0.56, and the 9.10.2 library was loaded"
+ },
+ "E2": {
+  "eval_results": null,
+  "error": "same as E1"
+ },
+ "infra_rerun": "not used: the failure is deterministic with unchanged scripts (same lockfile), so it is not a pod, download or storage failure",
+ "outputs": "dbuddha/marin-p9-work outputs/p23/E/ (logs/main.log, setup.log, E1.log, E2.log, unc_E.log, unc_P.log; out/unc_E.json, unc_P.json; empty E1_score.json, E2_score.json)"
+}

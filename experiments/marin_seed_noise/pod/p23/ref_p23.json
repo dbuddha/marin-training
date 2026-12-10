@@ -1,0 +1,1519 @@
+{
+ "C": {
+  "key": "eval/uncheatable_eval/macro_bpb",
+  "mean": 0.9987272396683693,
+  "n": 8,
+  "runs": {
+   "sdrep_c_d10230000_t0-4650eb": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:17Z",
+    "data_seed": 10230000,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.265937328338623,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9928416609764099,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0666649341583252,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0811688899993896,
+     "eval/uncheatable_eval/bpb": 1.0060646582601203,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.7501674890518188,
+     "eval/uncheatable_eval/github_python/bpb": 0.721815824508667,
+     "eval/uncheatable_eval/macro_bpb": 0.9990419745445251,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1146974563598633
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.4007477760314941,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1222736835479736,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.208765983581543,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.2139132022857666,
+      "eval/uncheatable_eval/bpb": 1.1500712491853944,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9205899834632874,
+      "eval/uncheatable_eval/github_python/bpb": 0.8825071454048157,
+      "eval/uncheatable_eval/macro_bpb": 1.1442148685455322,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2607073783874512
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3668359518051147,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0905964374542236,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1724483966827393,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1846282482147217,
+      "eval/uncheatable_eval/bpb": 1.1146312535695393,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8771073222160339,
+      "eval/uncheatable_eval/github_python/bpb": 0.842556357383728,
+      "eval/uncheatable_eval/macro_bpb": 1.108669400215149,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2265132665634155
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3493740558624268,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0701826810836792,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.153473973274231,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1632626056671143,
+      "eval/uncheatable_eval/bpb": 1.0936816730848553,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8526500463485718,
+      "eval/uncheatable_eval/github_python/bpb": 0.818280816078186,
+      "eval/uncheatable_eval/macro_bpb": 1.0874173641204834,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2046968936920166
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.266022801399231,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.992911159992218,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0667399168014526,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0812712907791138,
+      "eval/uncheatable_eval/bpb": 1.0061397529538063,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7502443790435791,
+      "eval/uncheatable_eval/github_python/bpb": 0.7218629717826843,
+      "eval/uncheatable_eval/macro_bpb": 0.9991168975830078,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1147654056549072
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.265937328338623,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9928416609764099,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0666649341583252,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0811688899993896,
+      "eval/uncheatable_eval/bpb": 1.0060646582601203,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7501674890518188,
+      "eval/uncheatable_eval/github_python/bpb": 0.721815824508667,
+      "eval/uncheatable_eval/macro_bpb": 0.9990419745445251,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1146974563598633
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.4952914714813232,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.222072720527649,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3105143308639526,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.317685604095459,
+      "eval/uncheatable_eval/bpb": 1.2652389234939452,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.077940821647644,
+      "eval/uncheatable_eval/github_python/bpb": 1.0308749675750732,
+      "eval/uncheatable_eval/macro_bpb": 1.261510968208313,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.376197099685669
+     }
+    },
+    "trainer_seed": 0
+   },
+   "sdrep_c_d10230000_t1-6b0cf1": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:32Z",
+    "data_seed": 10230000,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.264991044998169,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9933285117149353,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0663398504257202,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0814030170440674,
+     "eval/uncheatable_eval/bpb": 1.005691432524018,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.7489816546440125,
+     "eval/uncheatable_eval/github_python/bpb": 0.7204563617706299,
+     "eval/uncheatable_eval/macro_bpb": 0.9987130761146545,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.115491509437561
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3971668481826782,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.122309923171997,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2083728313446045,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.214789867401123,
+      "eval/uncheatable_eval/bpb": 1.1485888697150668,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9163678884506226,
+      "eval/uncheatable_eval/github_python/bpb": 0.879511296749115,
+      "eval/uncheatable_eval/macro_bpb": 1.1427913904190063,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2610217332839966
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3643444776535034,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0859792232513428,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1688522100448608,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.183779001235962,
+      "eval/uncheatable_eval/bpb": 1.1109582546062557,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8696577548980713,
+      "eval/uncheatable_eval/github_python/bpb": 0.8383914232254028,
+      "eval/uncheatable_eval/macro_bpb": 1.1050549745559692,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.224380373954773
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3494504690170288,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.069216012954712,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1536470651626587,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1619149446487427,
+      "eval/uncheatable_eval/bpb": 1.0928476622215095,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8499861359596252,
+      "eval/uncheatable_eval/github_python/bpb": 0.8167471289634705,
+      "eval/uncheatable_eval/macro_bpb": 1.0865412950515747,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.204827070236206
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2650940418243408,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9934037923812866,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0664302110671997,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0815163850784302,
+      "eval/uncheatable_eval/bpb": 1.0057775615400417,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7490302324295044,
+      "eval/uncheatable_eval/github_python/bpb": 0.7205104827880859,
+      "eval/uncheatable_eval/macro_bpb": 0.9988012313842773,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1156238317489624
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.264991044998169,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9933285117149353,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0663398504257202,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0814030170440674,
+      "eval/uncheatable_eval/bpb": 1.005691432524018,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7489816546440125,
+      "eval/uncheatable_eval/github_python/bpb": 0.7204563617706299,
+      "eval/uncheatable_eval/macro_bpb": 0.9987130761146545,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.115491509437561
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.5007848739624023,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2270450592041016,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.315638780593872,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.3236334323883057,
+      "eval/uncheatable_eval/bpb": 1.271517350734355,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0850613117218018,
+      "eval/uncheatable_eval/github_python/bpb": 1.0390671491622925,
+      "eval/uncheatable_eval/macro_bpb": 1.268051266670227,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.3851282596588135
+     }
+    },
+    "trainer_seed": 1
+   },
+   "sdrep_c_d10230001_t0-a3110b": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:08:59Z",
+    "data_seed": 10230001,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.265166997909546,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9928067922592163,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.067841649055481,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.081905484199524,
+     "eval/uncheatable_eval/bpb": 1.0060287967125232,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.7482666373252869,
+     "eval/uncheatable_eval/github_python/bpb": 0.7223514914512634,
+     "eval/uncheatable_eval/macro_bpb": 0.9989503026008606,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1143128871917725
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3965989351272583,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1256403923034668,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2110782861709595,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.2125238180160522,
+      "eval/uncheatable_eval/bpb": 1.1494896995303454,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9131484031677246,
+      "eval/uncheatable_eval/github_python/bpb": 0.8856455087661743,
+      "eval/uncheatable_eval/macro_bpb": 1.1433411836624146,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2587531805038452
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3661593198776245,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0869475603103638,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.170473337173462,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1772141456604004,
+      "eval/uncheatable_eval/bpb": 1.1101784958277363,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8684755563735962,
+      "eval/uncheatable_eval/github_python/bpb": 0.8350874185562134,
+      "eval/uncheatable_eval/macro_bpb": 1.1039493083953857,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2232872247695923
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.347765564918518,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0680125951766968,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1504688262939453,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1620601415634155,
+      "eval/uncheatable_eval/bpb": 1.0919105621800287,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8504635095596313,
+      "eval/uncheatable_eval/github_python/bpb": 0.8182923793792725,
+      "eval/uncheatable_eval/macro_bpb": 1.08570396900177,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2028647661209106
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2653367519378662,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9929742813110352,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0679571628570557,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0819472074508667,
+      "eval/uncheatable_eval/bpb": 1.006147824356257,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.748332679271698,
+      "eval/uncheatable_eval/github_python/bpb": 0.7224686741828918,
+      "eval/uncheatable_eval/macro_bpb": 0.9990652799606323,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1144399642944336
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.265166997909546,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9928067922592163,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.067841649055481,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.081905484199524,
+      "eval/uncheatable_eval/bpb": 1.0060287967125232,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7482666373252869,
+      "eval/uncheatable_eval/github_python/bpb": 0.7223514914512634,
+      "eval/uncheatable_eval/macro_bpb": 0.9989503026008606,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1143128871917725
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.5024192333221436,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2294796705245972,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3211392164230347,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.3255778551101685,
+      "eval/uncheatable_eval/bpb": 1.271069541152823,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0726804733276367,
+      "eval/uncheatable_eval/github_python/bpb": 1.0356242656707764,
+      "eval/uncheatable_eval/macro_bpb": 1.2669227123260498,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.3815375566482544
+     }
+    },
+    "trainer_seed": 0
+   },
+   "sdrep_c_d10230001_t1-3bee5c": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:32Z",
+    "data_seed": 10230001,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2637531757354736,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.99375319480896,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0680936574935913,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0804826021194458,
+     "eval/uncheatable_eval/bpb": 1.005498331883111,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.7470922470092773,
+     "eval/uncheatable_eval/github_python/bpb": 0.7209699153900146,
+     "eval/uncheatable_eval/macro_bpb": 0.9983907341957092,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1145904064178467
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.395339012145996,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1205475330352783,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.20808744430542,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.2143290042877197,
+      "eval/uncheatable_eval/bpb": 1.1468731347612304,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9073716998100281,
+      "eval/uncheatable_eval/github_python/bpb": 0.8804367780685425,
+      "eval/uncheatable_eval/macro_bpb": 1.1410599946975708,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2613085508346558
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3675272464752197,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0865710973739624,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.169711947441101,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1787023544311523,
+      "eval/uncheatable_eval/bpb": 1.110567251350832,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8686091303825378,
+      "eval/uncheatable_eval/github_python/bpb": 0.8363109827041626,
+      "eval/uncheatable_eval/macro_bpb": 1.1043566465377808,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2230628728866577
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3448079824447632,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0713982582092285,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1536401510238647,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1626863479614258,
+      "eval/uncheatable_eval/bpb": 1.093482748773826,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8514189124107361,
+      "eval/uncheatable_eval/github_python/bpb": 0.8227551579475403,
+      "eval/uncheatable_eval/macro_bpb": 1.0872658491134644,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2041537761688232
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2639087438583374,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9939427971839905,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0682281255722046,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.080565094947815,
+      "eval/uncheatable_eval/bpb": 1.0056365674212842,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7472015023231506,
+      "eval/uncheatable_eval/github_python/bpb": 0.7211078405380249,
+      "eval/uncheatable_eval/macro_bpb": 0.9985256791114807,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1147255897521973
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2637531757354736,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.99375319480896,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0680936574935913,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0804826021194458,
+      "eval/uncheatable_eval/bpb": 1.005498331883111,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7470922470092773,
+      "eval/uncheatable_eval/github_python/bpb": 0.7209699153900146,
+      "eval/uncheatable_eval/macro_bpb": 0.9983907341957092,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1145904064178467
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.5013848543167114,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2220873832702637,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3135513067245483,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.3271136283874512,
+      "eval/uncheatable_eval/bpb": 1.2689916147852218,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0758781433105469,
+      "eval/uncheatable_eval/github_python/bpb": 1.0337212085723877,
+      "eval/uncheatable_eval/macro_bpb": 1.2656420469284058,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.3857578039169312
+     }
+    },
+    "trainer_seed": 1
+   },
+   "sdrep_c_d10230002_t0-2dc1b5": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:22Z",
+    "data_seed": 10230002,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.264512062072754,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9945589900016785,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0669699907302856,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.081660270690918,
+     "eval/uncheatable_eval/bpb": 1.007101782390198,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.7526161670684814,
+     "eval/uncheatable_eval/github_python/bpb": 0.7247116565704346,
+     "eval/uncheatable_eval/macro_bpb": 1.000214695930481,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1164735555648804
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3981444835662842,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.126219630241394,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2069774866104126,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.2159315347671509,
+      "eval/uncheatable_eval/bpb": 1.1518230500261304,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9198622703552246,
+      "eval/uncheatable_eval/github_python/bpb": 0.89119952917099,
+      "eval/uncheatable_eval/macro_bpb": 1.14634108543396,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2660528421401978
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.367083191871643,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.091579794883728,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1711177825927734,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1815590858459473,
+      "eval/uncheatable_eval/bpb": 1.1135230193621752,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8733581304550171,
+      "eval/uncheatable_eval/github_python/bpb": 0.8418613076210022,
+      "eval/uncheatable_eval/macro_bpb": 1.1073919534683228,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2251845598220825
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3508833646774292,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0719112157821655,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.150583267211914,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1639227867126465,
+      "eval/uncheatable_eval/bpb": 1.0949728931376503,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8549641966819763,
+      "eval/uncheatable_eval/github_python/bpb": 0.8243541121482849,
+      "eval/uncheatable_eval/macro_bpb": 1.08881676197052,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.205098271369934
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2646056413650513,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9946516156196594,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0670703649520874,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0817114114761353,
+      "eval/uncheatable_eval/bpb": 1.0071810660395861,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7526742219924927,
+      "eval/uncheatable_eval/github_python/bpb": 0.7247698307037354,
+      "eval/uncheatable_eval/macro_bpb": 1.0002919435501099,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1165602207183838
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.264512062072754,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9945589900016785,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0669699907302856,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.081660270690918,
+      "eval/uncheatable_eval/bpb": 1.007101782390198,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7526161670684814,
+      "eval/uncheatable_eval/github_python/bpb": 0.7247116565704346,
+      "eval/uncheatable_eval/macro_bpb": 1.000214695930481,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1164735555648804
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.4942463636398315,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2182536125183105,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3100839853286743,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.3209391832351685,
+      "eval/uncheatable_eval/bpb": 1.2667456193412756,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0805795192718506,
+      "eval/uncheatable_eval/github_python/bpb": 1.0389580726623535,
+      "eval/uncheatable_eval/macro_bpb": 1.2636432647705078,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.382442593574524
+     }
+    },
+    "trainer_seed": 0
+   },
+   "sdrep_c_d10230002_t1-0df304": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:34Z",
+    "data_seed": 10230002,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2633694410324097,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9952064752578735,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0668994188308716,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0809242725372314,
+     "eval/uncheatable_eval/bpb": 1.0064464662469295,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.751973569393158,
+     "eval/uncheatable_eval/github_python/bpb": 0.7229440808296204,
+     "eval/uncheatable_eval/macro_bpb": 0.999456524848938,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1148784160614014
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.393492341041565,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.123807430267334,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2063112258911133,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.2115014791488647,
+      "eval/uncheatable_eval/bpb": 1.1488308074492823,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9174751043319702,
+      "eval/uncheatable_eval/github_python/bpb": 0.8873379826545715,
+      "eval/uncheatable_eval/macro_bpb": 1.1432771682739258,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.263014554977417
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3649495840072632,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0908693075180054,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1708717346191406,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1780543327331543,
+      "eval/uncheatable_eval/bpb": 1.1118693013866618,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8741136193275452,
+      "eval/uncheatable_eval/github_python/bpb": 0.8374281525611877,
+      "eval/uncheatable_eval/macro_bpb": 1.10565984249115,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2233318090438843
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3506816625595093,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0729115009307861,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1523727178573608,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.16020929813385,
+      "eval/uncheatable_eval/bpb": 1.0940333410245389,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8520895838737488,
+      "eval/uncheatable_eval/github_python/bpb": 0.820892870426178,
+      "eval/uncheatable_eval/macro_bpb": 1.0876266956329346,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2042287588119507
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2634812593460083,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9952563047409058,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0669608116149902,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0809828042984009,
+      "eval/uncheatable_eval/bpb": 1.006526975932133,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7520790100097656,
+      "eval/uncheatable_eval/github_python/bpb": 0.7230426073074341,
+      "eval/uncheatable_eval/macro_bpb": 0.9995381236076355,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.114964485168457
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2633694410324097,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9952064752578735,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0668994188308716,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0809242725372314,
+      "eval/uncheatable_eval/bpb": 1.0064464662469295,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.751973569393158,
+      "eval/uncheatable_eval/github_python/bpb": 0.7229440808296204,
+      "eval/uncheatable_eval/macro_bpb": 0.999456524848938,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1148784160614014
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.4958165884017944,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2277835607528687,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3160415887832642,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.322318196296692,
+      "eval/uncheatable_eval/bpb": 1.2687868668040696,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0765846967697144,
+      "eval/uncheatable_eval/github_python/bpb": 1.0334848165512085,
+      "eval/uncheatable_eval/macro_bpb": 1.2651978731155396,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.3843560218811035
+     }
+    },
+    "trainer_seed": 1
+   },
+   "sdrep_c_d10230003_t0-446566": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:18Z",
+    "data_seed": 10230003,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.26597261428833,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.991852343082428,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0630254745483398,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0798771381378174,
+     "eval/uncheatable_eval/bpb": 1.005124799638055,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.751336932182312,
+     "eval/uncheatable_eval/github_python/bpb": 0.7208139896392822,
+     "eval/uncheatable_eval/macro_bpb": 0.9982641935348511,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1149708032608032
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.402050495147705,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1204594373703003,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2021440267562866,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.2158052921295166,
+      "eval/uncheatable_eval/bpb": 1.1485327785765176,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9177973866462708,
+      "eval/uncheatable_eval/github_python/bpb": 0.8797184824943542,
+      "eval/uncheatable_eval/macro_bpb": 1.1430342197418213,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2632640600204468
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3690162897109985,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0921889543533325,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1700043678283691,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1810401678085327,
+      "eval/uncheatable_eval/bpb": 1.112614118144446,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8737896084785461,
+      "eval/uncheatable_eval/github_python/bpb": 0.8329751491546631,
+      "eval/uncheatable_eval/macro_bpb": 1.106463074684143,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.226227045059204
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3518483638763428,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0661472082138062,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1462091207504272,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.157307505607605,
+      "eval/uncheatable_eval/bpb": 1.0910681734052783,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8549104332923889,
+      "eval/uncheatable_eval/github_python/bpb": 0.8146311640739441,
+      "eval/uncheatable_eval/macro_bpb": 1.0849854946136475,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2038439512252808
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2661179304122925,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9919018149375916,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.063101053237915,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0800288915634155,
+      "eval/uncheatable_eval/bpb": 1.0052061266804686,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7513890862464905,
+      "eval/uncheatable_eval/github_python/bpb": 0.7208419442176819,
+      "eval/uncheatable_eval/macro_bpb": 0.998343825340271,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1150254011154175
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.26597261428833,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.991852343082428,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0630254745483398,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0798771381378174,
+      "eval/uncheatable_eval/bpb": 1.005124799638055,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.751336932182312,
+      "eval/uncheatable_eval/github_python/bpb": 0.7208139896392822,
+      "eval/uncheatable_eval/macro_bpb": 0.9982641935348511,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1149708032608032
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.4978055953979492,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2257834672927856,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3120551109313965,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.322080135345459,
+      "eval/uncheatable_eval/bpb": 1.2656766182800008,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0714244842529297,
+      "eval/uncheatable_eval/github_python/bpb": 1.022398829460144,
+      "eval/uncheatable_eval/macro_bpb": 1.2619773149490356,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.382293462753296
+     }
+    },
+    "trainer_seed": 0
+   },
+   "sdrep_c_d10230003_t1-2205f1": {
+    "bpb_schema_version": 2,
+    "created": "2026-10-24T10:07:30Z",
+    "data_seed": 10230003,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2647541761398315,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.991235077381134,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.061381220817566,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0791975259780884,
+     "eval/uncheatable_eval/bpb": 1.003631079336436,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.7490361928939819,
+     "eval/uncheatable_eval/github_python/bpb": 0.7174555063247681,
+     "eval/uncheatable_eval/macro_bpb": 0.9967864155769348,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1144448518753052
+    },
+    "final_step": 3006,
+    "hist": {
+     "1200": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.400115966796875,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.119500994682312,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1979165077209473,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.213629126548767,
+      "eval/uncheatable_eval/bpb": 1.1460313590043876,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9143030047416687,
+      "eval/uncheatable_eval/github_python/bpb": 0.87740159034729,
+      "eval/uncheatable_eval/macro_bpb": 1.1405260562896729,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2608153820037842
+     },
+     "1800": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.367570161819458,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0936084985733032,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1675114631652832,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1798906326293945,
+      "eval/uncheatable_eval/bpb": 1.1116329829832663,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8712909817695618,
+      "eval/uncheatable_eval/github_python/bpb": 0.8322893381118774,
+      "eval/uncheatable_eval/macro_bpb": 1.1055212020874023,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2264879941940308
+     },
+     "2400": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3503705263137817,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0670040845870972,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1467877626419067,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.159340739250183,
+      "eval/uncheatable_eval/bpb": 1.0910053390697452,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.8531142473220825,
+      "eval/uncheatable_eval/github_python/bpb": 0.8141700029373169,
+      "eval/uncheatable_eval/macro_bpb": 1.08489990234375,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2035120725631714
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2649006843566895,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9912987947463989,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.061437726020813,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0793129205703735,
+      "eval/uncheatable_eval/bpb": 1.0037220103260696,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7491202354431152,
+      "eval/uncheatable_eval/github_python/bpb": 0.7175324559211731,
+      "eval/uncheatable_eval/macro_bpb": 0.9968785643577576,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1145472526550293
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2647541761398315,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.991235077381134,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.061381220817566,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0791975259780884,
+      "eval/uncheatable_eval/bpb": 1.003631079336436,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.7490361928939819,
+      "eval/uncheatable_eval/github_python/bpb": 0.7174555063247681,
+      "eval/uncheatable_eval/macro_bpb": 0.9967864155769348,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1144448518753052
+     },
+     "600": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.4943293333053589,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.2234915494918823,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.3113547563552856,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.322129726409912,
+      "eval/uncheatable_eval/bpb": 1.2647206168530345,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0726759433746338,
+      "eval/uncheatable_eval/github_python/bpb": 1.0216186046600342,
+      "eval/uncheatable_eval/macro_bpb": 1.2612794637680054,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.3833563327789307
+     }
+    },
+    "trainer_seed": 1
+   }
+  },
+  "sd": 0.0009991313752780765,
+  "set_mean": {
+   "ao3_english": 1.264807105064392,
+   "arxiv_computer_science": 0.9931978806853294,
+   "arxiv_physics": 1.0659020245075226,
+   "bbc_news": 1.0808274000883102,
+   "github_cpp": 0.7499338611960411,
+   "github_python": 0.721439853310585,
+   "wikipedia_english": 1.1149824857711792
+  }
+ },
+ "E": {
+  "key": "eval/uncheatable_eval/bpb",
+  "mean": 1.037907600402832,
+  "n": 1,
+  "runs": {
+   "fit_000_baseline_proportional-90c474": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-15T00:56:30Z",
+    "data_seed": 7141000,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2309582233428955,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0022366046905518,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0940263271331787,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.042310357093811,
+     "eval/uncheatable_eval/bpb": 1.037907600402832,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.906878650188446,
+     "eval/uncheatable_eval/github_python/bpb": 0.8786486983299255,
+     "eval/uncheatable_eval/macro_bpb": 1.0365562438964844,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1008353233337402
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.385995626449585,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1570706367492676,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.262277364730835,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1939396858215332,
+      "eval/uncheatable_eval/bpb": 1.2419131994247437,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2147247791290283,
+      "eval/uncheatable_eval/github_python/bpb": 1.183628797531128,
+      "eval/uncheatable_eval/macro_bpb": 1.238469123840332,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.271647334098816
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3200023174285889,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0907204151153564,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1914167404174805,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1295933723449707,
+      "eval/uncheatable_eval/bpb": 1.1548244953155518,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0861386060714722,
+      "eval/uncheatable_eval/github_python/bpb": 1.0479012727737427,
+      "eval/uncheatable_eval/macro_bpb": 1.1523486375808716,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2006675004959106
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2311171293258667,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0022906064987183,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0940555334091187,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0423344373703003,
+      "eval/uncheatable_eval/bpb": 1.0379936695098877,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9069932699203491,
+      "eval/uncheatable_eval/github_python/bpb": 0.8787676095962524,
+      "eval/uncheatable_eval/macro_bpb": 1.0366400480270386,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1009211540222168
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2309582233428955,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0022366046905518,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0940263271331787,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.042310357093811,
+      "eval/uncheatable_eval/bpb": 1.037907600402832,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.906878650188446,
+      "eval/uncheatable_eval/github_python/bpb": 0.8786486983299255,
+      "eval/uncheatable_eval/macro_bpb": 1.0365562438964844,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1008353233337402
+     }
+    },
+    "trainer_seed": 0
+   }
+  },
+  "sd": null,
+  "set_mean": {
+   "ao3_english": 1.2309582233428955,
+   "arxiv_computer_science": 1.0022366046905518,
+   "arxiv_physics": 1.0940263271331787,
+   "bbc_news": 1.042310357093811,
+   "github_cpp": 0.906878650188446,
+   "github_python": 0.8786486983299255,
+   "wikipedia_english": 1.1008353233337402
+  }
+ },
+ "P": {
+  "key": "eval/uncheatable_eval/bpb",
+  "mean": 1.0381634885614568,
+  "n": 11,
+  "runs": {
+   "proportional_3e18-ebc4aa": {
+    "bpb_schema_version": 1,
+    "created": "2026-06-24T06:34:49Z",
+    "data_seed": 660700,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2347241640090942,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0029696226119995,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.08990740776062,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.042741060256958,
+     "eval/uncheatable_eval/bpb": 1.0383423566818235,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.908467411994934,
+     "eval/uncheatable_eval/github_python/bpb": 0.8791996240615845,
+     "eval/uncheatable_eval/macro_bpb": 1.036960244178772,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1007126569747925
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3785061836242676,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1526002883911133,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.256056547164917,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1926093101501465,
+      "eval/uncheatable_eval/bpb": 1.2335649728775024,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.1970834732055664,
+      "eval/uncheatable_eval/github_python/bpb": 1.1672040224075317,
+      "eval/uncheatable_eval/macro_bpb": 1.230734944343567,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2710856199264526
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3256416320800781,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0932246446609497,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1941125392913818,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1294115781784058,
+      "eval/uncheatable_eval/bpb": 1.1602532863616943,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0919218063354492,
+      "eval/uncheatable_eval/github_python/bpb": 1.06571626663208,
+      "eval/uncheatable_eval/macro_bpb": 1.157452940940857,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2021421194076538
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2347691059112549,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0030393600463867,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0900009870529175,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.042824387550354,
+      "eval/uncheatable_eval/bpb": 1.0384275913238525,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9085301756858826,
+      "eval/uncheatable_eval/github_python/bpb": 0.8793054223060608,
+      "eval/uncheatable_eval/macro_bpb": 1.0370514392852783,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1008906364440918
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2347241640090942,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0029696226119995,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0899074077606201,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.042741060256958,
+      "eval/uncheatable_eval/bpb": 1.0383423566818237,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9084674119949341,
+      "eval/uncheatable_eval/github_python/bpb": 0.8791996240615845,
+      "eval/uncheatable_eval/macro_bpb": 1.036960244178772,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1007126569747925
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_a_3e18-2ed485": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T21:37:18Z",
+    "data_seed": 669400,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.232401728630066,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.002317190170288,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0925554037094116,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0416477918624878,
+     "eval/uncheatable_eval/bpb": 1.0374037027359009,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.903396725654602,
+     "eval/uncheatable_eval/github_python/bpb": 0.8799872994422913,
+     "eval/uncheatable_eval/macro_bpb": 1.0360082387924194,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.0997512340545654
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3773291110992432,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1545435190200806,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2544399499893188,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1867939233779907,
+      "eval/uncheatable_eval/bpb": 1.2372334003448486,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2115864753723145,
+      "eval/uncheatable_eval/github_python/bpb": 1.185154914855957,
+      "eval/uncheatable_eval/macro_bpb": 1.2338992357254028,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2674468755722046
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3256127834320068,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0905903577804565,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1914043426513672,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1316598653793335,
+      "eval/uncheatable_eval/bpb": 1.1573998928070068,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0879533290863037,
+      "eval/uncheatable_eval/github_python/bpb": 1.0550085306167603,
+      "eval/uncheatable_eval/macro_bpb": 1.1547752618789673,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2011975049972534
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2324832677841187,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.002325177192688,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0926100015640259,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0416970252990723,
+      "eval/uncheatable_eval/bpb": 1.0374706983566284,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9035483598709106,
+      "eval/uncheatable_eval/github_python/bpb": 0.8800951838493347,
+      "eval/uncheatable_eval/macro_bpb": 1.0360685586929321,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.099721074104309
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.232401728630066,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.002317190170288,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0925554037094116,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0416477918624878,
+      "eval/uncheatable_eval/bpb": 1.0374037027359009,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.903396725654602,
+      "eval/uncheatable_eval/github_python/bpb": 0.8799872994422913,
+      "eval/uncheatable_eval/macro_bpb": 1.0360082387924194,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.0997512340545654
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_b_3e18-b35330": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T21:37:21Z",
+    "data_seed": 669401,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2326505184173584,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0040558576583862,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0913174152374268,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.041361689567566,
+     "eval/uncheatable_eval/bpb": 1.0380396842956543,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9073120951652528,
+     "eval/uncheatable_eval/github_python/bpb": 0.8795098066329956,
+     "eval/uncheatable_eval/macro_bpb": 1.0366394519805908,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1002683639526367
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3850051164627075,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1588716506958008,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2648969888687134,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.193914771080017,
+      "eval/uncheatable_eval/bpb": 1.2412374019622803,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2112518548965454,
+      "eval/uncheatable_eval/github_python/bpb": 1.179172396659851,
+      "eval/uncheatable_eval/macro_bpb": 1.2378101348876953,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.271558403968811
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3246864080429077,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.095159888267517,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.190739393234253,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1386581659317017,
+      "eval/uncheatable_eval/bpb": 1.1585530042648315,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0799200534820557,
+      "eval/uncheatable_eval/github_python/bpb": 1.0619118213653564,
+      "eval/uncheatable_eval/macro_bpb": 1.1562461853027344,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2026468515396118
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.232790231704712,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0041823387145996,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0914047956466675,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0414990186691284,
+      "eval/uncheatable_eval/bpb": 1.0381616353988647,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9074379205703735,
+      "eval/uncheatable_eval/github_python/bpb": 0.8796434998512268,
+      "eval/uncheatable_eval/macro_bpb": 1.036760926246643,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1003682613372803
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2326505184173584,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0040558576583862,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0913174152374268,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.041361689567566,
+      "eval/uncheatable_eval/bpb": 1.0380396842956543,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9073120951652527,
+      "eval/uncheatable_eval/github_python/bpb": 0.8795098066329956,
+      "eval/uncheatable_eval/macro_bpb": 1.0366394519805908,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1002683639526367
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_c_3e18-56344c": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T21:37:14Z",
+    "data_seed": 669402,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2355502843856812,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0031462907791138,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.094003200531006,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0412105321884155,
+     "eval/uncheatable_eval/bpb": 1.0380522012710571,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9017333388328552,
+     "eval/uncheatable_eval/github_python/bpb": 0.879791259765625,
+     "eval/uncheatable_eval/macro_bpb": 1.0365811586380005,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1006333827972412
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3768749237060547,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1490812301635742,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2564924955368042,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.18763267993927,
+      "eval/uncheatable_eval/bpb": 1.2321181297302246,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.1941149234771729,
+      "eval/uncheatable_eval/github_python/bpb": 1.1700642108917236,
+      "eval/uncheatable_eval/macro_bpb": 1.2291957139968872,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2701094150543213
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.320884108543396,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0915695428848267,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1956195831298828,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1278847455978394,
+      "eval/uncheatable_eval/bpb": 1.1552281379699707,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0765706300735474,
+      "eval/uncheatable_eval/github_python/bpb": 1.056192398071289,
+      "eval/uncheatable_eval/macro_bpb": 1.1525846719741821,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1993714570999146
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2356362342834473,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0032985210418701,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0941323041915894,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0413132905960083,
+      "eval/uncheatable_eval/bpb": 1.0381693840026855,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9018548130989075,
+      "eval/uncheatable_eval/github_python/bpb": 0.8799228072166443,
+      "eval/uncheatable_eval/macro_bpb": 1.0366970300674438,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1007211208343506
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2355502843856812,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0031462907791138,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0940032005310059,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0412105321884155,
+      "eval/uncheatable_eval/bpb": 1.0380522012710571,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9017333388328552,
+      "eval/uncheatable_eval/github_python/bpb": 0.879791259765625,
+      "eval/uncheatable_eval/macro_bpb": 1.0365811586380005,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1006333827972412
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_d_3e18-ba8387": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T21:37:14Z",
+    "data_seed": 669403,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2324920892715454,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0046651363372805,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0950380563735962,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0420771837234497,
+     "eval/uncheatable_eval/bpb": 1.0379235744476318,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.905783474445343,
+     "eval/uncheatable_eval/github_python/bpb": 0.8747090101242065,
+     "eval/uncheatable_eval/macro_bpb": 1.036526083946228,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1009174585342407
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3746106624603271,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1520822048187256,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2548023462295532,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1912387609481812,
+      "eval/uncheatable_eval/bpb": 1.2321579456329346,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2013589143753052,
+      "eval/uncheatable_eval/github_python/bpb": 1.163280963897705,
+      "eval/uncheatable_eval/macro_bpb": 1.2292112112045288,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2671045064926147
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3249377012252808,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0991058349609375,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1941131353378296,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1305495500564575,
+      "eval/uncheatable_eval/bpb": 1.1562094688415527,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0819915533065796,
+      "eval/uncheatable_eval/github_python/bpb": 1.0436413288116455,
+      "eval/uncheatable_eval/macro_bpb": 1.153593897819519,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2008177042007446
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.232608437538147,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0047539472579956,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0951378345489502,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0421736240386963,
+      "eval/uncheatable_eval/bpb": 1.038024663925171,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9059066772460938,
+      "eval/uncheatable_eval/github_python/bpb": 0.8747950196266174,
+      "eval/uncheatable_eval/macro_bpb": 1.036625623703003,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.101003885269165
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2324920892715454,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0046651363372803,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0950380563735962,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0420771837234497,
+      "eval/uncheatable_eval/bpb": 1.0379235744476318,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.905783474445343,
+      "eval/uncheatable_eval/github_python/bpb": 0.8747090101242065,
+      "eval/uncheatable_eval/macro_bpb": 1.036526083946228,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1009174585342407
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_e_3e18-9846d1": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T22:45:27Z",
+    "data_seed": 669404,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2322214841842651,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.999380111694336,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0913982391357422,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0410685539245603,
+     "eval/uncheatable_eval/bpb": 1.0370970964431765,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9056797623634338,
+     "eval/uncheatable_eval/github_python/bpb": 0.8799948692321777,
+     "eval/uncheatable_eval/macro_bpb": 1.035740613937378,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.100441336631775
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3782967329025269,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.153908610343933,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2572606801986694,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1895695924758911,
+      "eval/uncheatable_eval/bpb": 1.2340309619903564,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.1956576108932495,
+      "eval/uncheatable_eval/github_python/bpb": 1.1726256608963013,
+      "eval/uncheatable_eval/macro_bpb": 1.2310364246368408,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2699363231658936
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3249752521514893,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0882761478424072,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1896169185638428,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1285418272018433,
+      "eval/uncheatable_eval/bpb": 1.1538387537002563,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0762206315994263,
+      "eval/uncheatable_eval/github_python/bpb": 1.0509059429168701,
+      "eval/uncheatable_eval/macro_bpb": 1.1513580083847046,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2009696960449219
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2322808504104614,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9994553923606873,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.091476321220398,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0411677360534668,
+      "eval/uncheatable_eval/bpb": 1.0371888875961304,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9058089852333069,
+      "eval/uncheatable_eval/github_python/bpb": 0.880104124546051,
+      "eval/uncheatable_eval/macro_bpb": 1.0358339548110962,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1005442142486572
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2322214841842651,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9993801116943359,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0913982391357422,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0410685539245605,
+      "eval/uncheatable_eval/bpb": 1.0370970964431763,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9056797623634338,
+      "eval/uncheatable_eval/github_python/bpb": 0.8799948692321777,
+      "eval/uncheatable_eval/macro_bpb": 1.035740613937378,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.100441336631775
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_f_3e18-9f807f": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T22:45:51Z",
+    "data_seed": 669405,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.233518362045288,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0036677122116089,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.091274976730347,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0412988662719729,
+     "eval/uncheatable_eval/bpb": 1.0392134189605713,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9116650223731996,
+     "eval/uncheatable_eval/github_python/bpb": 0.880769670009613,
+     "eval/uncheatable_eval/macro_bpb": 1.037865400314331,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.102863073348999
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.382328748703003,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.157625436782837,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2594674825668335,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1935231685638428,
+      "eval/uncheatable_eval/bpb": 1.2396695613861084,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2168458700180054,
+      "eval/uncheatable_eval/github_python/bpb": 1.173879861831665,
+      "eval/uncheatable_eval/macro_bpb": 1.2363842725753784,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.271018624305725
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3253979682922363,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0944933891296387,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.19441819190979,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1344865560531616,
+      "eval/uncheatable_eval/bpb": 1.158204197883606,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0903702974319458,
+      "eval/uncheatable_eval/github_python/bpb": 1.0484189987182617,
+      "eval/uncheatable_eval/macro_bpb": 1.1555840969085693,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.201503038406372
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2335857152938843,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0037614107131958,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.091352105140686,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0414587259292603,
+      "eval/uncheatable_eval/bpb": 1.0393211841583252,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9118200540542603,
+      "eval/uncheatable_eval/github_python/bpb": 0.8808744549751282,
+      "eval/uncheatable_eval/macro_bpb": 1.0379763841629028,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1029821634292603
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.233518362045288,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0036677122116089,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0912749767303467,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0412988662719727,
+      "eval/uncheatable_eval/bpb": 1.0392134189605713,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9116650223731995,
+      "eval/uncheatable_eval/github_python/bpb": 0.880769670009613,
+      "eval/uncheatable_eval/macro_bpb": 1.037865400314331,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.102863073348999
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_g_3e18-820142": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T22:46:07Z",
+    "data_seed": 669406,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2339019775390625,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0036873817443848,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0932908058166504,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0408103466033936,
+     "eval/uncheatable_eval/bpb": 1.0395424365997314,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9095941185951232,
+     "eval/uncheatable_eval/github_python/bpb": 0.8838526010513306,
+     "eval/uncheatable_eval/macro_bpb": 1.0380443334579468,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1011730432510376
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3820267915725708,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.153538465499878,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.261947751045227,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1880929470062256,
+      "eval/uncheatable_eval/bpb": 1.2356164455413818,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.1993871927261353,
+      "eval/uncheatable_eval/github_python/bpb": 1.1715468168258667,
+      "eval/uncheatable_eval/macro_bpb": 1.2323129177093506,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2696505784988403
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.322026014328003,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0937727689743042,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1928564310073853,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1315555572509766,
+      "eval/uncheatable_eval/bpb": 1.1576355695724487,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0817476511001587,
+      "eval/uncheatable_eval/github_python/bpb": 1.06238853931427,
+      "eval/uncheatable_eval/macro_bpb": 1.1551188230514526,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2014849185943604
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2340242862701416,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0036927461624146,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0932825803756714,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0409085750579834,
+      "eval/uncheatable_eval/bpb": 1.0396090745925903,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9096975326538086,
+      "eval/uncheatable_eval/github_python/bpb": 0.8839402198791504,
+      "eval/uncheatable_eval/macro_bpb": 1.0381109714508057,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1012308597564697
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2339019775390625,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0036873817443848,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0932908058166504,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0408103466033936,
+      "eval/uncheatable_eval/bpb": 1.0395424365997314,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9095941185951233,
+      "eval/uncheatable_eval/github_python/bpb": 0.8838526010513306,
+      "eval/uncheatable_eval/macro_bpb": 1.0380443334579468,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1011730432510376
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_h_3e18-15433d": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T22:54:57Z",
+    "data_seed": 669407,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2318092584609983,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0018432140350342,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0908524990081787,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.040979504585266,
+     "eval/uncheatable_eval/bpb": 1.0367543697357178,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9034581780433656,
+     "eval/uncheatable_eval/github_python/bpb": 0.8783935904502869,
+     "eval/uncheatable_eval/macro_bpb": 1.0354758501052856,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1009947061538696
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3848687410354614,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.159411907196045,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.261644959449768,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1948134899139404,
+      "eval/uncheatable_eval/bpb": 1.2391998767852783,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.210435390472412,
+      "eval/uncheatable_eval/github_python/bpb": 1.1686402559280396,
+      "eval/uncheatable_eval/macro_bpb": 1.2359514236450195,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2718449831008911
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3191523551940918,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0930559635162354,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.194226861000061,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1306594610214233,
+      "eval/uncheatable_eval/bpb": 1.1560131311416626,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0800282955169678,
+      "eval/uncheatable_eval/github_python/bpb": 1.0569075345993042,
+      "eval/uncheatable_eval/macro_bpb": 1.1535394191741943,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.200745940208435
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2318893671035767,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0019642114639282,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0909957885742188,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0410466194152832,
+      "eval/uncheatable_eval/bpb": 1.0368704795837402,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9036030173301697,
+      "eval/uncheatable_eval/github_python/bpb": 0.87852543592453,
+      "eval/uncheatable_eval/macro_bpb": 1.0355908870697021,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1011114120483398
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2318092584609985,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0018432140350342,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0908524990081787,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0409795045852661,
+      "eval/uncheatable_eval/bpb": 1.0367543697357178,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9034581780433655,
+      "eval/uncheatable_eval/github_python/bpb": 0.8783935904502869,
+      "eval/uncheatable_eval/macro_bpb": 1.0354758501052856,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1009947061538696
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_i_3e18-9c998d": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T23:54:18Z",
+    "data_seed": 669408,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2322628498077393,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0010627508163452,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0921093225479126,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.0408766269683838,
+     "eval/uncheatable_eval/bpb": 1.0384820699691772,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9088603258132936,
+     "eval/uncheatable_eval/github_python/bpb": 0.8834649920463562,
+     "eval/uncheatable_eval/macro_bpb": 1.0370620489120483,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.100797414779663
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3839430809020996,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.155517578125,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2634235620498657,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1893974542617798,
+      "eval/uncheatable_eval/bpb": 1.2402297258377075,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2071930170059204,
+      "eval/uncheatable_eval/github_python/bpb": 1.1865506172180176,
+      "eval/uncheatable_eval/macro_bpb": 1.2367850542068481,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.271470069885254
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.326364517211914,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.095123529434204,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1968921422958374,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1294203996658325,
+      "eval/uncheatable_eval/bpb": 1.1582735776901245,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0796091556549072,
+      "eval/uncheatable_eval/github_python/bpb": 1.0589178800582886,
+      "eval/uncheatable_eval/macro_bpb": 1.1555863618850708,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2027771472930908
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2323591709136963,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.001129388809204,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0921916961669922,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0410023927688599,
+      "eval/uncheatable_eval/bpb": 1.038577675819397,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.908939003944397,
+      "eval/uncheatable_eval/github_python/bpb": 0.8835667371749878,
+      "eval/uncheatable_eval/macro_bpb": 1.037161111831665,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1009397506713867
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2322628498077393,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0010627508163452,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0921093225479126,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0408766269683838,
+      "eval/uncheatable_eval/bpb": 1.0384820699691772,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9088603258132935,
+      "eval/uncheatable_eval/github_python/bpb": 0.8834649920463562,
+      "eval/uncheatable_eval/macro_bpb": 1.0370620489120483,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.100797414779663
+     }
+    },
+    "trainer_seed": 0
+   },
+   "proportional_noise_3e18_j_3e18-c56fc1": {
+    "bpb_schema_version": 1,
+    "created": "2026-07-03T23:54:27Z",
+    "data_seed": 669409,
+    "final": {
+     "eval/uncheatable_eval/ao3_english/bpb": 1.2324944734573364,
+     "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.003531575202942,
+     "eval/uncheatable_eval/arxiv_physics/bpb": 1.0937923192977903,
+     "eval/uncheatable_eval/bbc_news/bpb": 1.044227123260498,
+     "eval/uncheatable_eval/bpb": 1.0389474630355835,
+     "eval/uncheatable_eval/github_cpp/bpb": 0.9071583151817322,
+     "eval/uncheatable_eval/github_python/bpb": 0.8797796368598938,
+     "eval/uncheatable_eval/macro_bpb": 1.037689208984375,
+     "eval/uncheatable_eval/wikipedia_english/bpb": 1.1028413772583008
+    },
+    "final_step": 3006,
+    "hist": {
+     "1000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.3779305219650269,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1542060375213623,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.2597877979278564,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1917650699615479,
+      "eval/uncheatable_eval/bpb": 1.237975835800171,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.2138081789016724,
+      "eval/uncheatable_eval/github_python/bpb": 1.1772269010543823,
+      "eval/uncheatable_eval/macro_bpb": 1.2346315383911133,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2676966190338135
+     },
+     "2000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.320377230644226,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0923115015029907,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.1913822889328003,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.1328905820846558,
+      "eval/uncheatable_eval/bpb": 1.1573289632797241,
+      "eval/uncheatable_eval/github_cpp/bpb": 1.0934669971466064,
+      "eval/uncheatable_eval/github_python/bpb": 1.052303433418274,
+      "eval/uncheatable_eval/macro_bpb": 1.154824137687683,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.2010369300842285
+     },
+     "3000": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2325876951217651,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.003592848777771,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0938634872436523,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.0443048477172852,
+      "eval/uncheatable_eval/bpb": 1.0390406847000122,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9072449803352356,
+      "eval/uncheatable_eval/github_python/bpb": 0.8799196481704712,
+      "eval/uncheatable_eval/macro_bpb": 1.0377851724624634,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1029822826385498
+     },
+     "3006": {
+      "eval/uncheatable_eval/ao3_english/bpb": 1.2324944734573364,
+      "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.003531575202942,
+      "eval/uncheatable_eval/arxiv_physics/bpb": 1.0937923192977905,
+      "eval/uncheatable_eval/bbc_news/bpb": 1.044227123260498,
+      "eval/uncheatable_eval/bpb": 1.0389474630355835,
+      "eval/uncheatable_eval/github_cpp/bpb": 0.9071583151817322,
+      "eval/uncheatable_eval/github_python/bpb": 0.8797796368598938,
+      "eval/uncheatable_eval/macro_bpb": 1.037689208984375,
+      "eval/uncheatable_eval/wikipedia_english/bpb": 1.1028413772583008
+     }
+    },
+    "trainer_seed": 0
+   }
+  },
+  "sd": 0.0008681767725586245,
+  "set_mean": {
+   "ao3_english": 1.2330933809280396,
+   "arxiv_computer_science": 1.0027569857510654,
+   "arxiv_physics": 1.0923217860135166,
+   "bbc_news": 1.041663570837541,
+   "github_cpp": 0.9066462516784668,
+   "github_python": 0.8799502145160328,
+   "wikipedia_english": 1.1010358225215564
+  }
+ },
+ "sets": [
+  "ao3_english",
+  "arxiv_computer_science",
+  "arxiv_physics",
+  "bbc_news",
+  "github_cpp",
+  "github_python",
+  "wikipedia_english"
+ ],
+ "source": "W&B marin-community/marin, anonymous GraphQL"
+}

@@ -1,0 +1,3969 @@
+{
+ "components": {
+  "dolma3_arxiv": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma/arxiv-07a51f",
+   "parts": [
+    "arxiv"
+   ]
+  },
+  "dolma3_cc/art_and_design_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/art_and_design_high-8fd3f7",
+   "parts": [
+    "common_crawl/art_and_design/0010",
+    "common_crawl/art_and_design/0011",
+    "common_crawl/art_and_design/0012",
+    "common_crawl/art_and_design/0013",
+    "common_crawl/art_and_design/0014",
+    "common_crawl/art_and_design/0015",
+    "common_crawl/art_and_design/0016",
+    "common_crawl/art_and_design/0017",
+    "common_crawl/art_and_design/0018",
+    "common_crawl/art_and_design/0019"
+   ]
+  },
+  "dolma3_cc/art_and_design_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/art_and_design_low-f75d57",
+   "parts": [
+    "common_crawl/art_and_design/0005",
+    "common_crawl/art_and_design/0006",
+    "common_crawl/art_and_design/0007",
+    "common_crawl/art_and_design/0008",
+    "common_crawl/art_and_design/0009"
+   ]
+  },
+  "dolma3_cc/crime_and_law_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/crime_and_law_high-d1e71b",
+   "parts": [
+    "common_crawl/crime_and_law/0010",
+    "common_crawl/crime_and_law/0011",
+    "common_crawl/crime_and_law/0012",
+    "common_crawl/crime_and_law/0013",
+    "common_crawl/crime_and_law/0014",
+    "common_crawl/crime_and_law/0015",
+    "common_crawl/crime_and_law/0016",
+    "common_crawl/crime_and_law/0017",
+    "common_crawl/crime_and_law/0018",
+    "common_crawl/crime_and_law/0019"
+   ]
+  },
+  "dolma3_cc/crime_and_law_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/crime_and_law_low-c5231a",
+   "parts": [
+    "common_crawl/crime_and_law/0002",
+    "common_crawl/crime_and_law/0003",
+    "common_crawl/crime_and_law/0004",
+    "common_crawl/crime_and_law/0005",
+    "common_crawl/crime_and_law/0006",
+    "common_crawl/crime_and_law/0007",
+    "common_crawl/crime_and_law/0008",
+    "common_crawl/crime_and_law/0009"
+   ]
+  },
+  "dolma3_cc/education_and_jobs_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/education_and_jobs_high-fd5aa1",
+   "parts": [
+    "common_crawl/education_and_jobs/0010",
+    "common_crawl/education_and_jobs/0011",
+    "common_crawl/education_and_jobs/0012",
+    "common_crawl/education_and_jobs/0013",
+    "common_crawl/education_and_jobs/0014",
+    "common_crawl/education_and_jobs/0015",
+    "common_crawl/education_and_jobs/0016",
+    "common_crawl/education_and_jobs/0017",
+    "common_crawl/education_and_jobs/0018",
+    "common_crawl/education_and_jobs/0019"
+   ]
+  },
+  "dolma3_cc/education_and_jobs_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/education_and_jobs_low-6d3fc9",
+   "parts": [
+    "common_crawl/education_and_jobs/0003",
+    "common_crawl/education_and_jobs/0004",
+    "common_crawl/education_and_jobs/0005",
+    "common_crawl/education_and_jobs/0006",
+    "common_crawl/education_and_jobs/0007",
+    "common_crawl/education_and_jobs/0008",
+    "common_crawl/education_and_jobs/0009"
+   ]
+  },
+  "dolma3_cc/electronics_and_hardware_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/electronics_and_hardware_high-c901ee",
+   "parts": [
+    "common_crawl/electronics_and_hardware/0010",
+    "common_crawl/electronics_and_hardware/0011",
+    "common_crawl/electronics_and_hardware/0012",
+    "common_crawl/electronics_and_hardware/0013",
+    "common_crawl/electronics_and_hardware/0014",
+    "common_crawl/electronics_and_hardware/0015",
+    "common_crawl/electronics_and_hardware/0016",
+    "common_crawl/electronics_and_hardware/0017",
+    "common_crawl/electronics_and_hardware/0018",
+    "common_crawl/electronics_and_hardware/0019"
+   ]
+  },
+  "dolma3_cc/electronics_and_hardware_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/electronics_and_hardware_low-35ef64",
+   "parts": [
+    "common_crawl/electronics_and_hardware/0005",
+    "common_crawl/electronics_and_hardware/0006",
+    "common_crawl/electronics_and_hardware/0007",
+    "common_crawl/electronics_and_hardware/0008",
+    "common_crawl/electronics_and_hardware/0009"
+   ]
+  },
+  "dolma3_cc/entertainment_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/entertainment_high-a099bb",
+   "parts": [
+    "common_crawl/entertainment/0010",
+    "common_crawl/entertainment/0011",
+    "common_crawl/entertainment/0012",
+    "common_crawl/entertainment/0013",
+    "common_crawl/entertainment/0014",
+    "common_crawl/entertainment/0015",
+    "common_crawl/entertainment/0016",
+    "common_crawl/entertainment/0017",
+    "common_crawl/entertainment/0018",
+    "common_crawl/entertainment/0019"
+   ]
+  },
+  "dolma3_cc/entertainment_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/entertainment_low-952a40",
+   "parts": [
+    "common_crawl/entertainment/0005",
+    "common_crawl/entertainment/0006",
+    "common_crawl/entertainment/0007",
+    "common_crawl/entertainment/0008",
+    "common_crawl/entertainment/0009"
+   ]
+  },
+  "dolma3_cc/finance_and_business_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/finance_and_business_high-71c684",
+   "parts": [
+    "common_crawl/finance_and_business/0010",
+    "common_crawl/finance_and_business/0011",
+    "common_crawl/finance_and_business/0012",
+    "common_crawl/finance_and_business/0013",
+    "common_crawl/finance_and_business/0014",
+    "common_crawl/finance_and_business/0015",
+    "common_crawl/finance_and_business/0016",
+    "common_crawl/finance_and_business/0017",
+    "common_crawl/finance_and_business/0018",
+    "common_crawl/finance_and_business/0019"
+   ]
+  },
+  "dolma3_cc/finance_and_business_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/finance_and_business_low-fe69a6",
+   "parts": [
+    "common_crawl/finance_and_business/0002",
+    "common_crawl/finance_and_business/0003",
+    "common_crawl/finance_and_business/0004",
+    "common_crawl/finance_and_business/0005",
+    "common_crawl/finance_and_business/0006",
+    "common_crawl/finance_and_business/0007",
+    "common_crawl/finance_and_business/0008",
+    "common_crawl/finance_and_business/0009"
+   ]
+  },
+  "dolma3_cc/food_and_dining_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/food_and_dining_high-103e51",
+   "parts": [
+    "common_crawl/food_and_dining/0010",
+    "common_crawl/food_and_dining/0011",
+    "common_crawl/food_and_dining/0012",
+    "common_crawl/food_and_dining/0013",
+    "common_crawl/food_and_dining/0014",
+    "common_crawl/food_and_dining/0015",
+    "common_crawl/food_and_dining/0016",
+    "common_crawl/food_and_dining/0017",
+    "common_crawl/food_and_dining/0018",
+    "common_crawl/food_and_dining/0019"
+   ]
+  },
+  "dolma3_cc/food_and_dining_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/food_and_dining_low-f491f1",
+   "parts": [
+    "common_crawl/food_and_dining/0004",
+    "common_crawl/food_and_dining/0005",
+    "common_crawl/food_and_dining/0006",
+    "common_crawl/food_and_dining/0007",
+    "common_crawl/food_and_dining/0008",
+    "common_crawl/food_and_dining/0009"
+   ]
+  },
+  "dolma3_cc/games_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/games_high-4762ec",
+   "parts": [
+    "common_crawl/games/0010",
+    "common_crawl/games/0011",
+    "common_crawl/games/0012",
+    "common_crawl/games/0013",
+    "common_crawl/games/0014",
+    "common_crawl/games/0015",
+    "common_crawl/games/0016",
+    "common_crawl/games/0017",
+    "common_crawl/games/0018",
+    "common_crawl/games/0019"
+   ]
+  },
+  "dolma3_cc/games_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/games_low-a8fdde",
+   "parts": [
+    "common_crawl/games/0004",
+    "common_crawl/games/0005",
+    "common_crawl/games/0006",
+    "common_crawl/games/0007",
+    "common_crawl/games/0008",
+    "common_crawl/games/0009"
+   ]
+  },
+  "dolma3_cc/health_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/health_high-d28699",
+   "parts": [
+    "common_crawl/health/0010",
+    "common_crawl/health/0011",
+    "common_crawl/health/0012",
+    "common_crawl/health/0013",
+    "common_crawl/health/0014",
+    "common_crawl/health/0015",
+    "common_crawl/health/0016",
+    "common_crawl/health/0017",
+    "common_crawl/health/0018",
+    "common_crawl/health/0019"
+   ]
+  },
+  "dolma3_cc/health_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/health_low-d93c8a",
+   "parts": [
+    "common_crawl/health/0002",
+    "common_crawl/health/0003",
+    "common_crawl/health/0004",
+    "common_crawl/health/0005",
+    "common_crawl/health/0006",
+    "common_crawl/health/0007",
+    "common_crawl/health/0008",
+    "common_crawl/health/0009"
+   ]
+  },
+  "dolma3_cc/history_and_geography_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/history_and_geography_high-b49626",
+   "parts": [
+    "common_crawl/history_and_geography/0010",
+    "common_crawl/history_and_geography/0011",
+    "common_crawl/history_and_geography/0012",
+    "common_crawl/history_and_geography/0013",
+    "common_crawl/history_and_geography/0014",
+    "common_crawl/history_and_geography/0015",
+    "common_crawl/history_and_geography/0016",
+    "common_crawl/history_and_geography/0017",
+    "common_crawl/history_and_geography/0018",
+    "common_crawl/history_and_geography/0019"
+   ]
+  },
+  "dolma3_cc/history_and_geography_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/history_and_geography_low-979799",
+   "parts": [
+    "common_crawl/history_and_geography/0004",
+    "common_crawl/history_and_geography/0005",
+    "common_crawl/history_and_geography/0006",
+    "common_crawl/history_and_geography/0007",
+    "common_crawl/history_and_geography/0008",
+    "common_crawl/history_and_geography/0009"
+   ]
+  },
+  "dolma3_cc/industrial_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/industrial_high-818b37",
+   "parts": [
+    "common_crawl/industrial/0010",
+    "common_crawl/industrial/0011",
+    "common_crawl/industrial/0012",
+    "common_crawl/industrial/0013",
+    "common_crawl/industrial/0014",
+    "common_crawl/industrial/0015",
+    "common_crawl/industrial/0016",
+    "common_crawl/industrial/0017",
+    "common_crawl/industrial/0018",
+    "common_crawl/industrial/0019"
+   ]
+  },
+  "dolma3_cc/industrial_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/industrial_low-dbd530",
+   "parts": [
+    "common_crawl/industrial/0003",
+    "common_crawl/industrial/0004",
+    "common_crawl/industrial/0005",
+    "common_crawl/industrial/0006",
+    "common_crawl/industrial/0007",
+    "common_crawl/industrial/0008",
+    "common_crawl/industrial/0009"
+   ]
+  },
+  "dolma3_cc/literature_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/literature_high-bddf01",
+   "parts": [
+    "common_crawl/literature/0010",
+    "common_crawl/literature/0011",
+    "common_crawl/literature/0012",
+    "common_crawl/literature/0013",
+    "common_crawl/literature/0014",
+    "common_crawl/literature/0015",
+    "common_crawl/literature/0016",
+    "common_crawl/literature/0017",
+    "common_crawl/literature/0018",
+    "common_crawl/literature/0019"
+   ]
+  },
+  "dolma3_cc/literature_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/literature_low-a7a06c",
+   "parts": [
+    "common_crawl/literature/0004",
+    "common_crawl/literature/0005",
+    "common_crawl/literature/0006",
+    "common_crawl/literature/0007",
+    "common_crawl/literature/0008",
+    "common_crawl/literature/0009"
+   ]
+  },
+  "dolma3_cc/science_math_and_technology_high": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/science_math_and_technology_high-8c6157",
+   "parts": [
+    "common_crawl/science_math_and_technology/0010",
+    "common_crawl/science_math_and_technology/0011",
+    "common_crawl/science_math_and_technology/0012",
+    "common_crawl/science_math_and_technology/0013",
+    "common_crawl/science_math_and_technology/0014",
+    "common_crawl/science_math_and_technology/0015",
+    "common_crawl/science_math_and_technology/0016",
+    "common_crawl/science_math_and_technology/0017"
+   ]
+  },
+  "dolma3_cc/science_math_and_technology_low": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_cc/science_math_and_technology_low-f3e030",
+   "parts": [
+    "common_crawl/science_math_and_technology/0002",
+    "common_crawl/science_math_and_technology/0003",
+    "common_crawl/science_math_and_technology/0004",
+    "common_crawl/science_math_and_technology/0005",
+    "common_crawl/science_math_and_technology/0006",
+    "common_crawl/science_math_and_technology/0007",
+    "common_crawl/science_math_and_technology/0008",
+    "common_crawl/science_math_and_technology/0009"
+   ]
+  },
+  "dolma3_finemath_3plus": {
+   "cache_dir": "gs://marin-us-east5/tokenized/finemath_3_plus-a26b0f",
+   "parts": [
+    "finemath_3plus"
+   ]
+  },
+  "dolma3_stack_edu": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolma3_stack_edu-a7297b",
+   "parts": [
+    "stack_edu/C",
+    "stack_edu/CSharp",
+    "stack_edu/Cpp",
+    "stack_edu/Go",
+    "stack_edu/Java",
+    "stack_edu/JavaScript",
+    "stack_edu/Markdown",
+    "stack_edu/PHP",
+    "stack_edu/Python",
+    "stack_edu/Ruby",
+    "stack_edu/Rust",
+    "stack_edu/SQL",
+    "stack_edu/Shell",
+    "stack_edu/Swift",
+    "stack_edu/TypeScript"
+   ]
+  },
+  "dolma3_wikipedia": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma/wiki-212315",
+   "parts": [
+    "wikipedia"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_adult_content": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_adult_content-986941",
+   "parts": [
+    "common_crawl_hq/19_adult_content"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_art_and_design": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_art_and_design-140701",
+   "parts": [
+    "common_crawl_hq/19_art_and_design"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_crime_and_law": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_crime_and_law-7d7fdc",
+   "parts": [
+    "common_crawl_hq/19_crime_and_law"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_education_and_jobs": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_education_and_jobs-90ee22",
+   "parts": [
+    "common_crawl_hq/19_education_and_jobs"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_electronics_and_hardware": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_electronics_and_hardware-39f802",
+   "parts": [
+    "common_crawl_hq/19_electronics_and_hardware"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_entertainment": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_entertainment-ae89d3",
+   "parts": [
+    "common_crawl_hq/19_entertainment"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_fashion_and_beauty": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_fashion_and_beauty-b5d2e1",
+   "parts": [
+    "common_crawl_hq/19_fashion_and_beauty"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_finance_and_business": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_finance_and_business-20e87b",
+   "parts": [
+    "common_crawl_hq/19_finance_and_business"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_food_and_dining": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_food_and_dining-d57db7",
+   "parts": [
+    "common_crawl_hq/19_food_and_dining"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_games": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_games-9e426a",
+   "parts": [
+    "common_crawl_hq/19_games"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_health": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_health-4a7919",
+   "parts": [
+    "common_crawl_hq/19_health"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_history_and_geography": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_history_and_geography-a181cb",
+   "parts": [
+    "common_crawl_hq/19_history_and_geography"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_home_and_hobbies": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_home_and_hobbies-52899e",
+   "parts": [
+    "common_crawl_hq/19_home_and_hobbies"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_industrial": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_industrial-365cbc",
+   "parts": [
+    "common_crawl_hq/19_industrial"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_literature": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_literature-8f2b65",
+   "parts": [
+    "common_crawl_hq/19_literature"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_politics": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_politics-f0c570",
+   "parts": [
+    "common_crawl_hq/19_politics"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_religion": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_religion-f71c2c",
+   "parts": [
+    "common_crawl_hq/19_religion"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_science_math_and_technology": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_science_math_and_technology-9676a0",
+   "parts": [
+    "common_crawl_hq/19_science_math_and_technology"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_social_life": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_social_life-e01f54",
+   "parts": [
+    "common_crawl_hq/19_social_life"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_software": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_software-e41483",
+   "parts": [
+    "common_crawl_hq/19_software"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_software_development": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_software_development-12bde0",
+   "parts": [
+    "common_crawl_hq/19_software_development"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_sports_and_fitness": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_sports_and_fitness-55671d",
+   "parts": [
+    "common_crawl_hq/19_sports_and_fitness"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_transportation": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_transportation-8ef6d4",
+   "parts": [
+    "common_crawl_hq/19_transportation"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/19_travel_and_tourism": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_19_travel_and_tourism-0b507c",
+   "parts": [
+    "common_crawl_hq/19_travel_and_tourism"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_adult_content": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_adult_content-60c0fc",
+   "parts": [
+    "common_crawl_hq/20_adult_content"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_art_and_design": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_art_and_design-f6c229",
+   "parts": [
+    "common_crawl_hq/20_art_and_design"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_crime_and_law": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_crime_and_law-08910c",
+   "parts": [
+    "common_crawl_hq/20_crime_and_law"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_education_and_jobs": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_education_and_jobs-6b6514",
+   "parts": [
+    "common_crawl_hq/20_education_and_jobs"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_electronics_and_hardware": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_electronics_and_hardware-78eb1c",
+   "parts": [
+    "common_crawl_hq/20_electronics_and_hardware"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_entertainment": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_entertainment-1c2777",
+   "parts": [
+    "common_crawl_hq/20_entertainment"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_fashion_and_beauty": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_fashion_and_beauty-ec1192",
+   "parts": [
+    "common_crawl_hq/20_fashion_and_beauty"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_finance_and_business": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_finance_and_business-edf4dd",
+   "parts": [
+    "common_crawl_hq/20_finance_and_business"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_food_and_dining": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_food_and_dining-495c5e",
+   "parts": [
+    "common_crawl_hq/20_food_and_dining"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_games": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_games-a5427f",
+   "parts": [
+    "common_crawl_hq/20_games"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_health": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_health-50e664",
+   "parts": [
+    "common_crawl_hq/20_health"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_history_and_geography": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_history_and_geography-40625e",
+   "parts": [
+    "common_crawl_hq/20_history_and_geography"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_home_and_hobbies": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_home_and_hobbies-ea57b3",
+   "parts": [
+    "common_crawl_hq/20_home_and_hobbies"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_industrial": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_industrial-89e820",
+   "parts": [
+    "common_crawl_hq/20_industrial"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_literature": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_literature-1d4132",
+   "parts": [
+    "common_crawl_hq/20_literature"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_politics": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_politics-6b2fc1",
+   "parts": [
+    "common_crawl_hq/20_politics"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_religion": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_religion-553dce",
+   "parts": [
+    "common_crawl_hq/20_religion"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_science_math_and_technology": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_science_math_and_technology-8be542",
+   "parts": [
+    "common_crawl_hq/20_science_math_and_technology"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_social_life": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_social_life-f4a77b",
+   "parts": [
+    "common_crawl_hq/20_social_life"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_software": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_software-2eaab8",
+   "parts": [
+    "common_crawl_hq/20_software"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_software_development": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_software_development-bf8388",
+   "parts": [
+    "common_crawl_hq/20_software_development"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_sports_and_fitness": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_sports_and_fitness-32a5cd",
+   "parts": [
+    "common_crawl_hq/20_sports_and_fitness"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_transportation": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_transportation-77fd33",
+   "parts": [
+    "common_crawl_hq/20_transportation"
+   ]
+  },
+  "dolmino_common_crawl_hq/common_crawl_hq/20_travel_and_tourism": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/common_crawl_hq_20_travel_and_tourism-9b2bb7",
+   "parts": [
+    "common_crawl_hq/20_travel_and_tourism"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/adult_content": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_adult_content-782fdf",
+   "parts": [
+    "olmocr_pdfs_hq/adult_content"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/art_and_design": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_art_and_design-f66e82",
+   "parts": [
+    "olmocr_pdfs_hq/art_and_design"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/crime_and_law": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_crime_and_law-6bcf3f",
+   "parts": [
+    "olmocr_pdfs_hq/crime_and_law"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/education_and_jobs": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_education_and_jobs-8c857e",
+   "parts": [
+    "olmocr_pdfs_hq/education_and_jobs"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/electronics_and_hardware": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_electronics_and_hardware-9efa57",
+   "parts": [
+    "olmocr_pdfs_hq/electronics_and_hardware"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/entertainment": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_entertainment-935e9d",
+   "parts": [
+    "olmocr_pdfs_hq/entertainment"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/fashion_and_beauty": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_fashion_and_beauty-9e33a9",
+   "parts": [
+    "olmocr_pdfs_hq/fashion_and_beauty"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/finance_and_business": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_finance_and_business-1db9a9",
+   "parts": [
+    "olmocr_pdfs_hq/finance_and_business"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/food_and_dining": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_food_and_dining-9c9ccd",
+   "parts": [
+    "olmocr_pdfs_hq/food_and_dining"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/games": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_games-2247ec",
+   "parts": [
+    "olmocr_pdfs_hq/games"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/health": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_health-6592c9",
+   "parts": [
+    "olmocr_pdfs_hq/health"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/history_and_geography": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_history_and_geography-0aa517",
+   "parts": [
+    "olmocr_pdfs_hq/history_and_geography"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/home_and_hobbies": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_home_and_hobbies-f2f3a6",
+   "parts": [
+    "olmocr_pdfs_hq/home_and_hobbies"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/industrial": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_industrial-fdf3cc",
+   "parts": [
+    "olmocr_pdfs_hq/industrial"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/literature": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_literature-b8288a",
+   "parts": [
+    "olmocr_pdfs_hq/literature"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/politics": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_politics-12e4e1",
+   "parts": [
+    "olmocr_pdfs_hq/politics"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/religion": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_religion-79f07d",
+   "parts": [
+    "olmocr_pdfs_hq/religion"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/science_math_and_technology": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_science_math_and_technology-6b1eb9",
+   "parts": [
+    "olmocr_pdfs_hq/science_math_and_technology"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/software": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_software-07945d",
+   "parts": [
+    "olmocr_pdfs_hq/software"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/software_development": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_software_development-6b0967",
+   "parts": [
+    "olmocr_pdfs_hq/software_development"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/sports_and_fitness": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_sports_and_fitness-7e7c4c",
+   "parts": [
+    "olmocr_pdfs_hq/sports_and_fitness"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/transportation": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_transportation-8bf699",
+   "parts": [
+    "olmocr_pdfs_hq/transportation"
+   ]
+  },
+  "dolmino_olmocr_pdfs_hq/olmocr_pdfs_hq/travel_and_tourism": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/olmocr_pdfs_hq_travel_and_tourism-35e5a9",
+   "parts": [
+    "olmocr_pdfs_hq/travel_and_tourism"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/C": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_C-421921",
+   "parts": [
+    "stack_edu_fim/C"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/CSharp": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_CSharp-826de5",
+   "parts": [
+    "stack_edu_fim/CSharp"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Cpp": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Cpp-acccdd",
+   "parts": [
+    "stack_edu_fim/Cpp"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Go": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Go-d945e3",
+   "parts": [
+    "stack_edu_fim/Go"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Java": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Java-f0c478",
+   "parts": [
+    "stack_edu_fim/Java"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/JavaScript": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_JavaScript-f31610",
+   "parts": [
+    "stack_edu_fim/JavaScript"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Markdown": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Markdown-b900ef",
+   "parts": [
+    "stack_edu_fim/Markdown"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/PHP": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_PHP-6a476c",
+   "parts": [
+    "stack_edu_fim/PHP"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Python": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Python-b0c1be",
+   "parts": [
+    "stack_edu_fim/Python"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Ruby": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Ruby-12aa83",
+   "parts": [
+    "stack_edu_fim/Ruby"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Rust": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Rust-d4ee4a",
+   "parts": [
+    "stack_edu_fim/Rust"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/SQL": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_SQL-0724c4",
+   "parts": [
+    "stack_edu_fim/SQL"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Shell": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Shell-500b3c",
+   "parts": [
+    "stack_edu_fim/Shell"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/Swift": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_Swift-20bbbb",
+   "parts": [
+    "stack_edu_fim/Swift"
+   ]
+  },
+  "dolmino_stack_edu_fim/stack_edu_fim/TypeScript": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/stack_edu_fim_TypeScript-917f94",
+   "parts": [
+    "stack_edu_fim/TypeScript"
+   ]
+  },
+  "dolmino_stem_heavy_crawl": {
+   "cache_dir": "gs://marin-us-east5/tokenized/merged/dolma3_dolmino_top_level/dolmino_stem_heavy_crawl-e1ec3b",
+   "parts": [
+    "stem_heavy_crawl/adult_content",
+    "stem_heavy_crawl/art_and_design",
+    "stem_heavy_crawl/crime_and_law",
+    "stem_heavy_crawl/education_and_jobs",
+    "stem_heavy_crawl/electronics_and_hardware",
+    "stem_heavy_crawl/entertainment",
+    "stem_heavy_crawl/fashion_and_beauty",
+    "stem_heavy_crawl/finance_and_business",
+    "stem_heavy_crawl/food_and_dining",
+    "stem_heavy_crawl/games",
+    "stem_heavy_crawl/health",
+    "stem_heavy_crawl/history_and_geography",
+    "stem_heavy_crawl/home_and_hobbies",
+    "stem_heavy_crawl/industrial",
+    "stem_heavy_crawl/literature",
+    "stem_heavy_crawl/politics",
+    "stem_heavy_crawl/religion",
+    "stem_heavy_crawl/science_math_and_technology",
+    "stem_heavy_crawl/social_life",
+    "stem_heavy_crawl/software",
+    "stem_heavy_crawl/software_development",
+    "stem_heavy_crawl/sports_and_fitness",
+    "stem_heavy_crawl/transportation",
+    "stem_heavy_crawl/travel_and_tourism"
+   ]
+  },
+  "dolmino_synth_code": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_code_cranecode-3d2447",
+   "parts": [
+    "synth_code/cranecode"
+   ]
+  },
+  "dolmino_synth_instruction/synth_instruction/dolmino_flan": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_instruction_dolmino_flan-183f12",
+   "parts": [
+    "synth_instruction/dolmino_flan"
+   ]
+  },
+  "dolmino_synth_instruction/synth_instruction/tulu_3_sft": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_instruction_tulu_3_sft-00fa09",
+   "parts": [
+    "synth_instruction/tulu_3_sft"
+   ]
+  },
+  "dolmino_synth_math/synth_math/cranemath": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_cranemath-2896f8",
+   "parts": [
+    "synth_math/cranemath"
+   ]
+  },
+  "dolmino_synth_math/synth_math/dolmino_math": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_dolmino_math-6a90af",
+   "parts": [
+    "synth_math/dolmino_math"
+   ]
+  },
+  "dolmino_synth_math/synth_math/megamatt": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_megamatt-862c18",
+   "parts": [
+    "synth_math/megamatt"
+   ]
+  },
+  "dolmino_synth_math/synth_math/tinymath_mind": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_tinymath_mind-f01a63",
+   "parts": [
+    "synth_math/tinymath_mind"
+   ]
+  },
+  "dolmino_synth_math/synth_math/tinymath_pot": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_tinymath_pot-c60e19",
+   "parts": [
+    "synth_math/tinymath_pot"
+   ]
+  },
+  "dolmino_synth_math/synth_math/verifiable_gpt41": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_verifiable_gpt41-6e5533",
+   "parts": [
+    "synth_math/verifiable_gpt41"
+   ]
+  },
+  "dolmino_synth_math/synth_math/verifiable_o4mini": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_math_verifiable_o4mini-2cbec0",
+   "parts": [
+    "synth_math/verifiable_o4mini"
+   ]
+  },
+  "dolmino_synth_qa/synth_qa/nemotron_synth_qa": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_nemotron_synth_qa-4c6ea5",
+   "parts": [
+    "synth_qa/nemotron_synth_qa"
+   ]
+  },
+  "dolmino_synth_qa/synth_qa/reddit_to_flashcards": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_reddit_to_flashcards-9acbf6",
+   "parts": [
+    "synth_qa/reddit_to_flashcards"
+   ]
+  },
+  "dolmino_synth_qa/synth_qa/wiki_to_rcqa": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_qa_wiki_to_rcqa-bd4afa",
+   "parts": [
+    "synth_qa/wiki_to_rcqa"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/code_meta_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_code_meta_reasoning-89ea11",
+   "parts": [
+    "synth_thinking/code_meta_reasoning"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/gemini_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_gemini_reasoning-fa77a6",
+   "parts": [
+    "synth_thinking/gemini_reasoning"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/general_reasoning_mix": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_general_reasoning_mix-cb5cb6",
+   "parts": [
+    "synth_thinking/general_reasoning_mix"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/llama_nemotron_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_llama_nemotron_reasoning-1e9de1",
+   "parts": [
+    "synth_thinking/llama_nemotron_reasoning"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/math_meta_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_math_meta_reasoning-c0fdb1",
+   "parts": [
+    "synth_thinking/math_meta_reasoning"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/omr_rewrite_fullthoughts": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_omr_rewrite_fullthoughts-e0eb6c",
+   "parts": [
+    "synth_thinking/omr_rewrite_fullthoughts"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/openthoughts2_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_openthoughts2_reasoning-fd22f4",
+   "parts": [
+    "synth_thinking/openthoughts2_reasoning"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/program_verifiable": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_program_verifiable-bc5995",
+   "parts": [
+    "synth_thinking/program_verifiable"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/qwq_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_qwq_reasoning-467558",
+   "parts": [
+    "synth_thinking/qwq_reasoning"
+   ]
+  },
+  "dolmino_synth_thinking/synth_thinking/r1_reasoning": {
+   "cache_dir": "gs://marin-us-east5/tokenized/dolma3_dolmino_pool/synth_thinking_r1_reasoning-b23788",
+   "parts": [
+    "synth_thinking/r1_reasoning"
+   ]
+  }
+ },
+ "dolma3_pool_rev": "3a611089df464fb03b8f56a967cb62c2e5987361",
+ "dolmino_rev": "091589c58ab6acc180d71017ecea8201776f05b2",
+ "finemath_rev": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+ "partitions": {
+  "arxiv": {
+   "kind": "olmo",
+   "prefix": "redpajama-arxiv/arxiv-",
+   "tokens": 28237567983
+  },
+  "common_crawl/art_and_design/0005": {
+   "globs": [
+    "data/common_crawl-art_and_design-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 22156025623
+  },
+  "common_crawl/art_and_design/0006": {
+   "globs": [
+    "data/common_crawl-art_and_design-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 5781876280
+  },
+  "common_crawl/art_and_design/0007": {
+   "globs": [
+    "data/common_crawl-art_and_design-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 5666023798
+  },
+  "common_crawl/art_and_design/0008": {
+   "globs": [
+    "data/common_crawl-art_and_design-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6085239126
+  },
+  "common_crawl/art_and_design/0009": {
+   "globs": [
+    "data/common_crawl-art_and_design-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6651208880
+  },
+  "common_crawl/art_and_design/0010": {
+   "globs": [
+    "data/common_crawl-art_and_design-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7355749984
+  },
+  "common_crawl/art_and_design/0011": {
+   "globs": [
+    "data/common_crawl-art_and_design-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8125408148
+  },
+  "common_crawl/art_and_design/0012": {
+   "globs": [
+    "data/common_crawl-art_and_design-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8959043868
+  },
+  "common_crawl/art_and_design/0013": {
+   "globs": [
+    "data/common_crawl-art_and_design-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9974121648
+  },
+  "common_crawl/art_and_design/0014": {
+   "globs": [
+    "data/common_crawl-art_and_design-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11279231954
+  },
+  "common_crawl/art_and_design/0015": {
+   "globs": [
+    "data/common_crawl-art_and_design-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12280981856
+  },
+  "common_crawl/art_and_design/0016": {
+   "globs": [
+    "data/common_crawl-art_and_design-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13479701252
+  },
+  "common_crawl/art_and_design/0017": {
+   "globs": [
+    "data/common_crawl-art_and_design-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14722959599
+  },
+  "common_crawl/art_and_design/0018": {
+   "globs": [
+    "data/common_crawl-art_and_design-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15968879367
+  },
+  "common_crawl/art_and_design/0019": {
+   "globs": [
+    "data/common_crawl-art_and_design-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12024091856
+  },
+  "common_crawl/crime_and_law/0002": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0002/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12560641285
+  },
+  "common_crawl/crime_and_law/0003": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0003/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6322207496
+  },
+  "common_crawl/crime_and_law/0004": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6797743137
+  },
+  "common_crawl/crime_and_law/0005": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7413265001
+  },
+  "common_crawl/crime_and_law/0006": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8012443723
+  },
+  "common_crawl/crime_and_law/0007": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8665259410
+  },
+  "common_crawl/crime_and_law/0008": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9240238144
+  },
+  "common_crawl/crime_and_law/0009": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10019790904
+  },
+  "common_crawl/crime_and_law/0010": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10854553823
+  },
+  "common_crawl/crime_and_law/0011": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11671912345
+  },
+  "common_crawl/crime_and_law/0012": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12616951458
+  },
+  "common_crawl/crime_and_law/0013": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13689709281
+  },
+  "common_crawl/crime_and_law/0014": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14769983159
+  },
+  "common_crawl/crime_and_law/0015": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16105402061
+  },
+  "common_crawl/crime_and_law/0016": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17737943307
+  },
+  "common_crawl/crime_and_law/0017": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19188065891
+  },
+  "common_crawl/crime_and_law/0018": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 20394227763
+  },
+  "common_crawl/crime_and_law/0019": {
+   "globs": [
+    "data/common_crawl-crime_and_law-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16645939985
+  },
+  "common_crawl/education_and_jobs/0003": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0003/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 32274379597
+  },
+  "common_crawl/education_and_jobs/0004": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13661171991
+  },
+  "common_crawl/education_and_jobs/0005": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14044697489
+  },
+  "common_crawl/education_and_jobs/0006": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14671358960
+  },
+  "common_crawl/education_and_jobs/0007": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15310951174
+  },
+  "common_crawl/education_and_jobs/0008": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16024877635
+  },
+  "common_crawl/education_and_jobs/0009": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17085996344
+  },
+  "common_crawl/education_and_jobs/0010": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 18364665172
+  },
+  "common_crawl/education_and_jobs/0011": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19745185135
+  },
+  "common_crawl/education_and_jobs/0012": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 21329860265
+  },
+  "common_crawl/education_and_jobs/0013": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 23430287862
+  },
+  "common_crawl/education_and_jobs/0014": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 25390066296
+  },
+  "common_crawl/education_and_jobs/0015": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 27747509191
+  },
+  "common_crawl/education_and_jobs/0016": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 29382456562
+  },
+  "common_crawl/education_and_jobs/0017": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 30110925951
+  },
+  "common_crawl/education_and_jobs/0018": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 30651324921
+  },
+  "common_crawl/education_and_jobs/0019": {
+   "globs": [
+    "data/common_crawl-education_and_jobs-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 25108594525
+  },
+  "common_crawl/electronics_and_hardware/0005": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 30058380014
+  },
+  "common_crawl/electronics_and_hardware/0006": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7210886819
+  },
+  "common_crawl/electronics_and_hardware/0007": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7865365464
+  },
+  "common_crawl/electronics_and_hardware/0008": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8355594181
+  },
+  "common_crawl/electronics_and_hardware/0009": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8823553459
+  },
+  "common_crawl/electronics_and_hardware/0010": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9502266745
+  },
+  "common_crawl/electronics_and_hardware/0011": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10181101051
+  },
+  "common_crawl/electronics_and_hardware/0012": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11002243345
+  },
+  "common_crawl/electronics_and_hardware/0013": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11864053930
+  },
+  "common_crawl/electronics_and_hardware/0014": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13075378417
+  },
+  "common_crawl/electronics_and_hardware/0015": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14399228921
+  },
+  "common_crawl/electronics_and_hardware/0016": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15892052870
+  },
+  "common_crawl/electronics_and_hardware/0017": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16534177592
+  },
+  "common_crawl/electronics_and_hardware/0018": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16543739150
+  },
+  "common_crawl/electronics_and_hardware/0019": {
+   "globs": [
+    "data/common_crawl-electronics_and_hardware-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13578113869
+  },
+  "common_crawl/entertainment/0005": {
+   "globs": [
+    "data/common_crawl-entertainment-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 66551530266
+  },
+  "common_crawl/entertainment/0006": {
+   "globs": [
+    "data/common_crawl-entertainment-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19784598639
+  },
+  "common_crawl/entertainment/0007": {
+   "globs": [
+    "data/common_crawl-entertainment-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 20628000723
+  },
+  "common_crawl/entertainment/0008": {
+   "globs": [
+    "data/common_crawl-entertainment-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 22580880625
+  },
+  "common_crawl/entertainment/0009": {
+   "globs": [
+    "data/common_crawl-entertainment-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 24540122156
+  },
+  "common_crawl/entertainment/0010": {
+   "globs": [
+    "data/common_crawl-entertainment-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 27068220498
+  },
+  "common_crawl/entertainment/0011": {
+   "globs": [
+    "data/common_crawl-entertainment-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 29740872550
+  },
+  "common_crawl/entertainment/0012": {
+   "globs": [
+    "data/common_crawl-entertainment-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 32815337883
+  },
+  "common_crawl/entertainment/0013": {
+   "globs": [
+    "data/common_crawl-entertainment-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 36531161040
+  },
+  "common_crawl/entertainment/0014": {
+   "globs": [
+    "data/common_crawl-entertainment-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 40307450703
+  },
+  "common_crawl/entertainment/0015": {
+   "globs": [
+    "data/common_crawl-entertainment-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 44755002972
+  },
+  "common_crawl/entertainment/0016": {
+   "globs": [
+    "data/common_crawl-entertainment-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 49556599589
+  },
+  "common_crawl/entertainment/0017": {
+   "globs": [
+    "data/common_crawl-entertainment-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 53460538018
+  },
+  "common_crawl/entertainment/0018": {
+   "globs": [
+    "data/common_crawl-entertainment-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 56946184153
+  },
+  "common_crawl/entertainment/0019": {
+   "globs": [
+    "data/common_crawl-entertainment-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 52231259519
+  },
+  "common_crawl/finance_and_business/0002": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0002/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 41631733592
+  },
+  "common_crawl/finance_and_business/0003": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0003/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 23295667997
+  },
+  "common_crawl/finance_and_business/0004": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 24943489070
+  },
+  "common_crawl/finance_and_business/0005": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 27757185626
+  },
+  "common_crawl/finance_and_business/0006": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 30844389882
+  },
+  "common_crawl/finance_and_business/0007": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 34121422412
+  },
+  "common_crawl/finance_and_business/0008": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 37068973906
+  },
+  "common_crawl/finance_and_business/0009": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 39531386183
+  },
+  "common_crawl/finance_and_business/0010": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 42731935343
+  },
+  "common_crawl/finance_and_business/0011": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 46103030304
+  },
+  "common_crawl/finance_and_business/0012": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 49995528798
+  },
+  "common_crawl/finance_and_business/0013": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 55137872521
+  },
+  "common_crawl/finance_and_business/0014": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 57292842757
+  },
+  "common_crawl/finance_and_business/0015": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 60666846970
+  },
+  "common_crawl/finance_and_business/0016": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 62337243260
+  },
+  "common_crawl/finance_and_business/0017": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 61271104213
+  },
+  "common_crawl/finance_and_business/0018": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 58231701619
+  },
+  "common_crawl/finance_and_business/0019": {
+   "globs": [
+    "data/common_crawl-finance_and_business-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 50195781021
+  },
+  "common_crawl/food_and_dining/0004": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 32007606100
+  },
+  "common_crawl/food_and_dining/0005": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9764953682
+  },
+  "common_crawl/food_and_dining/0006": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9903064032
+  },
+  "common_crawl/food_and_dining/0007": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10123557201
+  },
+  "common_crawl/food_and_dining/0008": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10750548027
+  },
+  "common_crawl/food_and_dining/0009": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11540433820
+  },
+  "common_crawl/food_and_dining/0010": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12458603588
+  },
+  "common_crawl/food_and_dining/0011": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13466412807
+  },
+  "common_crawl/food_and_dining/0012": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14676499325
+  },
+  "common_crawl/food_and_dining/0013": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16220327189
+  },
+  "common_crawl/food_and_dining/0014": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17831139752
+  },
+  "common_crawl/food_and_dining/0015": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19550723842
+  },
+  "common_crawl/food_and_dining/0016": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 20667487360
+  },
+  "common_crawl/food_and_dining/0017": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 20981837093
+  },
+  "common_crawl/food_and_dining/0018": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19261133408
+  },
+  "common_crawl/food_and_dining/0019": {
+   "globs": [
+    "data/common_crawl-food_and_dining-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15725237402
+  },
+  "common_crawl/games/0004": {
+   "globs": [
+    "data/common_crawl-games-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 26722839139
+  },
+  "common_crawl/games/0005": {
+   "globs": [
+    "data/common_crawl-games-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9514296295
+  },
+  "common_crawl/games/0006": {
+   "globs": [
+    "data/common_crawl-games-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9898512038
+  },
+  "common_crawl/games/0007": {
+   "globs": [
+    "data/common_crawl-games-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11280290536
+  },
+  "common_crawl/games/0008": {
+   "globs": [
+    "data/common_crawl-games-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12889139765
+  },
+  "common_crawl/games/0009": {
+   "globs": [
+    "data/common_crawl-games-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14405199735
+  },
+  "common_crawl/games/0010": {
+   "globs": [
+    "data/common_crawl-games-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15890409861
+  },
+  "common_crawl/games/0011": {
+   "globs": [
+    "data/common_crawl-games-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17387640394
+  },
+  "common_crawl/games/0012": {
+   "globs": [
+    "data/common_crawl-games-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19200432996
+  },
+  "common_crawl/games/0013": {
+   "globs": [
+    "data/common_crawl-games-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 20817033517
+  },
+  "common_crawl/games/0014": {
+   "globs": [
+    "data/common_crawl-games-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 22265464489
+  },
+  "common_crawl/games/0015": {
+   "globs": [
+    "data/common_crawl-games-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 23586838864
+  },
+  "common_crawl/games/0016": {
+   "globs": [
+    "data/common_crawl-games-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 24925442875
+  },
+  "common_crawl/games/0017": {
+   "globs": [
+    "data/common_crawl-games-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 26768589193
+  },
+  "common_crawl/games/0018": {
+   "globs": [
+    "data/common_crawl-games-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 29283128674
+  },
+  "common_crawl/games/0019": {
+   "globs": [
+    "data/common_crawl-games-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 25817527852
+  },
+  "common_crawl/health/0002": {
+   "globs": [
+    "data/common_crawl-health-0002/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 31733965915
+  },
+  "common_crawl/health/0003": {
+   "globs": [
+    "data/common_crawl-health-0003/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15852871859
+  },
+  "common_crawl/health/0004": {
+   "globs": [
+    "data/common_crawl-health-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17507275969
+  },
+  "common_crawl/health/0005": {
+   "globs": [
+    "data/common_crawl-health-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19760691684
+  },
+  "common_crawl/health/0006": {
+   "globs": [
+    "data/common_crawl-health-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 22147600474
+  },
+  "common_crawl/health/0007": {
+   "globs": [
+    "data/common_crawl-health-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 23967544240
+  },
+  "common_crawl/health/0008": {
+   "globs": [
+    "data/common_crawl-health-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 25993774003
+  },
+  "common_crawl/health/0009": {
+   "globs": [
+    "data/common_crawl-health-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 28633328720
+  },
+  "common_crawl/health/0010": {
+   "globs": [
+    "data/common_crawl-health-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 30971138609
+  },
+  "common_crawl/health/0011": {
+   "globs": [
+    "data/common_crawl-health-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 34136882768
+  },
+  "common_crawl/health/0012": {
+   "globs": [
+    "data/common_crawl-health-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 37339097142
+  },
+  "common_crawl/health/0013": {
+   "globs": [
+    "data/common_crawl-health-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 41008274439
+  },
+  "common_crawl/health/0014": {
+   "globs": [
+    "data/common_crawl-health-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 44859054871
+  },
+  "common_crawl/health/0015": {
+   "globs": [
+    "data/common_crawl-health-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 47613029558
+  },
+  "common_crawl/health/0016": {
+   "globs": [
+    "data/common_crawl-health-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 50987853511
+  },
+  "common_crawl/health/0017": {
+   "globs": [
+    "data/common_crawl-health-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 53769605273
+  },
+  "common_crawl/health/0018": {
+   "globs": [
+    "data/common_crawl-health-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 54336436798
+  },
+  "common_crawl/health/0019": {
+   "globs": [
+    "data/common_crawl-health-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 40447038234
+  },
+  "common_crawl/history_and_geography/0004": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11855489523
+  },
+  "common_crawl/history_and_geography/0005": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 3952132213
+  },
+  "common_crawl/history_and_geography/0006": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 4309926990
+  },
+  "common_crawl/history_and_geography/0007": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 4878306347
+  },
+  "common_crawl/history_and_geography/0008": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 5614508773
+  },
+  "common_crawl/history_and_geography/0009": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6571804992
+  },
+  "common_crawl/history_and_geography/0010": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7662096016
+  },
+  "common_crawl/history_and_geography/0011": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8643801964
+  },
+  "common_crawl/history_and_geography/0012": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9833542783
+  },
+  "common_crawl/history_and_geography/0013": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11381208989
+  },
+  "common_crawl/history_and_geography/0014": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13120273593
+  },
+  "common_crawl/history_and_geography/0015": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14910335629
+  },
+  "common_crawl/history_and_geography/0016": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 16969367625
+  },
+  "common_crawl/history_and_geography/0017": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19430830121
+  },
+  "common_crawl/history_and_geography/0018": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 20028608164
+  },
+  "common_crawl/history_and_geography/0019": {
+   "globs": [
+    "data/common_crawl-history_and_geography-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13131654330
+  },
+  "common_crawl/industrial/0003": {
+   "globs": [
+    "data/common_crawl-industrial-0003/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10821271547
+  },
+  "common_crawl/industrial/0004": {
+   "globs": [
+    "data/common_crawl-industrial-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 5317143273
+  },
+  "common_crawl/industrial/0005": {
+   "globs": [
+    "data/common_crawl-industrial-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 4716347876
+  },
+  "common_crawl/industrial/0006": {
+   "globs": [
+    "data/common_crawl-industrial-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 4992269295
+  },
+  "common_crawl/industrial/0007": {
+   "globs": [
+    "data/common_crawl-industrial-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 5409186165
+  },
+  "common_crawl/industrial/0008": {
+   "globs": [
+    "data/common_crawl-industrial-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 5807465259
+  },
+  "common_crawl/industrial/0009": {
+   "globs": [
+    "data/common_crawl-industrial-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6179471849
+  },
+  "common_crawl/industrial/0010": {
+   "globs": [
+    "data/common_crawl-industrial-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6533753687
+  },
+  "common_crawl/industrial/0011": {
+   "globs": [
+    "data/common_crawl-industrial-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 6795017733
+  },
+  "common_crawl/industrial/0012": {
+   "globs": [
+    "data/common_crawl-industrial-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7094417388
+  },
+  "common_crawl/industrial/0013": {
+   "globs": [
+    "data/common_crawl-industrial-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7495985840
+  },
+  "common_crawl/industrial/0014": {
+   "globs": [
+    "data/common_crawl-industrial-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8098078636
+  },
+  "common_crawl/industrial/0015": {
+   "globs": [
+    "data/common_crawl-industrial-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8619127349
+  },
+  "common_crawl/industrial/0016": {
+   "globs": [
+    "data/common_crawl-industrial-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9296485660
+  },
+  "common_crawl/industrial/0017": {
+   "globs": [
+    "data/common_crawl-industrial-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9764040723
+  },
+  "common_crawl/industrial/0018": {
+   "globs": [
+    "data/common_crawl-industrial-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9594738576
+  },
+  "common_crawl/industrial/0019": {
+   "globs": [
+    "data/common_crawl-industrial-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8380860715
+  },
+  "common_crawl/literature/0004": {
+   "globs": [
+    "data/common_crawl-literature-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 21182868167
+  },
+  "common_crawl/literature/0005": {
+   "globs": [
+    "data/common_crawl-literature-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 7667426728
+  },
+  "common_crawl/literature/0006": {
+   "globs": [
+    "data/common_crawl-literature-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 8233186919
+  },
+  "common_crawl/literature/0007": {
+   "globs": [
+    "data/common_crawl-literature-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9278801130
+  },
+  "common_crawl/literature/0008": {
+   "globs": [
+    "data/common_crawl-literature-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10665255507
+  },
+  "common_crawl/literature/0009": {
+   "globs": [
+    "data/common_crawl-literature-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11853979347
+  },
+  "common_crawl/literature/0010": {
+   "globs": [
+    "data/common_crawl-literature-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 13332358243
+  },
+  "common_crawl/literature/0011": {
+   "globs": [
+    "data/common_crawl-literature-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15035414719
+  },
+  "common_crawl/literature/0012": {
+   "globs": [
+    "data/common_crawl-literature-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17021520752
+  },
+  "common_crawl/literature/0013": {
+   "globs": [
+    "data/common_crawl-literature-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19505943396
+  },
+  "common_crawl/literature/0014": {
+   "globs": [
+    "data/common_crawl-literature-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 22455646106
+  },
+  "common_crawl/literature/0015": {
+   "globs": [
+    "data/common_crawl-literature-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 26020800269
+  },
+  "common_crawl/literature/0016": {
+   "globs": [
+    "data/common_crawl-literature-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 30036793158
+  },
+  "common_crawl/literature/0017": {
+   "globs": [
+    "data/common_crawl-literature-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 37137186090
+  },
+  "common_crawl/literature/0018": {
+   "globs": [
+    "data/common_crawl-literature-0018/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 44750257516
+  },
+  "common_crawl/literature/0019": {
+   "globs": [
+    "data/common_crawl-literature-0019/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 33044769133
+  },
+  "common_crawl/science_math_and_technology/0002": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0002/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 18180863755
+  },
+  "common_crawl/science_math_and_technology/0003": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0003/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 9655553946
+  },
+  "common_crawl/science_math_and_technology/0004": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0004/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 10507753041
+  },
+  "common_crawl/science_math_and_technology/0005": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0005/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 11866952885
+  },
+  "common_crawl/science_math_and_technology/0006": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0006/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 12877590394
+  },
+  "common_crawl/science_math_and_technology/0007": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0007/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 14393935087
+  },
+  "common_crawl/science_math_and_technology/0008": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0008/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 15899759041
+  },
+  "common_crawl/science_math_and_technology/0009": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0009/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 17560645302
+  },
+  "common_crawl/science_math_and_technology/0010": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0010/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 19910410794
+  },
+  "common_crawl/science_math_and_technology/0011": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0011/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 22594030456
+  },
+  "common_crawl/science_math_and_technology/0012": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0012/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 25644436311
+  },
+  "common_crawl/science_math_and_technology/0013": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0013/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 28550722400
+  },
+  "common_crawl/science_math_and_technology/0014": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0014/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 31836066013
+  },
+  "common_crawl/science_math_and_technology/0015": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0015/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 35800146695
+  },
+  "common_crawl/science_math_and_technology/0016": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0016/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 40455959053
+  },
+  "common_crawl/science_math_and_technology/0017": {
+   "globs": [
+    "data/common_crawl-science_math_and_technology-0017/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_pool",
+   "tokens": 38245568717
+  },
+  "common_crawl_hq/19_adult_content": {
+   "globs": [
+    "data/common_crawl-high-quality_19_adult_content/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 8381037655
+  },
+  "common_crawl_hq/19_art_and_design": {
+   "globs": [
+    "data/common_crawl-high-quality_19_art_and_design/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 15937673069
+  },
+  "common_crawl_hq/19_crime_and_law": {
+   "globs": [
+    "data/common_crawl-high-quality_19_crime_and_law/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 20391917102
+  },
+  "common_crawl_hq/19_education_and_jobs": {
+   "globs": [
+    "data/common_crawl-high-quality_19_education_and_jobs/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 30615268029
+  },
+  "common_crawl_hq/19_electronics_and_hardware": {
+   "globs": [
+    "data/common_crawl-high-quality_19_electronics_and_hardware/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16526336822
+  },
+  "common_crawl_hq/19_entertainment": {
+   "globs": [
+    "data/common_crawl-high-quality_19_entertainment/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 56934318529
+  },
+  "common_crawl_hq/19_fashion_and_beauty": {
+   "globs": [
+    "data/common_crawl-high-quality_19_fashion_and_beauty/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 20618718869
+  },
+  "common_crawl_hq/19_finance_and_business": {
+   "globs": [
+    "data/common_crawl-high-quality_19_finance_and_business/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 58201301469
+  },
+  "common_crawl_hq/19_food_and_dining": {
+   "globs": [
+    "data/common_crawl-high-quality_19_food_and_dining/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 19260774360
+  },
+  "common_crawl_hq/19_games": {
+   "globs": [
+    "data/common_crawl-high-quality_19_games/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 29277676675
+  },
+  "common_crawl_hq/19_health": {
+   "globs": [
+    "data/common_crawl-high-quality_19_health/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 54309609972
+  },
+  "common_crawl_hq/19_history_and_geography": {
+   "globs": [
+    "data/common_crawl-high-quality_19_history_and_geography/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 20016567948
+  },
+  "common_crawl_hq/19_home_and_hobbies": {
+   "globs": [
+    "data/common_crawl-high-quality_19_home_and_hobbies/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 54804861525
+  },
+  "common_crawl_hq/19_industrial": {
+   "globs": [
+    "data/common_crawl-high-quality_19_industrial/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 9576492233
+  },
+  "common_crawl_hq/19_literature": {
+   "globs": [
+    "data/common_crawl-high-quality_19_literature/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 44638386888
+  },
+  "common_crawl_hq/19_politics": {
+   "globs": [
+    "data/common_crawl-high-quality_19_politics/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 54812285796
+  },
+  "common_crawl_hq/19_religion": {
+   "globs": [
+    "data/common_crawl-high-quality_19_religion/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 30999999638
+  },
+  "common_crawl_hq/19_science_math_and_technology": {
+   "globs": [
+    "data/common_crawl-high-quality_19_science_math_and_technology/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 44917823508
+  },
+  "common_crawl_hq/19_social_life": {
+   "globs": [
+    "data/common_crawl-high-quality_19_social_life/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 31345026701
+  },
+  "common_crawl_hq/19_software": {
+   "globs": [
+    "data/common_crawl-high-quality_19_software/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16584201955
+  },
+  "common_crawl_hq/19_software_development": {
+   "globs": [
+    "data/common_crawl-high-quality_19_software_development/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16192310540
+  },
+  "common_crawl_hq/19_sports_and_fitness": {
+   "globs": [
+    "data/common_crawl-high-quality_19_sports_and_fitness/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 40272829283
+  },
+  "common_crawl_hq/19_transportation": {
+   "globs": [
+    "data/common_crawl-high-quality_19_transportation/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16763804995
+  },
+  "common_crawl_hq/19_travel_and_tourism": {
+   "globs": [
+    "data/common_crawl-high-quality_19_travel_and_tourism/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 25095232417
+  },
+  "common_crawl_hq/20_adult_content": {
+   "globs": [
+    "data/common_crawl-high-quality_20_adult_content/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 479608373
+  },
+  "common_crawl_hq/20_art_and_design": {
+   "globs": [
+    "data/common_crawl-high-quality_20_art_and_design/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 12000384386
+  },
+  "common_crawl_hq/20_crime_and_law": {
+   "globs": [
+    "data/common_crawl-high-quality_20_crime_and_law/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16617087516
+  },
+  "common_crawl_hq/20_education_and_jobs": {
+   "globs": [
+    "data/common_crawl-high-quality_20_education_and_jobs/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 25088986752
+  },
+  "common_crawl_hq/20_electronics_and_hardware": {
+   "globs": [
+    "data/common_crawl-high-quality_20_electronics_and_hardware/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 13557052917
+  },
+  "common_crawl_hq/20_entertainment": {
+   "globs": [
+    "data/common_crawl-high-quality_20_entertainment/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 52217644862
+  },
+  "common_crawl_hq/20_fashion_and_beauty": {
+   "globs": [
+    "data/common_crawl-high-quality_20_fashion_and_beauty/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16528701064
+  },
+  "common_crawl_hq/20_finance_and_business": {
+   "globs": [
+    "data/common_crawl-high-quality_20_finance_and_business/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 50180102412
+  },
+  "common_crawl_hq/20_food_and_dining": {
+   "globs": [
+    "data/common_crawl-high-quality_20_food_and_dining/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 15712460719
+  },
+  "common_crawl_hq/20_games": {
+   "globs": [
+    "data/common_crawl-high-quality_20_games/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 25785481876
+  },
+  "common_crawl_hq/20_health": {
+   "globs": [
+    "data/common_crawl-high-quality_20_health/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 40416327553
+  },
+  "common_crawl_hq/20_history_and_geography": {
+   "globs": [
+    "data/common_crawl-high-quality_20_history_and_geography/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 13087198319
+  },
+  "common_crawl_hq/20_home_and_hobbies": {
+   "globs": [
+    "data/common_crawl-high-quality_20_home_and_hobbies/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 44664885954
+  },
+  "common_crawl_hq/20_industrial": {
+   "globs": [
+    "data/common_crawl-high-quality_20_industrial/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 8361279734
+  },
+  "common_crawl_hq/20_literature": {
+   "globs": [
+    "data/common_crawl-high-quality_20_literature/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 32994013793
+  },
+  "common_crawl_hq/20_politics": {
+   "globs": [
+    "data/common_crawl-high-quality_20_politics/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 44278458224
+  },
+  "common_crawl_hq/20_religion": {
+   "globs": [
+    "data/common_crawl-high-quality_20_religion/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 22007365839
+  },
+  "common_crawl_hq/20_science_math_and_technology": {
+   "globs": [
+    "data/common_crawl-high-quality_20_science_math_and_technology/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 28756164218
+  },
+  "common_crawl_hq/20_social_life": {
+   "globs": [
+    "data/common_crawl-high-quality_20_social_life/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 25883299728
+  },
+  "common_crawl_hq/20_software": {
+   "globs": [
+    "data/common_crawl-high-quality_20_software/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 12799804093
+  },
+  "common_crawl_hq/20_software_development": {
+   "globs": [
+    "data/common_crawl-high-quality_20_software_development/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 12033705145
+  },
+  "common_crawl_hq/20_sports_and_fitness": {
+   "globs": [
+    "data/common_crawl-high-quality_20_sports_and_fitness/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 33437104070
+  },
+  "common_crawl_hq/20_transportation": {
+   "globs": [
+    "data/common_crawl-high-quality_20_transportation/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 14323250744
+  },
+  "common_crawl_hq/20_travel_and_tourism": {
+   "globs": [
+    "data/common_crawl-high-quality_20_travel_and_tourism/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 19901437416
+  },
+  "finemath_3plus": {
+   "kind": "finemath",
+   "tokens": 34001855255
+  },
+  "olmocr_pdfs_hq/adult_content": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-adult_content-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-adult_content-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 18861709
+  },
+  "olmocr_pdfs_hq/art_and_design": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-art_and_design-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-art_and_design-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1468806367
+  },
+  "olmocr_pdfs_hq/crime_and_law": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-crime_and_law-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-crime_and_law-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 7549087174
+  },
+  "olmocr_pdfs_hq/education_and_jobs": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-education_and_jobs-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-education_and_jobs-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 23853758087
+  },
+  "olmocr_pdfs_hq/electronics_and_hardware": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-electronics_and_hardware-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-electronics_and_hardware-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1721626962
+  },
+  "olmocr_pdfs_hq/entertainment": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-entertainment-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-entertainment-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 701489491
+  },
+  "olmocr_pdfs_hq/fashion_and_beauty": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-fashion_and_beauty-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-fashion_and_beauty-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 120615956
+  },
+  "olmocr_pdfs_hq/finance_and_business": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-finance_and_business-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-finance_and_business-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 11771251347
+  },
+  "olmocr_pdfs_hq/food_and_dining": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-food_and_dining-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-food_and_dining-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 539297159
+  },
+  "olmocr_pdfs_hq/games": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-games-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-games-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 314604548
+  },
+  "olmocr_pdfs_hq/health": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-health-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-health-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 28139614976
+  },
+  "olmocr_pdfs_hq/history_and_geography": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-history_and_geography-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-history_and_geography-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 3357787565
+  },
+  "olmocr_pdfs_hq/home_and_hobbies": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-home_and_hobbies-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-home_and_hobbies-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 841956470
+  },
+  "olmocr_pdfs_hq/industrial": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-industrial-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-industrial-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 5876949084
+  },
+  "olmocr_pdfs_hq/literature": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-literature-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-literature-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 4473927184
+  },
+  "olmocr_pdfs_hq/politics": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-politics-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-politics-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 7851757650
+  },
+  "olmocr_pdfs_hq/religion": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-religion-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-religion-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 3318027266
+  },
+  "olmocr_pdfs_hq/science_math_and_technology": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-science_math_and_technology-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-science_math_and_technology-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 93807115671
+  },
+  "olmocr_pdfs_hq/software": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-software-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-software-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 775792563
+  },
+  "olmocr_pdfs_hq/software_development": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-software_development-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-software_development-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 4479963800
+  },
+  "olmocr_pdfs_hq/sports_and_fitness": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-sports_and_fitness-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-sports_and_fitness-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1166579038
+  },
+  "olmocr_pdfs_hq/transportation": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-transportation-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-transportation-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 3195687882
+  },
+  "olmocr_pdfs_hq/travel_and_tourism": {
+   "globs": [
+    "data/olmocr_science_pdfs-high_quality-travel_and_tourism-2e12/*.jsonl.zst",
+    "data/olmocr_science_pdfs-high_quality-travel_and_tourism-2e13/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 557827150
+  },
+  "stack_edu/C": {
+   "kind": "stack_edu",
+   "lang": "C",
+   "tokens": 4719072920
+  },
+  "stack_edu/CSharp": {
+   "kind": "stack_edu",
+   "lang": "CSharp",
+   "tokens": 7187732301
+  },
+  "stack_edu/Cpp": {
+   "kind": "stack_edu",
+   "lang": "Cpp",
+   "tokens": 12484367348
+  },
+  "stack_edu/Go": {
+   "kind": "stack_edu",
+   "lang": "Go",
+   "tokens": 1399268360
+  },
+  "stack_edu/Java": {
+   "kind": "stack_edu",
+   "lang": "Java",
+   "tokens": 31287573657
+  },
+  "stack_edu/JavaScript": {
+   "kind": "stack_edu",
+   "lang": "JavaScript",
+   "tokens": 8859382448
+  },
+  "stack_edu/Markdown": {
+   "kind": "stack_edu",
+   "lang": "Markdown",
+   "tokens": 26510597487
+  },
+  "stack_edu/PHP": {
+   "kind": "stack_edu",
+   "lang": "PHP",
+   "tokens": 7382771394
+  },
+  "stack_edu/Python": {
+   "kind": "stack_edu",
+   "lang": "Python",
+   "tokens": 17941260722
+  },
+  "stack_edu/Ruby": {
+   "kind": "stack_edu",
+   "lang": "Ruby",
+   "tokens": 1388223902
+  },
+  "stack_edu/Rust": {
+   "kind": "stack_edu",
+   "lang": "Rust",
+   "tokens": 1419025899
+  },
+  "stack_edu/SQL": {
+   "kind": "stack_edu",
+   "lang": "SQL",
+   "tokens": 6948605401
+  },
+  "stack_edu/Shell": {
+   "kind": "stack_edu",
+   "lang": "Shell",
+   "tokens": 2546795208
+  },
+  "stack_edu/Swift": {
+   "kind": "stack_edu",
+   "lang": "Swift",
+   "tokens": 1504820240
+  },
+  "stack_edu/TypeScript": {
+   "kind": "stack_edu",
+   "lang": "TypeScript",
+   "tokens": 2491556983
+  },
+  "stack_edu_fim/C": {
+   "globs": [
+    "data/stack_edu_fim-C_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 4794378523
+  },
+  "stack_edu_fim/CSharp": {
+   "globs": [
+    "data/stack_edu_fim-CSharp_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 7280376665
+  },
+  "stack_edu_fim/Cpp": {
+   "globs": [
+    "data/stack_edu_fim-Cpp_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 12537737094
+  },
+  "stack_edu_fim/Go": {
+   "globs": [
+    "data/stack_edu_fim-Go_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1416818637
+  },
+  "stack_edu_fim/Java": {
+   "globs": [
+    "data/stack_edu_fim-Java_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 31129627881
+  },
+  "stack_edu_fim/JavaScript": {
+   "globs": [
+    "data/stack_edu_fim-JavaScript_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 8960779585
+  },
+  "stack_edu_fim/Markdown": {
+   "globs": [
+    "data/stack_edu_fim-Markdown_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 25995237784
+  },
+  "stack_edu_fim/PHP": {
+   "globs": [
+    "data/stack_edu_fim-PHP_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 7480845163
+  },
+  "stack_edu_fim/Python": {
+   "globs": [
+    "data/stack_edu_fim-Python_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 17795732931
+  },
+  "stack_edu_fim/Ruby": {
+   "globs": [
+    "data/stack_edu_fim-Ruby_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1420554277
+  },
+  "stack_edu_fim/Rust": {
+   "globs": [
+    "data/stack_edu_fim-Rust_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1431212270
+  },
+  "stack_edu_fim/SQL": {
+   "globs": [
+    "data/stack_edu_fim-SQL_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 6978561755
+  },
+  "stack_edu_fim/Shell": {
+   "globs": [
+    "data/stack_edu_fim-Shell_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 2590981737
+  },
+  "stack_edu_fim/Swift": {
+   "globs": [
+    "data/stack_edu_fim-Swift_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1531963169
+  },
+  "stack_edu_fim/TypeScript": {
+   "globs": [
+    "data/stack_edu_fim-TypeScript_*/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 2538259767
+  },
+  "stem_heavy_crawl/adult_content": {
+   "globs": [
+    "data/stem-heavy-crawl/adult_content.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1526613
+  },
+  "stem_heavy_crawl/art_and_design": {
+   "globs": [
+    "data/stem-heavy-crawl/art_and_design.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 35160664
+  },
+  "stem_heavy_crawl/crime_and_law": {
+   "globs": [
+    "data/stem-heavy-crawl/crime_and_law.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 46837223
+  },
+  "stem_heavy_crawl/education_and_jobs": {
+   "globs": [
+    "data/stem-heavy-crawl/education_and_jobs.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 163161047
+  },
+  "stem_heavy_crawl/electronics_and_hardware": {
+   "globs": [
+    "data/stem-heavy-crawl/electronics_and_hardware.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 74515890
+  },
+  "stem_heavy_crawl/entertainment": {
+   "globs": [
+    "data/stem-heavy-crawl/entertainment.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 84849784
+  },
+  "stem_heavy_crawl/fashion_and_beauty": {
+   "globs": [
+    "data/stem-heavy-crawl/fashion_and_beauty.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 13220186
+  },
+  "stem_heavy_crawl/finance_and_business": {
+   "globs": [
+    "data/stem-heavy-crawl/finance_and_business.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 284875709
+  },
+  "stem_heavy_crawl/food_and_dining": {
+   "globs": [
+    "data/stem-heavy-crawl/food_and_dining.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 29849150
+  },
+  "stem_heavy_crawl/games": {
+   "globs": [
+    "data/stem-heavy-crawl/games.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 90938673
+  },
+  "stem_heavy_crawl/health": {
+   "globs": [
+    "data/stem-heavy-crawl/health.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 242591532
+  },
+  "stem_heavy_crawl/history_and_geography": {
+   "globs": [
+    "data/stem-heavy-crawl/history_and_geography.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 109839314
+  },
+  "stem_heavy_crawl/home_and_hobbies": {
+   "globs": [
+    "data/stem-heavy-crawl/home_and_hobbies.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 42531797
+  },
+  "stem_heavy_crawl/industrial": {
+   "globs": [
+    "data/stem-heavy-crawl/industrial.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 21554048
+  },
+  "stem_heavy_crawl/literature": {
+   "globs": [
+    "data/stem-heavy-crawl/literature.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 224991359
+  },
+  "stem_heavy_crawl/politics": {
+   "globs": [
+    "data/stem-heavy-crawl/politics.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 141669175
+  },
+  "stem_heavy_crawl/religion": {
+   "globs": [
+    "data/stem-heavy-crawl/religion.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 63377894
+  },
+  "stem_heavy_crawl/science_math_and_technology": {
+   "globs": [
+    "data/stem-heavy-crawl/science_math_and_technology.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 2205270315
+  },
+  "stem_heavy_crawl/social_life": {
+   "globs": [
+    "data/stem-heavy-crawl/social_life.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 41101470
+  },
+  "stem_heavy_crawl/software": {
+   "globs": [
+    "data/stem-heavy-crawl/software.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 172534368
+  },
+  "stem_heavy_crawl/software_development": {
+   "globs": [
+    "data/stem-heavy-crawl/software_development.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1040276580
+  },
+  "stem_heavy_crawl/sports_and_fitness": {
+   "globs": [
+    "data/stem-heavy-crawl/sports_and_fitness.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 43859279
+  },
+  "stem_heavy_crawl/transportation": {
+   "globs": [
+    "data/stem-heavy-crawl/transportation.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 30166406
+  },
+  "stem_heavy_crawl/travel_and_tourism": {
+   "globs": [
+    "data/stem-heavy-crawl/travel_and_tourism.*"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 9054760
+  },
+  "synth_code/cranecode": {
+   "globs": [
+    "data/cranecode/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 18860808823
+  },
+  "synth_instruction/dolmino_flan": {
+   "globs": [
+    "data/dolmino_1-flan/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 16442404921
+  },
+  "synth_instruction/tulu_3_sft": {
+   "globs": [
+    "data/tulu-3-sft/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1538031598
+  },
+  "synth_math/cranemath": {
+   "globs": [
+    "data/cranemath/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 5632856885
+  },
+  "synth_math/dolmino_math": {
+   "globs": [
+    "data/dolmino-math/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 10708619773
+  },
+  "synth_math/megamatt": {
+   "globs": [
+    "data/megamatt/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 3899255174
+  },
+  "synth_math/tinymath_mind": {
+   "globs": [
+    "data/tinymath-mind/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 899172352
+  },
+  "synth_math/tinymath_pot": {
+   "globs": [
+    "data/tinymath-pot/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 242255476
+  },
+  "synth_math/verifiable_gpt41": {
+   "globs": [
+    "data/verifiable-gpt41/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 364813694
+  },
+  "synth_math/verifiable_o4mini": {
+   "globs": [
+    "data/verifiable-o4mini/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 73921022
+  },
+  "synth_qa/nemotron_synth_qa": {
+   "globs": [
+    "data/nemotron-synth-qa/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 488301926682
+  },
+  "synth_qa/reddit_to_flashcards": {
+   "globs": [
+    "data/reddit_to_flashcards/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 34597359285
+  },
+  "synth_qa/wiki_to_rcqa": {
+   "globs": [
+    "data/wiki_to_rcqa-part1/*.jsonl.zst",
+    "data/wiki_to_rcqa-part2/*.jsonl.zst",
+    "data/wiki_to_rcqa-part3/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 4254057981
+  },
+  "synth_thinking/code_meta_reasoning": {
+   "globs": [
+    "data/code-meta-reasoning/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1267452019
+  },
+  "synth_thinking/gemini_reasoning": {
+   "globs": [
+    "data/gemini-reasoning-traces/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 245803085
+  },
+  "synth_thinking/general_reasoning_mix": {
+   "globs": [
+    "data/general_reasoning_mix/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 2468826907
+  },
+  "synth_thinking/llama_nemotron_reasoning": {
+   "globs": [
+    "data/llama_nemotron-reasoning-traces/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 20818607573
+  },
+  "synth_thinking/math_meta_reasoning": {
+   "globs": [
+    "data/math-meta-reasoning/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 1051507567
+  },
+  "synth_thinking/omr_rewrite_fullthoughts": {
+   "globs": [
+    "data/omr-rewrite-fullthoughts/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 849884028
+  },
+  "synth_thinking/openthoughts2_reasoning": {
+   "globs": [
+    "data/openthoughts2-reasoning-traces/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 5579818653
+  },
+  "synth_thinking/program_verifiable": {
+   "globs": [
+    "data/program_verifiable/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 391614940
+  },
+  "synth_thinking/qwq_reasoning": {
+   "globs": [
+    "data/qwq-reasoning-traces/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 4755570038
+  },
+  "synth_thinking/r1_reasoning": {
+   "globs": [
+    "data/r1-reasoning-traces/*.jsonl.zst"
+   ],
+   "kind": "hf_jsonl",
+   "repo": "allenai/dolma3_dolmino_pool",
+   "tokens": 2468826907
+  },
+  "wikipedia": {
+   "kind": "olmo",
+   "prefix": "wiki/wiki-",
+   "tokens": 3669138258
+  }
+ },
+ "stack_edu_rev": "eeec5caac5cc3758a18f1d3ba4416837a9ba814c",
+ "uncheatable": {
+  "commit": "185c463882a8ae0f203e51ae5852d8cf4fe299cf",
+  "files": {
+   "ao3_english": "e3afd5a2d743be9d10c63621e71741729e623a68",
+   "arxiv_computer_science": "a98a4a59c278d47a0b9410fc97b4b8515046f07f",
+   "arxiv_physics": "d7ae6cc56c8d4bc87ec7e2a831eac49228f08f38",
+   "bbc_news": "3b9c37975f6103ef7a13740f99ca77b547e945a8",
+   "github_cpp": "bb07ef2214882b5a10b539bea78ee61380d49b94",
+   "github_python": "d6a981faeff5c658cd9ea2fa3b2ad70d50babb76",
+   "wikipedia_english": "1c706ed818ddd615034c5eb3f9aef7962f0a147f"
+  },
+  "repo": "ziqing-huang/uncheatable_eval"
+ }
+}
