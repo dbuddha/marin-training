@@ -1,33 +1,177 @@
 {
  "part": 23,
- "status": "not run (setup)",
- "rule": "Amendment 23.A: a setup failure that needs a code change ends Part 23 as not run (setup), not as a gate fail; 23.8 allows no rescue and no rerun for a non-infra failure",
- "pod_E": {
-  "id": "q7lal8ityfvn8v",
+ "status": "registered: E1 FAIL (23.B); E1 PASS after rescue (23.C, post hoc); Gate R not launched, needs Deepak's yes",
+ "first_pod_23A": {
+  "status": "not run (setup)",
+  "rule": "Amendment 23.A: a setup failure that needs a code change ends Part 23 as not run (setup), not as a gate fail; 23.8 allows no rescue and no rerun for a non-infra failure",
+  "pod_E": {
+   "id": "q7lal8ityfvn8v",
+   "cloud": "SECURE",
+   "gpus": 1,
+   "rate_usd_per_h": 4.39,
+   "created_utc": "2026-12-10T09:45:01Z",
+   "gone_utc": "between 2026-12-10T09:55:03Z and 09:57:03Z (watchdog polls)",
+   "cost_usd_upper": 0.88
+  },
+  "pod_R": "not launched (E1 has no PASS)",
+  "setup": {
+   "tree": "e68866d43bf8205bc2d7e12c12917f35851071b0",
+   "driver": 595,
+   "jax": "0.10.0 with jax-cuda13-plugin 0.10.0",
+   "setup_check": "SETUP_OK (jax.devices found 1 GPU)",
+   "uncheatable_caches": "built for both families (unc_E.json, unc_P.json)"
+  },
+  "E1": {
+   "eval_results": null,
+   "error": "jax.errors.JaxRuntimeError: INTERNAL: RET_CHECK failure (gpu_compiler.cc:2695) dnn_support != nullptr",
+   "cause": "Loaded runtime CuDNN library 9.10.2 but jax was compiled with 9.12.0; the Marin lockfile with --extra gpu installs nvidia-cudnn-cu12 9.10.2.21 (torch 2.10.0) next to nvidia-cudnn-cu13 9.19.0.56, and the 9.10.2 library was loaded"
+  },
+  "E2": {
+   "eval_results": null,
+   "error": "same as E1"
+  },
+  "infra_rerun": "not used: the failure is deterministic with unchanged scripts (same lockfile), so it is not a pod, download or storage failure",
+  "outputs": "dbuddha/marin-p9-work outputs/p23/E/ (logs/main.log, setup.log, E1.log, E2.log, unc_E.log, unc_P.log; out/unc_E.json, unc_P.json; empty E1_score.json, E2_score.json)"
+ },
+ "pod_E_23B": {
+  "id": "3el11zqe9guve6",
   "cloud": "SECURE",
   "gpus": 1,
   "rate_usd_per_h": 4.39,
-  "created_utc": "2026-12-10T09:45:01Z",
-  "gone_utc": "between 2026-12-10T09:55:03Z and 09:57:03Z (watchdog polls)",
-  "cost_usd_upper": 0.88
- },
- "pod_R": "not launched (E1 has no PASS)",
- "setup": {
-  "tree": "e68866d43bf8205bc2d7e12c12917f35851071b0",
-  "driver": 595,
-  "jax": "0.10.0 with jax-cuda13-plugin 0.10.0",
-  "setup_check": "SETUP_OK (jax.devices found 1 GPU)",
-  "uncheatable_caches": "built for both families (unc_E.json, unc_P.json)"
+  "created_utc": "2026-12-10T14:49:46Z",
+  "gone_utc": "between 2026-12-10T14:54Z and 14:56Z (watcher polls)",
+  "cost_usd_upper": 0.5,
+  "setup": "SETUP_OK: two CUDNN_OK lines, no cuDNN mismatch line; nvidia/cudnn/lib holds the cu12 9.19.0.56 build (libcudnn_ops.so.9 106,964,632 bytes); P23_PREP=0"
  },
  "E1": {
-  "eval_results": null,
-  "error": "jax.errors.JaxRuntimeError: INTERNAL: RET_CHECK failure (gpu_compiler.cc:2695) dnn_support != nullptr",
-  "cause": "Loaded runtime CuDNN library 9.10.2 but jax was compiled with 9.12.0; the Marin lockfile with --extra gpu installs nvidia-cudnn-cu12 9.10.2.21 (torch 2.10.0) next to nvidia-cudnn-cu13 9.19.0.56, and the 9.10.2 library was loaded"
+  "verdict": "FAIL",
+  "reference_run": "fit_000_baseline_proportional-90c474",
+  "ours_minus_ref": {
+   "eval/uncheatable_eval/ao3_english/bpb": 0.08615982532501221,
+   "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.10238528251647949,
+   "eval/uncheatable_eval/arxiv_physics/bpb": 0.10917532444000244,
+   "eval/uncheatable_eval/bbc_news/bpb": 0.08978796005249023,
+   "eval/uncheatable_eval/bpb": 0.1175949995971679,
+   "eval/uncheatable_eval/github_cpp/bpb": 0.16981393098831177,
+   "eval/uncheatable_eval/github_python/bpb": 0.15581029653549194,
+   "eval/uncheatable_eval/macro_bpb": 0.11663615610351563,
+   "eval/uncheatable_eval/wikipedia_english/bpb": 0.10331940650939941
+  },
+  "ours": {
+   "eval/uncheatable_eval/bpb": "1.1555026",
+   "eval/uncheatable_eval/ao3_english/bpb": 1.3171180486679077,
+   "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.1046218872070312,
+   "eval/uncheatable_eval/arxiv_physics/bpb": 1.2032016515731812,
+   "eval/uncheatable_eval/bbc_news/bpb": 1.1320983171463013,
+   "eval/uncheatable_eval/github_cpp/bpb": 1.0766925811767578,
+   "eval/uncheatable_eval/github_python/bpb": 1.0344589948654175,
+   "eval/uncheatable_eval/wikipedia_english/bpb": 1.2041547298431396,
+   "eval/uncheatable_eval/macro_bpb": "1.1531924"
+  },
+  "checkpoint": "Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5 baseline_proportional/"
  },
  "E2": {
-  "eval_results": null,
-  "error": "same as E1"
+  "verdict": "PASS",
+  "reference_run": "proportional_noise_3e18_a_3e18-2ed485",
+  "ours_minus_ref": {
+   "eval/uncheatable_eval/ao3_english/bpb": 4.5299530029296875e-05,
+   "eval/uncheatable_eval/arxiv_computer_science/bpb": 6.186962127685547e-05,
+   "eval/uncheatable_eval/arxiv_physics/bpb": 6.973743438720703e-05,
+   "eval/uncheatable_eval/bbc_news/bpb": 8.046627044677734e-05,
+   "eval/uncheatable_eval/bpb": 7.579726409923104e-05,
+   "eval/uncheatable_eval/github_cpp/bpb": 0.00011599063873291016,
+   "eval/uncheatable_eval/github_python/bpb": 4.9114227294921875e-05,
+   "eval/uncheatable_eval/macro_bpb": 7.986120758052273e-05,
+   "eval/uncheatable_eval/wikipedia_english/bpb": 0.0001360177993774414
+  },
+  "ours": {
+   "eval/uncheatable_eval/bpb": "1.0374795",
+   "eval/uncheatable_eval/ao3_english/bpb": 1.2324470281600952,
+   "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.002379059791565,
+   "eval/uncheatable_eval/arxiv_physics/bpb": 1.0926251411437988,
+   "eval/uncheatable_eval/bbc_news/bpb": 1.0417282581329346,
+   "eval/uncheatable_eval/github_cpp/bpb": 0.903512716293335,
+   "eval/uncheatable_eval/github_python/bpb": 0.8800364136695862,
+   "eval/uncheatable_eval/wikipedia_english/bpb": 1.0998872518539429,
+   "eval/uncheatable_eval/macro_bpb": "1.0360881"
+  },
+  "checkpoint": "Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5 proportional_repeat_00/"
  },
- "infra_rerun": "not used: the failure is deterministic with unchanged scripts (same lockfile), so it is not a pod, download or storage failure",
- "outputs": "dbuddha/marin-p9-work outputs/p23/E/ (logs/main.log, setup.log, E1.log, E2.log, unc_E.log, unc_P.log; out/unc_E.json, unc_P.json; empty E1_score.json, E2_score.json)"
+ "part23_cost_usd_upper": 2.52,
+ "outputs": "dbuddha/marin-p9-work outputs/p23/E/ (the 23.B pod overwrote the first pod's files; the first pod's logs are summarized above)",
+ "diagnosis_post_hoc": {
+  "method": "CPU, $0: pod/p23/rope_check.py with transformers 4.57.5 (the June tree's lockfile) on Calvin-Xu/mariner-swarm-qwen3-360m-1p6b@978e52e5 baseline_proportional/; loss on 4 chunks of 2,048 tokens of other English text (8,192 tokens)",
+  "config_as_read_by_4.57.5": {
+   "rope_theta": 10000.0,
+   "rope_scaling": null
+  },
+  "config_trained": {
+   "rope_theta": 500000,
+   "rope_type": "llama3",
+   "factor": 8.0
+  },
+  "loss_as_read": 4.101594030857086,
+  "loss_rope_fixed": 3.6605054140090942,
+  "gap_nats": 0.44108861684799194,
+  "observed_E1_minus_E2_macro_loss_nats": 0.35599999999999987,
+  "repo_configs": {
+   "transformers_5.12.1_rope_parameters_only": 280,
+   "transformers_4.57.5_rope_theta_and_rope_scaling": 10,
+   "old_format_names": "proportional_repeat_00 to _09"
+  },
+  "scoring_pods_unaffected": "Parts 9, 24 and 28 score with OLMo-Eval on vLLM 0.19.1 and transformers 5.7.0 (pod setup logs); 5.7.0 reads both formats as rope_theta 500000 with llama3 scaling (checked on CPU)",
+  "levanter_path": "eval_lm calls load_pretrained with config=None, so the model config comes from the checkpoint's config.json via transformers AutoConfig (lib/levanter/src/levanter/main/eval_lm.py line 141; models/qwen.py from_hf_config reads hf_config.rope_theta and rope_scaling)"
+ },
+ "pod_E_23C_rescue": {
+  "id": "dtbb06s2sprvnd",
+  "created_utc": "2026-12-10T15:26:24Z",
+  "gone_utc": "between 15:40 and 15:42 UTC",
+  "cost_usd_upper": 1.14,
+  "change": "p23_run.py writes rope_theta and rope_scaling from rope_parameters into the local config.json; logged rope 500000 llama3 for E1 and E2",
+  "outputs": "dbuddha/marin-p9-work outputs/p23/E-23C/",
+  "E1": {
+   "verdict": "PASS",
+   "ours_minus_ref": {
+    "eval/uncheatable_eval/ao3_english/bpb": 4.565715789794922e-05,
+    "eval/uncheatable_eval/arxiv_computer_science/bpb": 4.935264587402344e-05,
+    "eval/uncheatable_eval/arxiv_physics/bpb": 6.771087646484375e-05,
+    "eval/uncheatable_eval/bbc_news/bpb": 6.854534149169922e-05,
+    "eval/uncheatable_eval/bpb": 9.579959716798925e-05,
+    "eval/uncheatable_eval/github_cpp/bpb": 0.0003459453582763672,
+    "eval/uncheatable_eval/github_python/bpb": -1.8656253814697266e-05,
+    "eval/uncheatable_eval/macro_bpb": 9.615610351554338e-05,
+    "eval/uncheatable_eval/wikipedia_english/bpb": 0.00011444091796875
+   },
+   "ours": {
+    "eval/uncheatable_eval/bpb": "1.0380034",
+    "eval/uncheatable_eval/ao3_english/bpb": 1.2310038805007935,
+    "eval/uncheatable_eval/arxiv_computer_science/bpb": 1.0022859573364258,
+    "eval/uncheatable_eval/arxiv_physics/bpb": 1.0940940380096436,
+    "eval/uncheatable_eval/bbc_news/bpb": 1.0423789024353027,
+    "eval/uncheatable_eval/github_cpp/bpb": 0.9072245955467224,
+    "eval/uncheatable_eval/github_python/bpb": 0.8786300420761108,
+    "eval/uncheatable_eval/wikipedia_english/bpb": 1.100949764251709,
+    "eval/uncheatable_eval/macro_bpb": "1.0366524"
+   }
+  },
+  "E2": {
+   "verdict": "PASS",
+   "ours_minus_ref": {
+    "eval/uncheatable_eval/ao3_english/bpb": 4.5299530029296875e-05,
+    "eval/uncheatable_eval/arxiv_computer_science/bpb": 6.186962127685547e-05,
+    "eval/uncheatable_eval/arxiv_physics/bpb": 6.973743438720703e-05,
+    "eval/uncheatable_eval/bbc_news/bpb": 8.046627044677734e-05,
+    "eval/uncheatable_eval/bpb": 7.579726409923104e-05,
+    "eval/uncheatable_eval/github_cpp/bpb": 0.00011599063873291016,
+    "eval/uncheatable_eval/github_python/bpb": 4.9114227294921875e-05,
+    "eval/uncheatable_eval/macro_bpb": 7.986120758052273e-05,
+    "eval/uncheatable_eval/wikipedia_english/bpb": 0.0001360177993774414
+   },
+   "max_abs_change_vs_23B": 0.0
+  },
+  "forecasts": {
+   "E1 passes, 0.85": "came true",
+   "E2 within 1e-4 of 23.B, 0.9": "came true (identical)"
+  }
+ }
 }

@@ -1,0 +1,592 @@
+{
+ "design": {
+  "fresh": 188,
+  "fresh_sha256": "b7dd903a5fbb2ecd4e2b01be5b69261e93685968faee0e19a569b87a40412ed1",
+  "seen_200m_accuracy": 50,
+  "groups": [
+   "arc",
+   "basic",
+   "coqa",
+   "csqa",
+   "drop",
+   "hellaswag",
+   "jeopardy",
+   "lambada",
+   "mmlu",
+   "piqa",
+   "sciq",
+   "socialiqa",
+   "squad",
+   "winogrande"
+  ],
+  "splits_ordered": 3432,
+  "bootstrap": 2000,
+  "width_rule": 0.1,
+  "min_mixtures": 100,
+  "synthetic": false
+ },
+ "dry_run_seen": {
+  "mixtures": 50,
+  "pairs": 1225,
+  "A_vs_llama200_accuracy_half_b": {
+   "qwen3_accuracy_half_a": {
+    "A": 0.5738834974549003,
+    "ci95": [
+     0.5029727734477053,
+     0.6431844846696849
+    ],
+    "ceiling": 0.8009881940767238,
+    "split_range95": [
+     0.4946938775510204,
+     0.6597755102040815
+    ]
+   },
+   "qwen3_uncheatable_bpb": {
+    "A": 0.5283506969220952,
+    "ci95": [
+     0.431601636688234,
+     0.6201972352152941
+    ],
+    "ceiling": 0.8373165551516429,
+    "split_range95": [
+     0.45224489795918366,
+     0.6048979591836735
+    ]
+   },
+   "qwen3_obe_easy_bpb": {
+    "A": 0.4987089101374538,
+    "ci95": [
+     0.40649231266966857,
+     0.5850919706936047
+    ],
+    "ceiling": 0.8363384414101628,
+    "split_range95": [
+     0.42857142857142855,
+     0.566530612244898
+    ]
+   },
+   "qwen3_skill_bpb_half_a": {
+    "A": 0.5471590314447199,
+    "ci95": [
+     0.4588643778012705,
+     0.6268167159215041
+    ],
+    "ceiling": 0.8334045730392289,
+    "split_range95": [
+     0.45714285714285713,
+     0.64
+    ]
+   },
+   "qwen3_accuracy_half_b_shares_problems": {
+    "A": 0.6194912230626215,
+    "ci95": [
+     0.5459077874947388,
+     0.6884846378704917
+    ],
+    "ceiling": 0.8028268436115229,
+    "split_range95": [
+     0.5444897959183673,
+     0.7144693877551019
+    ]
+   },
+   "qwen3_task_bpb_half_b_shares_problems": {
+    "A": 0.5641320584177454,
+    "ci95": [
+     0.4755172552190048,
+     0.6453400212626628
+    ],
+    "ceiling": 0.8343850838986444,
+    "split_range95": [
+     0.47591836734693876,
+     0.6579591836734694
+    ]
+   },
+   "qwen3_qa25_bpb_shares_problems": {
+    "A": 0.5536496836496514,
+    "ci95": [
+     0.4555491936584777,
+     0.6437245347936961
+    ],
+    "ceiling": 0.8362006034993141,
+    "split_range95": [
+     0.4710204081632653,
+     0.6351020408163265
+    ]
+   },
+   "qwen3_accuracy_all20_shares_problems": {
+    "A": 0.6100979972408175,
+    "ci95": [
+     0.5263170526337823,
+     0.6856661313133735
+    ],
+    "ceiling": 0.8102724106057178,
+    "split_range95": [
+     0.5281632653061225,
+     0.6938775510204082
+    ]
+   },
+   "llama200_own_half_a": {
+    "A": 0.7106036820322073,
+    "ci95": [
+     0.6508524458049579,
+     0.7648693877733745
+    ],
+    "ceiling": 0.769713489661502,
+    "split_range95": [
+     0.6430816326530613,
+     0.7706122448979592
+    ]
+   }
+  },
+  "D_primary": {
+   "role": "primary",
+   "predictor": "qwen3_accuracy_half_a",
+   "comparator": "qwen3_uncheatable_bpb",
+   "D": 0.04553280053280506,
+   "ci95": [
+    -0.029330973218246566,
+    0.1258521334525102
+   ],
+   "full_width": 0.15518310667075677,
+   "label": "not answered at the preregistered width",
+   "split_range95": [
+    -0.003265306122448976,
+    0.08163265306122452
+   ]
+  },
+  "D_obe_easy": {
+   "role": "secondary; OBE Easy partly shares problems with the target",
+   "predictor": "qwen3_accuracy_half_a",
+   "comparator": "qwen3_obe_easy_bpb",
+   "D": 0.07517458731744653,
+   "ci95": [
+    0.016789692922263982,
+    0.14616032079422078
+   ],
+   "full_width": 0.1293706278719568,
+   "label": "not answered at the preregistered width",
+   "split_range95": [
+    0.018775510204081636,
+    0.12734693877551018
+   ]
+  },
+  "D_same_skill": {
+   "role": "secondary",
+   "predictor": "qwen3_accuracy_half_a",
+   "comparator": "qwen3_skill_bpb_half_a",
+   "D": 0.026724466010180414,
+   "ci95": [
+    -0.017159182593544438,
+    0.07664319343491179
+   ],
+   "full_width": 0.09380237602845623,
+   "label": "not answered at the preregistered width",
+   "split_range95": [
+    -0.032653061224489854,
+    0.0654897959183673
+   ]
+  },
+  "D_same_task_vs_uncheatable": {
+   "role": "secondary; predictor shares problems with the target",
+   "predictor": "qwen3_accuracy_half_b_shares_problems",
+   "comparator": "qwen3_uncheatable_bpb",
+   "D": 0.09114052614052626,
+   "ci95": [
+    0.02214111272467459,
+    0.16578054443243817
+   ],
+   "full_width": 0.14363943170776358,
+   "label": "not answered at the preregistered width",
+   "split_range95": [
+    0.03655102040816329,
+    0.14367346938775516
+   ]
+  },
+  "D_same_task_vs_same_task_bpb": {
+   "role": "secondary; both share problems with the target",
+   "predictor": "qwen3_accuracy_half_b_shares_problems",
+   "comparator": "qwen3_task_bpb_half_b_shares_problems",
+   "D": 0.05535916464487611,
+   "ci95": [
+    0.010461311679636182,
+    0.10671181286821077
+   ],
+   "full_width": 0.09625050118857459,
+   "label": "not answered at the preregistered width",
+   "split_range95": [
+    0.02448979591836742,
+    0.08671428571428566
+   ]
+  },
+  "wording": "no unqualified claim",
+  "llama160_block": {
+   "mixtures": 50,
+   "pairs": 1225,
+   "A_vs_llama200_accuracy_half_b": {
+    "llama160_accuracy_half_a": {
+     "A": 0.6227929213643203,
+     "ci95": [
+      0.5522568234663883,
+      0.6851713560943058
+     ],
+     "ceiling": 0.773842837529925,
+     "split_range95": [
+      0.5265306122448979,
+      0.7028571428571428
+     ]
+    },
+    "llama160_uncheatable_bpb": {
+     "A": 0.5651743494600305,
+     "ci95": [
+      0.472194108742053,
+      0.6533319525348498
+     ],
+     "ceiling": 0.8366655883676055,
+     "split_range95": [
+      0.5110204081632653,
+      0.6220408163265306
+     ]
+    },
+    "llama160_skill_bpb_half_a": {
+     "A": 0.6272520336805728,
+     "ci95": [
+      0.5475310508432596,
+      0.7003512369182113
+     ],
+     "ceiling": 0.8312304925870531,
+     "split_range95": [
+      0.5387755102040817,
+      0.6995918367346938
+     ]
+    }
+   },
+   "D_llama160": {
+    "role": "secondary; Llama 160M shares the per-mixture data seed and family with the target",
+    "predictor": "llama160_accuracy_half_a",
+    "comparator": "llama160_uncheatable_bpb",
+    "D": 0.05761857190428976,
+    "ci95": [
+     -0.02274121415790612,
+     0.137349434203717
+    ],
+    "full_width": 0.16009064836162312,
+    "label": "not answered at the preregistered width",
+    "split_range95": [
+     -0.0008163265306122547,
+     0.11428571428571432
+    ]
+   },
+   "D_llama160_same_skill": {
+    "role": "secondary; Llama 160M shares the per-mixture data seed and family with the target",
+    "predictor": "llama160_accuracy_half_a",
+    "comparator": "llama160_skill_bpb_half_a",
+    "D": -0.0044591123162525115,
+    "ci95": [
+     -0.05261103293464455,
+     0.04906292032585514
+    ],
+    "full_width": 0.10167395326049969,
+    "label": "not answered at the preregistered width",
+    "split_range95": [
+     -0.06367346938775509,
+     0.04326530612244897
+    ]
+   },
+   "missing_llama160_accuracy": []
+  }
+ },
+ "planning": {
+  "from_seen_dry_run": {
+   "100": 0.10973102705248748,
+   "125": 0.09814641429209216,
+   "150": 0.08959500841004382,
+   "188": 0.08002957664033163
+  },
+  "from_part24_final_179": {
+   "100": 0.10746800976507088,
+   "125": 0.09612231009652389,
+   "150": 0.08774726253228786,
+   "188": 0.07837910165338859
+  }
+ },
+ "final": {
+  "mixtures": 188,
+  "pairs": 17578,
+  "A_vs_llama200_accuracy_half_b": {
+   "qwen3_accuracy_half_a": {
+    "A": 0.5313538246181112,
+    "ci95": [
+     0.493701365400936,
+     0.5679512697747752
+    ],
+    "ceiling": 0.7894055682253511,
+    "split_range95": [
+     0.4892351234497668,
+     0.5794302537262488
+    ]
+   },
+   "qwen3_uncheatable_bpb": {
+    "A": 0.5338477703507566,
+    "ci95": [
+     0.49006018763840203,
+     0.576447702426221
+    ],
+    "ceiling": 0.8296570678597017,
+    "split_range95": [
+     0.4940138240983047,
+     0.5637984981226533
+    ]
+   },
+   "qwen3_obe_easy_bpb": {
+    "A": 0.5289989195012234,
+    "ci95": [
+     0.4869095348882675,
+     0.5699438564399213
+    ],
+    "ceiling": 0.8284135302803795,
+    "split_range95": [
+     0.4768901467743771,
+     0.5723062919558539
+    ]
+   },
+   "qwen3_skill_bpb_half_a": {
+    "A": 0.5093587363256619,
+    "ci95": [
+     0.4699332764132597,
+     0.5466609937245575
+    ],
+    "ceiling": 0.8221962810809971,
+    "split_range95": [
+     0.4597792695414723,
+     0.5659602912731824
+    ]
+   },
+   "qwen3_accuracy_half_b_shares_problems": {
+    "A": 0.6072267371191884,
+    "ci95": [
+     0.5735885379136572,
+     0.641274146153838
+    ],
+    "ceiling": 0.7886872996862228,
+    "split_range95": [
+     0.5400941517806349,
+     0.6553020821481397
+    ]
+   },
+   "qwen3_task_bpb_half_b_shares_problems": {
+    "A": 0.5532741213919136,
+    "ci95": [
+     0.5158244682675323,
+     0.5889439245114417
+    ],
+    "ceiling": 0.822915081079794,
+    "split_range95": [
+     0.5055495505745818,
+     0.6026851746501308
+    ]
+   },
+   "qwen3_qa25_bpb_shares_problems": {
+    "A": 0.5240924500083396,
+    "ci95": [
+     0.48172084691581013,
+     0.5641329350470887
+    ],
+    "ceiling": 0.8268274980445708,
+    "split_range95": [
+     0.4934008419615428,
+     0.5644498805324838
+    ]
+   },
+   "qwen3_accuracy_all20_shares_problems": {
+    "A": 0.5818871319070102,
+    "ci95": [
+     0.5414469602390612,
+     0.6218063883124174
+    ],
+    "ceiling": 0.7981959028352298,
+    "split_range95": [
+     0.521920866992832,
+     0.616066958698373
+    ]
+   },
+   "llama200_own_half_a": {
+    "A": 0.6724961616302663,
+    "ci95": [
+     0.6368764966137627,
+     0.70286610437707
+    ],
+    "ceiling": 0.7619723856683557,
+    "split_range95": [
+     0.6359142109455,
+     0.7127730686084879
+    ]
+   }
+  },
+  "D_primary": {
+   "role": "primary",
+   "predictor": "qwen3_accuracy_half_a",
+   "comparator": "qwen3_uncheatable_bpb",
+   "D": -0.002493945732645386,
+   "ci95": [
+    -0.04066462534159796,
+    0.03880343227657127
+   ],
+   "full_width": 0.07946805761816923,
+   "label": "no difference outside the interval",
+   "split_range95": [
+    -0.05288855387416096,
+    0.047104334964159694
+   ]
+  },
+  "D_obe_easy": {
+   "role": "secondary; OBE Easy partly shares problems with the target",
+   "predictor": "qwen3_accuracy_half_a",
+   "comparator": "qwen3_obe_easy_bpb",
+   "D": 0.002354905116887851,
+   "ci95": [
+    -0.03294552405609711,
+    0.03769416630409176
+   ],
+   "full_width": 0.07063969036018887,
+   "label": "no difference outside the interval",
+   "split_range95": [
+    -0.06633291614518144,
+    0.062350665604733235
+   ]
+  },
+  "D_same_skill": {
+   "role": "secondary",
+   "predictor": "qwen3_accuracy_half_a",
+   "comparator": "qwen3_skill_bpb_half_a",
+   "D": 0.02199508829244934,
+   "ci95": [
+    0.0005174606306002638,
+    0.04337139932356651
+   ],
+   "full_width": 0.04285393869296625,
+   "label": "accuracy ranks better",
+   "split_range95": [
+    -0.011504437364887904,
+    0.053217089543747834
+   ]
+  },
+  "D_same_task_vs_uncheatable": {
+   "role": "secondary; predictor shares problems with the target",
+   "predictor": "qwen3_accuracy_half_b_shares_problems",
+   "comparator": "qwen3_uncheatable_bpb",
+   "D": 0.07337896676843181,
+   "ci95": [
+    0.03589058383285847,
+    0.11423180122640254
+   ],
+   "full_width": 0.07834121739354408,
+   "label": "accuracy ranks better",
+   "split_range95": [
+    0.018646888155649063,
+    0.13621287973603366
+   ]
+  },
+  "D_same_task_vs_same_task_bpb": {
+   "role": "secondary; both share problems with the target",
+   "predictor": "qwen3_accuracy_half_b_shares_problems",
+   "comparator": "qwen3_task_bpb_half_b_shares_problems",
+   "D": 0.05395261572727483,
+   "ci95": [
+    0.03167770404756057,
+    0.07511121587698569
+   ],
+   "full_width": 0.04343351182942512,
+   "label": "accuracy ranks better",
+   "split_range95": [
+    0.020498634656957594,
+    0.08267294345204232
+   ]
+  },
+  "wording": "no unqualified claim",
+  "llama160_block": {
+   "mixtures": 183,
+   "pairs": 16653,
+   "A_vs_llama200_accuracy_half_b": {
+    "llama160_accuracy_half_a": {
+     "A": 0.5935217227776873,
+     "ci95": [
+      0.5573187778006722,
+      0.6284933464256228
+     ],
+     "ceiling": 0.7565408485928389,
+     "split_range95": [
+      0.5541073680417943,
+      0.6311445385215877
+     ]
+    },
+    "llama160_uncheatable_bpb": {
+     "A": 0.5767532523522113,
+     "ci95": [
+      0.5320496267608884,
+      0.6169635410498179
+     ],
+     "ceiling": 0.8274322360338353,
+     "split_range95": [
+      0.5249234372185192,
+      0.6212694409415721
+     ]
+    },
+    "llama160_skill_bpb_half_a": {
+     "A": 0.5748155620475669,
+     "ci95": [
+      0.5382284147490837,
+      0.6092578925878039
+     ],
+     "ceiling": 0.8178395048795123,
+     "split_range95": [
+      0.5402495045937669,
+      0.6125758121659761
+     ]
+    }
+   },
+   "D_llama160": {
+    "role": "secondary; Llama 160M shares the per-mixture data seed and family with the target",
+    "predictor": "llama160_accuracy_half_a",
+    "comparator": "llama160_uncheatable_bpb",
+    "D": 0.016768470425476023,
+    "ci95": [
+     -0.029740287196287605,
+     0.06217943544642864
+    ],
+    "full_width": 0.09191972264271625,
+    "label": "no difference outside the interval",
+    "split_range95": [
+     -0.046385035729298044,
+     0.07969885305950881
+    ]
+   },
+   "D_llama160_same_skill": {
+    "role": "secondary; Llama 160M shares the per-mixture data seed and family with the target",
+    "predictor": "llama160_accuracy_half_a",
+    "comparator": "llama160_skill_bpb_half_a",
+    "D": 0.018706160730120436,
+    "ci95": [
+     -0.00543197962090419,
+     0.04446425730597973
+    ],
+    "full_width": 0.04989623692688392,
+    "label": "no difference outside the interval",
+    "split_range95": [
+     -0.019097159670930196,
+     0.059702456013931496
+    ]
+   },
+   "missing_llama160_accuracy": [
+    "run_00234",
+    "run_00123",
+    "run_00045",
+    "run_00111",
+    "run_00067"
+   ]
+  },
+  "prefix": 188,
+  "complete_outside_prefix": 0,
+  "missing": [],
+  "excluded": []
+ }
+}

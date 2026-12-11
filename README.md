@@ -7,7 +7,7 @@ Marin chooses pretraining data by training small models on candidate recipes and
 1. Paired item-level error bars are right for two fixed checkpoints and wrong for two retrained recipes. On bits-per-byte scores they call 76% to 87% of same-recipe swarm pairs different. On swarm accuracy they call 20% to 33% different, against 2% to 11% for unpaired error bars.
 2. When the target is the same average at the larger size, the eval with the highest signal-to-noise ratio loses 29 to 31 points of decision accuracy on the swarms, and the best single eval picked in hindsight gains at most 1.6. On a question-answering target the loss is 11 points. On DataDecide the gap is not firm: its interval reaches zero when the eval is re-picked inside the bootstrap.
 3. On the swarms, seed noise explains only about 5 of the average's 19 points of error. The rest is transfer to a larger model trained on more tokens, with more data repetition and a different learning rate (exploratory, one step: Llama 160M/1.2B to 200M/6B).
-4. On Marin's Llama swarm, small-size accuracy picked the large-size accuracy winner more often than the seven-corpus perplexity average (0.71 against 0.57, preregistered). Predictor and target use the same accuracy tasks, so part of the gap can come from that: with different task groups on each side it is 0.62 against 0.55, and the difference is not resolved.
+4. On Marin's Llama swarm, small-size accuracy picked the large-size accuracy winner more often than the seven-corpus perplexity average (0.71 against 0.57, preregistered). Predictor and target use the same accuracy tasks, so part of the gap can come from that: with different task groups on each side it is 0.62 against 0.55, and the difference is not resolved. Follow-up tests on fresh mixtures with disjoint task groups (Parts 24 and 28) find no difference outside the preregistered interval on unit-weighted averages (-0.024 and -0.0025), while Part 24's Uncheatable comparison flips sign under equal task-group weighting (+0.046) or without the five `basic_skills` units (+0.074), and same-skill BPB beats accuracy under every weighting (-0.047 to -0.055).
 5. A seed-calibrated threshold removed most DataDecide false calls, but one near-chance task (BoolQ) causes most of them. A fixed band of 0.018, set from 150M seed variance, does about as well. A 1% band does not.
 
 ## Which error bar for which comparison
@@ -42,10 +42,13 @@ Run these from `experiments/marin_seed_noise/`. "Data" names the inputs listed u
 | Initialization against data order on Marin's stack, Calvin's 3e18 grid (exploratory) | `uv run python delphi_seed_grid.py` | `results/delphi_seed_grid.json` | public W&B |
 | Initialization against data order | `uv run python analyze_part7.py` | `results/part7_controlled_pretrain.json` | seed-noise evals |
 | Appendix noise table | `uv run python noise_table.py` | `results/noise_table.json` | none |
-| Part 24: Llama 160M accuracy against BPB for ranking Qwen3 360M accuracy, 179 fresh mixtures. D = -0.024, interval -0.066 to 0.014 (no difference outside the interval) | `uv run python p24_analysis.py` | `results/p24_analysis.json` | mariner-data, Part 24 pod outputs (`results/p24_units.json`) |
+| Part 23: H100 port gate on Calvin's 3e18 seed grid. E1 failed (+0.117 BPB) from `rope_parameters` config loading in 280/290 checkpoints under transformers 4.57.5, passed after rescue (+0.0001); Gate R-C failed (+0.0074 BPB, about 7 seed SDs) and closed the port | `pod/p23/launch_p23.py` (GPU) | `results/p23_gate_e.json`, `results/p23_gate_r.json` | public W&B, Hugging Face checkpoints |
+| Part 24: Llama 160M accuracy against BPB for ranking Qwen3 360M accuracy, 179 fresh mixtures. Preregistered unit-weighted D = -0.024 (-0.066 to 0.014, no difference outside the interval), same-skill BPB -0.055; post hoc equal-group weighting +0.046, without `basic_skills` +0.074, two-way mixture+group width 0.291 | `uv run python p24_analysis.py`, `uv run python p24_p28_group_sensitivity.py` | `results/p24_analysis.json`, `results/p24_p28_group_sensitivity.json` | mariner-data, `results/p24_units.json` |
 | Part 25: public seed repeats from 8.6e18 to 4.7e19, rerun noise and same-size perplexity against accuracy. Uncheatable full-seed SD about 0.001 to 0.002 | `uv run python p25_seed_scan.py`, then `uv run python p25_zero_cost.py` | `results/p25_*.json` | public W&B, mariner-data, hinted-scaling-laws rollouts |
 | Part 26: seed noise and MARINER's proposal. Seed noise moves the proposal by about 6% to 8% of the mixture mass: about 0.0004 BPB at the median and 0.72 to 1.09 seed SDs at the 95th percentile on Uncheatable. The preregistered point rule reads "repeats or a noise-aware fit" at 1.09 (interval 0.85 to 1.35); the post hoc reading is that single runs are enough at this swarm size | `uv run python p26_surrogate_noise.py gate <objective>`, `run`, then `summarize` | `results/p26_surrogate_noise.json` | mariner-data, `p26_fold_labels.csv` |
 | Part 27: MARINER's 3e18 validation runs against Calvin's trainer-seed repeats. The released proposal beats all 27 baseline arms on Uncheatable and 29 of 30 on OBE Easy; most variants are not separated from it | `uv run python p27_validation_audit.py` | `results/p27_validation_audit.json` | mariner-data |
+| Part 28: Qwen3 360M accuracy against BPB for ranking Llama 200M/6B accuracy, 188 fresh mixtures. D = -0.0025 (-0.041 to 0.039), no difference outside the interval, both near chance (0.531, 0.534); two-way width 0.184 | `uv run python p28_analysis.py`, `uv run python p24_p28_group_sensitivity.py` | `results/p28_analysis.json`, `results/p24_p28_group_sensitivity.json` | mariner-data, `results/p28_units.json` |
+| Part 29 (provisional): Llama 160M accuracy against BPB on Calvin's older two-phase swarm (`ngd3dm2_qsplit240`, 238 mixtures). D = +0.047 (0.008 to 0.082), comparator at chance (0.495), rests on SciQ (0.007 without it) | `uv run python p29_older_swarm.py` | `results/p29_older_swarm.json` | public W&B, mariner-data |
 
 ## The six questions
 
@@ -62,12 +65,12 @@ All scripts and results are in `experiments/marin_seed_noise/`. In `protocol.md`
 
 ## How this relates to Marin
 
-Checked on December 8, 2026 against public sources (Marin `main` at `b3e91ea`). This is an independent course project, not Marin policy.
+Checked on December 10, 2026 against public sources. This is an independent course and follow-up project, not Marin policy.
 
 | Work | What I used | What I did not do |
 |---|---|---|
-| Calvin Xu's [mariner-data](https://huggingface.co/datasets/Calvin-Xu/mariner-data) (revision `836a894`) and mixture swarms | Bits-per-byte from the swarms and ladder, 10 proportional repeats per swarm, repeat checkpoints | Fit or evaluate MARINER or other mixture surrogates, or their optimizers |
-| [Levanter](https://github.com/marin-community/marin/blob/main/lib/levanter/src/levanter/main/train_lm.py) and Marin's [evaluation launcher](https://github.com/marin-community/marin/blob/main/experiments/evaluation/README.md) | The lm-eval fork commit that Levanter pins (`d5e3391f`) with the HF backend, and seed metadata from W&B | Train with Levanter (my Q6 runs are PyTorch) or score through the current launcher. Some scoring uses my own batched scorer |
+| Calvin Xu's [mariner-data](https://huggingface.co/datasets/Calvin-Xu/mariner-data) (revision `836a894`) and mixture swarms | Bits-per-byte from the swarms and ladder, 10 proportional repeats per swarm, repeat checkpoints, `lib/mariner` refits under simulated seed noise (Part 26), and `validation_3e18` seed audit (Part 27) | Train new MARINER proposals on Marin's cluster or test other mixture surrogate families |
+| [Levanter](https://github.com/marin-community/marin/blob/main/lib/levanter/src/levanter/main/train_lm.py) and Marin's [evaluation launcher](https://github.com/marin-community/marin/blob/main/experiments/evaluation/README.md) | The lm-eval fork commit that Levanter pins (`d5e3391f`) with the HF backend, seed metadata from W&B, and one H100 Levanter port gate cell (Part 23, which passed eval after a RoPE config fix and failed training Gate R-C by +0.0074 BPB) | Run Q6 multi-seed training grids on Marin's TPU/Levanter stack (my Q6 runs are PyTorch) or score through the current launcher. Some scoring uses my own batched scorer |
 | [DataDecide](https://arxiv.org/abs/2504.11393) | Per-question eval instances, eval results and perplexity results for 24 recipes | Train DataDecide models or reproduce the paper's scaling-law baselines. The paper already studies likelihood proxies and ranking from one small size |
 | [Paloma](https://arxiv.org/abs/2312.10523) | Raw `allenai/paloma` data and the Paloma-16 values in W&B | Match Marin's loader on every subset: my rescoring used `--no-reset-doc-attn`, and only 4 long-document subsets matched |
 | [Delphi seed repeats](https://github.com/marin-community/marin/blob/main/docs/reproducibility/delphi-seed-repeats.md) | Checkpoints and W&B runs | Separate initialization from data order there: one trainer seed sets both |
@@ -138,7 +141,7 @@ uv sync --extra hub      # add this if you want to download the source data
 
 ## Running it
 
-Run the unit tests first. They take a few seconds and should end with `Ran 4 tests ... OK`.
+Run the unit tests first. They take a few seconds and should end with `Ran 10 tests ... OK`.
 
 ```sh
 cd experiments/marin_seed_noise

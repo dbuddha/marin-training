@@ -1,0 +1,143 @@
+{
+ "part": 23,
+ "gate": "R-C",
+ "amendments": [
+  "23.D",
+  "23.E",
+  "23.F",
+  "23.G"
+ ],
+ "label": "Gate R-C FAIL (|d| > 0.0021); Part 23 stops under 23.8; no Q6 grid on this port",
+ "score": {
+  "band": "FAIL",
+  "d": 0.0074265822768211365,
+  "gate": "R-C",
+  "history_found": true,
+  "intermediate": {
+   "1200": {
+    "hi": 1.15634108543396,
+    "lo": 1.1305260562896728,
+    "ours": 1.150299310684204
+   },
+   "1800": {
+    "hi": 1.118669400215149,
+    "lo": 1.0939493083953857,
+    "ours": 1.1101911067962646
+   },
+   "2400": {
+    "hi": 1.09881676197052,
+    "lo": 1.07489990234375,
+    "ours": 1.0922006368637085
+   },
+   "3000": {
+    "hi": 1.0102919435501099,
+    "lo": 0.9868785643577576,
+    "ours": 1.0061801671981812
+   },
+   "600": {
+    "hi": 1.278051266670227,
+    "lo": 1.2512794637680054,
+    "ours": 1.2656201124191284
+   }
+  },
+  "key": "eval/uncheatable_eval/macro_bpb",
+  "ours": 1.0061538219451904,
+  "ref_mean": 0.9987272396683693,
+  "ref_sd": 0.0009991313752780765,
+  "secondary_fail": [
+   "github_python",
+   "wikipedia_english"
+  ],
+  "set_diff": {
+   "ao3_english": 0.0040438175201416016,
+   "arxiv_computer_science": -0.003943108022212982,
+   "arxiv_physics": 0.008158892393112183,
+   "bbc_news": 0.005880072712898254,
+   "github_cpp": 0.006498314440250397,
+   "github_python": 0.017541512846946716,
+   "wikipedia_english": 0.013807058334350586
+  },
+  "verdict": "FAIL"
+ },
+ "ours_final": {
+  "eval/uncheatable_eval/macro_loss": 3.146015167236328,
+  "eval/uncheatable_eval/micro_loss": 3.1384027004241943,
+  "eval/uncheatable_eval/ao3_english/loss": 3.870927333831787,
+  "eval/uncheatable_eval/arxiv_computer_science/loss": 3.6073994636535645,
+  "eval/uncheatable_eval/arxiv_physics/loss": 3.531569480895996,
+  "eval/uncheatable_eval/bbc_news/loss": 3.5714757442474365,
+  "eval/uncheatable_eval/github_cpp/loss": 1.9356516599655151,
+  "eval/uncheatable_eval/github_python/loss": 2.134984016418457,
+  "eval/uncheatable_eval/wikipedia_english/loss": 3.37009859085083,
+  "eval/uncheatable_eval/bpb": 1.0123690365919535,
+  "eval/uncheatable_eval/ao3_english/bpb": 1.2688509225845337,
+  "eval/uncheatable_eval/arxiv_computer_science/bpb": 0.9892547726631165,
+  "eval/uncheatable_eval/arxiv_physics/bpb": 1.0740609169006348,
+  "eval/uncheatable_eval/bbc_news/bpb": 1.0867074728012085,
+  "eval/uncheatable_eval/github_cpp/bpb": 0.7564321756362915,
+  "eval/uncheatable_eval/github_python/bpb": 0.7389813661575317,
+  "eval/uncheatable_eval/wikipedia_english/bpb": 1.1287895441055298,
+  "eval/uncheatable_eval/macro_bpb": 1.0061538219451904
+ },
+ "train": {
+  "steps": 3007,
+  "total_tokens": 1576534016,
+  "final_train_loss": 2.69137,
+  "mfu_last": 18.71,
+  "tree": "71147d1e935cb7b2bd992718e7bece7c23140c11",
+  "driver": 595
+ },
+ "reference_same_cell_wandb": {
+  "run": "sdrep_c_d10230000_t0-4650eb",
+  "train_loss": 2.6724,
+  "macro_bpb": 0.999042,
+  "macro_loss": 3.1252,
+  "total_tokens": 1576534016,
+  "note": "read anonymously from W&B marin-community/marin after the result (post hoc)"
+ },
+ "ours_macro_loss": 3.146015167236328,
+ "cache_pods": {
+  "xcgtzbj4w1tcsy": {
+   "amend": "23.D",
+   "utc": "19:49:11 to 19:49:54",
+   "usd": 0.05,
+   "result": "stopped by us in setup (probe microbatch bug)"
+  },
+  "4pt8haal0b9lfh": {
+   "amend": "23.E",
+   "utc": "19:50:31 to 19:56:14",
+   "usd": 0.42,
+   "result": "stopped by us in setup (probe output folder bug)"
+  },
+  "bi82is33r2qt3s": {
+   "amend": "23.F",
+   "utc": "19:56:44 to 20:11:09",
+   "usd": 1.05,
+   "result": "E1 PASS (+0.0001), E2 PASS (+0.00008); cache build stopped on a Software Heritage connection reset; stopped by us"
+  },
+  "nv971bwohh3g1i": {
+   "amend": "23.G",
+   "utc": "20:12:14 to 21:41:02",
+   "usd": 6.5,
+   "result": "E1 PASS (+0.0001), E2 PASS (+0.00008); 364 partitions sampled in 2,977 s, 3 partition retries, 1 blob 404, 3 blobs dropped; 140 caches, 1,831,809,237 tokens; probe PASS"
+  }
+ },
+ "probe": {
+  "steps_logged": 185,
+  "steps_after_5": 182,
+  "median_tokens_per_s": 116041.15,
+  "mfu": 22.3,
+  "go": true,
+  "rule": ">= 20 steps from step 5, median >= 70,000 tokens/s on one GPU"
+ },
+ "pod_R": {
+  "id": "heg6ydj3k6vmez",
+  "gpus": 8,
+  "rate_usd_h": 35.12,
+  "utc": "21:43:23 to 22:28:41",
+  "usd": 26.52,
+  "early_stop_rule": "not triggered (projection 22:33Z against hard stop 22:58Z)"
+ },
+ "part23_cost_usd": 36.82,
+ "cost_method": "RunPod console audit log, create to delete per pod id, times the pod rate"
+}

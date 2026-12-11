@@ -7,23 +7,32 @@ import numpy as np
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
+CACHE = HERE.parents[1] / "local/p13/runs.json"
 GROUP = "delphi_3e18_seed_replicates_20261023"
 METRICS = ["eval/paloma/macro_loss", "eval/macro_bpb", "eval/paloma/macro_bpb", "eval/uncheatable_eval/macro_bpb"]
 Q = 'query($f:JSONString){project(name:"marin",entityName:"marin-community"){runs(filters:$f,first:50){edges{node{name displayName state createdAt config summaryMetrics}}}}}'
 
-body = json.dumps({"query": Q, "variables": {"f": json.dumps({"group": GROUP})}}).encode()
-req = urllib.request.Request("https://api.wandb.ai/graphql", data=body, headers={"Content-Type": "application/json", "User-Agent": "curl/8"})
-runs = [e["node"] for e in json.load(urllib.request.urlopen(req, timeout=120))["data"]["project"]["runs"]["edges"]]
-runs = [r for r in runs if r["state"] == "finished"]
-assert len(runs) == 16
-
 cells = {}
-for r in runs:
-    c, s = json.loads(r["config"]), json.loads(r["summaryMetrics"])
-    arm = r["displayName"].split("_")[1]
-    data = int(c["data_seed"]["value"])
-    trainer = int(c["trainer"]["value"]["seed"])
-    cells[arm, data, trainer] = {"run": r["name"], "name": r["displayName"], **{m: s.get(m) for m in METRICS}}
+if CACHE.exists():
+    raw = json.loads(CACHE.read_text())["runs"]
+    for k, v in raw.items():
+        arm, d_str, t_str = k.split("/")
+        cells[arm, int(d_str[1:]), int(t_str[1:])] = v
+else:
+    body = json.dumps({"query": Q, "variables": {"f": json.dumps({"group": GROUP})}}).encode()
+    req = urllib.request.Request("https://api.wandb.ai/graphql", data=body, headers={"Content-Type": "application/json", "User-Agent": "curl/8"})
+    runs = [e["node"] for e in json.load(urllib.request.urlopen(req, timeout=120))["data"]["project"]["runs"]["edges"]]
+    runs = [r for r in runs if r["state"] == "finished"]
+    assert len(runs) == 16
+    for r in runs:
+        c, s = json.loads(r["config"]), json.loads(r["summaryMetrics"])
+        arm = r["displayName"].split("_")[1]
+        data = int(c["data_seed"]["value"])
+        trainer = int(c["trainer"]["value"]["seed"])
+        cells[arm, data, trainer] = {"run": r["name"], "name": r["displayName"], **{m: s.get(m) for m in METRICS}}
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps({"group": GROUP, "runs": {f"{a}/d{d}/t{t}": v for (a, d, t), v in sorted(cells.items())}}, indent=1) + "\n")
+assert len(cells) == 16
 arms = sorted({k[0] for k in cells})
 datas = sorted({k[1] for k in cells})
 trainers = sorted({k[2] for k in cells})

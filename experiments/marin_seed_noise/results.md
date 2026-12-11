@@ -635,17 +635,57 @@ Script `two_stage_baseline_20b.py` (Marin's `fit_two_stage_baseline` at `608b301
 
 What this means for Marin: the BPB two-stage baseline does not change the reading of Marin's December 2 OlympiadBench table. On Mochi its point forecast is farther off than the hinted forecasts, as on Delphi (Part 20A), but our bands do not separate them. Post hoc check (independent review): public W&B run `mochi-tail-ab-390251-20261125` (`marin_moe`, group `moe-hero-ep-checkpoint-eval`) logs Mochi base dropless Paloma macro BPB 0.7266. The dropless power law forecasts 0.7478, and the link at the observed BPB gives 0.127 against 0.377, so 0.249 of the 0.266 error is the link from BPB to accuracy. On the held-out rung the split is the same. Marin can decide the ranking in minutes with its per-problem records and its paired bootstrap.
 
-## Part 23: port gate on Calvin's 3e18 seed grid (December 10, GPU, under $1; not run, setup)
+## Part 23: port gate on Calvin's 3e18 seed grid (December 10, GPU, $36.82; E1 fail, E1 pass after rescue, Gate R-C fail)
 
-Protocol Part 23 with Amendment 23.A (Secure Cloud, $60 cap, no person present). Launcher `pod/p23/launch_p23.py` (ba3b237); output `results/p23_gate_e.json` and `pod/p23/pods_log.txt` (18f4a01).
+Protocol Part 23 with Amendments 23.A (Secure Cloud, $60 cap, no person present) 23.B (cuDNN fix, Gate E only) 23.C (E1 rescue with the RoPE keys fixed), and 23.D to 23.G (Gate R-C approved by Deepak; cache build, review fixes, a 1-GPU speed probe, network retries). Launcher `pod/p23/launch_p23.py`; outputs `results/p23_gate_e.json`, `results/p23_gate_r.json` and `pod/p23/pods_log.txt`.
 
-**Label: not run (setup).** Gates E1 and E2 produced no score, pod R was not launched, and there was no rerun. This says nothing about whether the port reproduces Calvin's runs.
+**Gate R-C (Amendments 23.D to 23.G): FAIL.** Our run of Marin's October training code on 8 H100s, on our sample of the public data pool, ended 0.0074 BPB above the mean of Calvin's 8 arm-C runs. The fail band starts at 0.0021, and the 8 runs span 0.0034. Under 23.8 there is no rescue: Part 23 stops, and the Q6 extension of the seed grid on this port is not run.
+
+| | Ours (data seed 10230000, trainer seed 0) | Arm C, 8 runs (W&B) | Ours minus mean |
+|---|---|---|---|
+| Uncheatable macro BPB, step 3,006 | 1.00615 | mean 0.99873, SD 0.00100, range 0.99679 to 1.00022 | +0.0074 (about 7 SDs) |
+| Python set | | | +0.0175 (band 0.010) |
+| Wikipedia set | | | +0.0138 (band 0.010) |
+| Other 5 sets | | | -0.0039 to +0.0082 |
+| Evals at steps 600 to 3,000 | inside the arm-C range widened by 0.010 | | |
+
+- The run was complete and clean: 3,007 steps, 1,576,534,016 tokens (the same count as Calvin's run), tree `71147d1e935c`, setup checks passed, 18.7% MFU. Pod `heg6ydj3k6vmez`, 21:43:23 to 22:28:41 UTC, $26.52; the early-stop rule did not trigger.
+- Before it: the cache pod (`nv971bwohh3g1i`, $6.50) passed E1 and E2 again (+0.0001 and +0.00008, the same as the rescue run), sampled all 364 partitions (140 caches, 1.83B tokens; 3 partition retries, 4 of the Stack-Edu blobs lost), and the 1-GPU probe ran Marin's October code at a median of 116,041 tokens per second (22% MFU) against the 70,000 go rule. Three earlier cache pods were stopped by us: two in setup for bugs in the probe changes that the independent re-review found, one on a network error (together $1.52). Part 23 in total: $36.82, inside the $60 cap.
+- Forecasts written before the run: cache pod finishes, 0.75 (came true); R pod finishes inside its hard stop, 0.65 (came true); R-C passes given a finished run, 0.7 (did not).
+
+What the fail means, at its scope: our port does not reproduce Calvin's arm-C cell within seed noise. The eval side does reproduce (E1 and E2 within 0.00035 on every set), so the gap is on the training side: our data sample (N7: whole documents read from the start of seeded shards, not Marin's uniform window of the full caches; sizes from Marin's token-count tables), GPU in place of TPU (kernels and bf16 numerics), or both. This run cannot separate them.
+
+Post hoc, $0, not used for the label: Calvin's logged final training loss for the same cell is 2.6724; ours is 2.6914, on a different document sample. Our Uncheatable macro loss is 3.1460 against his 3.1252. Both gaps are about 0.02 nats per token, so the whole model is slightly worse on our setup, not only on two eval sets. The two largest set gaps (Python and Wikipedia) point at the code and Wikipedia parts of our sample as the first places to check, but that is a hypothesis.
+
+For Marin: the eval half of the port (Levanter `eval_lm` on public checkpoints) is reliable, with the RoPE note in this part. Retraining a swarm cell on H100 from the public pool is not yet a substitute for Marin's own runs: a seed study on such a port would carry a bias of about 7 seed SDs.
+
+**Label (registered): E1 fail.** Under 23.3 and 23.8 the part stopped there. **Post hoc diagnosis: the fail came from how Marin's June code reads the checkpoint's config, not from the eval data or tokenization,** which is what the protocol said an E1 fail would mean. **After a rescue that Deepak approved (Amendment 23.C, an exception to 23.8): E1 pass.** With the RoPE keys set from the checkpoint's own `rope_parameters`, ours minus Calvin's value is +0.0001 macro BPB, and every set is within 0.00035 (bands 0.001 and 0.003). E2 gave the same values as before to every digit. So our eval port reproduces Calvin's 3e18 values on both checkpoints. Training on our port (Gate R) has not run; it needs Deepak's yes.
+
+**Second pod (Amendment 23.B).** One H100, created 14:49:46 UTC, gone between 14:54 and 14:56 UTC, at most $0.50. Setup passed both new checks; `nvidia/cudnn/lib` held the 9.19.0.56 build; the training-cache build was off.
+
+| Gate | Reference (W&B) | Ours minus reference, macro BPB | Range over the 7 sets | Verdict |
+|---|---|---|---|---|
+| E1 (gates the part) | `fit_000_baseline_proportional-90c474` | +0.117 | +0.086 to +0.170 | FAIL (band 0.001) |
+| E2 (reported) | `proportional_noise_3e18_a_3e18-2ed485` | +0.00008 | all sets within 0.00014 | PASS |
+| E1 after rescue (23.C, post hoc) | `fit_000_baseline_proportional-90c474` | +0.0001 | all sets within 0.00035 | PASS |
+| E2 again (23.C control) | `proportional_noise_3e18_a_3e18-2ed485` | +0.00008 | identical to 23.B | PASS |
+
+Diagnosis (post hoc, CPU, $0; `pod/p23/rope_check.py`, `results/p23_gate_e.json`):
+
+- E1 and E2 read the same eval text: the two cache families have the same document and token counts on all 7 sets. E2 matches Calvin's values within 0.00014 on every set, so our eval data and tokenization reproduce Marin's.
+- The E1 checkpoint (`baseline_proportional/` in `Calvin-Xu/mariner-swarm-qwen3-360m-1p6b` at `978e52e5`) has a transformers 5.12.1 config that stores RoPE only under `rope_parameters`. Marin's June tree pins transformers 4.57.5, which reads only `rope_theta` and `rope_scaling`, and levanter's `eval_lm` takes the model config from the checkpoint. Read with 4.57.5, the config gives `rope_theta` 10000 and no scaling; the model was trained with 500,000 and llama3 scaling. The E2 checkpoint has the old keys, and its log shows the scaling was read.
+- On 8,192 tokens of other English text, the wrong RoPE raises the loss of the E1 checkpoint by 0.44 nats per token on CPU. Between E1 and E2 our macro loss differs by 0.36 nats, while Calvin's two values differ by 0.0006 BPB.
+- 280 of the 290 checkpoints in that repo have the new config format; only the 10 proportional repeats have the old keys. Parts 9, 24 and 28 are not affected: their pods score with vLLM 0.19.1 and transformers 5.7.0, which reads both formats as `rope_theta` 500,000 with llama3 scaling (checked on CPU).
+- Rescue (Amendment 23.C, approved by Deepak after the fail and the diagnosis): pod `dtbb06s2sprvnd`, 15:26:24 UTC to between 15:40 and 15:42 UTC, at most $1.14; outputs in `outputs/p23/E-23C/`. The pod logged `rope 500000` with llama3 scaling for both checkpoints. Both forecasts written before the run came true (E1 passes, 0.85; E2 repeats within 1e-4, 0.9). Part 23 spend in total: at most $2.52.
+
+
+**First pod (Amendment 23.A): not run (setup).** Gates E1 and E2 produced no score.
 
 - Pod E (1 H100, Secure Cloud, $4.39 an hour) installed Marin's tree `e68866d43` with its lockfile and `--extra gpu`, saw the GPU and built the Uncheatable caches. Both evals then stopped at trainer init with `JaxRuntimeError: INTERNAL: RET_CHECK failure ... dnn_support != nullptr`.
 - Cause, from the logs: the lockfile installs two cuDNN wheels, `nvidia-cudnn-cu12` 9.10.2 (pulled in by torch 2.10.0) and `nvidia-cudnn-cu13` 9.19 (for the jax CUDA 13 plugin). Both ship `libcudnn.so.9`; the pod loaded 9.10.2, and jax 0.10.0 was built against 9.12. The mismatch line was already in the setup log, but the setup check only tested that jax sees a GPU.
-- 23.8 allows a rerun only for a pod, download or storage failure with the scripts unchanged. This failure repeats with the same lockfile, and a fix is a code change, so Amendment 23.A ends the part here.
+- 23.8 allows a rerun only for a pod, download or storage failure with the scripts unchanged. Both cuDNN wheels write the same files, so the one unpacked last is loaded and the failure can repeat with the same lockfile; a fix is a code change, so Amendment 23.A ended the part there.
 - Spend: at most $0.88 (pod created 09:45:01 UTC, gone by 09:57:03 UTC). All Part 23 pods are gone.
-- A fix (install `nvidia-cudnn-cu12` 9.12 or later after `uv sync`, and fail the setup check on any cuDNN mismatch line) would need a new amendment and Deepak's yes. The method and gate bands would not change; pod E would cost about $1 to $7 again.
+- Deepak approved the fix on December 10 (Amendment 23.B): `nvidia-cudnn-cu12` 9.19.0.56 after `uv sync`, and a setup check that compiles on the GPU and fails on any cuDNN mismatch line.
 
 ## Part 24: Llama 160M accuracy against BPB, ranking Qwen3 360M accuracy (December 9 to 10, GPU, $349)
 
@@ -686,6 +726,7 @@ Post hoc, not registered (`p24_posthoc/`, outputs `results/p24_posthoc_a.json`, 
 - Accuracy restricted to the 14 units whose 160M reliability is above 0.16 does not rank better (0.590).
 - Prefix sizes 50, 75, 100 and 125 do not meet the width rule; 150 and 179 give the same primary label.
 - A match to the target's tasks is worth about 0.10 for both score types: accuracy half B minus half A is +0.100, same-task BPB minus same-skill BPB is +0.091 (differences of the A values above; no interval computed).
+- Task-group weighting and `basic_skills` sensitivity (`p24_p28_group_sensitivity.py`, `results/p24_p28_group_sensitivity.json`): the 20 kept units belong to 14 groups, where `basic` carries 5 units (`basic_skills_coding`, `common_knowledge`, `logical_reasoning`, `pattern`, `string_operations`), `arc` and `mmlu` carry 2 each, and 11 tasks carry 1 each. Every 7-vs-7 group split is unbalanced in unit count (7/13, 8/12, or 9/11; 0 of 3,432 splits are 10/10). Uncheatable BPB ranks `basic` at 0.705 (versus 0.481 to 0.603 on the other 13 groups) and `basic_skills_coding` has the largest target SD of all 20 units (0.0426), so splits with `basic` in predictor A give D = +0.015 while splits with `basic` in target B give D = -0.063. Weighting the 14 groups equally flips D against Uncheatable from -0.024 to +0.046 (0.001 to 0.088); dropping `basic_skills` (15 units, 13 groups) gives D = +0.074 (0.027 to 0.119) against Uncheatable and +0.075 (0.029 to 0.121) against OBE Easy. Same-skill BPB still beats accuracy under both changes: D = -0.047 (-0.069 to -0.023) equal-group-weighted and -0.047 (-0.070 to -0.024) without `basic_skills`. Resampling both mixtures and the 14 task groups (2,000 two-way draws) widens the primary 95% interval to -0.170 to +0.121 (width 0.291) and same-skill BPB to -0.137 to +0.018 (width 0.154). So the primary comparison with Uncheatable depends on how `basic_skills` is weighted, while same-skill BPB beating accuracy holds across both weighting choices for fixed tasks.
 
 **For P1.** At swarm size, for a question answering target, a small model's accuracy on other tasks is not shown to be a better guide than corpus perplexity to which mixture wins at the next size. The gain is at most 0.014 and may be negative. Secondary: within a matched pair, the BPB of the tasks ranks better than their accuracy by about 0.05 (-0.055 on other tasks, -0.046 on the target's tasks).
 
@@ -694,7 +735,7 @@ Post hoc, not registered (`p24_posthoc/`, outputs `results/p24_posthoc_a.json`, 
 Limits:
 
 - One step: Llama 160M/1.2B (1.1e18 FLOPs, archived swarm) to Qwen3 360M/1.6B (3e18). It changes family, parameters and tokens. It is not the swarm to Delphi step and says nothing above 3e18.
-- The target is a QA macro of 20 units. No math, code or generation task.
+- The target is a 20-unit multiple-choice/cloze macro (15 QA/language units plus 5 `basic_skills` units including `basic_skills_coding`). No math or free-form generation task.
 - One run per mixture on each side. The interval covers mixture sampling only; the 14 task groups are fixed.
 - Scorers differ by family (official harness for Llama, the gated batched scorer for Qwen3), as in Part 9.
 - "No difference" is not "equal": the interval allows BPB to be better by up to 0.066.
@@ -956,3 +997,98 @@ Five Olmix proposals were trained twice with the same mixture, data seed and tra
 - Variant names are Calvin's internal labels; I read only `cvx`, `add`, `pbt`, `mk1` from the README. Factorial, subset and path-midpoint runs are out of scope.
 - The paper is not public. `figures_tables.csv` lists the tables built from `validation_3e18`: `tab:ablations`, `tab:a-kl-ablation`, `tab:a-olmix-cap-kl`, `tab:a-baseline-validation`, `tab:a-regmix-argmin`, `tab:a-unimax-cap`, `tab:a-snr-subset` and `tab:a-factorial-predictions`. I do not know which rows they show or what they claim.
 - Not blind: a feasibility pass by the reviewer had approximate counts before the prereg. Its counts differ a little from these (it had all baselines separated and 21 of 28 OBE Easy variants not separated).
+
+## Part 28: Qwen3 360M accuracy against BPB, ranking Llama 200M/6B accuracy (December 10, GPU, $343.12)
+
+Protocol Part 28 (`9c4a31c`, seen dry run `c89dab6`, Amendment 28.A `b922e12`), committed before any pod and before any fresh Llama 200M/6B accuracy existed. `p28_analysis.py`, `results/p28_analysis.json`, `results/p28_units.json`; pods `pod/p28/`. This part tests P1 one size step above Part 24: Qwen3 360M/1.6B (3e18 FLOPs, Calvin's main swarm) decides, and the target is Llama 200M/6B accuracy (7.2e18 FLOPs, 6B tokens) on 188 mixtures that had never been scored at that size. Predictor and target use task halves that share no problems, over all 3,432 splits of the 14 task groups into 7 and 7 (unbalanced in unit count: 7/13, 8/12, or 9/11 of the 20 units; 0 of 3,432 are 10 and 10).
+
+**No difference outside the interval, and every disjoint Qwen3 predictor is near chance for this swarm pair.** Qwen3 accuracy on one half of the tasks ranks Llama 200M/6B accuracy on the other half at 0.531. Qwen3 Uncheatable BPB ranks it at 0.534. D = -0.0025 (95% interval -0.041 to 0.039; full width 0.0795, rule 0.1). Both A intervals include 0.5, so neither score is shown to transfer at this step. The target's own other half ranks it at 0.672, so the target itself carries signal.
+
+| Qwen3 360M predictor of Llama 200M/6B accuracy, half B | A (95% interval) | Ceiling | D, accuracy minus this (95% interval) | Registered label |
+|---|---|---|---|---|
+| Accuracy, half A (new target pair) | 0.531 (0.494 to 0.568) | 0.789 | | |
+| Uncheatable BPB (primary) | 0.534 (0.490 to 0.576) | 0.830 | -0.0025 (-0.041 to 0.039) | no difference outside the interval |
+| OBE Easy BPB (secondary; partly shares problems) | 0.529 (0.487 to 0.570) | 0.828 | 0.002 (-0.033 to 0.038) | no difference outside the interval |
+| Same-skill BPB, half A tasks (secondary) | 0.509 (0.470 to 0.547) | 0.822 | 0.022 (0.0005 to 0.043) | accuracy ranks better (lower end at the boundary) |
+| Accuracy, half B (shares problems with the target) | 0.607 (0.574 to 0.641) | 0.789 | 0.073 (0.036 to 0.114) against Uncheatable | accuracy ranks better |
+| Task BPB, half B (shares problems with the target) | 0.553 (0.516 to 0.589) | 0.823 | 0.054 (0.032 to 0.075), half-B accuracy minus this | accuracy ranks better |
+| Llama 200M/6B's own accuracy, half A (ceiling of the design) | 0.672 (0.637 to 0.703) | 0.762 | | |
+
+Llama 160M block (183 mixtures; it shares the model family and each mixture's data seed with the target): accuracy 0.594, Uncheatable BPB 0.577, same-skill BPB 0.575; D = 0.017 (-0.030 to 0.062) and 0.019 (-0.005 to 0.045), both "no difference outside the interval".
+
+- Run: 188 of 188 fresh mixtures scored, prefix 188, nothing missing or excluded, no rerun pod needed. 7 Secure Cloud H100 pods, 78.16 pod-hours, $343.12 from the RunPod audit log (cap $450). All 7 sentinels pass 28.11: 68,830 of 68,830 instances matched, identical token counts, 1,375 to 1,654 s (limit 1,790). All 195 outputs (188 mixtures and 7 sentinels) have the official scorer, no errors, one task list and one run configuration once the model path and hash are removed (vLLM, BF16, memory 0.85, chunk 2,048); the 195 harness logs show no traceback or error line.
+- Forecasts written before data: width at most 0.1 (0.8) and "no difference outside the interval" (0.5) came true; same-task accuracy above Uncheatable (0.9) came true. Same-skill BPB at least as good as accuracy (0.6) is false by the registered label. L block accuracy better (0.5): not shown. No forecast covered how low A would be.
+- Dry run on the 50 seen mixtures: D = 0.046 (-0.029 to 0.126). The fresh 188 give -0.0025. The seen 50 are the first 50 of the seeded queue, so the gap is sampling variation (0.048, bootstrap SD 0.043).
+
+Review (independent, adversarial; scripts `review/p28/repro.py` and `review/p28/posthoc.py`, output `results/p28_posthoc.txt`): a separate script that does not import `p28_analysis.py` reproduced every A, D, interval, ceiling and split range to 5e-14. It rechecked the set hash, the disjoint splits, all 7 sentinels and the unit counts. The new accuracy agrees with the public BPB of the same checkpoints (A 0.754; at most 0.59 with labels permuted).
+
+Post hoc, not used for any label:
+- The primary label never changes: over 40 bootstrap seeds, when any one task group is left out (D from -0.019 to +0.037), at prefix 150, and pooled with the seen 50 (238 mixtures, D 0.008). The same-skill label is fragile: its lower end is at or below 0 in 13 of 40 bootstrap seeds, and it is "no difference" in 5 of the 14 leave-one-group-out runs.
+- Near chance is a property of the Qwen3 to Llama 200M/6B step, not of target noise. The target's own Uncheatable BPB ranks its accuracy at 0.647. On the 32% of pairs whose target gap is above 2.8 repeat SDs, Qwen3 accuracy and Uncheatable reach only 0.57 and 0.56, while the target's own half reaches 0.80.
+- On the same 183 mixtures, Llama 160M (a larger step in FLOPs and tokens, but the same family and data seed) ranks the target better than Qwen3 does: by 0.059 (accuracy), 0.042 (Uncheatable) and 0.062 (same-skill), each interval above 0. Family and shared data seed are confounded there.
+- Qwen3 Uncheatable BPB still ranks Llama 200M/6B Uncheatable BPB at 0.73. The loss of signal is on the accuracy side of this pair.
+- The 0.8 ceilings rest on 10 repeats of one mixture; the chi-square range of that variance gives 0.58 to 0.86.
+- Task-group weighting and two-way resampling (`p24_p28_group_sensitivity.py`, `results/p24_p28_group_sensitivity.json`): splits with `basic_skills` in predictor A give D = +0.019 against -0.024 when in target B. Weighting the 14 groups equally moves D against Uncheatable to +0.024 (-0.015 to 0.064) and against OBE Easy to +0.038 (-0.0005 to 0.078); dropping `basic_skills` moves D to +0.037 (-0.003 to 0.080) against Uncheatable and +0.054 (0.014 to 0.097) against OBE Easy. Two-way resampling of mixtures and task groups (2,000 draws) widens the primary interval to -0.090 to +0.094 (width 0.184).
+
+What this says for P1, at its scope: for this swarm pair (Qwen3 360M deciding, Llama 200M/6B accuracy as the target), small-model accuracy on other tasks ranks the larger model's accuracy no better than corpus perplexity. The difference is at most 0.039 and may be -0.041. Part 24's reading (no difference) holds one step higher, but there both scores ranked at 0.62 to 0.64; here both are at chance. This does not show that perplexity is enough, that accuracy is useless, or that the two are equal. It says nothing about Delphi, 1e21 FLOPs, math or code.
+
+What it says for Calvin: on this target, Qwen3 accuracy on other tasks would not have ranked mixtures better than Uncheatable BPB, and no BPB objective is confirmed either (Uncheatable 0.53, OBE Easy 0.53, same-skill 0.51). Scoring the target's own tasks helps (0.607). The same-skill and same-task BPB rows have the opposite sign from Part 24; neither supports a claim.
+
+Not combined with Part 29: its registered condition (Part 28 also gives "accuracy ranks better") did not hold.
+
+## Part 29: Llama 160M accuracy against BPB, ranking Llama 200M/6B accuracy on Calvin's two-phase swarm (December 10, CPU, $0; provisional, deviations approved after the data)
+
+Preregistration `prereg/p29.md` (`5768960`), committed before any metric value of the swarm was read. `p29_older_swarm.py`, `results/p29_older_swarm.json` (`5715b04`). The values are Calvin's public W&B summaries (`marin-community/marin`), read anonymously after the preregistration commit; the raw pulls are in the git-ignored `local/p29/`, with their sha256 in the JSON. This part tests P1 on a second data set; Part 28 is the third test. On Calvin's older two-phase swarm `ngd3dm2_qsplit240`, which is not a MARINER swarm, Llama 160M/1.2B decides and Llama 200M/6B accuracy is the target. Calvin's own lm_eval runs scored the final checkpoints at both sizes. Predictor and target use task halves that share no problems.
+
+Deviations, approved by Deepak on December 10 after the data (Amendment 29.B; the prereg line "Deviations: none beyond the Part 24 design" was wrong): (1) a pre-MARINER two-phase swarm that `mariner-data` omits; (2) a Llama 200M/6B target; (3) predictor and target share the model family and each mixture's data seed; (4) Calvin's lm_eval 5-shot `acc`, no config logged, not the OLMo-Eval pin of Parts 9, 24 and 28; (5) 9 tasks in 8 groups, kept by the Part 9 filter's task names and not by its rule; (6) no fresh set and no prefix rule, since every value was public before the study; (7) no repeat at the target, so no noise ceiling; (8) Uncheatable uses MARINER's byte shares on a non-MARINER swarm. The approval came after the data, so this part stays provisional.
+
+**Registered label: accuracy ranks better. The comparator is at chance and the label rests on one task (SciQ, post hoc).** On 238 mixtures (28,203 pairs), Llama 160M accuracy on one half of the tasks ranks Llama 200M/6B accuracy on the other half at 0.542. Llama 160M Uncheatable BPB ranks the same target at 0.495, which is chance. D = 0.047 (95% interval 0.008 to 0.082; full width 0.074, rule 0.1). The target's own other half ranks it at only 0.569, so every predictor here sits between chance and a low practical ceiling. The two sizes share each mixture's data seed, so the registered reading is "accuracy ranks better on a pair that shares the data seed". Part 24's reading does not change. The prereg lets this result count against it only if Part 28, which has no shared seed, also gives "accuracy ranks better". Part 28 gave "no difference outside the interval", so this result does not count against Part 24. Post hoc: without SciQ, D = 0.007 (-0.031 to 0.044) and the target's own halves agree at 0.516 (0.481 to 0.549), which is not above chance.
+
+| Predictor at Llama 160M | A (95% interval) | Accuracy half A minus this row | Label |
+|---|---|---|---|
+| Accuracy, half A | 0.542 (0.516 to 0.566) | | |
+| Uncheatable BPB (primary) | 0.495 (0.461 to 0.529) | +0.047 (0.008 to 0.082) | accuracy ranks better |
+| OBE Easy BPB (secondary; partly shares problems) | 0.493 (0.458 to 0.527) | +0.049 (0.013 to 0.082) | accuracy ranks better |
+| Same-skill BPB, half A tasks (secondary) | 0.557 (0.528 to 0.586) | -0.015 (-0.043 to 0.012) | no difference outside the interval |
+| Llama 200M/6B's own accuracy, half A (practical ceiling) | 0.569 (0.536 to 0.600) | | |
+
+| Shares problems with the target | A (95% interval) | Accuracy half B minus this row | Label |
+|---|---|---|---|
+| Accuracy, half B (secondary) | 0.609 (0.586 to 0.633) | | |
+| Uncheatable BPB | 0.495 (0.461 to 0.529) | +0.114 (0.077 to 0.150) | accuracy ranks better |
+| Same-task BPB, half B | 0.577 (0.547 to 0.607) | +0.032 (0.003 to 0.062) | accuracy ranks better |
+| QA BPB, 25 tasks (descriptive) | 0.576 (0.544 to 0.608) | | |
+| Accuracy, all 9 tasks (descriptive) | 0.607 (0.576 to 0.635) | | |
+
+- Wording field: "accuracy beats corpus perplexity (Uncheatable), not every BPB". Same-skill BPB is not beaten: -0.015 (-0.043 to 0.012).
+- Set: all 238 mixtures meet the inclusion rule (key presence and run state only). Tasks: `arc_easy`, `arc_challenge`, `csqa`, `hellaswag`, `lambada`, `piqa`, `sciq`, `socialiqa`, `winogrande` (Part 24's unit filter drops `medmcqa`), metric `acc`, 8 groups, 70 ordered splits. 64 Llama 160M and 5 Llama 200M/6B checkpoints have more than one finished lm_eval run. The copies agree on every task within 0.004 (only the two ARC tasks differ, and only at 160M: 39 of the 64 pairs on ARC easy, 12 on ARC challenge); the last copy instead of the first gives D = 0.047 (0.008 to 0.082).
+- Robustness (registered): all 10 tasks with 252 splits, D = 0.047 (0.007 to 0.085); without the two mixtures whose 200M/6B training run crashed one step before the end, 0.050 (0.012 to 0.088). The label does not change. Over the 70 splits, D is below 0 in 7%; its 2.5 to 97.5% range is -0.023 to 0.091.
+- Checks against Marin's numbers: for all 238 target runs, the 17 per-task `acc` values average to Calvin's logged `macro_avg_acc` (largest gap 1e-16). Our OBE Easy 51 at 200M/6B puts `run_00056` at rank 2, the rank that Calvin reports in #6665.
+- Near chance: three of the 9 tasks are at or below chance at both sizes (160M, 200M/6B): ARC challenge 0.18 and 0.20 (chance 0.25), CSQA 0.21 and 0.21 (chance 0.20), Winogrande 0.51 and 0.51 (chance 0.50). HellaSwag (0.27 and 0.28, chance 0.25) and SocialIQA (0.36 and 0.37, chance 0.33) are just above. The Part 9 filter was applied by task name. In OLMo-Eval, where it was fixed, CSQA, Winogrande and ARC challenge score 0.43, 0.54 and 0.27 on the MARINER Llama 200M/6B repeats, so the filter's rule (3 standard errors above chance) was not checked for this harness. SciQ has the largest spread across mixtures (SD 0.023 and 0.019) and carries 45% and 35% of the variance of the 9-task macro.
+- Post hoc, not registered (review scripts, same bootstrap):
+  - Without SciQ (7 groups, 70 splits): accuracy 0.494, Uncheatable 0.487, D = 0.007 (-0.031 to 0.044); the target's own halves 0.516 (0.481 to 0.549). Without ARC: D = 0.024 (-0.013 to 0.063). Without LAMBADA: 0.034 (-0.004 to 0.070). The other five leave-one-group-out sets keep the label (0.041 to 0.058).
+  - SciQ in the predictor half (35 splits): D = 0.070 (0.034 to 0.107). SciQ in the target half: 0.023 (-0.024 to 0.067).
+  - Without the three tasks at or below chance (6 groups, 20 splits): D = 0.074 (0.033 to 0.114), own halves 0.624. Those tasks dilute D; they do not cause it.
+  - Tasks resampled together with mixtures (8 groups, 600 draws): D interval -0.025 to 0.084.
+  - Per task, 160M accuracy ranks the same task at 200M/6B at 0.61 to 0.67 for ARC easy, HellaSwag, LAMBADA, PIQA and SciQ, and at 0.46 to 0.53 for ARC challenge, CSQA, SocialIQA and Winogrande (each interval includes 0.5).
+  - The 9-task macro has an SD across mixtures of 0.0045 at 160M and 0.0044 at 200M/6B.
+- Ceilings: no repeat exists at 200M/6B, and no 160M repeat has these tasks, so Part 24's accuracy noise ceilings cannot be computed. The practical ceiling is the target's own half A, 0.569. Ten 160M mixtures have a second run with another data draw (`ngd3dm2_first10_fixed_subset_panel`). From these pairs, Uncheatable reliability is 0.988, so its ceiling with a noise-free target is 0.965 (an upper bound). Uncheatable is precise at 160M; it does not track this target. Training-time MMLU 5-shot reliability on the same pairs is 0.545 (descriptive).
+- Forecast (before data): width at most 0.1 came true. For the label I gave "accuracy ranks better" 0.35 and "no difference" 0.55; the less likely label happened. Same-skill BPB at least as good as accuracy, same-task accuracy above Uncheatable, and both checks against Marin's numbers came true.
+- Cost: $0, anonymous W&B reads.
+
+Review (independent, adversarial, December 10): a separate script reproduced D, both A values and the interval from the raw pulls. Session logs and file times show no metric value of the swarm before `5768960`. Verdict: provisional only; the label depends on SciQ. Deepak approved the deviations on December 10, after the data (Amendment 29.B).
+
+**For P1, provisional.** On Calvin's older swarm, at the Llama 160M to Llama 200M/6B step, mixtures barely differ in QA accuracy: the target's own task halves agree at only 0.569. Corpus perplexity at 160M ranked this target at chance (0.495). Accuracy on other tasks ranked it at 0.542, so the registered label is "accuracy ranks better", D = 0.047 (0.008 to 0.082). Four facts limit it. The label rests on SciQ: without it D = 0.007 (-0.031 to 0.044), post hoc. The interval covers mixtures, not the choice of the 9 tasks. The two sizes share each mixture's data seed; Part 15 bounded that effect at 0.02 for BPB on the MARINER swarms, and it is not measured for accuracy. The accuracy comes from another harness than Parts 24 and 28. Part 24's reading stands: at its step, accuracy on other tasks is not shown to be a better guide than corpus perplexity. Part 29 adds one case where corpus perplexity had no signal for a QA accuracy target and accuracy had a little. In both parts, accuracy did not rank better than the BPB of the predictor's own tasks (Part 24: BPB better by 0.055; here -0.015, -0.043 to 0.012).
+
+**For Calvin, provisional.** On his older swarm, Uncheatable and OBE Easy BPB at Llama 160M ranked Llama 200M/6B accuracy on 9 QA tasks at chance (0.495 and 0.493). The 160M BPB of the predictor half's own tasks did a little better (0.557), as did 160M accuracy (0.542). The target is weak: its own halves agree at 0.569, three of its 9 tasks are at or below chance, and its SD across mixtures is 0.004. So this says little about his objectives. This part tests them against downstream accuracy only. It does not test them against his 300M/6B OBE Easy BPB target (#6665).
+
+Limits:
+
+- One step on one swarm: Llama 160M/1.2B (1.13e18 FLOPs by 6ND) to Llama 200M/6B (7.24e18), two-phase mixtures over 39 domains, code of March and April 2026, before MARINER. Not the MARINER mixtures. Nothing above 7.2e18.
+- The two sizes share each mixture's data seed and the model family.
+- The target is the `acc` macro of 9 QA tasks, several near chance. No math, code or MMLU.
+- One run per mixture and size. The interval covers mixture sampling only; the 8 task groups are fixed.
+- The lm_eval runs log no config. Harness identity across sizes rests on the bundle names and task aliases. The two sizes were scored three weeks apart (April 7 to 8 and April 29 to 30). Instance counts are not logged; the `acc` values imply the same counts at both sizes (review).
+- "Accuracy ranks better" is not "accuracy ranks well": 0.542 is 0.042 above chance.
+- The label depends on one task, SciQ (post hoc above).
+- The Part 9 filter was applied by name; three kept tasks are at or below chance in this harness.

@@ -141,7 +141,7 @@
    "n_files": 1305,
    "total_bytes": 3306845103,
    "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals",
-   "note_part9": "Dec 6: added part9_ppl_vs_acc/ (609 compact outputs, 2 manifests, 4 summaries, 2.91 GB)"
+   "note_part9": "Dec 6: added part9_ppl_vs_acc/ (609 compact outputs, 2 manifests, 4 summaries, 2.91 GB); Dec 8: squashed history after removing raw answer text in delphi labels"
   },
   "dbuddha/marin-seed-noise-part7-ckpts": {
    "repo_type": "model",
@@ -195,5 +195,82 @@
    "llama_two_process_gate_failed": 1.54
   },
   "status": "all Part 9 pods confirmed pod:null at 2026-12-06 00:02 UTC"
+ },
+ "mission_allocation_dec9": {
+  "allocation_usd": 1000.0,
+  "approved": "Deepak, 2026-12-09 (new $1,000 RunPod budget from Dec 9)",
+  "part24": {
+   "cap_usd": 400.0,
+   "cloud": "SECURE, 1x H100 SXM per pod, $4.39/h",
+   "pods": 11,
+   "method": "pod lifetime from the RunPod console audit log (create to delete, per pod id) times $4.39/h; storage not included and negligible",
+   "runner_h100_hours": 79.2,
+   "dates_utc": "2026-12-09 18:06:25 to 2026-12-10 02:03:58",
+   "items": {
+    "scored": 198,
+    "sentinels": 11,
+    "unique_mixtures": 184,
+    "duplicates": 3,
+    "missing": 5,
+    "failed": 0
+   },
+   "status": "all 11 Part 24 pods gone by API at 2026-12-10 04:02 UTC",
+   "pod_hours_billed": 79.567,
+   "gpu_usd": 349.3
+  },
+  "spent_usd": 729.24,
+  "left_usd": 270.76,
+  "part23": {
+   "gpu_usd": 36.82,
+   "cap_usd": 60.0,
+   "pods": {
+    "q7la": 0.87,
+    "3el1": 0.35,
+    "dtbb": 1.06,
+    "xcgtzbj4w1tcsy": 0.05,
+    "4pt8haal0b9lfh": 0.42,
+    "bi82is33r2qt3s": 1.05,
+    "nv971bwohh3g1i": 6.5,
+    "heg6ydj3k6vmez": 26.52
+   },
+   "status": "23.B E1 FAIL (RoPE config read), E2 PASS; 23.C E1 PASS after rescue (post hoc); 23.D to 23.G cache build and probe PASS; Gate R-C FAIL (d +0.0074 BPB); part stops under 23.8; all pods gone by 2026-12-10 22:28:41 UTC (audit log)"
+  },
+  "part28": {
+   "cap_usd": 450.0,
+   "cloud": "SECURE, 1x H100 SXM per pod, $4.39/h",
+   "pods": 7,
+   "method": "pod lifetime from the RunPod console audit log (create to delete, per pod id) times $4.39/h; storage not included and negligible",
+   "dates_utc": "2026-12-10 10:17:38 to 2026-12-10 21:58:41",
+   "pod_hours_billed": 78.16,
+   "gpu_usd": 343.12,
+   "items": {
+    "scored": 188,
+    "sentinels": 7,
+    "unique_mixtures": 188,
+    "missing": 0,
+    "failed": 0,
+    "rerun_pod": "not needed"
+   },
+   "status": "all 7 Part 28 pods gone by 2026-12-10 21:58:41 UTC (audit log); analysis committed 8544cce"
+  }
+ },
+ "dec8_hinted_detour": {
+  "dates_utc": "2026-12-08",
+  "method": "approximate rate x uptime from results.md (Parts 10, 14, 16; pods terminated, line closed)",
+  "part10_usd_approx": 40.0,
+  "part14_usd_approx": 35.0,
+  "part16_usd_approx": 60.0,
+  "total_usd_approx": 135.0,
+  "status": "all pods terminated; teacher logit-mixing line closed after Part 16 futility stop"
+ },
+ "all_allocations_summary": {
+  "updated_utc": "2026-12-10",
+  "alloc1_parts1_7_usd": 999.32,
+  "alloc2_part9_usd_approx": 432.0,
+  "dec8_parts10_14_16_usd_approx": 135.0,
+  "dec9_mission_parts23_24_28_usd": 729.24,
+  "grand_total_usd_approx": 2295.56,
+  "dec9_mission_remaining_usd": 270.76,
+  "open_disk_pod_to_check": "yfl81kvo1oakj2"
  }
 }
