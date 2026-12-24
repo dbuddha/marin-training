@@ -142,7 +142,7 @@
    "total_bytes": 3646922657,
    "url": "https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals",
    "note_part9": "Dec 6: added part9_ppl_vs_acc/ (609 compact outputs, 2 manifests, 4 summaries, 2.91 GB); Dec 8: squashed history after removing raw answer text in delphi labels",
-   "note_part9cl": "Dec 24: added part9_llama_deletions/ (79 compact outputs and a manifest, 340 MB, from p9cl_publish.py); a first upload with prompt and choice text was replaced, then the history was squashed"
+   "note_part9cl": "Dec 24: added part9_llama_deletions/ (79 compact outputs and a manifest, 340 MB, from p9cl_publish.py); a first upload with answer-choice text and labels was replaced, then the history was squashed. eabe6d32 is kept as tag pre-part9cl-eabe6d32; 89985faa has the same files as 251f71c3"
   },
   "dbuddha/marin-seed-noise-part7-ckpts": {
    "repo_type": "model",
