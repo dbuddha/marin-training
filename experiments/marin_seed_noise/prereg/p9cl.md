@@ -20,7 +20,7 @@ Part 9 analysis C (protocol Part 9.2, analysis C) asks whether a data bucket tha
 
 ## Harness
 
-The Part 9 Llama path, unchanged: `allenai/OLMo-Eval@b0cb464f`, the official vLLM provider, BF16, `batching.chunk_size=2048`, the 16 `RC` specs of `pod/p9/p9_runner.py` (68,830 instances), and two official processes per H100 at `gpu_memory_utilization=0.42` (Amendments 9.7 and 9.9). Scoring uses `p9_extract.py` and the Part 9 task filter (`kept_units` in `results/p9_swarm.json`), unchanged.
+The Part 9 Llama path, unchanged: `allenai/OLMo-Eval@b0cb464f`, the official vLLM provider, BF16, `batching.chunk_size=2048`, the 16 `RC` specs of `pod/p9/p9_runner.py` (68,830 instances), and one official process per H100, as in Parts 24 and 28 (launcher `pod/p9/launch_p9cl.py`, adapted from `pod/p24/launch_p24.py`). Scoring uses `p9_extract.py` and the Part 9 task filter (`kept_units` in `results/p9_swarm.json`), unchanged.
 
 ## Analysis (Part 9.2 analysis C, unchanged)
 
@@ -41,6 +41,6 @@ Forecast: underpowered at both sizes, as on Qwen3, with at most 6 deletions big 
 
 ## Budget and stopping
 
-- Cap $160 at $4.39 per H100-hour (Secure Cloud). Four single-H100 pods with hard stops that keep the total under the cap.
+- Cap $160. Six single-H100 Community Cloud pods at $2.69 per hour, each with a hard stop at 6.5 hours (worst case $106). If Community Cloud has no H100, Secure Cloud at $4.39 per hour, with fewer pods or shorter hard stops so the worst case stays under the cap.
 - The analysed set is every item that completed before the hard stops. The cut depends only on the clock, never on an outcome. A size with fewer than 30 completed deletions is reported descriptively, with no label.
-- Outputs go to `dbuddha/marin-p9-work` under `outputs/llama_deletions/`, then to `dbuddha/marin-seed-noise-evals` under `part9_llama_deletions/`.
+- Outputs go to `dbuddha/marin-p9-work` under `outputs/llama_deletions/`, then to `dbuddha/marin-seed-noise-evals` under `part9_llama_deletions/`. The two `baseline_proportional` items lead the queue so the reference is complete even if the run is cut short.
