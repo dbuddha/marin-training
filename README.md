@@ -49,6 +49,7 @@ Run these from `experiments/marin_seed_noise/`. "Data" names the inputs listed u
 | Part 27: MARINER's 3e18 validation runs against Calvin's trainer-seed repeats. The released proposal beats all 27 baseline arms on Uncheatable and 29 of 30 on OBE Easy; most variants are not separated from it | `uv run python p27_validation_audit.py` | `results/p27_validation_audit.json` | mariner-data |
 | Part 28: Qwen3 360M accuracy against BPB for ranking Llama 200M/6B accuracy, 188 fresh mixtures. D = -0.0025 (-0.041 to 0.039), no difference outside the interval, both near chance (0.531, 0.534); two-way width 0.184 | `uv run python p28_analysis.py`, `uv run python p24_p28_group_sensitivity.py` | `results/p28_analysis.json`, `results/p24_p28_group_sensitivity.json` | mariner-data, `results/p28_units.json` |
 | Part 29 (provisional): Llama 160M accuracy against BPB on Calvin's older two-phase swarm (`ngd3dm2_qsplit240`, 238 mixtures). D = +0.047 (0.008 to 0.082), comparator at chance (0.495), rests on SciQ (0.007 without it) | `uv run python p29_older_swarm.py` | `results/p29_older_swarm.json` | public W&B, mariner-data |
+| Part 30 (not run): seed noise near 1e19 on the PyTorch stack. A 300-step pilot reaches 238k tokens/s at best (`--compile`, micro-batch 32), so one 1e19 run of the 160m preset takes 10.6 H100-hours, above the 8-hour gate | `pod/p30/pilot.sh` on one H100 | `results/p30_pilot.json` | none |
 
 ## The six questions
 

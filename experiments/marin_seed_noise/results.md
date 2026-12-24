@@ -1094,3 +1094,24 @@ Limits:
 - "Accuracy ranks better" is not "accuracy ranks well": 0.542 is 0.042 above chance.
 - The label depends on one task, SciQ (post hoc above).
 - The Part 9 filter was applied by name; three kept tasks are at or below chance in this harness.
+
+## Part 30: seed noise near 1e19 on the PyTorch stack (December 24, GPU; not run, speed gate failed)
+
+`pod/p30/pilot.sh`, `results/p30_pilot.json`. The plan was 4 full seeds (initialization and data order) of the Part 7B 50/50 FineWeb-Edu and DCLM mixture at 1e19 FLOPs with the 160m preset (183,454,464 parameters with the embedding and output head tied, so 1e19 is 9.08B tokens at 6ND, the convention of Calvin's ladder). The gate, set in the approved plan before the pilot but not committed to `protocol.md` first: train only if one 1e19 run fits in 8 H100-hours.
+
+| Setting (300 steps, batch 128 x 2048, one H100) | Tokens/s, steps 200 to 300 | H100-hours per 1e19 run |
+|---|---|---|
+| Deterministic kernels, micro-batch 16 (the Part 7 setting) | 129,774 | 19.4 |
+| Non-deterministic, micro-batch 16 | 140,938 | 17.9 |
+| Non-deterministic, micro-batch 32 | 179,551 | 14.0 |
+| `--compile`, micro-batch 32 | 238,313 | 10.6 |
+
+- Not run: the best setting needs 10.6 H100-hours per run, so 4 seeds would cost about $186 on Secure Cloud. No seed run was trained.
+- The four settings reach losses of 5.53 to 5.57 at step 300, so `--compile` does not change training in any visible way. `--compile` cannot be combined with `--deterministic` or `--force-math-sdpa` (it overrides their kernel choices).
+- Even a run that fit the gate would have limits: 4 seeds of one mixture give one SD with 3 df (95% interval about 0.57 to 3.7 times the estimate), the default pools would repeat FineWeb-Edu and DCLM at different rates, and the 160m preset has 85M non-embedding parameters against 59M in Calvin's Llama 160M.
+- The public full-seed Uncheatable SDs of Part 25 already cover 8.6e18 to 4.7e19 on Marin's stack.
+- Spend: about $6 for the pilot pod; see the ledger.
+
+## Part 9C-L: single-bucket deletions on the Llama swarms (December 24, GPU; not yet run)
+
+Preregistration `prereg/p9cl.md` (commit `86fbf89`, with Amendments 1 to 3). It runs Part 9 analysis C on both Llama swarms: 78 deletion checkpoints and the two `baseline_proportional` checkpoints, scored with the official OLMo-Eval path. The first launch (five Secure Cloud pods without a Hugging Face token) was stopped after about 40 minutes, because Hugging Face rate-limited every pod on its first task load; no checkpoint was scored. The relaunch needs a write token (Amendment 3).

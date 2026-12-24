@@ -276,6 +276,39 @@
    "client_balance_usd": 341.63,
    "current_spend_per_hr_usd": 0,
    "pods": []
+  },
+  "runpod_live_check_2026_12_24": {
+   "client_balance_usd": 328.3,
+   "current_spend_per_hr_usd": 0,
+   "pods": []
   }
+ },
+ "dec24_parts9cl_30": {
+  "updated_utc": "2026-12-24",
+  "balance_before_usd": 341.63,
+  "balance_after_usd": 328.3,
+  "spend_usd": 13.33,
+  "rate_usd_per_hr": 4.39,
+  "cloud": "SECURE",
+  "part9cl_failed_launch": {
+   "pods": [
+    "qz8lso9xv7cfsq",
+    "xqq1apfcpjx0wk",
+    "q0w4ji3t19y02g",
+    "uql7myh9z3xtvr",
+    "ecc8cb3tjawldf"
+   ],
+   "outcome": "terminated after about 40 minutes; anonymous Hugging Face 429 on task loads; no checkpoint scored",
+   "log": "pod/p9/pods_log_p9cl.txt"
+  },
+  "part30_pilot": {
+   "pods": [
+    "m2e97n8iq2kymj"
+   ],
+   "outcome": "pilot done, speed gate failed (10.6 H100-hours per 1e19 run)",
+   "log": "pod/p30/pods_log_p30.txt",
+   "result": "results/p30_pilot.json"
+  },
+  "note": "spend is the RunPod balance change over both; per-pod split not taken from the audit log"
  }
 }
