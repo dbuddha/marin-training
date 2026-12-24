@@ -1,0 +1,6 @@
+qz8lso9xv7cfsq p9cl_0 SECURE 1xH100 rate 4.39 start-approx 2026-12-24T04:25:08Z self-remove 25200s watchdog to 1798111560
+xqq1apfcpjx0wk p9cl_1 1xH100 rate 4.39 start 2026-12-24T04:27:09Z self-remove 25200s watchdog to 1798111629
+q0w4ji3t19y02g p9cl_2 1xH100 rate 4.39 start 2026-12-24T04:28:41Z self-remove 25200s watchdog to 1798111721
+uql7myh9z3xtvr p9cl_3 1xH100 rate 4.39 start 2026-12-24T04:30:12Z self-remove 25200s watchdog to 1798111812
+ecc8cb3tjawldf p9cl_4 1xH100 rate 4.39 start 2026-12-24T04:31:43Z self-remove 25200s watchdog to 1798111903
+2026-12-24T04:54:31Z terminated all 5 p9cl pods: anonymous HF 429 on task loads, no outputs

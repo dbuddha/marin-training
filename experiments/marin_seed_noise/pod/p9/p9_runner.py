@@ -168,13 +168,26 @@ def run_ref(item, mdir, dest):
     for t in p9_fast.expand_tasks(specs(item)):
         cmd += ["-t", t] + (["-o", f"limit={item['ref_limit']}"] if item.get("ref_limit") else [])
     lp = LOGS / f"{item['swarm']}_{item['label']}{item.get('tag', '_ref')}.log"
-    for k in range(4):
-        hub_slot()
+    cached = ROOT / ".p9_tasks_cached"
+    for k in range(5):
+        off = NO_HUB and cached.exists()
+        if not off:
+            hub_slot()
         shutil.rmtree(raw, ignore_errors=True)
+        env = dict(os.environ, TOKENIZERS_PARALLELISM="false")
+        if off:
+            env.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1")
         with open(lp, "w") as lf:
-            rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO,
-                                env=dict(os.environ, TOKENIZERS_PARALLELISM="false")).returncode
-        if rc == 0 or "429" not in lp.read_text(errors="ignore"):
+            rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=OLMO, env=env).returncode
+        if rc == 0:
+            if NO_HUB:
+                cached.touch()
+            break
+        if off:
+            log(f"  offline run failed in {lp.name}, retrying online")
+            cached.unlink(missing_ok=True)
+            continue
+        if "429" not in lp.read_text(errors="ignore"):
             break
         log(f"  HF 429 in {lp.name}, retry {k + 1}")
         time.sleep(120 * (k + 1))

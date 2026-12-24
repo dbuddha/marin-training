@@ -4,7 +4,7 @@ set -x
 J=$1; N=$2; DL=$3
 export HF_HOME=/root/hf HF_HUB_ENABLE_HF_TRANSFER=1 HF_HUB_DISABLE_XET=1 PATH="$HOME/.local/bin:$PATH"
 mkdir -p /workspace/p9logs /workspace/p9out
-{
+grep -q SETUP_OK /workspace/p9logs/setup.log 2>/dev/null || {
   nvidia-smi
   command -v rsync || (apt-get update -qq && apt-get install -y -qq rsync)
   command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh

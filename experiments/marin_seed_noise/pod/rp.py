@@ -24,7 +24,7 @@ def deploy(name, hard_sec, cloud="COMMUNITY", gpu="NVIDIA H100 80GB HBM3", ngpu=
             f"(sleep {hard_sec}; runpodctl remove pod $RUNPOD_POD_ID) & sleep infinity")
     inp = {"cloudType": cloud, "gpuCount": ngpu, "volumeInGb": 0, "containerDiskInGb": disk, "minVcpuCount": vcpu * max(ngpu, 1),
            "minMemoryInGb": mem * max(ngpu, 1), "gpuTypeId": gpu, "name": name, "imageName": IMAGE, "ports": "22/tcp",
-           "supportPublicIp": True, "dockerArgs": f"bash -c {json.dumps(boot)}",
+           "dockerArgs": f"bash -c {json.dumps(boot)}",
            "env": [{"key": "PUBLIC_KEY", "value": KEY.with_suffix(".pub").read_text().strip()}]}
     r = gql("mutation($input: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $input) { id costPerHr machineId } }",
             {"input": inp})
