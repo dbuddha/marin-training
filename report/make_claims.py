@@ -61,7 +61,7 @@ C = [
     ("sec:data", "6 mixtures, 3e18 to 1e21", RM, "Calvin's mixing ladder, 6 mixtures at 3e18, 2e19, 3e20 and 1e21 FLOPs", ""),
     ("sec:data", "Llama trainer seed; Qwen3 data seed only", RM, "**Swarm repeat seed semantics:**", ""),
     ("sec:data", "11 budgets; 33 checkpoints; 35 runs", RM, "all 35 training runs", ""),
-    ("sec:data", "seed 0 earlier launch at 8 of 11 budgets", RM, "Seed 0 is from the older code version at 8 of 11 budgets",
+    ("sec:data", "seed 0 earlier launch at 8 of 11 budgets", RM, "Seed 0 is from an earlier launch at 8 of 11 budgets",
      "wording changed to 'earlier launch' per results.md line 240 note"),
     ("sec:data", "256 problems", RM, "256 GSM8K x 34 Delphi checkpoints", ""),
     ("sec:data", "d5e3391f; BF16", RM, "`stanford-crfm/lm-evaluation-harness@d5e3391f` with the HF backend in BF16", ""),
