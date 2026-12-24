@@ -380,12 +380,12 @@ Committed protocol: `5183584` (Part 7B amended in `53db5d7` before run 1 of Part
   - **QK-Norm (`n=10`):** Paloma-16 `r = +0.644` (`VRF = 2.81x`, CI `[0.97, 8.62]`); in-domain Paloma `r = +0.585` (`VRF = 2.41x`).
 - **True 51-task OBE Easy BPB (`27/40` checkpoints scored; `s200`, `s201` predated checkpoint hot-deploy; `s209`, `qknorm_s208` finished after Pod 0 terminated):** **`slot9010` (`n=7`) `r = +0.582, VRF = 2.37x` (CI `[1.09, 8.02]`)**; `noop` (`n=7`) `r = +0.481, VRF = 1.86x` (CI `[0.86, 5.34]`); `qknorm` (`n=6`) `r = -0.425, VRF = 0.70x` (CI `[0.55, 4.43]`).
 
-## Belay v1 Registry Audit (`$0` CPU, 290 YAMLs on `marin_belay_v1_registry@cbdb40d7`)
+## Belay v1 Registry Audit (`$0` CPU, 311 YAMLs on `marin_belay_v1_registry@898b3c02`)
 
-Script: `audit_belay_registry.py`. Output: `results/belay_registry_audit.json`.
-- **Multi-seed `d512` CRN-paired delta SD** (Belay `delta` lists compare `variant[s] - baseline[s]` on matched seeds, so they directly estimate $\sqrt{2(1-\rho)}\sigma$): unfiltered across all `387` trials (`393 df`) pools to **`0.00387`** (median trial SD **`0.00120`**, p90 **`0.00342`**); trimming the 5 outlier trials with `SD >= 0.01` (`X0045`, `X0085`, `X0126` x2, `X0173`) gives **`0.00202`** (`382` trials, `388 df`).
+Script: `audit_belay_registry.py`. Output: `results/belay_registry_audit.json` (refreshed December 20, 2026 against the December 7 registry tip `898b3c02`, 311 YAMLs; earlier December 1 snapshot `cbdb40d7` had 290 YAMLs and 23 adopted ideas vs 25 here, including newly adopted `X0250` and `X0281`).
+- **Multi-seed `d512` CRN-paired delta SD** (Belay `delta` lists compare `variant[s] - baseline[s]` on matched seeds, so they directly estimate $\sqrt{2(1-\rho)}\sigma$): unfiltered across all `387` trials (`393 df`) pools to **`0.00387`** (median trial SD **`0.00120`**, p90 **`0.00342`**); trimming the 5 outlier trials with `SD >= 0.01` (`X0045`, `X0085`, `X0126` x2, `X0173`) gives **`0.00202`** (`382` trials, `388 df`). Unchanged from `cbdb40d7` because the 21 added YAMLs (`X0291` to `X0311`) are single-seed speedrun or `competitive-*` entries.
 - **`d512 -> d768` win retention (26 multi-stage ideas; note multiple unmatched trials per idea):** per-idea **median** across trials retains **6 / 10 (`60.0%`)** of `<= -0.005` wins (`9/10` keep sign, attenuation `0.95x`); best-of-trials (`min()`, subject to winner's-curse selection) retains **12 / 19 (`63.2%`)** (`17/19` keep sign, `0.62x` attenuation).
-- **Competitive 4-rung ladders (`d512 -> d1280`, `n = 17`):** **10 / 15 (`66.7%`)** of `<= -0.005` wins at `d512` retain `<= -0.005` at `d1280` (3 flip to `>= 0`).
+- **Competitive 4-rung ladders (`d512 -> d1280`, `n = 19`):** **10 / 17 (`58.8%`)** of `<= -0.005` wins at `d512` retain `<= -0.005` at `d1280` (`13/17` keep negative sign, attenuation `0.41x`; adds `X0287` and `X0295`, both fading near `0` at `d1280`; earlier `cbdb40d7` snapshot was 10/15, `66.7%`).
 
 ## Part 9: Corpus perplexity versus downstream accuracy (protocol `a0dd74d`; CPU parts run Dec 5)
 
@@ -622,6 +622,8 @@ What this means for Marin: on Delphi, swapping the BPB input to Paloma does not 
 | `dbelay-d1024-control` (earlier base mix) | 6 | 4.0e18 | 0.0025 | 0.0068 |
 
 Scripted in `data_belay_seeds.py` (`results/data_belay_seeds.json`). For Data Belay the `eval/` keys are already dropless: every run uses expert axis 1, where the MoE path drops no tokens, and `eval_dropless/` is never logged. A second, vanilla family (`dbelay-d*`) has larger seed SDs (Uncheatable 0.0056, 0.0043 and 0.0025 at d512, d768 and d1024), and its d512 seeds 0 to 5 were each run twice with the same config in two regions: the same-seed rerun SD is 0.0037, about two thirds of the seed SD. These reruns cross two clusters, 3 days apart; in variance terms the share is 16% to 43%, by reference group (6 pairs, wide interval). On Calvin's TPU stack, 7 same-seed reruns in one region gave identical final metrics, so this is cross-cluster noise, not a general rerun floor. The largest rung is 4e18, below the suggested 1e19 to 3e19. Data Belay is where that step would fit most naturally: one more control rung with 3 to 4 seeds.
+
+*Checked December 20, 2026:* open PR `#13423` (December 14) moves Data Belay to GB200 with hardware-matched controls and logs to W&B project `belay-data`. As of December 20, `belay-data` is not public on W&B (`belay_data_project_public: false` in `results/data_belay_seeds.json`), the same 17 public `marin-community` projects are visible, and `marin_moe` still holds exactly 3,025 finished `dbelay-*` runs (latest November 17), so control seed SDs are unchanged.
 
 ## Part 20B: the missing BPB baseline column of #11870, Mix25 OlympiadBench (December 9, CPU, $0)
 
@@ -995,7 +997,7 @@ Five Olmix proposals were trained twice with the same mixture, data seed and tra
 - One-run arms take the pooled SD; that assumes the same variance at every mixture, which the tests do not reject but cannot confirm.
 - 3e18 and one model size only. No claim about the ladder or 1e21.
 - Variant names are Calvin's internal labels; I read only `cvx`, `add`, `pbt`, `mk1` from the README. Factorial, subset and path-midpoint runs are out of scope.
-- The paper is not public. `figures_tables.csv` lists the tables built from `validation_3e18`: `tab:ablations`, `tab:a-kl-ablation`, `tab:a-olmix-cap-kl`, `tab:a-baseline-validation`, `tab:a-regmix-argmin`, `tab:a-unimax-cap`, `tab:a-snr-subset` and `tab:a-factorial-predictions`. I do not know which rows they show or what they claim.
+- Updated December 20, 2026: the MARINER paper is now public on arXiv (`2612.28402`, December 17), with standalone code at `Calvin-Xu/mariner@a9f9d5c1` (December 18; `model.py` and `optimize.py` are byte-identical to `e79d5aa`, and `fit.py` only factors out `fit_head_at_floor` with identical math) and `Calvin-Xu/mariner-data@b8235fea` (December 18, 41 tables: adds `large_scale.csv`, `fits_harm_curve_selection.parquet`, and `fits_model_predictions.parquet` and expands `fits_learning_curves` and `fits_surrogate_benchmark`; all swarm, `heldout`, `validation_3e18`, `ladder`, and `ladder_accuracy` CSVs are unchanged from `836a894`). `figures_tables.csv` lists the tables built from `validation_3e18`: `tab:ablations`, `tab:a-kl-ablation`, `tab:a-olmix-cap-kl`, `tab:a-baseline-validation`, `tab:a-regmix-argmin`, `tab:a-unimax-cap`, `tab:a-snr-subset` and `tab:a-factorial-predictions`. I do not know which rows they show or what they claim.
 - Not blind: a feasibility pass by the reviewer had approximate counts before the prereg. Its counts differ a little from these (it had all baselines separated and 21 of 28 OBE Easy variants not separated).
 
 ## Part 28: Qwen3 360M accuracy against BPB, ranking Llama 200M/6B accuracy (December 10, GPU, $343.12)

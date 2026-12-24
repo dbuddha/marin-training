@@ -1,15 +1,15 @@
 {
  "source_branch": "marin-community/marin@marin_belay_v1_registry",
- "pinned_sha": "cbdb40d7eb935a5bff791254d09adf61504ba15a",
- "n_yaml_files": 290,
+ "pinned_sha": "898b3c022afee59d0b107c6c6b10c7ccd3318b95",
+ "n_yaml_files": 311,
  "statuses": {
   "closed": 106,
-  "adopted": 23,
-  "done": 139,
-  "removed": 15,
-  "running": 2,
+  "adopted": 25,
+  "removed": 16,
+  "done": 152,
+  "running": 4,
   "report": 3,
-  "approved": 2
+  "approved": 5
  },
  "multi_seed_d512_crn_paired_delta": {
   "note": "Belay delta lists are same-seed paired (variant[s] - baseline[s]), so pooled SD measures CRN-paired delta SD sqrt(2*(1-rho))*sigma, NOT unpaired sqrt(2)*sigma.",
@@ -335,11 +335,11 @@
   ]
  },
  "competitive_4rung_d512_to_d1280": {
-  "n_ladders": 17,
-  "n_wins_at_d512_bar005": 15,
+  "n_ladders": 19,
+  "n_wins_at_d512_bar005": 17,
   "retain_bar005_at_d1280": 10,
-  "retain_neg_sign_at_d1280": 12,
-  "attenuation_ratio": 0.42956825119930214,
+  "retain_neg_sign_at_d1280": 13,
+  "attenuation_ratio": 0.40880764437058575,
   "rows": [
    {
     "id": "X0014",
@@ -407,7 +407,7 @@
    },
    {
     "id": "X0250",
-    "status": "done",
+    "status": "adopted",
     "d512": -0.0178,
     "d768": -0.013,
     "d1024": -0.0114,
@@ -463,7 +463,7 @@
    },
    {
     "id": "X0281",
-    "status": "done",
+    "status": "adopted",
     "d512": -0.0177,
     "d768": -0.0163,
     "d1024": -0.0164,
@@ -476,6 +476,22 @@
     "d768": -0.016,
     "d1024": -0.0137,
     "d1280": -0.0094
+   },
+   {
+    "id": "X0287",
+    "status": "done",
+    "d512": -0.0064,
+    "d768": -0.0224,
+    "d1024": -0.0088,
+    "d1280": -0.0001
+   },
+   {
+    "id": "X0295",
+    "status": "done",
+    "d512": -0.005,
+    "d768": -0.0019,
+    "d1024": -0.0049,
+    "d1280": 0.0002
    }
   ]
  }

@@ -56,7 +56,8 @@ def summarize(v):
 projects = [e["node"]["name"] for e in gql(f'{{entity(name:"{ENTITY}"){{projects(first:200){{edges{{node{{name}}}}}}}}}}')["entity"]["projects"]["edges"]]
 allruns = {p: runs(p, {"display_name": {"$regex": "dbelay"}}, "name displayName state user{username} summaryMetrics(keys:[\"throughput/total_gflops\",\"_step\"])") for p in projects}
 allruns = {p: r for p, r in allruns.items() if r}
-out = {"source": f"W&B {ENTITY}, projects searched: {projects}", "projects_with_dbelay": {p: len(r) for p, r in allruns.items()},
+out = {"source": f"W&B {ENTITY}, projects searched: {projects}", "belay_data_project_public": "belay-data" in projects,
+       "projects_with_dbelay": {p: len(r) for p, r in allruns.items()},
        "states": {p: dict(collections.Counter(x["state"] for x in r)) for p, r in allruns.items()}, "groups": [], "same_seed_reruns": [], "rungs": {},
        "metric_note": "Data Belay runs have expert_axis_size 1. In experiments/grug/fast_track/train.py the dropless evaluator runs only when mesh.shape['expert'] > 1 and then logs under 'eval'; at expert size 1 grug_moe falls back to the local scatter/sonic path, which drops no tokens. So eval_dropless/ is never logged and eval/ is already dropless here. The Data Belay README names eval/ keys as its metrics."}
 

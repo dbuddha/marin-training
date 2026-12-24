@@ -1,5 +1,6 @@
 {
  "source": "W&B marin-community, projects searched: ['belay-wn', 'public-alchemy', 'amuse', 'speedrun', 'delphi-midtraining', 'marin_moe', '1e22+', 'dial_moe', 'SSO', 'MuonHT', 'Ramez', 'Lr_datasize', 'Switch-Optimizer', 'BatchSize', 'Hyperball', 'optimizer-scaling', 'marin']",
+ "belay_data_project_public": false,
  "projects_with_dbelay": {
   "marin_moe": 3025
  },

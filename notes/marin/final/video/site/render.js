@@ -237,36 +237,36 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
 /* slide 6a: perplexity vs accuracy decisions */
 (function q5a() {
   const s = document.getElementById('q5a');
-  const x = v => 340 + (v - 0.3) / 0.6 * 480, axY = 470;
+  const x = v => 340 + (v - 0.3) / 0.6 * 480, axY = 606;
   const base = g(s);
-  el('line', { x1: x(0.5), y1: 30, x2: x(0.5), y2: axY, stroke: C.grey, 'stroke-dasharray': '5 6', 'stroke-width': 1.5 }, base);
-  T(base, x(0.5) + 6, 44, 'chance', 's16 m');
+  el('line', { x1: x(0.5), y1: 24, x2: x(0.5), y2: axY, stroke: C.grey, 'stroke-dasharray': '5 6', 'stroke-width': 1.5 }, base);
+  T(base, x(0.5) + 6, 36, 'chance', 's15 m');
   el('line', { x1: x(0.3), y1: axY, x2: x(0.9), y2: axY, stroke: C.ink2 }, base);
-  [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].forEach(v => { el('line', { x1: x(v), y1: axY, x2: x(v), y2: axY + 8, stroke: C.ink2 }, base); T(base, x(v), axY + 30, v.toFixed(1), 's16 mid i2'); });
-  T(base, x(0.6), axY + 58, 'decision accuracy · higher is better', 's16 mid m');
-  const L = D.llama;
+  [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].forEach(v => { el('line', { x1: x(v), y1: axY, x2: x(v), y2: axY + 8, stroke: C.ink2 }, base); T(base, x(v), axY + 28, v.toFixed(1), 's16 mid i2'); });
+  T(base, x(0.6), axY + 52, 'decision accuracy · higher is better', 's15 mid m');
+  const L = D.llama, P24 = D.p24, P28 = D.p28;
+  const s3 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(3);
   const G = [
-    { step: 1, y: 70, head: 'DataDecide · 300M → 1B', rows: [['corpus perplexity', 0.370, C.terra], ['accuracy average', 0.822, C.navy]], diff: '−0.45 [−0.66, −0.21]' },
-    { step: 2, y: 250, head: `Marin Llama swarm · 160M → 200M/6B`, rows: [['Uncheatable perplexity', L.unc, C.terra], ['task BPB', L.obe, C.terra2], ['accuracy average', L.acc, C.navy]], diff: `${sign(L.diff[0])} [${sign(L.diff[1])}, ${sign(L.diff[2])}]` },
+    { step: 1, y: 52, head: 'DataDecide · 300M → 1B (shared tasks)', rows: [['corpus perplexity', 0.370, C.terra], ['accuracy average', 0.822, C.navy]], diff: 'perplexity − accuracy: −0.45 [−0.66, −0.21]' },
+    { step: 2, y: 176, head: `Marin Llama · 160M → 200M/6B (shared tasks, n=${L.n})`, rows: [['Uncheatable perplexity', L.unc, C.terra], ['task BPB', L.obe, C.terra2], ['accuracy average', L.acc, C.navy]], diff: `perplexity − accuracy: ${sign(L.diff[0])} [${sign(L.diff[1])}, ${sign(L.diff[2])}]` },
+    { step: 3, y: 332, head: `Part 24 · 160M → Qwen3 360M (disjoint halves, n=${P24.n})`, rows: [['Uncheatable BPB', P24.unc, C.terra], ['same-skill BPB', P24.same_skill_bpb, C.teal], ['accuracy (half A)', P24.acc, C.navy]], diff: `acc − Unch: ${s3(P24.d_unc[0])} [${s3(P24.d_unc[1])}, ${s3(P24.d_unc[2])}] · vs same-skill: ${s3(P24.d_ss[0])}` },
+    { step: 3, y: 488, head: `Part 28 · Qwen3 360M → 200M/6B (disjoint halves, n=${P28.n})`, rows: [['Uncheatable BPB', P28.unc, C.terra], ['accuracy (half A)', P28.acc, C.navy]], diff: `acc − Unch: ${s3(P28.d_unc[0])} [${s3(P28.d_unc[1])}, ${s3(P28.d_unc[2])}] (both near chance)` },
   ];
   G.forEach(gr => {
     const q = g(s, gr.step);
-    T(q, 24, gr.y, gr.head, 's20 b');
+    T(q, 24, gr.y, gr.head, 's18 b');
     gr.rows.forEach(([n, v, c], i) => {
-      const y = gr.y + 40 + i * 44;
-      T(q, 44, y + 6, n, 's18');
-      el('circle', { cx: x(v), cy: y, r: 11, fill: c }, q);
-      T(q, x(v) + 18, y + 7, f3(v), 's22 k halo', { style: `fill:${c === C.terra2 ? C.terra : c}` });
+      const y = gr.y + 30 + i * 32;
+      T(q, 44, y + 5, n, 's16');
+      el('circle', { cx: x(v), cy: y, r: 9, fill: c }, q);
+      T(q, x(v) + 15, y + 6, f3(v), 's18 k halo', { style: `fill:${c === C.terra2 ? C.terra : (c === C.teal ? C.tealt : c)}` });
     });
-    const yb = gr.y + 40 + (gr.rows.length - 1) * 44 + 34;
-    T(q, x(0.9), yb, 'perplexity minus accuracy: ' + gr.diff, 's17 b end terra halo');
+    const yb = gr.y + 30 + (gr.rows.length - 1) * 32 + 26;
+    T(q, x(0.9), yb, gr.diff, 's15 b end terra halo');
   });
-  const c1 = g(s, 1), c2 = g(s, 2);
-  T(c1, 24, 590, 'DataDecide: 24 recipes, 276 pairs; perplexity over 11 validation corpora;', 's16 i2');
-  T(c1, 24, 612, 'target = 3-seed mean of 10-task accuracy at 1B.', 's16 i2');
-  T(c2, 24, 650, `Llama: first ${L.n} mixtures of a random order fixed in advance (${L.pairs.toLocaleString('en-US')} pairs),`, 's16 i2');
-  T(c2, 24, 672, 'cut at the deadline; target = one 200M/6B run, 20 task groups;', 's16 i2');
-  T(c2, 24, 694, 'official harness. Uncheatable = 7 corpora; task BPB = OlmoBaseEval Easy.', 's16 i2');
+  const c2 = g(s, 3);
+  T(c2, 24, 688, `Shared tasks favor accuracy (Part 9, first ${L.n} mixtures). Disjoint 7-vs-7 task-group halves (Parts 24 & 28)`, 's15 i2');
+  T(c2, 24, 710, 'show no difference outside the interval vs Uncheatable; Part 24 same-skill BPB beats accuracy (0.670 vs 0.615).', 's15 i2');
 })();
 
 /* slide 6b: Qwen3 scatter */
@@ -334,8 +334,8 @@ const pow = (m, e) => `${m}×10<tspan dy="-9" font-size="12">${e}</tspan>`;
     ['Q2', 'Judge recipe gaps by seed noise, not item SE', 'if paired item SE compared recipes; 5 settings', 'nominal', '5%', 'actual, paired item SE', '73–87%', C.terra, 0],
     ['Q3', 'Calibrate tie thresholds on seed repeats', 'same-recipe false calls at 300M; abstains more often', 'item SE rule', '31%', 'seed-calibrated', '1.4%', C.navy, 1],
     ['Q4', 'Buy another seed pair only near the bar', 'seed pairs per comparison; gain at 1B not established', 'fixed', '3', 'stopping rule', '1.34', C.navy, 1],
-    ['Q5', 'Confirm a perplexity win with accuracy', 'pairs ordered like 200M/6B accuracy, 48 Llama mixtures', '160M perplexity', '0.57', '160M accuracy', '0.71', C.navy, 0],
-    ['Q6', 'Share init and data seeds in mixture A/Bs', 'PyTorch d512: init × data interaction is 49–66% of seed variance', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
+    ['Q5', 'Match the eval to the target skills', 'P24/28 disjoint vs Unch: −0.024, −0.003 · P9 shared: 0.57 vs 0.71', 'P24 acc half A', '0.615', 'P24 same-skill', '0.670', C.navy, 0],
+    ['Q6', 'Share init and data seeds; match hardware', 'PyTorch d512: 49–66% interaction; match hardware across arms', 'independent', '1×', 'shared: less variance', '2.0–2.9×', C.tealt, 1],
   ];
   const top = 20, h = 116, lx = 680, rx = 945;
   R.forEach(([q, act, sub, ll, lv, rl, rv, col, exp], i) => {

@@ -65,16 +65,16 @@ All scripts and results are in `experiments/marin_seed_noise/`. In `protocol.md`
 
 ## How this relates to Marin
 
-Checked on December 10, 2026 against public sources. This is an independent course and follow-up project, not Marin policy.
+Checked on December 20, 2026 against public sources. This is an independent course and follow-up project, not Marin policy.
 
 | Work | What I used | What I did not do |
 |---|---|---|
-| Calvin Xu's [mariner-data](https://huggingface.co/datasets/Calvin-Xu/mariner-data) (revision `836a894`) and mixture swarms | Bits-per-byte from the swarms and ladder, 10 proportional repeats per swarm, repeat checkpoints, `lib/mariner` refits under simulated seed noise (Part 26), and `validation_3e18` seed audit (Part 27) | Train new MARINER proposals on Marin's cluster or test other mixture surrogate families |
+| Calvin Xu's [mariner-data](https://huggingface.co/datasets/Calvin-Xu/mariner-data) ([arXiv:2612.28402](https://arxiv.org/abs/2612.28402); pinned `836a894`, upstream `b8235fea` Dec 18 keeps all swarm/`validation_3e18`/`ladder` CSVs unchanged) and mixture swarms | Bits-per-byte from the swarms and ladder, 10 proportional repeats per swarm, repeat checkpoints, `lib/mariner` refits under simulated seed noise (Part 26), and `validation_3e18` seed audit (Part 27) | Train new MARINER proposals on Marin's cluster or test other mixture surrogate families |
 | [Levanter](https://github.com/marin-community/marin/blob/main/lib/levanter/src/levanter/main/train_lm.py) and Marin's [evaluation launcher](https://github.com/marin-community/marin/blob/main/experiments/evaluation/README.md) | The lm-eval fork commit that Levanter pins (`d5e3391f`) with the HF backend, seed metadata from W&B, and one H100 Levanter port gate cell (Part 23, which passed eval after a RoPE config fix and failed training Gate R-C by +0.0074 BPB) | Run Q6 multi-seed training grids on Marin's TPU/Levanter stack (my Q6 runs are PyTorch) or score through the current launcher. Some scoring uses my own batched scorer |
 | [DataDecide](https://arxiv.org/abs/2504.11393) | Per-question eval instances, eval results and perplexity results for 24 recipes | Train DataDecide models or reproduce the paper's scaling-law baselines. The paper already studies likelihood proxies and ranking from one small size |
 | [Paloma](https://arxiv.org/abs/2312.10523) | Raw `allenai/paloma` data and the Paloma-16 values in W&B | Match Marin's loader on every subset: my rescoring used `--no-reset-doc-attn`, and only 4 long-document subsets matched |
 | [Delphi seed repeats](https://github.com/marin-community/marin/blob/main/docs/reproducibility/delphi-seed-repeats.md) | Checkpoints and W&B runs | Separate initialization from data order there: one trainer seed sets both |
-| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/blob/main/experiments/data_belay/README.md) | A CPU audit of the Belay v1 registry | Run either loop. Data Belay already compares candidates against shared control seeds |
+| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/blob/main/experiments/data_belay/README.md) | CPU audit of the Belay v1 registry (`898b3c02`, Dec 7, 311 YAMLs) and public W&B Data Belay control scan (`data_belay_seeds.py`). Note open Dec 14 to 18 Data Belay PRs ([#13423](https://github.com/marin-community/marin/pull/13423) GB200 hardware-matched controls, [#13432](https://github.com/marin-community/marin/pull/13432) last-step judge, [#13658](https://github.com/marin-community/marin/pull/13658) GitHub code group) and Belay's move to hero ([#13705](https://github.com/marin-community/marin/issues/13705)) and NVFP4 ([#13695](https://github.com/marin-community/marin/issues/13695)) | Run either loop. Data Belay already compares candidates against shared control seeds |
 | Marin's [eval policy](https://github.com/marin-community/marin/issues/10197), with [changes proposed](https://github.com/marin-community/marin/issues/12156) | The idea of calling a tie from item standard errors | Test that policy. It compares fixed post-trained checkpoints for release, where item error bars can be the right ones. My false calls are about retrained recipes |
 
 ## Repository layout
@@ -209,7 +209,7 @@ Three inputs are separate:
 
 With the data in place, run any analysis script the same way. Most print a short summary and rewrite their file in `results/`. GPU scoring and training are not part of these steps.
 
-The slides predate the December 8 checks. Where they differ, this page and `results.md` are right. The slides are in `notes/marin/final/video/`, and [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) is the PDF version. To view the live deck:
+The live HTML slides in `notes/marin/final/video/site/` were updated on December 20, 2026 to reflect the December 8 to 10 disjoint-task Q5/P1 results (Parts 24 and 28), Part 13's Marin TPU grid note, and updated H100 spend and hours. [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) still predates those edits and needs a Chrome re-export (`notes/marin/final/video/tools/build_pdf.sh`). Where any slide summarizes briefly, this page and `results.md` are authoritative. To view the live deck:
 
 ```sh
 cd notes/marin/final/video/site

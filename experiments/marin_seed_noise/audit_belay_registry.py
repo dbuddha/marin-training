@@ -8,7 +8,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 REG = Path("/tmp/belay_reg/experiments/belay/registry")
-PINNED_SHA = "cbdb40d7eb935a5bff791254d09adf61504ba15a"
+PINNED_SHA = "898b3c022afee59d0b107c6c6b10c7ccd3318b95"
 OUT = HERE / "results" / "belay_registry_audit.json"
 
 

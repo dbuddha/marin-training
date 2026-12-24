@@ -41,6 +41,22 @@ D = {
     "same48": {k: sw["B_matched_prefix"][k]["uncheatable"] for k in ["llama_200m_6b", "qwen3_360m_1p6b"]},
     "qwen_all": sw["B_same_scale"]["qwen3_360m_1p6b"]["uncheatable"]["agree_with_acc"],
 }
+p24 = json.loads((R / "p24_analysis.json").read_text())["final"]
+p28 = json.loads((R / "p28_analysis.json").read_text())["final"]
+D["p24"] = {
+    "n": p24["mixtures"],
+    "acc": p24["A_vs_qwen3_accuracy_half_b"]["accuracy_half_a"]["A"],
+    "unc": p24["A_vs_qwen3_accuracy_half_b"]["uncheatable_bpb"]["A"],
+    "same_skill_bpb": p24["A_vs_qwen3_accuracy_half_b"]["skill_bpb_half_a"]["A"],
+    "d_unc": [p24["D_primary"]["D"], *p24["D_primary"]["ci95"]],
+    "d_ss": [p24["D_same_skill"]["D"], *p24["D_same_skill"]["ci95"]],
+}
+D["p28"] = {
+    "n": p28["mixtures"],
+    "acc": p28["A_vs_llama200_accuracy_half_b"]["qwen3_accuracy_half_a"]["A"],
+    "unc": p28["A_vs_llama200_accuracy_half_b"]["qwen3_uncheatable_bpb"]["A"],
+    "d_unc": [p28["D_primary"]["D"], *p28["D_primary"]["ci95"]],
+}
 W = json.loads((R / "delphi_wandb.json").read_text())["rungs"]
 D["delphi_mixed"] = {k: str(v["mixed_codebase"]) == "True" for k, v in W.items()}
 assert sum(D["delphi_mixed"].values()) == 8

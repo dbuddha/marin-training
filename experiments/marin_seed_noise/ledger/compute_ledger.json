@@ -271,6 +271,11 @@
   "dec9_mission_parts23_24_28_usd": 729.24,
   "grand_total_usd_approx": 2295.56,
   "dec9_mission_remaining_usd": 270.76,
-  "open_disk_pod_to_check": "yfl81kvo1oakj2"
+  "open_disk_pod_to_check": "none (verified gone 2026-12-20; yfl81kvo1oakj2 no longer listed)",
+  "runpod_live_check_2026_12_20": {
+   "client_balance_usd": 341.63,
+   "current_spend_per_hr_usd": 0,
+   "pods": []
+  }
  }
 }

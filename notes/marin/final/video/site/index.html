@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seed noise and eval choice in small-scale data decisions · Deepak Buddha · CS221</title>
-<link rel="stylesheet" href="deck-base.css?v=16">
+<link rel="stylesheet" href="deck-base.css?v=17">
 <style>
 .title { font-size: 46px; }
 h1.title { font-size: 64px; line-height: 1.1; max-width: 1700px; }
@@ -120,7 +120,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Published numbers reproduced</b></div><div class="sub">Delphi GSM8K BPB within 0.00035; all 51 swarm task means within 0.0016 BPB. HumanEval BPB does not match, so it is reported as my harness only.</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Same-code seed pairs on Delphi</b></div><div class="sub">each pair shares a code version</div></div></div>
       <div class="row"><span class="chk"></span><div><div class="lbl"><b>Exploratory results tagged</b></div><div class="sub">results outside a preregistered plan carry an "exploratory" tag; untagged results are preregistered</div></div></div>
-      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Hardware</b></div><div class="sub">H100 SXM 80 GB (RunPod), about 324 H100 hours; fits and bootstraps on CPU</div></div></div>
+      <div class="row"><span class="chk"></span><div><div class="lbl"><b>Hardware</b></div><div class="sub">H100 SXM 80 GB (RunPod), over 480 H100 hours (about $2,296 for Parts 1 to 29); fits and bootstraps on CPU</div></div></div>
     </div>
   </div>
   <footer class="sf"><span class="refs">DataDecide: Magnusson et al. 2025. Swarms: Calvin-Xu/mariner-data. Delphi: Marin scaling suite. Own runs: PyTorch Llama, FineWeb-Edu and DCLM.</span><span class="pg">2 / 8</span></footer>
@@ -194,7 +194,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <section class="slide" data-steps="4">
   <header class="sh">
     <div class="kicker">Q5 · corpus perplexity against downstream accuracy</div>
-    <h2 class="title">Perplexity picked the accuracy winner less often than accuracy did</h2>
+    <h2 class="title">Shared-task accuracy beat perplexity; disjoint tasks show no clear edge</h2>
   </header>
   <div class="frame" style="left:80px;top:196px;width:900px;height:808px">
     <div class="ft">Decide at the small size, score against large-size accuracy</div>
@@ -204,8 +204,8 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
     <div class="ft">Same size: Qwen3 swarm, 238 mixtures <span class="tag">exploratory</span></div>
     <div class="field" style="height:736px"><svg id="q5b" viewBox="0 0 792 736" width="792" height="736"></svg></div>
   </div>
-  <footer class="sf"><span class="refs">Accuracy: 78 task variants, OLMo-Eval b0cb464f; 20 task groups above chance. Llama: official harness. Qwen3: batched scorer, 99.59% agreement on a sample (98.5% on a full Llama set). DataDecide gap is a property of its recipe set (without Dolma and C4: 0.629 vs 0.667). Accuracy-target rerun ceiling ≈ 0.87. Motivation: Lourie et al. (2025).</span><span class="pg">6 / 8</span></footer>
-  <aside class="notes"><b>~45 s.</b> On DataDecide, the recipe with lower perplexity wins at 1B on only 37 percent of pairs, worse than chance.<br><br><b>Click.</b> On Marin's Llama swarm, perplexity at 160M orders 0.57 of pairs like 200M accuracy, against 0.71 for small-size accuracy. The interval excludes zero. These are the first 48 mixtures of a fixed order.<br><br><b>Click.</b> At one size, in an exploratory check, perplexity is far more repeatable than accuracy, yet it orders 30 percent of the pairs differently.<br><br><b>Click.</b> Part of that is accuracy's own noise, but perplexity still predicted the accuracy winner less well.</aside>
+  <footer class="sf"><span class="refs">Accuracy: 78 task variants, OLMo-Eval b0cb464f; 20 task units above chance. Llama: official harness. Qwen3: batched scorer. Parts 24 &amp; 28 use disjoint 7-vs-7 task-group halves; P24's Uncheatable sign depends on basic_skills weighting, while same-skill BPB beats accuracy under every weighting. DataDecide gap depends on its recipe set.</span><span class="pg">6 / 8</span></footer>
+  <aside class="notes"><b>~45 s.</b> On DataDecide, perplexity hits 0.37, worse than chance.<br><br><b>Click.</b> On 48 Llama mixtures sharing the same tasks, accuracy beats perplexity (0.71 vs 0.57).<br><br><b>Click.</b> With disjoint task halves on fresh mixtures, Parts 24 and 28 show no clear edge over Uncheatable (−0.024 and −0.003), and same-skill BPB beats accuracy in Part 24. At one size, Qwen3 perplexity still orders 30% of pairs differently.<br><br><b>Click.</b> Accuracy noise explains part of that gap, so match evals to the target tasks.</aside>
 </section>
 
 <!-- 7 -->
@@ -230,7 +230,7 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
       <div data-step="4"><div class="big" style="font-size:52px;color:#2d6e6a">2.0× · 2.9×</div><div class="lbl">less variance in A/B differences when both arms share both seeds (Paloma-16 · OBE Easy BPB; CIs 1.1–4.3 and 1.6–5.5; 20 pairs) <span class="tagc t-exp">exploratory</span></div></div>
     </div>
   </div>
-  <footer class="sf"><span class="refs">Llama, 512 wide, 8 layers, 400M FineWeb-Edu tokens, deterministic kernels checked by weight hashes; AdamW. The data seed permutes a fixed pool, so it can change which sequences a run reads as well as their order. Mixture A/B: 50/50 vs 45/55 FineWeb-Edu and DCLM.</span><span class="pg">7 / 8</span></footer>
+  <footer class="sf"><span class="refs">Llama, 512 wide, 8 layers, 400M FineWeb-Edu tokens, deterministic kernels; AdamW. On Marin's TPU stack (Part 13, 3e18 4×2 grid), the residual is 16–18% and trainer seed dominates. Cross-hardware/cluster reruns break seed matching (Parts 25.2, 27.6; Data Belay PR #13423).</span><span class="pg">7 / 8</span></footer>
   <aside class="notes"><b>~45 s.</b> I trained a six by six grid: each initialization meets each data order. Darker cells have lower loss, and no row or column is uniformly dark.<br><br><b>Click.</b> On Paloma-16 the interaction carries 57 percent of seed variance. In-domain the two main effects swap, so neither can be called larger.<br><br><b>Click.</b> A change that keeps the starting weights and data identical still redraws the seed effect, and so do non-deterministic BF16 kernels.<br><br><b>Click.</b> Sharing both seeds between arms cut the variance of the difference two to three times, in an exploratory test.</aside>
 </section>
 
@@ -264,8 +264,8 @@ svg .halo { paint-order: stroke; stroke: #f1e8df; stroke-width: 6px; stroke-line
 <div id="prog"></div>
 <div id="notes"></div>
 <div id="tip"></div>
-<script src="data.js?v=16"></script>
-<script src="render.js?v=16"></script>
-<script src="deck-engine.js?v=16"></script>
+<script src="data.js?v=17"></script>
+<script src="render.js?v=17"></script>
+<script src="deck-engine.js?v=17"></script>
 </body>
 </html>
