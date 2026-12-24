@@ -269,7 +269,7 @@
   "alloc2_part9_usd_approx": 432.0,
   "dec8_parts10_14_16_usd_approx": 135.0,
   "dec9_mission_parts23_24_28_usd": 729.24,
-  "grand_total_usd_approx": 2308.89,
+  "grand_total_usd_approx": 2444.64,
   "dec9_mission_remaining_usd": 270.76,
   "open_disk_pod_to_check": "none (verified gone 2026-12-20; yfl81kvo1oakj2 no longer listed)",
   "runpod_live_check_2026_12_20": {
@@ -282,13 +282,18 @@
    "current_spend_per_hr_usd": 0,
    "pods": []
   },
-  "dec24_parts9cl_30_usd": 13.33
+  "dec24_parts9cl_30_usd": 149.08,
+  "runpod_live_check_2026_12_24_end": {
+   "client_balance_usd": 192.55,
+   "current_spend_per_hr_usd": 0,
+   "pods": []
+  }
  },
  "dec24_parts9cl_30": {
   "updated_utc": "2026-12-24",
   "balance_before_usd": 341.63,
-  "balance_after_usd": 328.3,
-  "spend_usd": 13.33,
+  "balance_after_usd": 192.55,
+  "spend_usd": 149.08,
   "rate_usd_per_hr": 4.39,
   "cloud": "SECURE",
   "part9cl_failed_launch": {
@@ -314,6 +319,32 @@
    "pod_minutes": 54.9,
    "usd_from_times": 4.02
   },
-  "note": "spend_usd is the RunPod balance change; usd_from_times is pod minutes x $4.39/h (sum $13.51)"
+  "note": "spend_usd is the RunPod balance change (341.63 to 192.55); the first launch and pilot are 341.63 to 327.99 ($13.64, of which $0.31 was billed after the 328.30 check); the relaunch is 327.99 to 192.55; usd_from_times is pod minutes x $4.39/h, and the relaunch row uses runner minutes, a little shorter than pod lifetimes (setup and final upload)",
+  "part9cl_relaunch": {
+   "pods": [
+    "lrsnyfj69mssam",
+    "jqx9ieradbvioy",
+    "q8xku2syfs9anr",
+    "w9506y8t766kc9",
+    "2q264x4s5epr7l"
+   ],
+   "start_utc": "06:27:40 to 06:47:43, 5 minutes apart",
+   "outcome": "79 of 80 items scored, 0 failed; the last queue item (llama_200m_6b/deletion_cc_entertainment_high) was not started before the runner deadline; every pod removed itself",
+   "log": "pod/p9/pods_log_p9cl.txt",
+   "result": "results/p9cl_analysis.json",
+   "balance_before_usd": 327.99,
+   "balance_after_usd": 192.55,
+   "spend_usd": 135.44,
+   "runner_seconds": {
+    "p9cl_0": 22573,
+    "p9cl_1": 22057,
+    "p9cl_2": 22542,
+    "p9cl_3": 21376,
+    "p9cl_4": 21028
+   },
+   "runner_minutes": 1826.3,
+   "usd_from_runner_times": 133.62
+  },
+  "first_launch_and_pilot_spend_usd": 13.64
  }
 }

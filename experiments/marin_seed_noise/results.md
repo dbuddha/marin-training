@@ -461,7 +461,7 @@ Task filter (preregistered): 20 of 25 units kept (mean over the ten Llama 200M/6
 - B, same scale on the same 48 mixtures: Uncheatable agrees with accuracy on 0.660 of pairs for Llama 200M/6B (Spearman 0.46), 0.692 for Llama 160M and 0.737 for Qwen3 (Spearman 0.67). Llama 200M/6B over all 50 scored mixtures: 0.659, noise ceilings 0.871 (accuracy) and 0.976 (Uncheatable).
 
 - B, same scale (Qwen3, 238 mixtures, exploratory per the plan): Uncheatable agrees with the accuracy macro on 0.702 of 28,203 pairs (Spearman 0.572); OBE Easy BPB 0.733. Approximate noise ceilings from the ten repeats (observed gap treated as true, so optimistic): accuracy 0.894, Uncheatable 0.986, OBE Easy 0.972; treating gaps as noisy gives about 0.86 and 0.98.
-- C, deletions (Qwen3 only; the Llama deletion test was dropped for cost, Amendment 9.7): 39 deletions against 11 baselines. Uncheatable Spearman +0.04 (p = 0.82), OBE Easy BPB +0.31 (p = 0.057). Only 4 deletions moved accuracy by more than 2 seed SDs (15 moved Uncheatable, 9 moved OBE Easy), so the test has little power.
+- C, deletions (Qwen3 only; the Llama deletion test was dropped for cost, Amendment 9.7, and run later as Part 9C-L): 39 deletions against 11 baselines. Uncheatable Spearman +0.04 (p = 0.82), OBE Easy BPB +0.31 (p = 0.057). Only 4 deletions moved accuracy by more than 2 seed SDs (15 moved Uncheatable, 9 moved OBE Easy), so the test has little power.
 - D, seed coupling within the ten repeats (Pearson, Fisher 95% CI, higher-is-better signs): Llama 160M Uncheatable +0.29 [-0.42, 0.78], OBE +0.00 [-0.63, 0.63]; Llama 200M/6B -0.13 [-0.70, 0.55], +0.25 [-0.45, 0.76]; Qwen3 +0.11 [-0.56, 0.69], +0.51 [-0.18, 0.86]. All intervals include zero.
 - E, noise (seed SD, SNR = SD over mixtures / seed SD): accuracy macro 0.0025 (SNR 2.6) Llama 160M, 0.0033 (2.2) Llama 200M/6B, 0.0025 (2.9) Qwen3; Uncheatable 0.0011 (15.2), 0.0012 (12.9), 0.0009 (25.5); OBE Easy BPB 0.0054 (7.7), 0.0035 (7.8), 0.0038 (13.2). The Llama SNRs use the 49 and 50 mixtures scored by the cut.
 
@@ -1113,6 +1113,21 @@ Limits:
 - The 40 Part 7C runs of this preset with deterministic kernels logged 133k to 161k tokens/s (`ledger/runs_part7.csv`, other H100 pods, before the pilot removed a per-micro-batch sync). Even if the pilot pod was 19% slower than the fastest of them, the best setting would need about 8.6 H100-hours, above the gate.
 - Spend: about $4 for the pilot pod (55 minutes at $4.39 per hour); see the ledger.
 
-## Part 9C-L: single-bucket deletions on the Llama swarms (December 24, GPU; not yet run)
+## Part 9C-L: single-bucket deletions on the Llama swarms (December 24, GPU)
 
-Preregistration `prereg/p9cl.md` (commits `86fbf89` and `e37c3bf`, with Amendments 1 to 3). It runs Part 9 analysis C on both Llama swarms: 78 deletion checkpoints and the two `baseline_proportional` checkpoints, scored with the official OLMo-Eval path. The first launch (five Secure Cloud pods without a Hugging Face token) was stopped after 23 to 29 minutes per pod, because Hugging Face rate-limited four of the five pods (HTTP 429) and the fifth runner did not start; no checkpoint was scored (about $9.50). The relaunch needs a write token (Amendment 3).
+Preregistration `prereg/p9cl.md` (commits `86fbf89` and `e37c3bf`, with Amendments 1 to 4). It runs Part 9 analysis C on both Llama swarms: 78 deletion checkpoints and the two `baseline_proportional` checkpoints, scored with the official OLMo-Eval path. The analysis script `p9cl_analysis.py` was committed (`a08fbe5`) before any output existed; it runs the Part 9 code (`p9_swarm.py`, `C_deletions`) unchanged on the old and new units. Results: `results/p9cl_analysis.json`; extracted units: `results/p9cl_units.json`.
+
+- Run. The first launch (five Secure Cloud pods without a Hugging Face token) was stopped after 23 to 29 minutes per pod, because Hugging Face rate-limited four of the five pods (HTTP 429) and the fifth runner did not start; no checkpoint was scored (about $9.50). The relaunch with a write token (Amendment 3) started five Secure Cloud H100 pods between 06:27 and 06:48 UTC. It scored 79 of the 80 items, all complete (68,830 instances each), with no failed item and no duplicate. The runner skipped the last queue item, `llama_200m_6b/deletion_cc_entertainment_high`, because it would have passed the runner deadline, so the 200M/6B test has 38 deletions. Every pod removed itself after its runner finished. Spend $135.44 (RunPod balance change).
+- Reference: the mean of the 10 repeats and `baseline_proportional` (11 runs) at each size. A change is big when it exceeds 2 sd, with sd = seed SD times sqrt(1 + 1/11).
+
+| Size | Deletions | Big on accuracy (up, down) | Big on Uncheatable | Uncheatable Spearman (p) | Big on OBE Easy | OBE Easy Spearman (p) | Label |
+|---|---|---|---|---|---|---|---|
+| Llama 160M/1.2B | 39 | 5 (3, 2) | 14 | -0.07 (0.66) | 5 | +0.17 (0.31) | underpowered |
+| Llama 200M/6B | 38 | 1 (0, 1) | 11 | +0.08 (0.64) | 8 | +0.32 (0.048) | underpowered |
+| Qwen3 360M/1.6B (Part 9) | 39 | 4 | 15 | +0.04 (0.82) | 9 | +0.31 (0.057) | (not labeled) |
+
+- Both Llama sizes are underpowered by the preregistered rule (fewer than 8 deletions big on accuracy), as forecast ("at most 6 deletions big on accuracy at either size"). The Spearman values are reported, but the rule does not read them.
+- The pattern is the one Part 9 found on Qwen3: removing one bucket moves Uncheatable BPB beyond 2 sd in 11 to 15 of the deletions at each size, and moves accuracy beyond 2 sd in 1 to 5. Of the deletions big on both, 1 of 2 at 160M agree in sign on Uncheatable, and none are big on both at 200M/6B.
+- OBE Easy BPB (secondary) at 200M/6B has Spearman +0.32 (p = 0.048), close to Qwen3's +0.31 (p = 0.057). It is one of four Llama tests with no correction, and only one deletion at that size is big on accuracy, so this study does not read it as agreement.
+- Sensitivity (exploratory): with the 10 repeats alone as the reference (`n_base` 10, the Part 9 Llama reference), the Spearman values do not change (a constant shift keeps the ranks), and at 160M one more deletion is big on accuracy (6) and on Uncheatable (15). The labels do not change.
+- The 5 exploratory baselines left the queue in Amendment 2, so no baseline accuracy is reported.

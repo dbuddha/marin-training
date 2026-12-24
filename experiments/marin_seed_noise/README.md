@@ -9,7 +9,7 @@ This folder holds all protocols, analysis scripts, GPU runners, saved results, a
 | `protocol.md`, `prereg/` | Preregistered protocols for Parts 1 to 10, 12 to 20B, and 23 to 29, and Part 9C-L (`prereg/p26.md`, `p26b.md`, `p27.md`, `p29.md`, `p9cl.md`). Part 30 has no committed protocol |
 | `results.md` | Consolidated results across Parts 1 to 10, 12 to 20B, 23 to 29, and 30 (pilot only), plus the Belay v1 registry audit (`898b3c02`) |
 | `forecasts/` | Preregistered blind forecasts committed before GPU evaluation (`datadecide.json`, `delphi_gsm8k.json`, `delphi_blind.json`) |
-| `results/` | Structured JSON outputs from every CPU and GPU analysis script (69 JSON files) |
+| `results/` | Structured JSON outputs from every CPU and GPU analysis script (71 JSON files) |
 | `ledger/` | Complete committed run history, training trajectories, eval catalog, HF checkpoint manifest, Marin W&B sources, and RunPod billing ledger |
 | `pod/` | GPU evaluation and training scripts run on RunPod H100 pods + pinned upstream SHAs (`manifest_pins.json`) |
 
@@ -29,7 +29,7 @@ uv run --extra hub python experiments/marin_seed_noise/build_ledger.py
 | `ledger/runs_evals.csv` | 272 | Full SHA-256 inventory of all eval artifacts across Parts 4 (32), 5 (33), 6A (45), and 7 OBE Easy (162) |
 | `ledger/checkpoints_manifest.csv` | 167 | Every BF16 checkpoint in `dbuddha/marin-seed-noise-part7-ckpts` with byte sizes, blob SHAs, `final_weight_hash`, and direct HF URLs |
 | `ledger/wandb_marin_sources.csv` | 35 | All 35 public Marin Delphi W&B runs in `marin-community/marin` (`3e18` to `1e22`, 3 seeds + 2 Sept rerun controls) |
-| `ledger/compute_ledger.json` | 5 allocs | RunPod billing across all allocations (`~$2,308.89` total: alloc 1 `$999.32`, Part 9 `~$432`, Dec 8 hinted detour `~$135`, Dec 9 mission `$729.24`, Dec 24 Parts 9C-L and 30 `$13.33`), pinned `dbuddha/` HF repo SHAs, and live Dec 24 check (`0` pods, `$328.30` balance) |
+| `ledger/compute_ledger.json` | 5 allocs | RunPod billing across all allocations (`~$2,444.64` total: alloc 1 `$999.32`, Part 9 `~$432`, Dec 8 hinted detour `~$135`, Dec 9 mission `$729.24`, Dec 24 Parts 9C-L and 30 `$149.08`), pinned `dbuddha/` HF repo SHAs, and live Dec 24 check after Part 9C-L (`0` pods, `$192.55` balance) |
 | `ledger/hf_cards/` | 2 cards | Ready-to-upload Hugging Face dataset and model `README.md` cards |
 
 ## Export to Weights & Biases

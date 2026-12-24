@@ -1,0 +1,767 @@
+{
+ "prereg": "prereg/p9cl.md",
+ "new_outputs": 79,
+ "complete_outputs": 79,
+ "duplicates_dropped": [],
+ "incomplete": [],
+ "kept_units": [
+  "arc_challenge",
+  "arc_easy",
+  "basic_skills_coding",
+  "basic_skills_common_knowledge",
+  "basic_skills_logical_reasoning",
+  "basic_skills_pattern",
+  "basic_skills_string_operations",
+  "coqa",
+  "csqa",
+  "drop",
+  "hellaswag",
+  "jeopardy",
+  "lambada",
+  "mmlu_other",
+  "mmlu_social_sciences",
+  "piqa",
+  "sciq",
+  "socialiqa",
+  "squad",
+  "winogrande"
+ ],
+ "sizes": {
+  "llama_160m_1p2b": {
+   "n_deletions": 39,
+   "n_base": 11,
+   "n_base_10_sensitivity": {
+    "n": 39,
+    "n_base": 10,
+    "uncheatable": {
+     "spearman": -0.0728744939271255,
+     "p": 0.6592990274272121,
+     "n_both_big": 3,
+     "sign_agree_big": 2,
+     "n_metric_big": 15,
+     "n_acc_big": 6
+    },
+    "obe_easy_bpb": {
+     "spearman": 0.16619433198380568,
+     "p": 0.31193537471092825,
+     "n_both_big": 1,
+     "sign_agree_big": 1,
+     "n_metric_big": 5,
+     "n_acc_big": 6
+    }
+   },
+   "uncheatable": {
+    "spearman": -0.0728744939271255,
+    "p": 0.6592990274272121,
+    "n_both_big": 2,
+    "sign_agree_big": 1,
+    "n_metric_big": 14,
+    "n_acc_big": 5,
+    "label": "underpowered (fewer than 8 deletions big on accuracy)",
+    "acc_big_up": 3,
+    "acc_big_down": 2,
+    "metric_big_up": 10,
+    "metric_big_down": 4,
+    "per_deletion": {
+     "deletion_arxiv": {
+      "d_metric": -0.0018606690252280789,
+      "d_acc": -0.0023068652712686655
+     },
+     "deletion_cc_art_and_design_high": {
+      "d_metric": 0.0015763337747123352,
+      "d_acc": 0.0027688880703904406
+     },
+     "deletion_cc_art_and_design_low": {
+      "d_metric": 0.0011914141504534292,
+      "d_acc": 0.000818112394018411
+     },
+     "deletion_cc_crime_and_law_high": {
+      "d_metric": 0.0012333330761618022,
+      "d_acc": -0.0012145081832362625
+     },
+     "deletion_cc_crime_and_law_low": {
+      "d_metric": -6.950950814443857e-05,
+      "d_acc": 0.0014095657050268162
+     },
+     "deletion_cc_education_and_jobs_high": {
+      "d_metric": 0.0023398155239244822,
+      "d_acc": 0.0037798218728478106
+     },
+     "deletion_cc_education_and_jobs_low": {
+      "d_metric": 0.0008851267502634208,
+      "d_acc": -0.0026451529608302327
+     },
+     "deletion_cc_electronics_and_hardware_high": {
+      "d_metric": 0.0017921650521446342,
+      "d_acc": -0.0012955745300358146
+     },
+     "deletion_cc_electronics_and_hardware_low": {
+      "d_metric": -0.00011129731403358711,
+      "d_acc": 0.0016277185395642824
+     },
+     "deletion_cc_entertainment_high": {
+      "d_metric": 0.004525064754382857,
+      "d_acc": 0.005148708528617485
+     },
+     "deletion_cc_entertainment_low": {
+      "d_metric": 0.005199343749567875,
+      "d_acc": 0.002170796382495177
+     },
+     "deletion_cc_finance_and_business_high": {
+      "d_metric": 0.005551026969317974,
+      "d_acc": -0.0011193634826798249
+     },
+     "deletion_cc_finance_and_business_low": {
+      "d_metric": 0.0038330763109126753,
+      "d_acc": 0.0053740463041742625
+     },
+     "deletion_cc_food_and_dining_high": {
+      "d_metric": 0.0041269045360150525,
+      "d_acc": 0.0002636121087660759
+     },
+     "deletion_cc_food_and_dining_low": {
+      "d_metric": 0.0017211865308994767,
+      "d_acc": -0.0033073646942655688
+     },
+     "deletion_cc_games_high": {
+      "d_metric": 0.0028072451445471103,
+      "d_acc": -0.0024960902548795127
+     },
+     "deletion_cc_games_low": {
+      "d_metric": 0.0025206885800528323,
+      "d_acc": -0.0032819626209816266
+     },
+     "deletion_cc_health_high": {
+      "d_metric": 0.003907200848853654,
+      "d_acc": -0.006035326189362755
+     },
+     "deletion_cc_health_low": {
+      "d_metric": 0.0005627823973408663,
+      "d_acc": 0.0026467672047703616
+     },
+     "deletion_cc_history_and_geography_high": {
+      "d_metric": 0.003851644364530671,
+      "d_acc": -0.002914955863637325
+     },
+     "deletion_cc_history_and_geography_low": {
+      "d_metric": -0.0005659489957938746,
+      "d_acc": 0.0008612476550514669
+     },
+     "deletion_cc_industrial_high": {
+      "d_metric": 0.0008330511581486899,
+      "d_acc": -0.002728016968128466
+     },
+     "deletion_cc_industrial_low": {
+      "d_metric": -0.001026271000575063,
+      "d_acc": -0.0015131768971073933
+     },
+     "deletion_cc_literature_high": {
+      "d_metric": -0.0018071998890099028,
+      "d_acc": -0.002481539752976436
+     },
+     "deletion_cc_literature_low": {
+      "d_metric": 0.0004931767204912063,
+      "d_acc": 0.003740441183256338
+     },
+     "deletion_cc_science_math_and_technology_high": {
+      "d_metric": -0.0020445700403228795,
+      "d_acc": -0.00046318168092185363
+     },
+     "deletion_cc_science_math_and_technology_low": {
+      "d_metric": -0.0011113786905549983,
+      "d_acc": 0.005500329769391632
+     },
+     "deletion_dolmino_common_crawl_hq": {
+      "d_metric": 0.0052077063338062946,
+      "d_acc": 0.0011403956248599578
+     },
+     "deletion_dolmino_olmocr_pdfs_hq": {
+      "d_metric": -0.005179376688852821,
+      "d_acc": 0.001167851350796334
+     },
+     "deletion_dolmino_stack_edu_fim": {
+      "d_metric": -0.019754725663570616,
+      "d_acc": 0.0011732999121444876
+     },
+     "deletion_dolmino_stem_heavy_crawl": {
+      "d_metric": -0.0002967175535120159,
+      "d_acc": -0.0034269159579640718
+     },
+     "deletion_dolmino_synth_code": {
+      "d_metric": -0.0068161872575827065,
+      "d_acc": 0.000708202173807071
+     },
+     "deletion_dolmino_synth_instruction": {
+      "d_metric": 0.00042206613395645576,
+      "d_acc": -0.004532234875042174
+     },
+     "deletion_dolmino_synth_math": {
+      "d_metric": 0.0001621887281315626,
+      "d_acc": 0.0006991942471826218
+     },
+     "deletion_dolmino_synth_qa": {
+      "d_metric": 0.0011724780960031822,
+      "d_acc": -0.017204089171957593
+     },
+     "deletion_dolmino_synth_thinking": {
+      "d_metric": -0.0015290658136302149,
+      "d_acc": -0.001179847467083106
+     },
+     "deletion_finemath_3plus": {
+      "d_metric": -0.0013151847974117725,
+      "d_acc": 0.0022016205433438296
+     },
+     "deletion_stack_edu": {
+      "d_metric": -0.02199516960528891,
+      "d_acc": -0.0010751660456898016
+     },
+     "deletion_wikipedia": {
+      "d_metric": -0.0009186148225599489,
+      "d_acc": 0.00706142200380333
+     }
+    }
+   },
+   "obe_easy_bpb": {
+    "spearman": 0.16619433198380568,
+    "p": 0.31193537471092825,
+    "n_both_big": 1,
+    "sign_agree_big": 1,
+    "n_metric_big": 5,
+    "n_acc_big": 5,
+    "label": "underpowered (fewer than 8 deletions big on accuracy)",
+    "acc_big_up": 3,
+    "acc_big_down": 2,
+    "metric_big_up": 1,
+    "metric_big_down": 4,
+    "per_deletion": {
+     "deletion_arxiv": {
+      "d_metric": -0.006997215000485335,
+      "d_acc": -0.0023068652712686655
+     },
+     "deletion_cc_art_and_design_high": {
+      "d_metric": 0.007812277379679378,
+      "d_acc": 0.0027688880703904406
+     },
+     "deletion_cc_art_and_design_low": {
+      "d_metric": 0.004134640474935614,
+      "d_acc": 0.000818112394018411
+     },
+     "deletion_cc_crime_and_law_high": {
+      "d_metric": 0.0011338716789104364,
+      "d_acc": -0.0012145081832362625
+     },
+     "deletion_cc_crime_and_law_low": {
+      "d_metric": 0.002090226046594257,
+      "d_acc": 0.0014095657050268162
+     },
+     "deletion_cc_education_and_jobs_high": {
+      "d_metric": 0.0010524604284338768,
+      "d_acc": 0.0037798218728478106
+     },
+     "deletion_cc_education_and_jobs_low": {
+      "d_metric": 0.00837393396578956,
+      "d_acc": -0.0026451529608302327
+     },
+     "deletion_cc_electronics_and_hardware_high": {
+      "d_metric": -0.0017605074756490424,
+      "d_acc": -0.0012955745300358146
+     },
+     "deletion_cc_electronics_and_hardware_low": {
+      "d_metric": -0.0014219950965532746,
+      "d_acc": 0.0016277185395642824
+     },
+     "deletion_cc_entertainment_high": {
+      "d_metric": 0.004843433880239445,
+      "d_acc": 0.005148708528617485
+     },
+     "deletion_cc_entertainment_low": {
+      "d_metric": 0.00660195151856402,
+      "d_acc": 0.002170796382495177
+     },
+     "deletion_cc_finance_and_business_high": {
+      "d_metric": -0.0005927085217620753,
+      "d_acc": -0.0011193634826798249
+     },
+     "deletion_cc_finance_and_business_low": {
+      "d_metric": 0.005999288163747174,
+      "d_acc": 0.0053740463041742625
+     },
+     "deletion_cc_food_and_dining_high": {
+      "d_metric": -0.003438313303672169,
+      "d_acc": 0.0002636121087660759
+     },
+     "deletion_cc_food_and_dining_low": {
+      "d_metric": -0.004650447696403326,
+      "d_acc": -0.0033073646942655688
+     },
+     "deletion_cc_games_high": {
+      "d_metric": 0.00479582766220199,
+      "d_acc": -0.0024960902548795127
+     },
+     "deletion_cc_games_low": {
+      "d_metric": -0.003253665058876143,
+      "d_acc": -0.0032819626209816266
+     },
+     "deletion_cc_health_high": {
+      "d_metric": 0.0023739008095262637,
+      "d_acc": -0.006035326189362755
+     },
+     "deletion_cc_health_low": {
+      "d_metric": 0.00029015611712845946,
+      "d_acc": 0.0026467672047703616
+     },
+     "deletion_cc_history_and_geography_high": {
+      "d_metric": 0.004237022919655775,
+      "d_acc": -0.002914955863637325
+     },
+     "deletion_cc_history_and_geography_low": {
+      "d_metric": -0.0016985175085957316,
+      "d_acc": 0.0008612476550514669
+     },
+     "deletion_cc_industrial_high": {
+      "d_metric": -0.0039665264789845445,
+      "d_acc": -0.002728016968128466
+     },
+     "deletion_cc_industrial_low": {
+      "d_metric": 0.0005872473806165512,
+      "d_acc": -0.0015131768971073933
+     },
+     "deletion_cc_literature_high": {
+      "d_metric": -0.0014311133125828324,
+      "d_acc": -0.002481539752976436
+     },
+     "deletion_cc_literature_low": {
+      "d_metric": -0.008168745349951045,
+      "d_acc": 0.003740441183256338
+     },
+     "deletion_cc_science_math_and_technology_high": {
+      "d_metric": -0.0028390638750672714,
+      "d_acc": -0.00046318168092185363
+     },
+     "deletion_cc_science_math_and_technology_low": {
+      "d_metric": -0.00706293072789288,
+      "d_acc": 0.005500329769391632
+     },
+     "deletion_dolmino_common_crawl_hq": {
+      "d_metric": 0.019776206770308447,
+      "d_acc": 0.0011403956248599578
+     },
+     "deletion_dolmino_olmocr_pdfs_hq": {
+      "d_metric": 0.001812051160154482,
+      "d_acc": 0.001167851350796334
+     },
+     "deletion_dolmino_stack_edu_fim": {
+      "d_metric": -0.03834904753223656,
+      "d_acc": 0.0011732999121444876
+     },
+     "deletion_dolmino_stem_heavy_crawl": {
+      "d_metric": -0.004156278785339973,
+      "d_acc": -0.0034269159579640718
+     },
+     "deletion_dolmino_synth_code": {
+      "d_metric": -0.006198442265356707,
+      "d_acc": 0.000708202173807071
+     },
+     "deletion_dolmino_synth_instruction": {
+      "d_metric": -0.001119975802325257,
+      "d_acc": -0.004532234875042174
+     },
+     "deletion_dolmino_synth_math": {
+      "d_metric": -0.007144458251453933,
+      "d_acc": 0.0006991942471826218
+     },
+     "deletion_dolmino_synth_qa": {
+      "d_metric": -0.0335781749784303,
+      "d_acc": -0.017204089171957593
+     },
+     "deletion_dolmino_synth_thinking": {
+      "d_metric": -0.021295295502844258,
+      "d_acc": -0.001179847467083106
+     },
+     "deletion_finemath_3plus": {
+      "d_metric": -0.0072487410812214215,
+      "d_acc": 0.0022016205433438296
+     },
+     "deletion_stack_edu": {
+      "d_metric": -0.05098647456581351,
+      "d_acc": -0.0010751660456898016
+     },
+     "deletion_wikipedia": {
+      "d_metric": 0.0012979554540299976,
+      "d_acc": 0.00706142200380333
+     }
+    }
+   },
+   "exploratory_baselines": {},
+   "seed_sd": {
+    "acc_macro": 0.002474657087077573,
+    "uncheatable": 0.001140980645493531,
+    "obe_easy_bpb": 0.0053988778748193435
+   }
+  },
+  "llama_200m_6b": {
+   "n_deletions": 38,
+   "n_base": 11,
+   "n_base_10_sensitivity": {
+    "n": 38,
+    "n_base": 10,
+    "uncheatable": {
+     "spearman": 0.07889265784002626,
+     "p": 0.6377719863231877,
+     "n_both_big": 0,
+     "sign_agree_big": 0,
+     "n_metric_big": 11,
+     "n_acc_big": 1
+    },
+    "obe_easy_bpb": {
+     "spearman": 0.3233395338658496,
+     "p": 0.04768478018475146,
+     "n_both_big": 1,
+     "sign_agree_big": 1,
+     "n_metric_big": 8,
+     "n_acc_big": 1
+    }
+   },
+   "uncheatable": {
+    "spearman": 0.07889265784002626,
+    "p": 0.6377719863231877,
+    "n_both_big": 0,
+    "sign_agree_big": 0,
+    "n_metric_big": 11,
+    "n_acc_big": 1,
+    "label": "underpowered (fewer than 8 deletions big on accuracy)",
+    "acc_big_up": 0,
+    "acc_big_down": 1,
+    "metric_big_up": 5,
+    "metric_big_down": 6,
+    "per_deletion": {
+     "deletion_arxiv": {
+      "d_metric": -0.002652424681996113,
+      "d_acc": 0.0017455640154738772
+     },
+     "deletion_cc_art_and_design_high": {
+      "d_metric": 0.001298506655817211,
+      "d_acc": 0.005341484336525815
+     },
+     "deletion_cc_art_and_design_low": {
+      "d_metric": 0.0003267262391505321,
+      "d_acc": 0.0029961833460457887
+     },
+     "deletion_cc_crime_and_law_high": {
+      "d_metric": -0.0006499733995070089,
+      "d_acc": -0.003498959989899686
+     },
+     "deletion_cc_crime_and_law_low": {
+      "d_metric": -0.001509231199964045,
+      "d_acc": 0.0023168148728255344
+     },
+     "deletion_cc_education_and_jobs_high": {
+      "d_metric": 0.002012916582285307,
+      "d_acc": -0.0010898942866430783
+     },
+     "deletion_cc_education_and_jobs_low": {
+      "d_metric": 0.0008731940791231185,
+      "d_acc": -0.0007551664641579636
+     },
+     "deletion_cc_electronics_and_hardware_high": {
+      "d_metric": 0.0008657012910807671,
+      "d_acc": -0.0020811563035789127
+     },
+     "deletion_cc_electronics_and_hardware_low": {
+      "d_metric": 0.0018062159525755739,
+      "d_acc": -0.002123144466382565
+     },
+     "deletion_cc_entertainment_low": {
+      "d_metric": 0.0027759077853984904,
+      "d_acc": 1.3918805668422518e-05
+     },
+     "deletion_cc_finance_and_business_high": {
+      "d_metric": 0.004177604615159702,
+      "d_acc": 0.002937844754272889
+     },
+     "deletion_cc_finance_and_business_low": {
+      "d_metric": 0.002744725262484482,
+      "d_acc": -0.0004115757784036167
+     },
+     "deletion_cc_food_and_dining_high": {
+      "d_metric": 0.002430378387898835,
+      "d_acc": -0.002393951610126177
+     },
+     "deletion_cc_food_and_dining_low": {
+      "d_metric": -0.00040656646163772514,
+      "d_acc": 0.0012484945045703189
+     },
+     "deletion_cc_games_high": {
+      "d_metric": 0.0017301838713120743,
+      "d_acc": -0.002061350684209484
+     },
+     "deletion_cc_games_low": {
+      "d_metric": 0.0002139742420942392,
+      "d_acc": -0.004543807792820875
+     },
+     "deletion_cc_health_high": {
+      "d_metric": 0.0033104978952577246,
+      "d_acc": 0.003504481202482035
+     },
+     "deletion_cc_health_low": {
+      "d_metric": 0.0018341403374453336,
+      "d_acc": 0.005659815898020559
+     },
+     "deletion_cc_history_and_geography_high": {
+      "d_metric": 0.0018215092983155934,
+      "d_acc": -0.00031446579719623946
+     },
+     "deletion_cc_history_and_geography_low": {
+      "d_metric": 0.0012166531897227495,
+      "d_acc": 0.000957598763368539
+     },
+     "deletion_cc_industrial_high": {
+      "d_metric": 0.0003679936963710828,
+      "d_acc": 0.0006974976676659694
+     },
+     "deletion_cc_industrial_low": {
+      "d_metric": 0.000822470539316833,
+      "d_acc": 0.0038955362474250577
+     },
+     "deletion_cc_literature_high": {
+      "d_metric": -0.0012688687038237,
+      "d_acc": -0.0023459582032830384
+     },
+     "deletion_cc_literature_low": {
+      "d_metric": 0.0020816039394918606,
+      "d_acc": -0.001331811425454743
+     },
+     "deletion_cc_science_math_and_technology_high": {
+      "d_metric": -0.0034680079250354323,
+      "d_acc": 0.00196615820561985
+     },
+     "deletion_cc_science_math_and_technology_low": {
+      "d_metric": -0.0015457716224637208,
+      "d_acc": -0.0008931108095105444
+     },
+     "deletion_dolmino_common_crawl_hq": {
+      "d_metric": 0.003615327789432188,
+      "d_acc": -0.004145795011534337
+     },
+     "deletion_dolmino_olmocr_pdfs_hq": {
+      "d_metric": -0.003520755461299485,
+      "d_acc": 0.0039893434541207196
+     },
+     "deletion_dolmino_stack_edu_fim": {
+      "d_metric": -0.020348570310324,
+      "d_acc": -0.0007950316081137832
+     },
+     "deletion_dolmino_stem_heavy_crawl": {
+      "d_metric": 0.0002103114949606466,
+      "d_acc": -0.0034703203388890547
+     },
+     "deletion_dolmino_synth_code": {
+      "d_metric": -0.0066376468509936615,
+      "d_acc": -0.004213515962738168
+     },
+     "deletion_dolmino_synth_instruction": {
+      "d_metric": 9.310319338418083e-05,
+      "d_acc": -0.003158435677138638
+     },
+     "deletion_dolmino_synth_math": {
+      "d_metric": -0.0007055806449450808,
+      "d_acc": -0.0031344960996158577
+     },
+     "deletion_dolmino_synth_qa": {
+      "d_metric": 0.00025305198796765627,
+      "d_acc": -0.017381039363408013
+     },
+     "deletion_dolmino_synth_thinking": {
+      "d_metric": 0.0013191544696039559,
+      "d_acc": -0.004004694410112752
+     },
+     "deletion_finemath_3plus": {
+      "d_metric": 0.00015002164363508985,
+      "d_acc": -0.0035015791228952264
+     },
+     "deletion_stack_edu": {
+      "d_metric": -0.018062418334013564,
+      "d_acc": -0.0011929637233112356
+     },
+     "deletion_wikipedia": {
+      "d_metric": -0.0011153693503542783,
+      "d_acc": -9.652631972462133e-05
+     }
+    }
+   },
+   "obe_easy_bpb": {
+    "spearman": 0.3233395338658496,
+    "p": 0.04768478018475146,
+    "n_both_big": 1,
+    "sign_agree_big": 1,
+    "n_metric_big": 8,
+    "n_acc_big": 1,
+    "label": "underpowered (fewer than 8 deletions big on accuracy)",
+    "acc_big_up": 0,
+    "acc_big_down": 1,
+    "metric_big_up": 3,
+    "metric_big_down": 5,
+    "per_deletion": {
+     "deletion_arxiv": {
+      "d_metric": -0.005987563327364276,
+      "d_acc": 0.0017455640154738772
+     },
+     "deletion_cc_art_and_design_high": {
+      "d_metric": -0.0019417775677919025,
+      "d_acc": 0.005341484336525815
+     },
+     "deletion_cc_art_and_design_low": {
+      "d_metric": 0.0013825565314795618,
+      "d_acc": 0.0029961833460457887
+     },
+     "deletion_cc_crime_and_law_high": {
+      "d_metric": -0.0015130016920930078,
+      "d_acc": -0.003498959989899686
+     },
+     "deletion_cc_crime_and_law_low": {
+      "d_metric": 0.0020920871720087053,
+      "d_acc": 0.0023168148728255344
+     },
+     "deletion_cc_education_and_jobs_high": {
+      "d_metric": 0.004020781602369183,
+      "d_acc": -0.0010898942866430783
+     },
+     "deletion_cc_education_and_jobs_low": {
+      "d_metric": -0.0014755314785632745,
+      "d_acc": -0.0007551664641579636
+     },
+     "deletion_cc_electronics_and_hardware_high": {
+      "d_metric": -0.0008644485961015747,
+      "d_acc": -0.0020811563035789127
+     },
+     "deletion_cc_electronics_and_hardware_low": {
+      "d_metric": -0.0003199507215276842,
+      "d_acc": -0.002123144466382565
+     },
+     "deletion_cc_entertainment_low": {
+      "d_metric": 0.0007949764393713199,
+      "d_acc": 1.3918805668422518e-05
+     },
+     "deletion_cc_finance_and_business_high": {
+      "d_metric": 0.009006772745316027,
+      "d_acc": 0.002937844754272889
+     },
+     "deletion_cc_finance_and_business_low": {
+      "d_metric": 0.0010570894320662827,
+      "d_acc": -0.0004115757784036167
+     },
+     "deletion_cc_food_and_dining_high": {
+      "d_metric": 0.00047992011987685324,
+      "d_acc": -0.002393951610126177
+     },
+     "deletion_cc_food_and_dining_low": {
+      "d_metric": 0.001711415989924081,
+      "d_acc": 0.0012484945045703189
+     },
+     "deletion_cc_games_high": {
+      "d_metric": 0.0022810742369403503,
+      "d_acc": -0.002061350684209484
+     },
+     "deletion_cc_games_low": {
+      "d_metric": 0.0005505665737917109,
+      "d_acc": -0.004543807792820875
+     },
+     "deletion_cc_health_high": {
+      "d_metric": 0.0011095977302013615,
+      "d_acc": 0.003504481202482035
+     },
+     "deletion_cc_health_low": {
+      "d_metric": 0.010255815581637684,
+      "d_acc": 0.005659815898020559
+     },
+     "deletion_cc_history_and_geography_high": {
+      "d_metric": 0.0030521156429501595,
+      "d_acc": -0.00031446579719623946
+     },
+     "deletion_cc_history_and_geography_low": {
+      "d_metric": 0.00509167442491254,
+      "d_acc": 0.000957598763368539
+     },
+     "deletion_cc_industrial_high": {
+      "d_metric": 0.004031142582594072,
+      "d_acc": 0.0006974976676659694
+     },
+     "deletion_cc_industrial_low": {
+      "d_metric": 0.0013398276467282422,
+      "d_acc": 0.0038955362474250577
+     },
+     "deletion_cc_literature_high": {
+      "d_metric": -0.00543450543719648,
+      "d_acc": -0.0023459582032830384
+     },
+     "deletion_cc_literature_low": {
+      "d_metric": -0.00148427088734282,
+      "d_acc": -0.001331811425454743
+     },
+     "deletion_cc_science_math_and_technology_high": {
+      "d_metric": -0.004957046543333066,
+      "d_acc": 0.00196615820561985
+     },
+     "deletion_cc_science_math_and_technology_low": {
+      "d_metric": 0.00677434977963709,
+      "d_acc": -0.0008931108095105444
+     },
+     "deletion_dolmino_common_crawl_hq": {
+      "d_metric": 0.012260192036537942,
+      "d_acc": -0.004145795011534337
+     },
+     "deletion_dolmino_olmocr_pdfs_hq": {
+      "d_metric": 0.0005158118066479478,
+      "d_acc": 0.0039893434541207196
+     },
+     "deletion_dolmino_stack_edu_fim": {
+      "d_metric": -0.03159666200195077,
+      "d_acc": -0.0007950316081137832
+     },
+     "deletion_dolmino_stem_heavy_crawl": {
+      "d_metric": 0.003521466164347453,
+      "d_acc": -0.0034703203388890547
+     },
+     "deletion_dolmino_synth_code": {
+      "d_metric": -0.001060264976087133,
+      "d_acc": -0.004213515962738168
+     },
+     "deletion_dolmino_synth_instruction": {
+      "d_metric": -0.004712285347229006,
+      "d_acc": -0.003158435677138638
+     },
+     "deletion_dolmino_synth_math": {
+      "d_metric": -0.009489606414234908,
+      "d_acc": -0.0031344960996158577
+     },
+     "deletion_dolmino_synth_qa": {
+      "d_metric": -0.02209883130647139,
+      "d_acc": -0.017381039363408013
+     },
+     "deletion_dolmino_synth_thinking": {
+      "d_metric": -0.01481468489411819,
+      "d_acc": -0.004004694410112752
+     },
+     "deletion_finemath_3plus": {
+      "d_metric": -0.004445106788623088,
+      "d_acc": -0.0035015791228952264
+     },
+     "deletion_stack_edu": {
+      "d_metric": -0.03508011232958341,
+      "d_acc": -0.0011929637233112356
+     },
+     "deletion_wikipedia": {
+      "d_metric": -0.0035589250553946794,
+      "d_acc": -9.652631972462133e-05
+     }
+    }
+   },
+   "exploratory_baselines": {},
+   "seed_sd": {
+    "acc_macro": 0.0033167378138920633,
+    "uncheatable": 0.0011884616766294675,
+    "obe_easy_bpb": 0.0035056453786445957
+   }
+  }
+ }
+}
