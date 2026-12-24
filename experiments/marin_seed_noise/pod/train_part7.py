@@ -354,6 +354,7 @@ def prepare_pools(data_dir: Path, tok_name: str, seq_len: int, fwe_chunks: int, 
 
 def run_single(args):
     t0 = time.time()
+    assert not (args.compile and (args.deterministic or args.force_math_sdpa)), "--compile overrides kernel choices"
     if args.deterministic:
         os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
         torch.backends.cudnn.benchmark = False
