@@ -124,6 +124,17 @@ OVERRIDES = [
     ("2", "pick is 2nd", RM, "line 175: aggregate pick 2nd", "checked", None),
     ("109", "", RM, "line 175: BBC News pick 109th", "checked", None),
     ("49", "", SN + "results/claim_checks.json", "SNR>=2 subset: tasks = 49", "checked", None),
+    # Part 31 (Data Belay pairing) and the Part 7B50 and Part 13 pairing results it is compared with
+    ("0.60", "0.65 and 0.60 on Paloma", RM, "line 1177: Paloma d768 R 0.60", "checked", None),
+    ("0.59", "0.59 and 0.57 on a commonsense", RM, "line 1180: commonsense d512 R 0.59", "checked", None),
+    ("0.57", "0.59 and 0.57 on a commonsense", RM, "line 1180: commonsense d768 R 0.57", "checked", None),
+    ("95%", "every 95\\% interval is below 1", RM, "line 1189: intervals below 1 (95% arm bootstrap, prereg/p31.md line 91)", "checked", None),
+    ("95%", "95\\% arm-bootstrap", SN + "prereg/p31.md", "line 91: percentiles 2.5 and 97.5 of 10,000 arm resamples", "design", None),
+    ("10,000", "10,000", SN + "prereg/p31.md", "line 91: 10,000 bootstrap resamples of arms", "design", None),
+    ("20%", "mixed in at a 20\\% share", SN + "prereg/p31.md", "line 7: a dataset at a 20% share", "design", None),
+    ("20", "20 seed-matched pairs", RM, "line 369: Part 7B50 slot-coupled 45/55, n pairs 20", "checked", None),
+    ("2.0", "2.0 times on Paloma-16", RM, "line 369: Paloma-16 VRF 2.03x (rounded)", "rounded", 2.03),
+    ("2.9", "2.9 times on OBE Easy", RM, "line 369: OBE Easy VRF 2.94x (rounded)", "rounded", 2.94),
     # cited papers
     ("1e4", "", "paper/refs.bib", "picard2021 (arXiv 2109.08203 abstract)", "cited", None),
     ("45", "PolyPythias", "paper/refs.bib", "vanderwal2025 (arXiv 2503.09543 abstract)", "cited", None),

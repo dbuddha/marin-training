@@ -588,6 +588,7 @@ Comparison & Error bar & Measured here \\
 Two fixed checkpoints & Paired item SE & Standard practice, not tested \\
 Two recipes, BPB average & Seed repeats & Paired 76\% to 87\%, clustered unpaired 4\% to 13\% \\
 Two recipes, accuracy & Seed repeats & Paired 20\% to 33\%, unpaired 2\% to 11\% \\
+Variant and control at matched seeds & Seed repeats, paired if measured in that setup & $R$ 0.28 to 0.65 on 3 Data Belay groups, no gain on a TPU grid \\
 A seed SD from few runs & Report $n$ & True SD 0.52 to 6.3 times the estimate with 3 runs \\
 \bottomrule
 \end{tabular}
@@ -604,6 +605,32 @@ happened to be near nominal on the swarm BPB averages, because question difficul
 widened it, but the unpaired rule called 27.8\% to 45.8\% of pairs different on
 DataDecide log-probability averages, so that agreement is not a property to rely
 on.
+
+When a variant and its control are trained with the same seeds, the error bar of
+their difference can be paired over seeds, and the gain from that differs
+between setups. Marin's Data Belay gate trains each candidate dataset with seeds
+0 to 2 against a shared control that also has those seeds, on a dense model at
+two widths, d512 and d768 \citep{marin2026databelay}. On these public runs (Part~31, preregistered), $R$ is
+the variance of the seed-matched treatment minus control difference over the sum
+of the two arms' variances. Over 185 arms per width, $R$ is 0.65 and 0.60 on
+Paloma, 0.28 and 0.42 on Uncheatable and 0.59 and 0.57 on a commonsense BPB
+group, and every 95\% interval is below 1 (Appendix~\ref{app:belay}). The label
+is ``pairing as run'', because control seeds 0 to 2 ran from a code tree that is
+on no public commit, and the arm bootstrap holds the 3 control runs fixed, so the
+intervals do not cover a new draw of control seeds. On math, code and a knowledge
+group the result changes with the width.
+
+The direction agrees with 20
+seed-matched pairs of small Llama models trained in PyTorch for this study, where
+sharing initialization and data order cut the variance of a difference 2.0 times
+on Paloma-16 and 2.9 times on OBE Easy BPB (exploratory). In contrast, on Calvin
+Xu's public seed grid on Marin's TPU stack, 8 seed-matched differences gave a
+variance ratio of 1.01, because the data-seed effects had opposite signs in the
+two arms (exploratory). A paired seed error bar thus fits a setup in which
+pairing has been measured, and an unpaired one is the safe default elsewhere. In
+the same Data Belay runs, the choice of 6 of the 15 d512 control seeds changes
+the verdict of 28 of 184 arms in more than 10\% of control subsets, but only 5
+arms change between a yes and a no (preregistered).
 
 The second and third results give the same advice for the choice of evals. A
 broad average with its noisiest tasks removed kept almost all of its decision
@@ -638,7 +665,9 @@ The false-call result is strongest on continuous scores such as BPB and
 log-probability. On accuracy the paired rate is 20\% to 47\%, and on generative
 SFT scores it is 8\% to 15\%. The rules were tested without the release policy's
 $1/\sqrt{0.9}$ factor, which would lower every rate a little. The cheaper rules of
-Section~\ref{sec:cheaper} were fitted and tested on one data set.
+Section~\ref{sec:cheaper} were fitted and tested on one data set. The Data Belay
+pairing result covers two widths of one dense model ($9.4\times10^{16}$ and
+$6.3\times10^{17}$ FLOPs).
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -652,7 +681,9 @@ with seeds. The single highest-SNR
 task loses 24.7 to 30.9 points of decision accuracy to the average, while an SNR
 filter inside the average costs 0.1 to 3.8 points. A recipe comparison therefore
 needs seed repeats, about 5 to 17 per arm for a 0.002 Uncheatable gap near
-$10^{19}$ FLOPs. Whether a stopping rule that buys seeds only for close pairs can
+$10^{19}$ FLOPs. When variant and control share seeds, a paired error bar can be
+narrower ($R$ 0.28 to 0.65 on three Data Belay groups), but pairing gave no gain
+on a TPU grid, so the gain must be measured in the setup that uses it. Whether a stopping rule that buys seeds only for close pairs can
 cut that cost at larger scales is the main open question.
 
 \section*{Acknowledgments}
@@ -773,5 +804,87 @@ refits were run per level and objective. About half of the shift in the predicte
 score on Uncheatable comes from one boundary rule on the floor depth of
 \texttt{arxiv\_computer\_science}, whose search ends just under the cut at which
 the rule resets it.
+
+\section{Seed pairing and verdict stability in Data Belay: details}
+\label{app:belay}
+
+Data Belay (Marin trunk \texttt{317abff}) judges a dataset mixed in at a 20\%
+share against a shared control \citep{marin2026databelay}. At d512 it compares 3
+treatment seeds with 6 control seeds, puts a Welch interval on each eval group,
+requires a gain to clear a 1\% floor and sets harm limits from the control seeds.
+Part~31 was preregistered before any summary metric of a treatment arm was read,
+but the runs were public before the plan, and the Paloma and Uncheatable values
+of the controls had been seen. It reads the d512 and d768 runs of the public
+W\&B project \texttt{marin\_moe} and judges them with Belay's own judge, copied
+unchanged. All 1,170 runs are finished and dense, the trainer seed equals the
+run seed, and no data seed is set. There are 15 d512 and 6 d768 controls and 185
+arms per width. Choice loss is not on W\&B, so the knowledge group (K1) uses the
+answer BPB of MMLU-Pro and TruthfulQA in its place. The other five groups are
+Belay's exact metrics.
+
+\textbf{Pairing.} Each arm is paired with control seeds 0 to 2 at its width. For
+seed $s$ let $d_s=T_s-C_s$. Then
+$R=\sum_{\text{arms}}\mathrm{Var}(d)/\sum_{\text{arms}}(\mathrm{Var}(T)+\mathrm{Var}(C))$,
+with sample variances over the 3 seeds, and the interval comes from 10,000
+bootstrap draws of arms. Table~\ref{tab:belay} gives every group. At d512 the
+labels are ``pairing helps'' on 4 groups and ``helps a little'' on 2, at d768
+``helps'' on 3, ``no evidence of a gain'' on 1 and ``hurts'' on 2, and the
+overall label is ``depends on the group''.
+
+\begin{table}[h]
+\caption{Seed-matched differences have 28\% to 65\% of the unpaired variance on
+Paloma, Uncheatable and commonsense at both widths (Part~31, preregistered,
+``pairing as run''). 95\% arm-bootstrap intervals hold the 3 control runs fixed.
+The last column gives $R$ over each of the 3 pairs of seeds.}
+\label{tab:belay}
+\vskip 0.05in
+\centering
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Group & d512 $R$ & d512 label & d768 $R$ & d768 label & $R$ per seed pair, d512; d768 \\
+\midrule
+Paloma & 0.65 (0.60 to 0.69) & helps & 0.60 (0.55 to 0.66) & helps & 0.41 to 1.14; 0.32 to 1.45 \\
+Uncheatable & 0.28 (0.24 to 0.31) & helps & 0.42 (0.36 to 0.48) & helps & 0.12 to 0.72; 0.29 to 0.63 \\
+Knowledge (K1) & 0.82 (0.72 to 0.92) & helps a little & 1.33 (1.24 to 1.42) & hurts & 0.66 to 1.11; 1.20 to 1.42 \\
+Commonsense & 0.59 (0.52 to 0.67) & helps & 0.57 (0.51 to 0.64) & helps & 0.56 to 0.93; 0.37 to 0.79 \\
+Math & 0.72 (0.66 to 0.77) & helps a little & 0.92 (0.84 to 1.01) & no evidence of a gain & 0.31 to 1.25; 0.65 to 1.46 \\
+Code & 0.53 (0.47 to 0.61) & helps & 1.19 (1.10 to 1.28) & hurts & 0.37 to 0.99; 1.00 to 1.28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$R$ moves a lot with one seed, so the intervals understate the uncertainty about
+new seeds. Two descriptive rows support the gain beyond these 3 seeds. The 13
+d512 arms with 6 seeds, against control seeds 0 to 5, give $R$ from 0.39
+(Uncheatable) to 0.62 (math) on every group, each with an upper end below 0.8.
+The arms that ran from the controls' own code tree give $R$ close to the other
+arms (Uncheatable 0.19 against 0.28 at d512). At d768 the knowledge group from
+TriviaQA alone gives 0.80 (0.72 to 0.89), so the ``hurts'' of K1 there comes
+from the answer BPB that replaces Belay's choice loss. The control seeds 0 to 2
+ran from a dirty tree on top of a public commit. The committed code between that
+commit and the arms' commit does not change initialization or the shuffle of the
+base data for a given seed, but the dirty tree's own changes cannot be read.
+
+\textbf{Verdict stability.} Three preregistered checks ask how often a verdict
+depends on which seeds ran. Over all 420,420 splits of the 15 d512 controls into
+a null arm of 3 seeds and a control of 6 others, the yes rate (\texttt{helps} or
+\texttt{trade-off}) is 3.1\% (jackknife 95\% interval 0 to 6.9\%). Belay's simulation gives
+1.2\%, and the reading rule labels the result ``near the simulated 1.2\%'' and
+``consistent with the simulated rate''. Over the 5,005 control subsets of 6 of the 15 seeds, 28 of 184 arms
+(15.2\%) change their official verdict in more than 10\% of subsets, so the
+label is ``verdicts depend on which control seeds ran''. Of those 28, 22 move
+between \texttt{helps} and \texttt{trade-off}, and 5 arms (2.7\%) change between
+yes and no. None of the 13 arms with 6 seeds changes its verdict between
+treatment seeds 0 to 2 and 3 to 5, and with 13 arms the interval (0 to 24.7\%)
+gives no label.
+
+\textbf{Post hoc.} The d512 controls come from two code trees, seeds 0 to 8 and
+9 to 14. The math group of seeds 9 to 14 is 1.15\% worse than that of seeds 0 to
+8 (Welch $p=0.002$), while the other groups differ by at most 0.3\%. Within one
+tree the null yes rate is 1.2\% (84 splits), so the excess of 3.1\% over 1.2\%
+comes from mixing the two trees. Seed and tree are confounded here, the check
+was chosen after the results, and a GPU rerun of 2 or 3 of control seeds 0 to 5
+at the arms' commit is needed to settle it.
 
 \end{document}
