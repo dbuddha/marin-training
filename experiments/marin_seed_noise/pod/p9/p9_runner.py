@@ -51,6 +51,7 @@ T0 = time.time()
 DEADLINE = T0 + float(os.environ.get("P9_DEADLINE_SEC", "3000"))
 REF_GAP = float(os.environ.get("P9_REF_GAP", "310"))
 CLAIM = os.environ.get("P9_CLAIM", "")
+NO_HUB = bool(os.environ.get("P9_NO_HUB"))
 api = HfApi()
 lock = threading.Lock()
 state = {"done": [], "failed": [], "durations": [], "started": T0}
@@ -262,6 +263,8 @@ def upload(final=False):
               "gpu": smi, "final": final, "pod": os.environ.get("RUNPOD_POD_ID"), "shard": SHARD}
     (OUT / f"heartbeat_{SHARD}.json").write_text(json.dumps(hb))
     shutil.copy(LOGS / f"runner_{SHARD}.log", OUT / f"runner_{SHARD}.log")
+    if NO_HUB:
+        return
     for k in range(8 if final else 1):
         try:
             api.upload_folder(repo_id=WORK, repo_type="dataset", folder_path=str(OUT), path_in_repo=f"outputs/{MODE}",
@@ -283,7 +286,7 @@ def main():
     q = [x for x in json.loads(Path(sys.argv[1]).read_text())
          if x.get("shard", zlib.crc32(f"{x['swarm']}/{x['label']}".encode())) % NSHARD == SHARD % NSHARD]
     log(f"mode={MODE} shard={SHARD}/{NSHARD} queue={len(q)}")
-    for k in range(6):
+    for k in range(0 if NO_HUB else 6):
         try:
             prior = {f.split(f"outputs/{MODE}/", 1)[1] for f in api.list_repo_files(WORK, repo_type="dataset")
                      if f.startswith(f"outputs/{MODE}/") and f.endswith(".json.gz")}
@@ -292,6 +295,7 @@ def main():
             log(f"resume list retry {k + 1}: {repr(e)[:200]}")
             prior = set()
             time.sleep(60 + 13 * SHARD)
+    prior = {p.relative_to(OUT).as_posix() for p in OUT.rglob("*.json.gz")} if NO_HUB else prior
     q = [x for x in q if f"{x['swarm']}/{x['label']}{x.get('tag', '')}.json.gz" not in prior]
     log(f"after resume skip: {len(q)}")
     stop = threading.Event()
