@@ -655,8 +655,8 @@ the accuracy order on at most about 0.89 of pairs and the perplexity order on
 about 0.98 to 0.99. At one size the two rankings agree on only 0.66 to 0.74 of
 swarm pairs, and on 0.35 of DataDecide pairs at 1B. On the 39 Qwen3 single-bucket deletions, only 4
 moved accuracy by more than two seed SDs, so that test has little power
-(Spearman 0.04, $p=0.82$, for Uncheatable). The Llama repeat finds 5 and 1
-(Section~\ref{sec:p9cl}). Within seeds of one recipe the
+(Spearman 0.04, $p=0.82$, for Uncheatable). The same test on the two Llama swarms finds
+5 of 39 at 160M/1.2B and 1 of 38 at 200M/6B (Section~\ref{sec:p9cl}). Within seeds of one recipe the
 tests are too small to decide, except in my weak Q6 models (accuracy 0.33
 against 0.26 at chance), where lower Paloma-16 loss went with higher accuracy
 (pooled within-arm $r=0.44$, 0.31 to 0.56).
@@ -735,24 +735,27 @@ confounded in this run.
 \label{sec:p9cl}
 
 This part repeats the Part 9 deletion analysis (Section~\ref{sec:q5}) on the
-two Llama swarms. It is preregistered (\texttt{prereg/p9cl.md}), and its
-analysis script was committed before any output existed. The first launch, on
+two Llama swarms. It is preregistered (\texttt{prereg/p9cl.md}). Its analysis
+script was committed before any output existed and amended before any output
+was read, and the amendments drop nothing here. The first launch, on
 December 24, was stopped before any checkpoint was scored, because Hugging Face
 rate-limited four of the five pods' task downloads and the fifth pod's runner
 did not start. The relaunch scored 79 of the 80 checkpoints with the official
-OLMo-Eval path. The runner skipped the last one at its deadline, so the
+OLMo-Eval path. The last one was skipped at the runner deadline, so the
 200M/6B test has 38 deletions (\texttt{results/p9cl\_analysis.json}).
 
-Both sizes fail the preregistered power check, as forecast. A deletion moves
-accuracy by more than two seed SDs 5 times at 160M/1.2B and once at 200M/6B,
+Both sizes fail the preregistered power check, as forecast. Measured against
+each metric's own seed SD, a deletion moves accuracy by more than two seed SDs 5 times at 160M/1.2B and once at 200M/6B,
 and the check needs 8. The same deletions move Uncheatable BPB that far 14 and
 11 times, the pattern Part 9 found on Qwen3 (4 and 15). The Spearman
 correlation of the two changes on Uncheatable is $-0.07$ ($p=0.66$) at
 160M/1.2B and $+0.08$ ($p=0.64$) at 200M/6B. On OBE Easy BPB at 200M/6B it is
 $+0.32$ ($p=0.048$), close to the Qwen3 value of $+0.31$, but it is one of four
-uncorrected tests and rests on one large accuracy change, so I do not read it
-as agreement. At these sizes one deleted bucket moves BPB past seed noise far
-more often than it moves accuracy, so this design cannot tell whether the two
+uncorrected tests and only one deletion at that size moves accuracy past two
+seed SDs, so I do not read it as agreement. With seed SDs from 10 runs, about 3
+of 39 deletions would pass two SDs on accuracy by chance alone, so the observed 5
+and 1 are near chance. At these sizes removing one bucket rarely moves accuracy
+beyond seed noise, and this design cannot tell whether the BPB and accuracy
 changes agree.
 
 \subsection{Seed noise near $10^{19}$ FLOPs (Part 30, not run)}
@@ -969,7 +972,7 @@ Dec 9--10 & Part 24 accuracy, 11 pods & 79.57 & \$349.30 \\
 Dec 10 & Part 23 port gate & n/a & \$36.82 \\
 Dec 10 & Part 28 accuracy, 7 pods & 78.16 & \$343.12 \\
 Dec 24 & Part 9C-L launch (stopped), Part 30 pilot & about 3.1 & \$13.64 \\
-Dec 24 & Part 9C-L accuracy, 5 pods & about 30.4 & \$135.44 \\
+Dec 24 & Part 9C-L accuracy, 5 pods & about 30.7 & \$135.44 \\
 \bottomrule
 \end{tabular}
 \end{table}

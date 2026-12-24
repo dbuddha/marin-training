@@ -306,9 +306,10 @@ C = [
     ("sec:p9cl", "+0.08 (p=0.64)", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.spearman", "p 0.638"),
     ("sec:p9cl", "+0.32 (p=0.048)", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.obe_easy_bpb.spearman", "p 0.048"),
     ("sec:p9cl", "Qwen3 4 and 15; +0.31", R + "p9_swarm.json", "json:C_deletions.qwen3_360m_1p6b.uncheatable.n_metric_big", "n_acc_big 4; obe_easy_bpb spearman 0.308"),
-    ("sec:q5", "Llama repeat 5 and 1", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.n_acc_big", "160M value 5"),
+    ("sec:q5", "5 of 39; 1 of 38", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.n_acc_big", "160M value 5"),
+    ("sec:p9cl", "about 3 of 39 by chance", RM, "about 3 of 39 deletions would pass 2 sd on accuracy by chance alone", "39 x P(|t_9| > 2) = 2.99"),
     ("tab:compute", "about 3.1 h; $13.64", LEDGER, "json:dec24_parts9cl_30.first_launch_and_pilot_spend_usd", "pod minutes 129.7 + 54.9"),
-    ("tab:compute", "about 30.4 h; $135.44", LEDGER, "json:dec24_parts9cl_30.part9cl_relaunch.spend_usd", "runner_minutes 1826.3"),
+    ("tab:compute", "about 30.7 h; $135.44", LEDGER, "json:dec24_parts9cl_30.part9cl_relaunch.pod_hours_from_billing", "spend_usd 135.44 at the billed $4.411/h; runner_minutes 1826.3"),
 ]
 
 

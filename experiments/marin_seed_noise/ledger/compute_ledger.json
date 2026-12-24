@@ -343,7 +343,9 @@
     "p9cl_4": 21028
    },
    "runner_minutes": 1826.3,
-   "usd_from_runner_times": 133.62
+   "usd_from_runner_times": 133.62,
+   "billed_rate_usd_per_hr": 4.411,
+   "pod_hours_from_billing": 30.7
   },
   "first_launch_and_pilot_spend_usd": 13.64
  }

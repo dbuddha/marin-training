@@ -1,13 +1,13 @@
 # Marin Training-Seed Noise Study
 
-This folder holds all protocols, analysis scripts, GPU runners, saved results, and the committed run/checkpoint/W&B ledger for Parts 1 to 10, 12 to 20B, 23 to 29, and 30 (pilot only) of the Marin training-seed noise study (Part 21 dropped, Part 22 held).
+This folder holds all protocols, analysis scripts, GPU runners, saved results, and the committed run/checkpoint/W&B ledger for Parts 1 to 10 (with 9C-L), 12 to 20B, 23 to 29, and 30 (pilot only) of the Marin training-seed noise study (Part 21 dropped, Part 22 held).
 
 ## Key Files
 
 | Path | Contents |
 |---|---|
 | `protocol.md`, `prereg/` | Preregistered protocols for Parts 1 to 10, 12 to 20B, and 23 to 29, and Part 9C-L (`prereg/p26.md`, `p26b.md`, `p27.md`, `p29.md`, `p9cl.md`). Part 30 has no committed protocol |
-| `results.md` | Consolidated results across Parts 1 to 10, 12 to 20B, 23 to 29, and 30 (pilot only), plus the Belay v1 registry audit (`898b3c02`) |
+| `results.md` | Consolidated results across Parts 1 to 10 (with 9C-L), 12 to 20B, 23 to 29, and 30 (pilot only), plus the Belay v1 registry audit (`898b3c02`) |
 | `forecasts/` | Preregistered blind forecasts committed before GPU evaluation (`datadecide.json`, `delphi_gsm8k.json`, `delphi_blind.json`) |
 | `results/` | Structured JSON outputs from every CPU and GPU analysis script (71 JSON files) |
 | `ledger/` | Complete committed run history, training trajectories, eval catalog, HF checkpoint manifest, Marin W&B sources, and RunPod billing ledger |
