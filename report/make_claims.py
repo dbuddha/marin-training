@@ -1,0 +1,393 @@
+"""Build report/claims.tsv and check each entry against its source.
+
+Text sources: the anchor must occur in the file (hard error if not); the
+ledger records its line. JSON sources: the key must exist (hard error), and
+the value is compared with the numbers as written (warning if none matches,
+since derived and sign-flipped rows miss by design). Coverage: numbers in
+main.tex that appear in no row are listed as warnings.
+Run from the repo root: python3 report/make_claims.py
+"""
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SN = "experiments/marin_seed_noise/"
+RM = SN + "results.md"
+PR = SN + "protocol.md"
+R = SN + "results/"
+LEDGER = SN + "ledger/compute_ledger.json"
+
+# (location in main.tex, number as written, source file, anchor text or json:key.path, note)
+C = [
+    # Abstract and Table 1
+    ("abstract", "202 models", RM, "`202` H100 runs", ""),
+    ("abstract; tab:questions Q1", "20 to 31 points", RM, "| 300M | 1 | 0.822 | 0.570 |",
+     "derived: 0.797-0.600=19.7 (line 79) to 0.822-0.513=30.9 (line 127)"),
+    ("abstract; tab:questions Q1", "13 to 25 points", R + "transfer_checks.json",
+     "json:q1_task_halves.without_mbpp_translations.gap",
+     "13 = 0.132 (this key); 23 = q1_task_halves.all.gap; 25 = 0.776-0.529 (results.md T3 row)"),
+    ("abstract; tab:questions Q2", "76% to 87%", RM, "pushing 51-task aggregate FPR to **`75.6%` to `86.7%`**", ""),
+    ("abstract; sec:q3", "30.6% to 1.4%", RM, "from `22/72 = 30.6%` (unpaired item SE) to `1/72 = 1.4%`", ""),
+    ("abstract; sec:q3", "three preregistered tests", RM, "**No usable compute law.**",
+     "DataDecide (line 39), Delphi GSM8K (line 67), blind forecasts (Part 5)"),
+    ("abstract; sec:q5", "no difference at one step", R + "p24_analysis.json", "json:final.D_primary.label", ""),
+    ("abstract; sec:q5", "no difference ... near chance", R + "p28_analysis.json", "json:final.D_primary.label", ""),
+    ("abstract; sec:q5", "rests on one task", RM, "The comparator is at chance and the label rests on one task (SciQ, post hoc)", ""),
+    ("tab:questions Q2", "0.05 to 4.1", RM, "| HumanEval bits per byte | 0.05 | 1.02 |", "4.10 at line of MMLU 0-shot gold-choice log-prob"),
+    ("tab:questions Q2", "20% to 33% on accuracy", R + "transfer_checks.json",
+     "json:q2_swarm_accuracy.llama_200m_6b.paired_false_calls", "9/45=20% (qwen3) to 15/45=33% (llama_200m_6b)"),
+    ("tab:questions Q4", "1.34 seed pairs; about 99%", RM, "**`1.34` avg seed pairs per isolated A/B comparison**",
+     "99% = 1 - 1.09% error"),
+    ("tab:questions Q5; sec:q5", "0.37 against 0.82", RM, "| 300M, 1 seed (primary) | 0.822 | 0.844 | **0.370** |", ""),
+    ("tab:questions Q5; tab:q5", "-0.024", R + "p24_analysis.json", "json:final.D_primary.D", ""),
+    ("tab:questions Q5; tab:q5", "-0.0025", R + "p28_analysis.json", "json:final.D_primary.D", ""),
+    ("tab:questions Q5; tab:q5", "+0.047", R + "p29_older_swarm.json", "json:final.D_primary.D", ""),
+    ("tab:questions Q6; sec:q6", "49% to 66%", RM, "**chaotic `init x data` interaction is `49% to 66%` of total seed variance**", ""),
+    ("tab:questions Q6; sec:q6", "residual never the largest part", RM, "is never the largest part in 8 of 8 arm-metric cells", ""),
+    # Data and setup
+    ("sec:data", "step 37,500; 45,000; 69,369", PR, "- **Decisions** are made at 300M, step 45000 (primary), and at 150M, step 37500", "1B step 69369: protocol line 87"),
+    ("sec:data", "about 98%", PR, "Both steps are shared by every recipe and seed, at about 98% of training.", ""),
+    ("sec:data", "step-57,500", PR, "its 1B seed 4 has a single checkpoint, at step 57500", ""),
+    ("sec:data", "24 recipes; 276 pairs", RM, "The run used 24 DataDecide recipes (276 pairs).", ""),
+    ("sec:data", "37,682 questions; OpenBookQA 500", "", "",
+     "not in repo text; sum of standard test-split sizes of the ten tasks (MMLU 14,042 in protocol.md:192). Carried from graded PDF"),
+    ("sec:data", "MMLU 14,042", PR, "micro-over-14,042-items", ""),
+    ("sec:data", "89% (530M); 43% (750M)", RM, "530M at 89% of its schedule and 750M at 43%", ""),
+    ("sec:data", "238 mixtures; 28,203 pairs; 39 buckets", RM, "One run per mixture, 238 sampled mixtures, 28,203 pairs.", "39 buckets: graded PDF; protocol p9cl names 39 single-bucket deletions"),
+    ("sec:data", "51 OBE Easy tasks; 7 Uncheatable corpora", RM, "`bpb__obe_easy` equals the mean of its 51 tasks", ""),
+    ("sec:data", "6 mixtures, 3e18 to 1e21", RM, "Calvin's mixing ladder, 6 mixtures at 3e18, 2e19, 3e20 and 1e21 FLOPs", ""),
+    ("sec:data", "Llama trainer seed; Qwen3 data seed only", RM, "**Swarm repeat seed semantics:**", ""),
+    ("sec:data", "11 budgets; 33 checkpoints; 35 runs", RM, "all 35 training runs", ""),
+    ("sec:data", "seed 0 earlier launch at 8 of 11 budgets", RM, "Seed 0 is from the older code version at 8 of 11 budgets",
+     "wording changed to 'earlier launch' per results.md line 240 note"),
+    ("sec:data", "256 problems", RM, "256 GSM8K x 34 Delphi checkpoints", ""),
+    ("sec:data", "d5e3391f; BF16", RM, "`stanford-crfm/lm-evaluation-harness@d5e3391f` with the HF backend in BF16", ""),
+    ("sec:data", "b0cb464f", RM, "using exact `allenai/OLMo-Eval@b0cb464f` tasks", ""),
+    ("sec:data", "about $2,296", LEDGER, "json:all_allocations_summary.grand_total_usd_approx", ""),
+    ("sec:data fidelity", "-0.00005 to +0.00035", RM, "matches Marin's published values within `-0.00005` to `+0.00035` BPB", ""),
+    ("sec:data fidelity", "0.00061", RM, "matches within `-0.00061` to `+0.00053`", ""),
+    ("sec:data fidelity", "+0.07 to +0.21", RM, "retains known harness offset (`+0.07` to `+0.21` BPB", ""),
+    ("sec:data fidelity", "0.0016 BPB", RM, "All 51 tasks match `mariner-data` means within `0.0016` BPB", ""),
+    ("sec:data fidelity", "zero difference", RM, "gave `max_abs_diff = 0`", "Delphi A/A: results.md line 224"),
+    ("sec:data fidelity", "68,830 instances", RM, "Two official runs (chunk sizes 2048 and 512) agree on 100% of 68,830 instances.", ""),
+    # Methods
+    ("sec:methods", "0.89 to 0.91", RM, "Single-seed 1B macro-accuracy rankings agree with each other on 0.89 to 0.91 of pairs.", ""),
+    ("sec:methods", "0.965", RM, "The approximate noise ceiling is 0.965.", ""),
+    ("sec:methods", "20 candidates; SNR at 150M", RM, "SNR was computed at 150M.", ""),
+    ("sec:methods", "17 MBPP tasks; 500 problems", RM, "Because the 17 `mt_mbpp_*` tasks share the same 500 problems", ""),
+    ("sec:methods", "42%, 22%, 18% unclustered", R + "part4_calvin_10seed.json", "json:llama_160m_1p2b.obe_easy_aggregate.unpaired_item_se_fpr_naive",
+     "22%: llama_200m_6b; 18%: qwen3_360m_1p6b (0.178)"),
+    ("sec:methods", "87%, 87%, 78% paired unclustered", R + "part4_calvin_10seed.json", "json:qwen3_360m_1p6b.obe_easy_aggregate.paired_item_se_fpr_naive",
+     "0.867, 0.867, 0.778"),
+    ("sec:methods", "401-point grid; three pairs", RM, "Grid backward DP (401-point grid)", ""),
+    ("sec:methods worked example", "0.0124", "experiments/marin_mixture_research/data/DataDecide-eval-results/macro_avg-00000-of-00001.parquet", "",
+     "recomputed: C4 minus Dolma1.6++ ten-task primary_metric at 300M step 45000, seed 'small aux 2' = 0.4535-0.4411; absolute levels differ from the graded PDF (0.4549, 0.4425)"),
+    ("sec:methods worked example", "about 0.0107", R + "claim_checks.json", "json:q3_boolq.fixed_band_from_150M.band",
+     "derived: 0.017553 / sqrt(2.6854) = 0.0107"),
+    ("sec:methods worked example", "c^2 = 2.69", R + "claim_checks.json", "json:q3_boolq.c2_150M", ""),
+    ("sec:methods worked example", "0.0176", R + "claim_checks.json", "json:q3_boolq.fixed_band_from_150M.band", ""),
+    ("sec:methods worked example", "SNR 8.8", RM, "SNR-selected single eval (HellaSwag gold log-prob, SNR 8.83)", ""),
+    ("sec:methods worked example", "0.033", "experiments/marin_mixture_research/data/DataDecide-eval-results/macro_avg-00000-of-00001.parquet", "",
+     "recomputed: three-seed means at 1B step 69369, C4 0.5483 minus Dolma1.6++ 0.5153"),
+    ("sec:methods prereg", "Parts 14, 16, 20, 23, 24, 26 to 29 committed plans", RM, "Protocol Part 14 and amendments 14.1 to 14.8.", "see each Part header in results.md"),
+    # Metrics
+    ("sec:metrics", "2,000 resamples", PR, "2,000 draws", ""),
+    ("sec:metrics", "width rule 0.1", R + "p28_analysis.json", "json:design.width_rule", ""),
+    # Q1
+    ("tab:q1; sec:q1", "0.822 / 0.570 / 0.819; CI -0.447 to -0.048", RM, "| 300M | 1 | 0.822 | 0.570 | CSQA accuracy, 0.819 | -0.447 to -0.048 |", ""),
+    ("tab:q1", "0.848 / 0.569 / 0.848", RM, "| 300M | 3 | 0.848 | 0.569 | CSQA accuracy, 0.848 |", ""),
+    ("tab:q1; sec:q1", "0.797 / 0.600 / 0.786; CI -0.398 to +0.030", RM, "| 150M | 1 | 0.797 | 0.600 | OpenBookQA gold log-prob, 0.786 | -0.398 to +0.030 |", ""),
+    ("tab:q1; sec:q1", "0.811 / 0.520 / 0.599 / 0.784; CI -0.338 to -0.243", RM, "| T1: OBE Easy mean BPB | 0.811 | 0.520 (SciQ, SNR 22.8) | 0.599 | MT-MBPP R, 0.784 | -0.338 to -0.243 |", ""),
+    ("tab:q1; sec:q1", "0.822 / 0.513 / 0.771; CI -0.354 to -0.265", RM, "| T2: Uncheatable BPB | 0.822 | 0.513 (BBC News, SNR 24.0) | not run | GitHub Python, 0.771 | -0.354 to -0.265 |", ""),
+    ("tab:q1", "0.776 / 0.529 / 0.665 / 0.747", RM, "| T3: half B at large, rules see half A | 0.776 | 0.529 (SciQ) | 0.665 | MT-MBPP JavaScript, 0.747 |", ""),
+    ("sec:q1", "15 of 15; 7 of 15", RM, "| OBE Easy BPB, seed-0 run at 3e18 | 15 of 15 | 7 of 15 (SciQ) |", ""),
+    ("sec:q1", "optimized for the small-scale average", RM, "The MARINER and Olmix proposals were optimized for the small-scale aggregates", ""),
+    ("sec:q1", "23 points; 13 points", RM, "the gap between the average and the highest-SNR task is 23 points with all 51 tasks and 13 without", ""),
+    ("sec:q1", "0.941; 0.510", RM, "| HellaSwag log-prob (highest SNR) | 0.570 | 0.510 | 0.941 | 0.833 |", ""),
+    ("sec:q1", "0.601", RM, "SciQ orders 0.601 (160M)", ""),
+    ("sec:q1", "0.571 (SciQ self)", RM, "SciQ at 160M picks the SciQ winner at 200M/6B in 0.571 of pairs.", ""),
+    ("sec:q1", "20,929; 0.883; 0.523", RM, "On the 20,929 clear pairs, the aggregate gets 0.883, SciQ 0.523", ""),
+    ("sec:q1", "49, 32, 17 tasks; 0.809, 0.799, 0.773", RM, "SNR≥2 (49 tasks) 0.809, SNR≥5 (32) 0.799, SNR≥8 (17) 0.773", ""),
+    ("sec:q1", "0.1 to 3.8 points", R + "claim_checks.json", "json:snr_filters.snr_ge_2.diff_from_R1",
+     "0.0012 (this key) to 0.0381 (snr_ge_8); graded PDF said 0.2"),
+    ("sec:q1", "about 30", RM, "| T1: OBE Easy mean BPB | 0.811 | 0.520", "0.811-0.520=29.1"),
+    ("sec:q1", "0.844", RM, "| Macro log-prob | 0.844 | 0.844 |", ""),
+    ("sec:q1", "18.9%; 5.3%; 13.6", RM, "observed error `18.9%` = empirical MC noise-only floor `5.3%` + `+13.6%`", ""),
+    # Q2
+    ("sec:q2", "0.05 (HumanEval 1e21)", RM, "| HumanEval bits per byte | 0.05 | 1.02 |", ""),
+    ("sec:q2", "4.1 (MMLU 0-shot log-prob 1e21)", RM, "| MMLU 0-shot gold-choice log-prob | 4.10 | 1.03 |", ""),
+    ("sec:q2", "1.64 times", R + "claim_checks.json", "json:q3_boolq.c2_150M", "derived: sqrt(2.6854)=1.639"),
+    ("sec:q2", "39% to 65%; 24% to 34%", RM, "**MMLU answers between seeds:** 39% to 65% of answers change. Correctness flips on 24% to 34% of questions.", ""),
+    ("sec:q2", "89% to 100%; 0% to 98%", RM, "is **0.892 to 1.000** on gold log-probability", "accuracy 0.000 to 0.981 same line"),
+    ("sec:q2", "0.076; 0.248", RM, "mean off-diagonal seed-shift correlation is only `0.076`", ""),
+    ("sec:q2", "96.5% to 97.2%", RM, "a median **96.5% to 97.2%** of seed variance is per-task seed shift", ""),
+    ("sec:q2", "10, 15, 9 of 45; 1, 5, 1", RM, "Paired item SEs on swarm accuracy (20 task groups): 10, 15 and 9 false calls of 45, against 1, 5 and 1 unpaired.", ""),
+    ("tab:fpr", "30.6 / 47.2; 27.8 / 81.9", RM, "300M 10-task macro: `acc` unpaired `30.6%` -> paired **`47.2%`**; `lpc` unpaired `27.8%` -> paired **`81.9%`**", ""),
+    ("tab:fpr", "13.3/84.4; 4.4/86.7; 6.7/75.6", RM, "| Llama 160M/1.2B | `trainer_seed` (init+data) | 0.00537 (0.00540) | 0.00389 | 1.38x | 0.972 | 0.051 | 0.133 (6/45) | **0.844 (38/45)** |",
+     "200M and Qwen3 rows follow"),
+    ("tab:fpr", "27/73; 0/64; 18/45", RM, "| `gsm8k/bpb` | 0.990 (0.981) | 0.27 (3/11) | **0.73 (8/11)** |", "hellaswag/arc rows follow"),
+    # Q3
+    ("sec:q3", "22 of 72; 1 of 72", RM, "from `22/72 = 30.6%` (unpaired item SE) to `1/72 = 1.4%`", ""),
+    ("sec:q3", "0.919 / 0.886 / 0.852; 0.61 / 0.75 / 0.89", RM, "| Unpaired item-SE rule | 0.75 | 0.886 |", "rows at results.md 86-88"),
+    ("sec:q3", "c^2 2.69 to 0.98 without BoolQ", R + "claim_checks.json", "json:q3_boolq.c2_150M_without_boolq", "post hoc review check"),
+    ("sec:q3", "4 false calls of 72 instead of 22", R + "claim_checks.json", "json:q3_boolq.unpaired_false_calls_without_boolq", ""),
+    ("sec:q3", "4 of 20; 11 of 20; 5 of 20", RM, "| 1B | 4 of 20 | 11 of 20 | 13 of 20 |", "750M row: 5 of 20"),
+    ("sec:q3", "2.8 points to 0.26", RM, "observed seed SD instead fell from 2.8 points at 1e21 to 0.26 points at 1e22", ""),
+    ("sec:q3", "6e20 fit range", RM, "were fitted strictly on `3e18`..`6e20`", ""),
+    ("sec:q3", "-333.4; 76.9; 75.1; -33.0; 79.5; 85.3", RM, "summed LL across all 8 cells: **F1 `-333.4`**", ""),
+    ("sec:q3", "0.00109 vs 0.03071", RM, "predicting SD `0.00109` vs observed `0.03071`", ""),
+    ("sec:q3", "7 of 7 (p=0.016); 6 of 7 (p=0.125)", RM, "7 of 7 mixed rungs for Paloma-14 (sign-test two-sided p = 0.016)", ""),
+    ("sec:q3", "0.00343; 0.00241; 50.6%", RM, "50.6% of apparent 3-seed variance is run-to-run drift (`0.00343` mixed vs `0.00241`", ""),
+    ("sec:q3", "code difference recorded only at 1e21", RM, "a code difference between the February and September runs is recorded only at 1e21", ""),
+    # Q4
+    ("sec:q4", "1.09%; 7.13%; 3.99%; 55%", RM, "reduces within-scale 300M-mean error from `7.13%` to **`1.09%`**", "3.99%: k=2 line"),
+    ("sec:q4", "-0.0038 to +0.0312", RM, "`MDP - k=2`: `[-0.0038, +0.0312]`", ""),
+    ("sec:q4", "2.93; about 2%", RM, "requires `2.93` seeds/recipe (~2% saving)", ""),
+    # Q6
+    ("sec:q6", "72 models; 512 wide; 8 layers", PR, "`d_model=512`, `n_layers=8`", ""),
+    ("sec:q6", "400M tokens", SN + "ledger/runs_part7.csv", "400031744", "total_tokens column for phase 7A"),
+    ("sec:q6", "6.5%; 36.5%; 57.0%; SD 0.01035", RM, "`total SD = 0.01035`):** `init` main effect = `6.5%`", ""),
+    ("sec:q6", "95% interval 27% to 98%", R + "claim_checks.json", "json:q6.interaction_share_ci95", "[0.273, 0.978]"),
+    ("sec:q6", "31%; 20%; 49%", RM, "the point estimates reverse (`init 31.0%`, `data 20.0%`, `inter 49.0%`", ""),
+    ("sec:q6", "57%; 49%; 66%", RM, "(`57.0%` Paloma-16, `49.0%` in-domain Paloma, `66.0%` median across all 16 Paloma subsets)", ""),
+    ("sec:q6", "7 of 12", RM, "`7/12` (`58.3%`) cross `+-0.005` two-sided", ""),
+    ("sec:q6", "0.0088 (6 df); 0.0078", RM, "`pooled_hw_SD = 0.00879` (6-df", "interaction SD 0.00782 same line"),
+    ("sec:q6", "90 more runs", SN + "ledger/runs_part7.csv", "7B50", "90 rows with phase 7B50"),
+    ("sec:q6", "2.0 and 2.9 (20 pairs)", RM, "| **Slot-Coupled `45/55`** (`122/128` slots identical) | 20 |", "VRF 2.03x Paloma-16, 2.94x OBE Easy"),
+    ("sec:q6", "37%/18%; 47%/64%; 16%/18%", RM, "data seed 37% and 18%, trainer seed 47% and 64%, residual", ""),
+    ("sec:q6", "4 data seeds by 2 trainer seeds", RM, "two mixtures, each run at 4 data seeds by 2 trainer seeds", ""),
+    # Q5
+    ("sec:q5", "-0.453 (-0.657 to -0.208)", RM, "| 300M, 1 seed (primary) | 0.822 | 0.844 | **0.370** | -0.453 [-0.657, -0.208] |", ""),
+    ("sec:q5; tab:q5", "0.571; 0.714; -0.143 (-0.242 to -0.040); 48 mixtures", RM, "| Uncheatable BPB (macro of 7) | 0.571 | -0.143 [-0.242, -0.040] |",
+     "repo reports BPB minus accuracy; table flips sign to +0.143 (0.040, 0.242)"),
+    ("sec:q5", "48 mixtures (1,128 pairs)", RM, "**48 mixtures (1,128 pairs)**", ""),
+    ("sec:q5", "same 20 task groups", RM, "The preregistered 0.71 against 0.57 used the same tasks as predictor and target.", ""),
+    ("sec:q5", "15 recipes; 0.629; 0.667", RM, "On the other 15 recipes (DCLM, Falcon, FineWeb) the two rules are close at 300M with one seed (perplexity 0.629, accuracy 0.667)", ""),
+    ("sec:q5; tab:q5", "0.62; 0.55; +0.06 (-0.01 to 0.15)", R + "transfer_checks.json", "json:q5_disjoint_tasks.ci95",
+     "accuracy_other_half 0.616, uncheatable 0.553, diff 0.0635, ci95 [-0.0145, 0.1495]; results.md line 503 rounds the lower end to -0.02"),
+    ("sec:q5", "14 task groups; all splits", R + "p28_analysis.json", "json:design.splits_ordered", "3432 splits of 14 groups"),
+    ("tab:q5; sec:q5", "Part 24: 179; 15,931 pairs", R + "p24_analysis.json", "json:final.pairs", "mixtures key = 179"),
+    ("tab:q5; sec:q5", "Part 24: 0.615", R + "p24_analysis.json", "json:final.A_vs_qwen3_accuracy_half_b.accuracy_half_a.A", ""),
+    ("tab:q5; sec:q5", "Part 24: 0.639", R + "p24_analysis.json", "json:final.A_vs_qwen3_accuracy_half_b.uncheatable_bpb.A", ""),
+    ("tab:q5; sec:q5", "Part 24: (-0.066, 0.014)", R + "p24_analysis.json", "json:final.D_primary.ci95", ""),
+    ("tab:q5", "Part 24: skill BPB 0.670", R + "p24_analysis.json", "json:final.A_vs_qwen3_accuracy_half_b.skill_bpb_half_a.A", ""),
+    ("tab:q5; sec:q5", "Part 24: -0.055 (-0.079, -0.031)", R + "p24_analysis.json", "json:final.D_same_skill.D", ""),
+    ("sec:q5", "Part 24 post hoc: +0.046 (0.001 to 0.088)", RM, "Weighting the 14 groups equally flips D against Uncheatable from -0.024 to +0.046 (0.001 to 0.088)", "post hoc"),
+    ("sec:q5", "Part 24 post hoc: -0.170 to +0.121", RM, "widens the primary 95% interval to -0.170 to +0.121", "post hoc"),
+    ("sec:q5", "five basic_skills units", RM, "where `basic` carries 5 units", ""),
+    ("tab:q5; sec:q5", "Part 28: 188 mixtures", R + "p28_analysis.json", "json:final.mixtures", ""),
+    ("tab:q5; sec:q5", "Part 28: 0.531", R + "p28_analysis.json", "json:final.A_vs_llama200_accuracy_half_b.qwen3_accuracy_half_a.A", ""),
+    ("tab:q5; sec:q5", "Part 28: 0.534", R + "p28_analysis.json", "json:final.A_vs_llama200_accuracy_half_b.qwen3_uncheatable_bpb.A", ""),
+    ("tab:q5; sec:q5", "Part 28: (-0.041, 0.039)", R + "p28_analysis.json", "json:final.D_primary.ci95", ""),
+    ("sec:q5", "Part 28: both A intervals include 0.5", RM, "Both A intervals include 0.5", ""),
+    ("sec:q5", "Part 28: own half 0.672", R + "p28_analysis.json", "json:final.A_vs_llama200_accuracy_half_b.llama200_own_half_a.A", ""),
+    ("tab:q5; sec:q5", "Part 28: skill BPB 0.509", R + "p28_analysis.json", "json:final.A_vs_llama200_accuracy_half_b.qwen3_skill_bpb_half_a.A", ""),
+    ("tab:q5; sec:q5", "Part 28: +0.022 (0.0005, 0.043)", R + "p28_analysis.json", "json:final.D_same_skill.D", "label 'accuracy ranks better'"),
+    ("sec:q5", "Part 28: 13 of 40 bootstrap seeds", RM, "its lower end is at or below 0 in 13 of 40 bootstrap seeds", "post hoc"),
+    ("sec:q5", "Part 28 same-skill opposite sign from Part 24; neither supports a claim", RM, "The same-skill and same-task BPB rows have the opposite sign from Part 24; neither supports a claim.", ""),
+    ("tab:q5; sec:q5", "Part 29: 238 mixtures", R + "p29_older_swarm.json", "json:final.mixtures", ""),
+    ("tab:q5; sec:q5", "Part 29: 0.542", R + "p29_older_swarm.json", "json:final.A_vs_target_accuracy_half_b.accuracy_half_a.A", ""),
+    ("tab:q5; sec:q5", "Part 29: 0.495", R + "p29_older_swarm.json", "json:final.A_vs_target_accuracy_half_b.uncheatable_bpb.A", ""),
+    ("tab:q5; sec:q5", "Part 29: (0.008, 0.082)", R + "p29_older_swarm.json", "json:final.D_primary.ci95", ""),
+    ("tab:q5", "Part 29: skill BPB 0.557; -0.015 (-0.043, 0.012)", R + "p29_older_swarm.json", "json:final.D_same_skill.D", ""),
+    ("sec:q5", "Part 29: own halves 0.569", R + "p29_older_swarm.json", "json:ceilings.practical_ceiling_target_own_half_a.A", ""),
+    ("sec:q5", "Part 29 without SciQ: 0.007 (-0.031 to 0.044)", RM, "without SciQ, D = 0.007 (-0.031 to 0.044)", "post hoc"),
+    ("sec:q5", "Part 29 counts against Part 24 only if Part 28 also gives accuracy ranks better", RM, "The prereg lets this result count against it only if Part 28", ""),
+    ("sec:q5", "0.688; 0.678; 0.701", RM, "accuracy on 10 random units ranks accuracy on the other 10 at 0.688", ""),
+    ("sec:q5", "7.2e18 FLOPs", RM, "the target is Llama 200M/6B accuracy (7.2e18 FLOPs, 6B tokens)", ""),
+    ("sec:q5", "at most about 0.89; 0.98 to 0.99", RM, "Approximate noise ceilings from the ten repeats", "accuracy 0.894, Uncheatable 0.986, OBE Easy 0.972; noisy gaps 0.86 and 0.98"),
+    ("sec:q5", "0.66 to 0.74; 0.35", RM, "Uncheatable agrees with accuracy on 0.660 of pairs for Llama 200M/6B", "0.737 Qwen3 same line; DataDecide 0.351 at results.md line 404"),
+    ("sec:q5", "39 deletions; 4; Spearman 0.04 p=0.82", RM, "39 deletions against 11 baselines. Uncheatable Spearman +0.04 (p = 0.82)", ""),
+    ("sec:q5", "0.33 vs 0.26; r=0.44 (0.31 to 0.56)", RM, "accuracy macro 0.329 against 0.257 at chance", ""),
+    # Later results
+    ("sec:public", "0.0009 (27 df) at 8.6e18", RM, "| 3 x 10 | 0.0009 (27) | 0.0007 to 0.0012 |", ""),
+    ("sec:public", "0.0014 (4 df) at 1.0e19", RM, "| 2 x 3 | 0.0014 (4) | 0.0008 to 0.0040 |", ""),
+    ("sec:public", "0.0014 (10 df) at 4.7e19", RM, "| 5 x 3 | 0.0014 (10) | 0.0010 to 0.0025 |", ""),
+    ("sec:public", "0.0008 (5 df)", RM, "| 5 x 2 | 0.0008 (5) | 0.0005 to 0.0019 |", ""),
+    ("sec:public", "0.00045", RM, "Dropless Uncheatable seed SD 0.00045", ""),
+    ("sec:public", "5 to 17 seeds; 2 to 4", RM, "a 0.002 Uncheatable gap needs about 5 to 17 seeds per arm (80% power, two-sided 0.05) and a 0.005 gap needs 2 to 4", ""),
+    ("sec:public", "3.2 to 4.3 times; 3 to 6 times the seeds", RM, "there the SD ratio is 3.2 (ladder), 3.6 (`validation_3e18`, Part 27) and 4.3 (swarm repeats)", ""),
+    ("sec:public", "8 to 15 seed SDs", RM, "about 8 to 15 seed SDs", ""),
+    ("sec:public", "0.0027 (d512, 15 runs); 0.0007 (d1024, 3 runs)", RM, "| `dbelay-main-d512-control` | 15 | 9.4e16 | 0.0027 | 0.0071 |", ""),
+    ("sec:public", "0.0037 vs 0.0056", RM, "the same-seed rerun SD is 0.0037, about two thirds of the seed SD", "seed SD 0.0056 same paragraph"),
+    ("sec:public", "7 of 7", RM, "7 of 7 same-seed pairs in one region have identical final metrics", ""),
+    ("sec:public", "no 3+ seeds at 2e19 to 3e19", RM, "Not in the two scanned projects (`marin`, `marin_moe`): 3 or more seeds of one mixture at 2e19 to 3e19", ""),
+    ("sec:mariner", "median TV 0.063; 0.079; 94%", RM, "| TV to Calvin's proposal, median | 0.063 | 0.079 |", ""),
+    ("sec:mariner", "0.33 to 0.40", RM, "| For scale: TV Calvin's proposal to Olmix | 0.33 | 0.40 |", ""),
+    ("sec:mariner", "1.09 (0.85 to 1.35)", RM, "| Cross-regret Q95 | 0.00095 (1.09 SD; 95% CI 0.85 to 1.35 SD)", ""),
+    ("sec:mariner", "0.72; 0.45 to 0.67", RM, "Read the two designs as a range: 0.72 to 1.09 SD on Uncheatable (0.0006 to 0.0009 BPB) and 0.45 to 0.67 SD on OBE Easy", ""),
+    ("sec:mariner", "about half from arxiv_computer_science boundary rule", RM, "About half of that shift comes from one boundary rule.", ""),
+    ("sec:mariner", "0.00114; 0.00412; 77 df", RM, "| Uncheatable BPB | 0.00114 | 0.00098 to 0.00135 | 77 |", ""),
+    ("sec:mariner", "27 of 27; 29 of 30; 10 of 18; 24 of 29; 0.004; 0.015", RM, "MARINER's released proposal has lower BPB than all 27 trained baseline arms on Uncheatable and 29 of 30 on OBE Easy", ""),
+    ("sec:mariner", "0.00104 and 0.0036", RM, "Data seed alone gives about the same SD (0.00104 and 0.0036, 47 df", ""),
+    ("sec:mariner", "0.00076 and 0.0026", RM, "The SD of one run under that change is 0.00076 and 0.0026", ""),
+    ("sec:hinted", "2.13 (F 1.11 to 3.62)", RM, "| 0.7 | 76.2% | 4.5 points | 2.1 points | 2.13 (1.20 to 4.90) | yes |", "F interval 1.11 to 3.62 at results.md line 490"),
+    ("sec:hinted", "1.08", RM, "ratio 1.08 (F interval 0.56 to 1.83", ""),
+    ("sec:hinted", "0.518; 0.689; D -0.172 (-0.279 to -0.073)", RM, "160M hinted strict accuracy ranks the M accuracy macro (T) at 0.518", ""),
+    ("sec:hinted", "59%; 3.3%", RM, "Problem identity explains 59% of per-problem accuracy variance, the run 3.3%.", ""),
+    ("sec:hinted", "0.21 (0.17 to 0.22)", RM, "error minus ensemble error = 0.21 (95% interval 0.17 to 0.22", ""),
+    ("sec:hinted", "1.4%; 5 to 15 points", RM, "the three-seed SD is 5 to 15 points from 9e18 to 6e20", "1.4% mean at 3e18 in the table above"),
+    ("sec:port", "within 0.00035", RM, "every set is within 0.00035", ""),
+    ("sec:port", "+0.0074; 8 runs; about 7 SDs; 0.0021", RM, "ended 0.0074 BPB above the mean of Calvin's 8 arm-C runs. The fail band starts at 0.0021", ""),
+    # Error analysis
+    ("sec:error", "92 of 276; 90 of 92", R + "error_analysis.json", "json:datadecide.k1_all3seeds_snr_wrong_agg_right_count", "90: k1_failures_hellaswag_self_consistent"),
+    ("sec:error", "0.0743", R + "error_analysis.json", "json:datadecide.top_10_failure_pairs.0.1b_macro_gap", ""),
+    ("sec:error", "67.7%; 12.0%", RM, "`boolq` carries 67.7% of 10-task macro accuracy seed variance (`openbookqa` adds 12.0%", ""),
+    ("sec:error", "53.2%; 25.7%", RM, "`ptb` carries 53.2% of Paloma-16 variance", ""),
+    ("sec:error", "0.49 vs 0.40", RM, "flips at 1e22 with probability 0.49, against 0.40", ""),
+    ("sec:error", "4.10 to 1.03; p about 0.12", RM, "the Delphi MMLU 0-shot log-prob ratio change (4.1 to 1.0) has p about 0.12", ""),
+    ("sec:future", "7.2e18 FLOPs", RM, "Llama 200M/6B (7.24e18)", ""),
+    # Appendix
+    ("tab:compute", "4.36 h; $19.14", LEDGER, "json:pods.1.gpu_usd", "gpu_hours 4.3603"),
+    ("tab:compute", "2.54 h; $11.16", LEDGER, "json:pods.3.gpu_usd", ""),
+    ("tab:compute", "21.70 h; $95.26", LEDGER, "json:pods.4.gpu_usd", ""),
+    ("tab:compute", "175.38 h; $769.91", LEDGER, "json:pods.6.gpu_usd", "sum of pods 6 and 7: 82.2106+93.1678 h, 360.9043+409.0066 USD"),
+    ("tab:compute", "21.83 h; $95.81", LEDGER, "json:pods.5.gpu_usd", ""),
+    ("tab:compute", "about 98 h; about $432", LEDGER, "json:part9_second_allocation.gpu_usd_approx", "h100_hours_approx 98.3"),
+    ("tab:compute", "about $135", LEDGER, "json:dec8_hinted_detour.total_usd_approx", ""),
+    ("tab:compute", "79.57 h; $349.30", LEDGER, "json:mission_allocation_dec9.part24.gpu_usd", "pod_hours_billed 79.567"),
+    ("tab:compute", "$36.82", LEDGER, "json:mission_allocation_dec9.part23.gpu_usd", ""),
+    ("tab:compute", "78.16 h; $343.12", LEDGER, "json:mission_allocation_dec9.part28.gpu_usd", ""),
+    ("app:weighting", "0.831; +0.012 to +0.030; +0.9; -4.3", RM, "z-score equal `0.831` (+2.0 pp, CI `[+0.012, +0.030]`)", "SNR-weighted 0.768 = -4.3"),
+    ("app:weighting", "0.837; 0.798; 0.828", RM, "equal-51 `0.837` beats raw inv-var (`0.798`", ""),
+    ("app:weighting", "84%; 0.844 to 0.638", RM, "raw inv-var log-prob collapses to `0.638`", "84.3% weight on HellaSwag"),
+    ("tab:noise", "0.00213 (0.00151, 0.00362); 0.049; 3; 18", R + "noise_table.json", "json:rows.2.seed_sd", ""),
+    ("tab:noise", "0.00158 (0.00112, 0.00269); 0.013; 2; 10", R + "noise_table.json", "json:rows.3.seed_sd", ""),
+    ("tab:noise", "0.00540; 0.397; 19; 115", R + "noise_table.json", "json:rows.9.seed_sd", ""),
+    ("tab:noise", "0.00351; 0.343; 8; 49", R + "noise_table.json", "json:rows.10.seed_sd", ""),
+    ("tab:noise", "0.00377; 0.354; 9; 56", R + "noise_table.json", "json:rows.11.seed_sd", ""),
+    ("tab:noise", "0.00114; 0.108; 1; 6", R + "noise_table.json", "json:rows.12.seed_sd", ""),
+    ("tab:noise", "0.0016; 0.0013 (Belay, as reported)", "https://github.com/marin-community/marin/issues/9514#issuecomment-6148216908", "",
+     "source table 'Noise SD of a 2-seed paired Delta'; noise_table.json rows 0-1 treat 0.00158 as per-seed SD"),
+    # Added after coverage check
+    ("sec:intro", "1.3 times params; 5 times tokens; half peak LR", PR, "a size step of 1.3 times the parameters and 5 times the tokens",
+     "LR 0.02 vs 0.01 and 157M/201M, 1.2B/6B tokens: protocol.md lines 112-113"),
+    ("sec:intro; sec:data", "160M/1.2B; 200M/6B; 360M/1.6B", PR, "- **Small rung.** `swarm_llama_160m_1p2b`: 157M parameters", ""),
+    ("sec:intro", "Belay threshold 0.005", "https://github.com/marin-community/marin/issues/9451", "", "cited source (marin2026belay); carried from graded PDF"),
+    ("sec:intro; sec:future", "Data Belay 1% floor; three seeds per arm", "https://github.com/marin-community/marin/issues/11582", "", "cited source (marin2026databelay); carried from graded PDF"),
+    ("sec:related", "DataDecide 25 corpora", "arXiv:2504.11393", "", "cited paper; carried from graded PDF"),
+    ("sec:methods", "1.96", PR, "1.96", "two-sided 95% normal quantile"),
+    ("sec:data", "revisions 23f3b2e; 836a894", PR, "revision `23f3b2e`", "mariner-data revision 836a894 in README/protocol"),
+    ("sec:q5", "0.370", RM, "| 300M, 1 seed (primary) | 0.822 | 0.844 | **0.370** |", ""),
+    ("sec:public", "0.001 to 0.002; 0.002 gap; 80% power", RM, "a 0.002 Uncheatable gap needs about 5 to 17 seeds per arm (80% power, two-sided 0.05)", ""),
+    ("sec:hinted", "hint level 0.7", RM, "| 0.7 | 76.2% | 4.5 points | 2.1 points | 2.13 (1.20 to 4.90) | yes |", ""),
+    ("tab:noise", "CI (0.00371, 0.00986)", R + "noise_table.json", "json:rows.9.sd_ci95", ""),
+    ("tab:noise", "CI (0.00241, 0.00640)", R + "noise_table.json", "json:rows.10.sd_ci95", ""),
+    ("tab:noise", "CI (0.00259, 0.00689)", R + "noise_table.json", "json:rows.11.sd_ci95", ""),
+    ("tab:noise", "CI (0.00078, 0.00208)", R + "noise_table.json", "json:rows.12.sd_ci95", ""),
+    ("tab:noise", "bars 0.005 Paloma; 0.002 swarms; power 0.80", R + "noise_table.json", "json:rows.9.bar", ""),
+    ("tab:compute", "setup pods $0.35; disk $7.69", LEDGER, "json:totals.disk_usd", "pods 0 and 2: 0.103+0.2457 USD"),
+    ("app:otherparts", "Part 15: 0.78 to 0.94; 0.70 to 0.91; 0.61 to 0.87; 0.92 to 0.98", RM, "- Same-family BPB decision accuracy: S to M 0.78 to 0.94, S to L 0.70 to 0.91, M to L 0.61 to 0.87", ""),
+    ("app:otherparts", "Part 15: 0.11 to 0.23; 0.73; 0.43 to 0.53; 0.61", RM, "a family's own BPB beats the OBE Easy aggregate by 0.11 to 0.23", ""),
+    ("app:otherparts", "Part 20B: 0.026 vs 0.035", RM, "Two-stage forecast 0.026 against observed 0.035", ""),
+    ("app:otherparts", "Part 20B: 0.18 vs 0.377; 0.039; 0.044; 0.056", RM, "Two-stage forecast 0.18 against observed 0.377", ""),
+    ("app:otherparts", "Part 21 dropped; Part 22 held", SN + "README.md", "Part 21 dropped, Part 22 held", ""),
+    ("app:otherparts", "Part 22 four seeds at 2e19", PR, "## Part 22: four full seeds of one Calvin ladder mixture at 2e19 (GPU)", ""),
+    ("sec:p30", "300-step pilot; 160M preset; one H100", R + "p30_pilot.json", "json:what", ""),
+    ("sec:p30", "130k tok/s deterministic", R + "p30_pilot.json", "json:runs.pilot_det_mb16.tok_per_s_steps_200_300", "129,774 at steps 200 to 300"),
+    ("sec:p30", "238k tok/s torch.compile, micro-batch 32", R + "p30_pilot.json", "json:runs.pilot_compile_mb32.tok_per_s_steps_200_300", "238,313 at steps 200 to 300"),
+    ("sec:p30", "9.08B tokens at 6ND", R + "p30_pilot.json", "json:tokens_1e19", "9,084,906,578"),
+    ("sec:p30", "N = 183.5M, tied embeddings", R + "p30_pilot.json", "json:total_params", "183,454,464; param_note says tied"),
+    ("sec:p30", "10.6 H100-hours", R + "p30_pilot.json", "json:best_h100_hours", ""),
+    ("sec:p30", "about $186 for 4 seeds", R + "p30_pilot.json", "json:cost_4_seeds_secure_usd", ""),
+    ("sec:p30", "8 H100-hour gate; not passed", R + "p30_pilot.json", "json:gate_h100_hours",
+     "gate_passed=false; 'set before the pilot' from the team lead's message, not a repo file"),
+    ("sec:p9cl", "preregistered", PR, "## Part 9C-L: single-bucket deletions on the Llama swarms", "prereg/p9cl.md"),
+]
+
+
+NUM = re.compile(r"(?<![A-Za-z_])[-+]?\d[\d,]*(?:\.\d+)?")
+
+
+def nums(text):
+    out = set()
+    for t in NUM.findall(text.replace("$", " ")):
+        t = t.replace(",", "").lstrip("+-")
+        if t:
+            out.add(t.rstrip(".") if "." in t else t)
+    return out
+
+
+def matches(val, tokens):
+    if isinstance(val, list):
+        return any(matches(v, tokens) for v in val)
+    if not isinstance(val, (int, float)):
+        return any(str(val).lower() in t.lower() for t in tokens)
+    for t in tokens:
+        if not re.fullmatch(r"\d+(\.\d+)?", t):
+            continue
+        dec = len(t.split(".")[1]) if "." in t else 0
+        for v in (abs(val), abs(val) * 100):
+            if abs(round(v, dec) - float(t)) < 1e-9 or abs(v - float(t)) <= 0.5 * 10 ** -dec + 1e-12:
+                return True
+    return False
+
+
+def coverage(rows):
+    tex = (ROOT / "report" / "main.tex").read_text()
+    body = tex[tex.index("\\begin{document}"):]
+    body = re.sub(r"(?m)%.*$", "", body)
+    body = re.sub(r"\\(label|ref|cite[tp]?|citealt|includegraphics|url|section|subsection)"
+                  r"(\[[^\]]*\])?\{[^}]*\}", " ", body)
+    body = re.sub(r"\\(vskip|hskip|setlength\{[^}]*\})\s*-?[\d.]+(in|pt|em)?", " ", body)
+    body = re.sub(r"\[(width|height)=[^\]]*\]", " ", body)
+    body = re.sub(r"\d+(\.\d+)?\\(columnwidth|textwidth)", " ", body)
+    have = set()
+    for r in rows:
+        have |= nums(r[1]) | nums(r[4])
+    skip = {str(i) for i in range(0, 31)} | {"2026", "2025", "2024", "2023", "2021", "2020", "100"}
+    miss = sorted(nums(body) - have - skip, key=lambda x: float(x))
+    return miss
+
+
+def get(obj, path):
+    for part in path.split("."):
+        obj = obj[int(part)] if isinstance(obj, list) else obj[part]
+    return obj
+
+
+def main():
+    rows, errors, warns = [], [], []
+    cache = {}
+    for loc, num, src, anchor, note in C:
+        where = ""
+        if src and not src.startswith("http") and anchor:
+            p = ROOT / src
+            if anchor.startswith("json:"):
+                data = cache.setdefault(src, json.loads(p.read_text()))
+                try:
+                    val = get(data, anchor[5:])
+                    where = anchor[5:]
+                    note = (note + "; " if note else "") + f"value={val}"
+                    if not matches(val, nums(num) | {num}):
+                        warns.append(f"{loc}: {anchor[5:]}={val} vs '{num}'")
+                except (KeyError, IndexError) as e:
+                    errors.append(f"{loc}: key {anchor} missing in {src}: {e}")
+            else:
+                lines = cache.setdefault(src, p.read_text().splitlines())
+                hits = [i + 1 for i, line in enumerate(lines) if anchor in line]
+                if not hits:
+                    errors.append(f"{loc}: anchor not found in {src}: {anchor[:70]}")
+                where = f"line {hits[0]}" if hits else "NOT FOUND"
+        rows.append((loc, num, src or "(none)", where or anchor or "", note))
+    out = ROOT / "report" / "claims.tsv"
+    with out.open("w", newline="") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["location", "number_as_written", "source_file", "source_line_or_json_key", "note"])
+        w.writerows(rows)
+    print(f"wrote {out} with {len(rows)} rows")
+    if warns:
+        print("JSON value warnings (review by hand):")
+        print("\n".join("  " + w for w in warns))
+    miss = coverage(rows)
+    print(f"numbers in main.tex with no ledger row ({len(miss)}): {' '.join(miss)}")
+    if errors:
+        print("\n".join(errors))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
