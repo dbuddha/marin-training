@@ -167,11 +167,11 @@ uv run --extra hub hf download dbuddha/mariner-data --repo-type dataset \
   --revision f403a1bd28054cf26f178c587eb018461075921f \
   --local-dir experiments/marin_mixture_research/data/mariner-data
 uv run --extra hub hf download dbuddha/marin-seed-noise-evals --repo-type dataset \
-  --revision eabe6d32d3ecaf11084afb2e5023ba107dc5651e \
+  --revision 89985faa3735c860a56eb2501b7f1c5f96fc036c \
   --local-dir experiments/marin_mixture_research/data/marin-seed-noise-evals
 ```
 
-The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 33 MB and `marin-seed-noise-evals` is 3.3 GB. With these three, the swarm, Delphi and Q6 analyses run.
+The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 33 MB and `marin-seed-noise-evals` is 3.6 GB. With these three, the swarm, Delphi and Q6 analyses run.
 
 Three inputs are separate:
 
@@ -223,7 +223,7 @@ Then open http://127.0.0.1:8710/. The arrow keys step through each slide's build
 
 | Repository | Revision | Size | What it holds |
 |---|---|---|---|
-| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | `eabe6d32d3ec` | 3.3 GB | per-question eval outputs for Q2, Q5 and Q6 (`part9_ppl_vs_acc/` is Q5) |
+| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | `89985faa3735` | 3.6 GB | per-question eval outputs for Q2, Q5 and Q6 (`part9_ppl_vs_acc/` and `part9_llama_deletions/` are Q5) |
 | [dbuddha/marin-seed-noise-part7-ckpts](https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts) | `e4a2a411a016` | 36.8 GB | 167 BF16 checkpoints of the Q6 models |
 | [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | `f403a1bd2805` | 0.03 GB | mirror of `Calvin-Xu/mariner-data` (Apache-2.0) |
 | [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats) | `040127c2ae7b` | 29.2 GB | mirror of 30 seed-repeat swarm models (Apache-2.0) |

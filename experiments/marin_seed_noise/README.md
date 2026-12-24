@@ -51,7 +51,7 @@ uv run --extra wandb python experiments/marin_seed_noise/export_to_wandb.py --pr
 
 | Repo | Type | Pinned Commit | Size | Contents |
 |---|---|---|---:|---|
-| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | Dataset | `eabe6d32d3ec` | 3.3 GB | 688 compact per-question eval JSONs (Parts 4 to 7) plus 609 Part 9 outputs in `part9_ppl_vs_acc/`, Part 7 trajectories, and sketches |
+| [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | Dataset | `89985faa3735` | 3.6 GB | 688 compact per-question eval JSONs (Parts 4 to 7) plus 609 Part 9 outputs in `part9_ppl_vs_acc/` and 79 Part 9C-L outputs in `part9_llama_deletions/`, Part 7 trajectories, and sketches |
 | [dbuddha/marin-seed-noise-part7-ckpts](https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts) | Model | `e4a2a411a016` | 36.84 GB | 167 BF16 Llama checkpoints (`model.safetensors` + `config.json`) |
 | [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | Dataset | `f403a1bd2805` | 0.03 GB | Apache-2.0 mirror of `Calvin-Xu/mariner-data@836a894770` (all swarm, `heldout`, `validation_3e18`, `ladder`, and `ladder_accuracy` CSVs match the Dec 18 `b8235fea` / arXiv `2612.28402` release) |
 | [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats) | Model | `040127c2ae7b` | 29.2 GB | Apache-2.0 mirror of 30 `Calvin-Xu/mariner-swarm-*` proportional repeats |
