@@ -66,7 +66,7 @@ All scripts and results are in `experiments/marin_seed_noise/`. In `protocol.md`
 
 ## How this relates to Marin
 
-Checked on December 20, 2026 against public sources. This is an independent course and follow-up project, not Marin policy.
+Checked on December 24, 2026 against public sources. This is an independent course and follow-up project, not Marin policy.
 
 | Work | What I used | What I did not do |
 |---|---|---|
@@ -75,7 +75,7 @@ Checked on December 20, 2026 against public sources. This is an independent cour
 | [DataDecide](https://arxiv.org/abs/2504.11393) | Per-question eval instances, eval results and perplexity results for 24 recipes | Train DataDecide models or reproduce the paper's scaling-law baselines. The paper already studies likelihood proxies and ranking from one small size |
 | [Paloma](https://arxiv.org/abs/2312.10523) | Raw `allenai/paloma` data and the Paloma-16 values in W&B | Match Marin's loader on every subset: my rescoring used `--no-reset-doc-attn`, and only 4 long-document subsets matched |
 | [Delphi seed repeats](https://github.com/marin-community/marin/blob/main/docs/reproducibility/delphi-seed-repeats.md) | Checkpoints and W&B runs | Separate initialization from data order there: one trainer seed sets both |
-| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/blob/main/experiments/data_belay/README.md) | CPU audit of the Belay v1 registry (`898b3c02`, Dec 7, 311 YAMLs) and public W&B Data Belay control scan (`data_belay_seeds.py`). Note open Dec 14 to 18 Data Belay PRs ([#13423](https://github.com/marin-community/marin/pull/13423) GB200 hardware-matched controls, [#13432](https://github.com/marin-community/marin/pull/13432) last-step judge, [#13658](https://github.com/marin-community/marin/pull/13658) GitHub code group) and Belay's move to hero ([#13705](https://github.com/marin-community/marin/issues/13705)) and NVFP4 ([#13695](https://github.com/marin-community/marin/issues/13695)) | Run either loop. Data Belay already compares candidates against shared control seeds |
+| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/blob/main/experiments/data_belay/README.md) | CPU audit of the Belay v1 registry (`898b3c02`, Dec 7, 311 YAMLs) and public W&B Data Belay control scan (`data_belay_seeds.py`). Note open Dec 14 to 18 Data Belay PRs ([#13423](https://github.com/marin-community/marin/pull/13423) GB200 hardware-matched controls, [#13432](https://github.com/marin-community/marin/pull/13432) last-step judge, [#13658](https://github.com/marin-community/marin/pull/13658) GitHub code group) and a four-run, one-seed Mochi against Belay comparison at d2048 ([#13705](https://github.com/marin-community/marin/issues/13705)) and NVFP4 ([#13695](https://github.com/marin-community/marin/issues/13695)) | Run either loop. Data Belay already compares candidates against shared control seeds |
 | Marin's [eval policy](https://github.com/marin-community/marin/issues/10197), with [changes proposed](https://github.com/marin-community/marin/issues/12156) | The idea of calling a tie from item standard errors | Test that policy. It compares fixed post-trained checkpoints for release, where item error bars can be the right ones. My false calls are about retrained recipes |
 
 ## Repository layout
