@@ -134,7 +134,7 @@ for g in belay["groups"]:
     if g["group"].endswith("-rno"):
         continue
     for k, m in BM.items():
-        full.append(row(f"{fam} {g['group']}", "full seed", g["flops"], m, values=g["metrics"][k]["values"], note="MoE; eval/ keys are dropless at expert axis 1"))
+        full.append(row(f"{fam} {g['group']}", "full seed", g["flops"], m, values=g["metrics"][k]["values"], note="dense (dense_mlp true); eval/ keys drop no tokens"))
 for r in belay["same_seed_reruns"]:
     for k, m in BM.items():
         rerun.append(row("Data Belay vanilla d512, same seed us-east against rno", "same-seed rerun", 9.03e16, m, sd=r[k]["rerun_sd"], df=len(r[k]["diffs"]), n=2 * len(r[k]["diffs"]),

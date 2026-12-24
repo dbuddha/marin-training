@@ -59,7 +59,7 @@ allruns = {p: r for p, r in allruns.items() if r}
 out = {"source": f"W&B {ENTITY}, projects searched: {projects}", "belay_data_project_public": "belay-data" in projects,
        "projects_with_dbelay": {p: len(r) for p, r in allruns.items()},
        "states": {p: dict(collections.Counter(x["state"] for x in r)) for p, r in allruns.items()}, "groups": [], "same_seed_reruns": [], "rungs": {},
-       "metric_note": "Data Belay runs have expert_axis_size 1. In experiments/grug/fast_track/train.py the dropless evaluator runs only when mesh.shape['expert'] > 1 and then logs under 'eval'; at expert size 1 grug_moe falls back to the local scatter/sonic path, which drops no tokens. So eval_dropless/ is never logged and eval/ is already dropless here. The Data Belay README names eval/ keys as its metrics."}
+       "metric_note": "Data Belay control runs set model.dense_mlp true: each block has one dense SwiGLU MLP, and the num_experts fields in the config are unused. A dense model drops no tokens, eval_dropless/ is never logged, and the Data Belay README names eval/ keys as its metrics."}
 
 for p, rs in allruns.items():
     flops = collections.defaultdict(list)
@@ -87,7 +87,7 @@ for p, rs in allruns.items():
         c0 = cfg[members[0]]
         g = {"group": key, "project": p, "user": sorted({(full[n]["user"] or {}).get("username") for n in members}), "n": len(members), "runs": members,
              "seeds": [cfg[n].get("trainer.value.trainer.seed") for n in members],
-             "model": {k.split(".")[-1]: c0.get(k) for k in ["model.value.hidden_dim", "model.value.num_layers", "model.value.num_experts", "model.value.num_experts_per_token", "model.value.capacity_factor"]},
+             "model": {k.split(".")[-1]: c0.get(k) for k in ["model.value.dense_mlp", "model.value.hidden_dim", "model.value.num_layers", "model.value.num_experts", "model.value.num_experts_per_token", "model.value.capacity_factor"]},
              "expert_axis_size": c0.get("trainer.value.expert_axis_size"), "dropless_eval_config": c0.get("eval.value.dropless_eval"),
              "train_steps": c0.get("trainer.value.trainer.num_train_steps"), "batch_size": c0.get("trainer.value.trainer.train_batch_size"),
              "final_step": sorted({s.get("_step") for s in summ.values()}),

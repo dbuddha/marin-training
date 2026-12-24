@@ -34,6 +34,7 @@
     8
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 1024,
     "num_layers": 12,
     "num_experts": 384,
@@ -277,6 +278,7 @@
     8
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 512,
     "num_layers": 6,
     "num_experts": 384,
@@ -559,6 +561,7 @@
     5
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 512,
     "num_layers": 6,
     "num_experts": 384,
@@ -708,6 +711,7 @@
     8
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 768,
     "num_layers": 8,
     "num_experts": 384,
@@ -939,6 +943,7 @@
     2
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 1024,
     "num_layers": 12,
     "num_experts": 384,
@@ -1101,6 +1106,7 @@
     14
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 512,
     "num_layers": 6,
     "num_experts": 384,
@@ -1335,6 +1341,7 @@
     5
    ],
    "model": {
+    "dense_mlp": true,
     "hidden_dim": 768,
     "num_layers": 8,
     "num_experts": 384,
@@ -1583,7 +1590,7 @@
    }
   }
  },
- "metric_note": "Data Belay runs have expert_axis_size 1. In experiments/grug/fast_track/train.py the dropless evaluator runs only when mesh.shape['expert'] > 1 and then logs under 'eval'; at expert size 1 grug_moe falls back to the local scatter/sonic path, which drops no tokens. So eval_dropless/ is never logged and eval/ is already dropless here. The Data Belay README names eval/ keys as its metrics.",
+ "metric_note": "Data Belay control runs set model.dense_mlp true: each block has one dense SwiGLU MLP, and the num_experts fields in the config are unused. A dense model drops no tokens, eval_dropless/ is never logged, and the Data Belay README names eval/ keys as its metrics.",
  "unfinished_controls": [],
  "max_dbelay_flops": 3.9535035919431107e+18,
  "any_rung_1e19_to_3e19": false

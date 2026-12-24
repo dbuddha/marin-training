@@ -1,0 +1,84 @@
+{
+ "note": "post hoc; Uncheatable = unweighted mean of the 7 corpora, all else as p9_swarm.py",
+ "A_decision": {
+  "n_mixtures": 48,
+  "pairs": 1128,
+  "best_snr_unit": "coqa",
+  "accuracy": {
+   "uncheatable": 0.5789007092198581,
+   "obe_easy_bpb": 0.574468085106383,
+   "acc_macro": 0.7136524822695035,
+   "acc/coqa": 0.6502659574468085,
+   "uncheatable/ao3_english": 0.6480496453900709,
+   "uncheatable/arxiv_computer_science": 0.5921985815602837,
+   "uncheatable/arxiv_physics": 0.5709219858156028,
+   "uncheatable/bbc_news": 0.6409574468085106,
+   "uncheatable/github_cpp": 0.4441489361702128,
+   "uncheatable/github_python": 0.4796099290780142,
+   "uncheatable/wikipedia_english": 0.7021276595744681
+  },
+  "contrasts": {
+   "uncheatable minus acc_macro": [
+    -0.13475177304964536,
+    -0.22912244395171227,
+    -0.03901643567670819
+   ],
+   "obe_easy_bpb minus acc_macro": [
+    -0.13918439716312048,
+    -0.22373188405797095,
+    -0.05727012869163515
+   ]
+  }
+ },
+ "B_matched_prefix": {
+  "n": 48,
+  "llama_200m_6b": {
+   "n": 48,
+   "uncheatable": 0.6622340425531915,
+   "obe_easy_bpb": 0.6453900709219859,
+   "spearman_unc_acc": 0.46982197134172815
+  },
+  "qwen3_360m_1p6b": {
+   "n": 48,
+   "uncheatable": 0.7455673758865248,
+   "obe_easy_bpb": 0.7473404255319149,
+   "spearman_unc_acc": 0.6874728614850196
+  },
+  "llama_160m_1p2b": {
+   "n": 48,
+   "uncheatable": 0.7074468085106383,
+   "obe_easy_bpb": 0.7437943262411347,
+   "spearman_unc_acc": 0.5993269648284845
+  }
+ },
+ "C_deletions": {
+  "llama_160m_1p2b": {
+   "n": 0,
+   "n_base": 10
+  },
+  "llama_200m_6b": {
+   "n": 0,
+   "n_base": 10
+  },
+  "qwen3_360m_1p6b": {
+   "n": 39,
+   "n_base": 11,
+   "uncheatable": {
+    "spearman": 0.030769230769230774,
+    "p": 0.8524872218207136,
+    "n_both_big": 1,
+    "sign_agree_big": 1,
+    "n_metric_big": 15,
+    "n_acc_big": 4
+   },
+   "obe_easy_bpb": {
+    "spearman": 0.3078947368421053,
+    "p": 0.0565393203053574,
+    "n_both_big": 2,
+    "sign_agree_big": 2,
+    "n_metric_big": 9,
+    "n_acc_big": 4
+   }
+  }
+ }
+}

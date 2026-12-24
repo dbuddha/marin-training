@@ -12,7 +12,7 @@
     0.00153838886489662,
     0.006044578147376819
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d1024-control-s#",
@@ -26,7 +26,7 @@
     0.0018370346741475717,
     0.007218005733597211
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d1024-control-s#",
@@ -40,7 +40,7 @@
     0.004267157828638595,
     0.016766351831420775
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d512-control-s#",
@@ -54,7 +54,7 @@
     0.0037765204401701957,
     0.010711188913044754
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d512-control-s#",
@@ -68,7 +68,7 @@
     0.003754657263310932,
     0.010649179287706059
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d512-control-s#",
@@ -82,7 +82,7 @@
     0.008875151389605585,
     0.02517222524596024
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d768-control-s#",
@@ -96,7 +96,7 @@
     0.0027048451011958356,
     0.010627772966769549
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d768-control-s#",
@@ -110,7 +110,7 @@
     0.003453393295608068,
     0.013568939638894812
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay vanilla dbelay-d768-control-s#",
@@ -124,7 +124,7 @@
     0.008216210815766983,
     0.03228281839817111
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
@@ -138,7 +138,7 @@
     0.00038686892552430613,
     0.004669797283063381
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
@@ -152,7 +152,7 @@
     0.0011924261335169348,
     0.014393475286247319
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d1024-control-s#",
@@ -166,7 +166,7 @@
     0.0028836356333186326,
     0.03480763886002538
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
@@ -180,7 +180,7 @@
     0.0019759116184937487,
     0.004256379056601665
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
@@ -194,7 +194,7 @@
     0.0021727558399086138,
     0.0046804079522270595
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d512-control-s#",
@@ -208,7 +208,7 @@
     0.00518384636101269,
     0.011166701423859747
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
@@ -222,7 +222,7 @@
     0.0010593353575135093,
     0.004162299597247844
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
@@ -236,7 +236,7 @@
     0.0010826507334077144,
     0.004253909472256566
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Data Belay main (fast-track) dbelay-main-d768-control-s#",
@@ -250,7 +250,7 @@
     0.002510096467276894,
     0.009862574151516146
    ],
-   "note": "MoE; eval/ keys are dropless at expert axis 1"
+   "note": "dense (dense_mlp true); eval/ keys drop no tokens"
   },
   {
    "source": "Delphi dense seeds 42, 62746 at 3e18",
