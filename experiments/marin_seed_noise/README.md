@@ -9,7 +9,7 @@ This folder holds all protocols, analysis scripts, GPU runners, saved results, a
 | `protocol.md`, `prereg/` | Preregistered protocols for Parts 1 to 10, 12 to 20B, and 23 to 29, and Part 9C-L (`prereg/p26.md`, `p26b.md`, `p27.md`, `p29.md`, `p9cl.md`). Part 30 has no committed protocol |
 | `results.md` | Consolidated results across Parts 1 to 10, 12 to 20B, 23 to 29, and 30 (pilot only), plus the Belay v1 registry audit (`898b3c02`) |
 | `forecasts/` | Preregistered blind forecasts committed before GPU evaluation (`datadecide.json`, `delphi_gsm8k.json`, `delphi_blind.json`) |
-| `results/` | Structured JSON outputs from every CPU and GPU analysis script (67 JSON files) |
+| `results/` | Structured JSON outputs from every CPU and GPU analysis script (69 JSON files) |
 | `ledger/` | Complete committed run history, training trajectories, eval catalog, HF checkpoint manifest, Marin W&B sources, and RunPod billing ledger |
 | `pod/` | GPU evaluation and training scripts run on RunPod H100 pods + pinned upstream SHAs (`manifest_pins.json`) |
 
