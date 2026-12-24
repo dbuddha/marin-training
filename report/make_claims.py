@@ -66,7 +66,7 @@ C = [
     ("sec:data", "256 problems", RM, "256 GSM8K x 34 Delphi checkpoints", ""),
     ("sec:data", "d5e3391f; BF16", RM, "`stanford-crfm/lm-evaluation-harness@d5e3391f` with the HF backend in BF16", ""),
     ("sec:data", "b0cb464f", RM, "using exact `allenai/OLMo-Eval@b0cb464f` tasks", ""),
-    ("sec:data", "about $2,296", LEDGER, "json:all_allocations_summary.grand_total_usd_approx", ""),
+    ("sec:data; tab:compute", "about $2,445", LEDGER, "json:all_allocations_summary.grand_total_usd_approx", ""),
     ("sec:data fidelity", "-0.00005 to +0.00035", RM, "matches Marin's published values within `-0.00005` to `+0.00035` BPB", ""),
     ("sec:data fidelity", "0.00061", RM, "matches within `-0.00061` to `+0.00053`", ""),
     ("sec:data fidelity", "+0.07 to +0.21", RM, "retains known harness offset (`+0.07` to `+0.21` BPB", ""),
@@ -296,6 +296,19 @@ C = [
     ("sec:p30", "8 H100-hour gate; not passed", R + "p30_pilot.json", "json:gate_h100_hours",
      "gate_passed=false; 'set before the pilot' from the team lead's message, not a repo file"),
     ("sec:p9cl", "preregistered", PR, "## Part 9C-L: single-bucket deletions on the Llama swarms", "prereg/p9cl.md"),
+    ("sec:p9cl", "79 of the 80 checkpoints", R + "p9cl_analysis.json", "json:complete_outputs", "queue has 80 items (pod/p9/queue_llama_deletions.json)"),
+    ("sec:p9cl", "38 deletions at 200M/6B", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.n_deletions", ""),
+    ("sec:p9cl", "5 times at 160M/1.2B; needs 8", R + "p9cl_analysis.json", "json:sizes.llama_160m_1p2b.uncheatable.n_acc_big", "8 is the prereg power rule"),
+    ("sec:p9cl", "once at 200M/6B", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.n_acc_big", ""),
+    ("sec:p9cl", "Uncheatable 14 times", R + "p9cl_analysis.json", "json:sizes.llama_160m_1p2b.uncheatable.n_metric_big", ""),
+    ("sec:p9cl", "Uncheatable 11 times", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.n_metric_big", ""),
+    ("sec:p9cl", "-0.07 (p=0.66)", R + "p9cl_analysis.json", "json:sizes.llama_160m_1p2b.uncheatable.spearman", "p 0.659"),
+    ("sec:p9cl", "+0.08 (p=0.64)", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.spearman", "p 0.638"),
+    ("sec:p9cl", "+0.32 (p=0.048)", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.obe_easy_bpb.spearman", "p 0.048"),
+    ("sec:p9cl", "Qwen3 4 and 15; +0.31", R + "p9_swarm.json", "json:C_deletions.qwen3_360m_1p6b.uncheatable.n_metric_big", "n_acc_big 4; obe_easy_bpb spearman 0.308"),
+    ("sec:q5", "Llama repeat 5 and 1", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.n_acc_big", "160M value 5"),
+    ("tab:compute", "about 3.1 h; $13.64", LEDGER, "json:dec24_parts9cl_30.first_launch_and_pilot_spend_usd", "pod minutes 129.7 + 54.9"),
+    ("tab:compute", "about 30.4 h; $135.44", LEDGER, "json:dec24_parts9cl_30.part9cl_relaunch.spend_usd", "runner_minutes 1826.3"),
 ]
 
 
