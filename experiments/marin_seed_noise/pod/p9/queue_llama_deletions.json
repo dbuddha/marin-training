@@ -175,13 +175,6 @@
 "ref": true
 },
 {
-"swarm": "llama_160m_1p2b",
-"label": "baseline_stratified",
-"tasks": "RC",
-"est_sec": 1500,
-"ref": true
-},
-{
 "swarm": "llama_200m_6b",
 "label": "deletion_cc_industrial_high",
 "tasks": "RC",
@@ -364,13 +357,6 @@
 "ref": true
 },
 {
-"swarm": "llama_160m_1p2b",
-"label": "baseline_unimax",
-"tasks": "RC",
-"est_sec": 1500,
-"ref": true
-},
-{
 "swarm": "llama_200m_6b",
 "label": "deletion_dolmino_common_crawl_hq",
 "tasks": "RC",
@@ -463,13 +449,6 @@
 },
 {
 "swarm": "llama_200m_6b",
-"label": "baseline_stratified",
-"tasks": "RC",
-"est_sec": 1500,
-"ref": true
-},
-{
-"swarm": "llama_200m_6b",
 "label": "deletion_cc_literature_low",
 "tasks": "RC",
 "est_sec": 1500,
@@ -519,13 +498,6 @@
 },
 {
 "swarm": "llama_160m_1p2b",
-"label": "baseline_olmix_loglinear",
-"tasks": "RC",
-"est_sec": 1500,
-"ref": true
-},
-{
-"swarm": "llama_160m_1p2b",
 "label": "deletion_dolmino_stack_edu_fim",
 "tasks": "RC",
 "est_sec": 1500,
@@ -569,13 +541,6 @@
 {
 "swarm": "llama_200m_6b",
 "label": "deletion_dolmino_synth_instruction",
-"tasks": "RC",
-"est_sec": 1500,
-"ref": true
-},
-{
-"swarm": "llama_200m_6b",
-"label": "baseline_unimax",
 "tasks": "RC",
 "est_sec": 1500,
 "ref": true
