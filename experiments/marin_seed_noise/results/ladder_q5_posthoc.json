@@ -1,0 +1,1208 @@
+{
+ "label": "post hoc / exploratory",
+ "mixtures": [
+  "mariner_obe_easy",
+  "olmix_obe_easy",
+  "proportional",
+  "unimax8"
+ ],
+ "n_pairs": 6,
+ "exact_null_da_dist": {
+  "0/6": 0.041666666666666664,
+  "1/6": 0.125,
+  "2/6": 0.20833333333333334,
+  "3/6": 0.25,
+  "4/6": 0.20833333333333334,
+  "5/6": 0.125,
+  "6/6": 0.041666666666666664
+ },
+ "predictor_rung_accuracy_available": [
+  "1e+21"
+ ],
+ "runs_per_mixture": {
+  "3e+18": {
+   "mariner_obe_easy": 3,
+   "olmix_obe_easy": 3,
+   "proportional": 11,
+   "unimax8": 3
+  },
+  "2e+19": {
+   "mariner_obe_easy": 1,
+   "olmix_obe_easy": 1,
+   "proportional": 1,
+   "unimax8": 1
+  },
+  "3e+20": {
+   "mariner_obe_easy": 1,
+   "olmix_obe_easy": 1,
+   "proportional": 1,
+   "unimax8": 1
+  },
+  "1e+21": {
+   "mariner_obe_easy": 1,
+   "olmix_obe_easy": 1,
+   "proportional": 1,
+   "unimax8": 1
+  }
+ },
+ "targets": {
+  "p9_20units": {
+   "n_tasks": 20,
+   "values": {
+    "mariner_obe_easy": 0.6410786188780493,
+    "olmix_obe_easy": 0.6451883195464513,
+    "proportional": 0.6212705355048429,
+    "unimax8": 0.6192888880309276
+   },
+   "order_best_first": [
+    "olmix_obe_easy",
+    "mariner_obe_easy",
+    "proportional",
+    "unimax8"
+   ]
+  },
+  "all51": {
+   "n_tasks": 51,
+   "values": {
+    "mariner_obe_easy": 0.3640842535955164,
+    "olmix_obe_easy": 0.35108484446338134,
+    "proportional": 0.30089055946011894,
+    "unimax8": 0.32660978105752586
+   },
+   "order_best_first": [
+    "mariner_obe_easy",
+    "olmix_obe_easy",
+    "unimax8",
+    "proportional"
+   ]
+  },
+  "qa_mmlu_19": {
+   "n_tasks": 19,
+   "values": {
+    "mariner_obe_easy": 0.5337423319898157,
+    "olmix_obe_easy": 0.5478311771990872,
+    "proportional": 0.5326556301954772,
+    "unimax8": 0.5207798670325251
+   },
+   "order_best_first": [
+    "olmix_obe_easy",
+    "mariner_obe_easy",
+    "proportional",
+    "unimax8"
+   ]
+  },
+  "math_code_26": {
+   "n_tasks": 26,
+   "values": {
+    "mariner_obe_easy": 0.14293774921244615,
+    "olmix_obe_easy": 0.11457204983779082,
+    "proportional": 0.043654249163785755,
+    "unimax8": 0.08837009754277328
+   },
+   "order_best_first": [
+    "mariner_obe_easy",
+    "olmix_obe_easy",
+    "unimax8",
+    "proportional"
+   ]
+  }
+ },
+ "same_tasks": {
+  "p9_20units": {
+   "3e+18": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    }
+   },
+   "3e+18_seed0": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    }
+   },
+   "2e+19": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "3e+20": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "1e+21": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bpb_same_tasks": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   }
+  },
+  "all51": {
+   "3e+18": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    }
+   },
+   "3e+18_seed0": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    }
+   },
+   "2e+19": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "3e+20": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "1e+21": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   }
+  },
+  "qa_mmlu_19": {
+   "3e+18": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bpb_same_tasks": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    }
+   },
+   "3e+18_seed0": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bpb_same_tasks": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    }
+   },
+   "2e+19": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "3e+20": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "bbc_news": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "1e+21": {
+    "uncheatable": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "obe_easy51": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.8333333333333334,
+     "p_exact_one_sided": 0.16666666666666666
+    },
+    "arxiv_computer_science": {
+     "da": 0.3333333333333333,
+     "p_exact_one_sided": 0.8333333333333334
+    },
+    "arxiv_physics": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "bbc_news": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "github_cpp": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "github_python": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   }
+  },
+  "math_code_26": {
+   "3e+18": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    }
+   },
+   "3e+18_seed0": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    }
+   },
+   "2e+19": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "3e+20": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "bbc_news": {
+     "da": 0.0,
+     "p_exact_one_sided": 1.0
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   },
+   "1e+21": {
+    "uncheatable": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "obe_easy51": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "bpb_same_tasks": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "ao3_english": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "arxiv_computer_science": {
+     "da": 0.6666666666666666,
+     "p_exact_one_sided": 0.375
+    },
+    "arxiv_physics": {
+     "da": 0.5,
+     "p_exact_one_sided": 0.625
+    },
+    "bbc_news": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    },
+    "github_cpp": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "github_python": {
+     "da": 1.0,
+     "p_exact_one_sided": 0.041666666666666664
+    },
+    "wikipedia_english": {
+     "da": 0.16666666666666666,
+     "p_exact_one_sided": 0.9583333333333334
+    }
+   }
+  }
+ },
+ "disjoint_halves": {
+  "p9_20units_14groups_3432": {
+   "acc_1e21_halfA": {
+    "1e+21": {
+     "mean_da": 0.6085858585858586,
+     "share_6of6": 0.008158508158508158,
+     "q05_q95": [
+      0.5,
+      0.8333333333333334
+     ]
+    }
+   },
+   "bpb_halfA": {
+    "3e+18": {
+     "mean_da": 0.5762432012432012,
+     "share_6of6": 0.0002913752913752914,
+     "q05_q95": [
+      0.16666666666666666,
+      0.8333333333333334
+     ]
+    },
+    "1e+21": {
+     "mean_da": 0.6583624708624709,
+     "share_6of6": 0.006118881118881119,
+     "q05_q95": [
+      0.5,
+      0.8333333333333334
+     ]
+    }
+   },
+   "uncheatable": {
+    "3e+18": {
+     "mean_da": 0.7770007770007771,
+     "share_6of6": 0.4222027972027972,
+     "q05_q95": [
+      0.5,
+      1.0
+     ]
+    },
+    "1e+21": {
+     "mean_da": 0.7770007770007771,
+     "share_6of6": 0.4222027972027972,
+     "q05_q95": [
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  "all51_random_task_halves_2000": {
+   "acc_1e21_halfA": {
+    "1e+21": {
+     "mean_da": 0.9995,
+     "share_6of6": 0.997,
+     "q05_q95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "bpb_halfA": {
+    "3e+18": {
+     "mean_da": 0.9998333333333334,
+     "share_6of6": 0.999,
+     "q05_q95": [
+      1.0,
+      1.0
+     ]
+    },
+    "1e+21": {
+     "mean_da": 0.99975,
+     "share_6of6": 0.9985,
+     "q05_q95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "uncheatable": {
+    "3e+18": {
+     "mean_da": 0.9998333333333334,
+     "share_6of6": 0.999,
+     "q05_q95": [
+      1.0,
+      1.0
+     ]
+    },
+    "1e+21": {
+     "mean_da": 0.9998333333333334,
+     "share_6of6": 0.999,
+     "q05_q95": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "qa_mmlu_19_task_halves_9v10_all": {
+   "acc_1e21_halfA": {
+    "1e+21": {
+     "mean_da": 0.8623147005499948,
+     "share_6of6": 0.17647058823529413,
+     "q05_q95": [
+      0.8333333333333334,
+      1.0
+     ]
+    }
+   },
+   "bpb_halfA": {
+    "3e+18": {
+     "mean_da": 0.8601931837225956,
+     "share_6of6": 0.33678413090177794,
+     "q05_q95": [
+      0.6666666666666666,
+      1.0
+     ]
+    },
+    "1e+21": {
+     "mean_da": 0.8775462010756128,
+     "share_6of6": 0.33842954431189726,
+     "q05_q95": [
+      0.6666666666666666,
+      1.0
+     ]
+    }
+   },
+   "uncheatable": {
+    "3e+18": {
+     "mean_da": 0.5982467967762085,
+     "share_6of6": 0.0,
+     "q05_q95": [
+      0.5,
+      0.6666666666666666
+     ]
+    },
+    "1e+21": {
+     "mean_da": 0.5982467967762085,
+     "share_6of6": 0.0,
+     "q05_q95": [
+      0.5,
+      0.6666666666666666
+     ]
+    }
+   }
+  }
+ },
+ "noise": {
+  "uncheatable": {
+   "sd_trainer_3e18_4mix_basis": 0.0013208648005620085,
+   "df": 10,
+   "gaps_4mix": {
+    "3e+18": {
+     "min": 0.006621582480728749,
+     "median": 0.019234493894648097,
+     "min_z_two_run": 3.5447729944178596,
+     "pairs_below_2sd_two_run": 0
+    },
+    "2e+19": {
+     "min": 0.006473362708030561,
+     "median": 0.015088359549612906,
+     "min_z_two_run": 3.465425580256907,
+     "pairs_below_2sd_two_run": 0
+    },
+    "3e+20": {
+     "min": 0.008368341859132489,
+     "median": 0.01364431200855476,
+     "min_z_two_run": 4.4798765728044945,
+     "pairs_below_2sd_two_run": 0
+    },
+    "1e+21": {
+     "min": 0.0058086321208554725,
+     "median": 0.011208443640815358,
+     "min_z_two_run": 3.109571214500755,
+     "pairs_below_2sd_two_run": 0
+    }
+   }
+  },
+  "obe_easy51": {
+   "sd_trainer_3e18_4mix_basis": 0.004236964784303218,
+   "df": 10,
+   "gaps_4mix": {
+    "3e+18": {
+     "min": 0.02439586576544661,
+     "median": 0.06492802730356673,
+     "min_z_two_run": 4.071424473380639,
+     "pairs_below_2sd_two_run": 0
+    },
+    "2e+19": {
+     "min": 0.024127011228601503,
+     "median": 0.051578115988010154,
+     "min_z_two_run": 4.026555356964981,
+     "pairs_below_2sd_two_run": 0
+    },
+    "3e+20": {
+     "min": 0.019284237448412456,
+     "median": 0.04889675608144012,
+     "min_z_two_run": 3.218345151298324,
+     "pairs_below_2sd_two_run": 0
+    },
+    "1e+21": {
+     "min": 0.01783971241637705,
+     "median": 0.04184984517676882,
+     "min_z_two_run": 2.9772684613220286,
+     "pairs_below_2sd_two_run": 0
+    }
+   }
+  },
+  "bpb_p9_20units": {
+   "sd_trainer_3e18_4mix_basis": 0.006984848937644838,
+   "df": 8,
+   "gaps_4mix": {
+    "3e+18": {
+     "min": 0.0018064183818118362,
+     "median": 0.024157277201861116,
+     "min_z_two_run": 0.1828716266940301,
+     "pairs_below_2sd_two_run": 2
+    },
+    "1e+21": {
+     "min": 0.0003637518685045693,
+     "median": 0.024321229788630327,
+     "min_z_two_run": 0.03682419121516252,
+     "pairs_below_2sd_two_run": 2
+    }
+   }
+  },
+  "acc_p9_20units": {
+   "item_se_macro_mean": 0.002419257129530995,
+   "gaps": [
+    0.001981647473915271,
+    0.004109700668401994,
+    0.019808083373206387,
+    0.021789730847121658,
+    0.02391778404160838,
+    0.025899431515523652
+   ],
+   "min_gap_over_sqrt2_ref_sd_0.0025": 0.560494546690672,
+   "min_gap_over_sqrt2_ref_sd_0.005": 0.280247273345336
+  },
+  "acc_all51": {
+   "item_se_macro_mean": 0.0016758016820060855,
+   "gaps": [
+    0.012999409132135042,
+    0.02447506340585548,
+    0.025719221597406916,
+    0.03747447253799052,
+    0.050194285003262396,
+    0.06319369413539744
+   ],
+   "min_gap_over_sqrt2_ref_sd_0.0025": 3.676788139500408,
+   "min_gap_over_sqrt2_ref_sd_0.005": 1.838394069750204
+  },
+  "acc_qa_mmlu_19": {
+   "item_se_macro_mean": 0.0022088877827717932,
+   "gaps": [
+    0.0010867017943384516,
+    0.011875763162952135,
+    0.012962464957290587,
+    0.014088845209271561,
+    0.015175547003610013,
+    0.027051310166562148
+   ],
+   "min_gap_over_sqrt2_ref_sd_0.0025": 0.3073656831617232,
+   "min_gap_over_sqrt2_ref_sd_0.005": 0.1536828415808616
+  },
+  "acc_math_code_26": {
+   "item_se_macro_mean": 0.0025521274131435154,
+   "gaps": [
+    0.02620195229501754,
+    0.02836569937465533,
+    0.044715848378987524,
+    0.05456765166967287,
+    0.07091780067400506,
+    0.09928350004866039
+   ],
+   "min_gap_over_sqrt2_ref_sd_0.0025": 7.4110312592533285,
+   "min_gap_over_sqrt2_ref_sd_0.005": 3.7055156296266643
+  },
+  "ref_acc_macro_seed_sd_3e18_qwen3_20units": 0.002458723145388539,
+  "ref_acc_macro_seed_sd_llama200m": 0.0033167378138920633
+ }
+}

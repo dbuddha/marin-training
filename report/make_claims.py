@@ -161,7 +161,7 @@ C = [
     ("sec:q6", "4 data seeds by 2 trainer seeds", RM, "two mixtures, each run at 4 data seeds by 2 trainer seeds", ""),
     # Q5
     ("sec:q5", "-0.453 (-0.657 to -0.208)", RM, "| 300M, 1 seed (primary) | 0.822 | 0.844 | **0.370** | -0.453 [-0.657, -0.208] |", ""),
-    ("sec:q5; tab:q5", "0.571; 0.714; -0.143 (-0.242 to -0.040); 48 mixtures", RM, "| Uncheatable BPB (macro of 7) | 0.571 | -0.143 [-0.242, -0.040] |",
+    ("sec:q5; tab:q5", "0.571; 0.714; -0.143 (-0.242 to -0.040); 48 mixtures", RM, "| Uncheatable BPB (`mariner-data` byte-weighted aggregate of 7) | 0.571 | -0.143 [-0.242, -0.040] |",
      "repo reports BPB minus accuracy; table flips sign to +0.143 (0.040, 0.242)"),
     ("sec:q5", "48 mixtures (1,128 pairs)", RM, "**48 mixtures (1,128 pairs)**", ""),
     ("sec:q5", "same 20 task groups", RM, "The preregistered 0.71 against 0.57 used the same tasks as predictor and target.", ""),
@@ -200,7 +200,7 @@ C = [
     ("sec:q5", "7.2e18 FLOPs", RM, "the target is Llama 200M/6B accuracy (7.2e18 FLOPs, 6B tokens)", ""),
     ("sec:q5", "at most about 0.89; 0.98 to 0.99", RM, "Approximate noise ceilings from the ten repeats", "accuracy 0.894, Uncheatable 0.986, OBE Easy 0.972; noisy gaps 0.86 and 0.98"),
     ("sec:q5", "0.66 to 0.74; 0.35", RM, "Uncheatable agrees with accuracy on 0.660 of pairs for Llama 200M/6B", "0.737 Qwen3 same line; DataDecide 0.351 at results.md line 404"),
-    ("sec:q5", "39 deletions; 4; Spearman 0.04 p=0.82", RM, "39 deletions against 11 baselines. Uncheatable Spearman +0.04 (p = 0.82)", ""),
+    ("sec:q5", "39 deletions; 4; Spearman 0.04 p=0.82", RM, "39 deletions against an 11-run reference (10 repeats and `baseline_proportional`). Uncheatable Spearman +0.04 (p = 0.82)", ""),
     ("sec:q5", "0.33 vs 0.26; r=0.44 (0.31 to 0.56)", RM, "accuracy macro 0.329 against 0.257 at chance", ""),
     # Later results
     ("sec:public", "0.0009 (27 df) at 8.6e18", RM, "| 3 x 10 | 0.0009 (27) | 0.0007 to 0.0012 |", ""),
@@ -308,6 +308,14 @@ C = [
     ("sec:p9cl", "Qwen3 4 and 15; +0.31", R + "p9_swarm.json", "json:C_deletions.qwen3_360m_1p6b.uncheatable.n_metric_big", "n_acc_big 4; obe_easy_bpb spearman 0.308"),
     ("sec:q5", "5 of 39; 1 of 38", R + "p9cl_analysis.json", "json:sizes.llama_200m_6b.uncheatable.n_acc_big", "160M value 5"),
     ("sec:p9cl", "about 3 of 39 by chance", RM, "about 3 of 39 deletions would pass 2 sd on accuracy by chance alone", "39 x P(|t_9| > 2) = 2.99"),
+    ("sec:data", "byte-weighted; W&B unweighted mean", RM, "Uncheatable BPB has two definitions here", "mariner-data README: aggregate_weight"),
+    ("sec:q5", "OBE Easy includes target's tasks; 25 of 51", RM, "25 of them are the BPB versions of the 25 accuracy units", "post hoc"),
+    ("sec:q5", "pooled +0.01 Uncheatable", R + "p9cl_pooled_posthoc.json", "json:all.pooled.uncheatable.mean_rho_n_weighted", "post hoc"),
+    ("sec:q5", "pooled +0.27 OBE Easy", R + "p9cl_pooled_posthoc.json", "json:all.pooled.obe_easy_bpb.mean_rho_n_weighted", "post hoc"),
+    ("sec:q5", "pooled +0.38 on 25 shared tasks", R + "p9cl_pooled_posthoc.json", "json:all.pooled.obe_shared25.mean_rho_n_weighted", "post hoc"),
+    ("sec:q5", "pooled -0.03 on 26 math and code tasks", R + "p9cl_pooled_posthoc.json", "json:all.pooled.obe_other26.mean_rho_n_weighted", "post hoc"),
+    ("sec:p9cl", "+0.49 (p=0.002) on 25 shared tasks", R + "p9cl_pooled_posthoc.json", "json:all.per_swarm.llama_200m_6b.obe_shared25.rho", "post hoc; p 0.0018"),
+    ("sec:p9cl", "-0.00 (p=0.99) on 26 math and code tasks", R + "p9cl_pooled_posthoc.json", "json:all.per_swarm.llama_200m_6b.obe_other26.rho", "post hoc; p 0.992"),
     ("tab:compute", "about 3.1 h; $13.64", LEDGER, "json:dec24_parts9cl_30.first_launch_and_pilot_spend_usd", "pod minutes 129.7 + 54.9"),
     ("tab:compute", "about 30.7 h; $135.44", LEDGER, "json:dec24_parts9cl_30.part9cl_relaunch.pod_hours_from_billing", "spend_usd 135.44 at the billed $4.411/h; runner_minutes 1826.3"),
 ]

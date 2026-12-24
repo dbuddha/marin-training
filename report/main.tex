@@ -219,7 +219,8 @@ data buckets (28,203 pairs), and 10 repeats of the proportional mixture in each
 of three settings: Llama 160M with 1.2B tokens, Llama 200M with 6B tokens, and
 Qwen3 360M with 1.6B tokens. Every run reports bits per byte (BPB, lower is
 better) on 51 OlmoBaseEval Easy (OBE Easy) tasks and 7 Uncheatable Eval
-corpora. A separate ladder of 6 mixtures runs from $3\times10^{18}$ to
+corpora. Uncheatable BPB from this data weights the 7 corpora by bytes, and the
+W\&B key \texttt{eval/uncheatable\_eval/macro\_bpb} is their unweighted mean. A separate ladder of 6 mixtures runs from $3\times10^{18}$ to
 $10^{21}$ training FLOPs. The Llama repeats change the trainer seed, which
 moves initialization and data order together. The Qwen3 repeats keep the
 trainer seed fixed and change only the data seed.
@@ -647,7 +648,7 @@ corpus perplexity on Marin's swarms. On disjoint tasks, accuracy is not shown
 to be the better guide at two steps, and the one positive result is provisional
 and rests on SciQ. At one size (Qwen3, 238 mixtures, exploratory), accuracy on
 10 random units ranks the other 10 at 0.688, and Uncheatable and OBE Easy BPB
-rank them at 0.678 and 0.701. The tests cover swarm sizes up to $7.2\times
+rank them at 0.678 and 0.701 (OBE Easy includes BPB on the target's own tasks). The tests cover swarm sizes up to $7.2\times
 10^{18}$ FLOPs and QA-heavy multiple-choice targets. None covers math, code or the Delphi ladder.
 
 \textbf{Other Q5 results} (exploratory unless marked). On the Qwen3 swarm a rerun would keep
@@ -656,7 +657,12 @@ about 0.98 to 0.99. At one size the two rankings agree on only 0.66 to 0.74 of
 swarm pairs, and on 0.35 of DataDecide pairs at 1B. On the 39 Qwen3 single-bucket deletions, only 4
 moved accuracy by more than two seed SDs, so that test has little power
 (Spearman 0.04, $p=0.82$, for Uncheatable). The same test on the two Llama swarms finds
-5 of 39 at 160M/1.2B and 1 of 38 at 200M/6B (Section~\ref{sec:p9cl}). Within seeds of one recipe the
+5 of 39 at 160M/1.2B and 1 of 38 at 200M/6B (Section~\ref{sec:p9cl}).
+Pooled over the three swarms (post hoc), the deletion Spearman is $+0.01$ for
+Uncheatable and $+0.27$ for OBE Easy. Of the 51 OBE Easy tasks, 25 are BPB
+versions of the accuracy units: on those it is $+0.38$, and on the 26 math and
+code tasks $-0.03$, which seed noise on the same items can give without any
+deletion effect. Within seeds of one recipe the
 tests are too small to decide, except in my weak Q6 models (accuracy 0.33
 against 0.26 at chance), where lower Paloma-16 loss went with higher accuracy
 (pooled within-arm $r=0.44$, 0.31 to 0.56).
@@ -668,14 +674,15 @@ against 0.26 at chance), where lower Paloma-16 loss went with higher accuracy
 \label{sec:public}
 
 Public full-seed repeats near $10^{19}$ FLOPs put Uncheatable BPB seed SD at
-about 0.001 to 0.002 on three recipes (Parts 18, 19 and 25, descriptive). It
+about 0.001 to 0.002 on three recipes (Parts 18, 19 and 25, descriptive; W\&B
+unweighted mean). It
 is 0.0009 for Calvin Xu's swarm recipe at $8.6\times10^{18}$ (27 df), 0.0014 for
 Marin's MoE d512 at $1.0\times10^{19}$ (4 df), and 0.0014 for dense d1536 runs
 at $4.7\times10^{19}$ (10 df), with Delphi seeds 42 and 62746 at 0.0008 (5 df).
 Data order alone, in runs that branch from a shared trunk, gives 0.00045 on
 Marin's MoE, a lower bound. At an SD of 0.001 to 0.002, a 0.002 Uncheatable gap
 needs about 5 to 17 seeds per arm for 80\% power, and a 0.005 gap needs 2 to 4.
-OBE Easy is noisier: 3.2 to 4.3 times the Uncheatable SD in Calvin Xu's runs,
+OBE Easy is noisier: 3.2 to 4.3 times the byte-weighted Uncheatable SD in Calvin Xu's runs,
 so for one pair of mixtures it needs about 3 to 6 times the seeds. On his
 6-mixture ladder (Part 17), median mixture gaps are 8 to 15 seed SDs. Marin's Data Belay control arms give
 Uncheatable SDs of 0.0027 (d512, 15 runs) down to 0.0007 (d1024, 3 runs), and
@@ -752,7 +759,10 @@ correlation of the two changes on Uncheatable is $-0.07$ ($p=0.66$) at
 160M/1.2B and $+0.08$ ($p=0.64$) at 200M/6B. On OBE Easy BPB at 200M/6B it is
 $+0.32$ ($p=0.048$), close to the Qwen3 value of $+0.31$, but it is one of four
 uncorrected tests and only one deletion at that size moves accuracy past two
-seed SDs, so I do not read it as agreement. With seed SDs from 10 runs, about 3
+seed SDs, so I do not read it as agreement. It also comes from the 25 OBE Easy
+tasks that are BPB versions of the accuracy units: $+0.49$ ($p=0.002$) on
+those and $-0.00$ ($p=0.99$) on the 26 math and code tasks (post hoc), and
+seed noise on the same items can give that. With seed SDs from 10 runs, about 3
 of 39 deletions would pass two SDs on accuracy by chance alone, so the observed 5
 and 1 are near chance. At these sizes removing one bucket rarely moves accuracy
 beyond seed noise, and this design cannot tell whether the BPB and accuracy
