@@ -22,15 +22,18 @@ SKIP = ("_l100.json.gz", "_refB.json.gz", "_fix.json.gz")
 
 
 def extract_new(src):
-    res = {}
+    # Two pods can claim one item; keep the lowest pod index (Amendment 4).
+    res, dups = {}, []
     for f in sorted(src.rglob("*.json.gz")):
         if "/logs/" in str(f) or f.name.endswith(SKIP) or "_sent" in f.name:
             continue
         key = f"{f.parent.name}/{f.name.removesuffix('.json.gz').removesuffix('_ref')}"
         if key.split("/")[0] in LLAMA:
-            assert key not in res, f"duplicate output {key}"
+            if key in res:
+                dups.append(str(f.relative_to(src)))
+                continue
             res[key] = p9_extract.extract(f)
-    return dict(sorted(res.items()))
+    return dict(sorted(res.items())), dups
 
 
 def run_part9(units):
@@ -93,17 +96,18 @@ def baselines(units, res, sw):
 
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "local/p9cl/outputs"
+    dups = None
     if src.exists():
-        new = extract_new(src)
+        new, dups = extract_new(src)
         NEW.write_text(json.dumps(new))
     new = json.loads(NEW.read_text())
     old = json.loads((HERE / "results/p9_units.json").read_text())
     assert not set(new) & set(old), "a new key collides with a Part 9 unit"
     full = {k: v for k, v in new.items() if sum(u[3] for u in v["units"].values()) == 68830}
-    merged = {**old, **new}
+    merged = {**old, **full}
     primary = run_part9(merged)
     alt = run_part9({k: v for k, v in merged.items() if not k.endswith("/baseline_proportional")})
-    out = {"prereg": "prereg/p9cl.md", "new_outputs": len(new), "complete_outputs": len(full),
+    out = {"prereg": "prereg/p9cl.md", "new_outputs": len(new), "complete_outputs": len(full), "duplicates_dropped": dups,
            "incomplete": sorted(set(new) - set(full)), "kept_units": primary["kept_units"], "sizes": {}}
     for sw in LLAMA:
         c = primary["C_deletions"][sw]
