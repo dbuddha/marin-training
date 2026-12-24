@@ -24,8 +24,9 @@ LEDGER = SN + "ledger/compute_ledger.json"
 C = [
     # Abstract and Table 1
     ("abstract", "202 models", RM, "`202` H100 runs", ""),
-    ("abstract; tab:questions Q1", "20 to 31 points", RM, "| 300M | 1 | 0.822 | 0.570 |",
-     "derived: 0.797-0.600=19.7 (line 79) to 0.822-0.513=30.9 (line 127)"),
+    ("abstract; tab:questions Q1", "29 to 31 points; 25 to 28 at 300M", RM, "| 300M | 1 | 0.822 | 0.570 |",
+     "derived: swarms 0.811-0.520=29.1 to 0.822-0.513=30.9 (line 127); "
+     "DataDecide 300M 0.822-0.570=25.2 to 0.848-0.569=27.9 (lines 78-79)"),
     ("abstract; tab:questions Q1", "13 to 25 points", R + "transfer_checks.json",
      "json:q1_task_halves.without_mbpp_translations.gap",
      "13 = 0.132 (this key); 23 = q1_task_halves.all.gap; 25 = 0.776-0.529 (results.md T3 row)"),
@@ -36,6 +37,8 @@ C = [
     ("abstract; sec:q5", "no difference at one step", R + "p24_analysis.json", "json:final.D_primary.label", ""),
     ("abstract; sec:q5", "no difference ... near chance", R + "p28_analysis.json", "json:final.D_primary.label", ""),
     ("abstract; sec:q5", "rests on one task", RM, "The comparator is at chance and the label rests on one task (SciQ, post hoc)", ""),
+    ("abstract; tab:questions Q1; sec:q1", "300M interval reaches zero once re-picked", R + "claim_checks.json",
+     "json:q1_datadecide_repicked_ci95", "post hoc; -0.394 to +0.012"),
     ("tab:questions Q2", "0.05 to 4.1", RM, "| HumanEval bits per byte | 0.05 | 1.02 |", "4.10 at line of MMLU 0-shot gold-choice log-prob"),
     ("tab:questions Q2", "20% to 33% on accuracy", R + "transfer_checks.json",
      "json:q2_swarm_accuracy.llama_200m_6b.paired_false_calls", "9/45=20% (qwen3) to 15/45=33% (llama_200m_6b)"),
@@ -161,6 +164,7 @@ C = [
     ("sec:q6", "4 data seeds by 2 trainer seeds", RM, "two mixtures, each run at 4 data seeds by 2 trainer seeds", ""),
     # Q5
     ("sec:q5", "-0.453 (-0.657 to -0.208)", RM, "| 300M, 1 seed (primary) | 0.822 | 0.844 | **0.370** | -0.453 [-0.657, -0.208] |", ""),
+    ("sec:q5; tab:q5", "0.579 (unweighted Uncheatable, post hoc)", R + "p9_unc_macro_check.json", "json:A_decision.accuracy.uncheatable", "p9_unc_macro_check.py"),
     ("sec:q5; tab:q5", "0.571; 0.714; -0.143 (-0.242 to -0.040); 48 mixtures", RM, "| Uncheatable BPB (`mariner-data` byte-weighted aggregate of 7) | 0.571 | -0.143 [-0.242, -0.040] |",
      "repo reports BPB minus accuracy; table flips sign to +0.143 (0.040, 0.242)"),
     ("sec:q5", "48 mixtures (1,128 pairs)", RM, "**48 mixtures (1,128 pairs)**", ""),
@@ -284,7 +288,7 @@ C = [
     ("app:otherparts", "Part 15: 0.11 to 0.23; 0.73; 0.43 to 0.53; 0.61", RM, "a family's own BPB beats the OBE Easy aggregate by 0.11 to 0.23", ""),
     ("app:otherparts", "Part 20B: 0.026 vs 0.035", RM, "Two-stage forecast 0.026 against observed 0.035", ""),
     ("app:otherparts", "Part 20B: 0.18 vs 0.377; 0.039; 0.044; 0.056", RM, "Two-stage forecast 0.18 against observed 0.377", ""),
-    ("app:otherparts", "Part 21 dropped; Part 22 held", SN + "README.md", "Part 21 dropped, Part 22 held", ""),
+    ("app:otherparts", "Part 21 dropped; Part 22 held", PR, "Part 21 (D) dropped: nothing in it runs. Part 22 stays held.", ""),
     ("app:otherparts", "Part 22 four seeds at 2e19", PR, "## Part 22: four full seeds of one Calvin ladder mixture at 2e19 (GPU)", ""),
     ("sec:p30", "300-step pilot; 160M preset; one H100", R + "p30_pilot.json", "json:what", ""),
     ("sec:p30", "130k tok/s deterministic", R + "p30_pilot.json", "json:runs.pilot_det_mb16.tok_per_s_steps_200_300", "129,774 at steps 200 to 300"),
