@@ -96,8 +96,9 @@ about as wide as the seed noise.
 
 A second shortcut reduces the number of evals. \citet{heineman2025} show that
 benchmarks with a higher signal-to-noise ratio make better small-scale decisions,
-and in their Appendix~B.3 they recommend, when the SNR of a multi-task average is
-low, ``comparing models based on individual, high SNR tasks''. One task costs
+and in their Appendix~B.3, for OLMo~2-scale models of 1.5B to 32B parameters,
+they recommend, when the SNR of a multi-task average is low, ``comparing models
+based on individual, high SNR tasks''. One task costs
 less evaluation compute than fifty, and its noise can be lower, but it also
 measures less of what the larger model is meant to do.
 
@@ -119,9 +120,9 @@ changes (75.6\%).
 \item For 200M/6B targets decided at 160M/1.2B, the single highest-SNR task loses
 24.7 to 30.9 points of decision accuracy to the average, and the loss stays on
 disjoint task halves (Section~\ref{sec:select}, preregistered).
-\item Removing low-SNR tasks from the average costs 0.1 to 3.8 points (post hoc).
-Low noise is thus useful as a filter inside a broad average
-(Section~\ref{sec:filter}).
+\item Removing low-SNR tasks from the average costs 0.1 to 3.8 points (post hoc),
+and no filtered subset beats the full average, so an SNR filter inside a broad
+average costs little (Section~\ref{sec:filter}).
 \end{enumerate}
 Section~\ref{sec:other} gives secondary results: how many seeds an arm needs,
 two cheaper rules, why perplexity against accuracy is not settled, and how far
@@ -145,7 +146,7 @@ often an item-level rule calls two seeds of one recipe different.
 \textbf{Signal and noise.} In \citet{heineman2025}, noise is the variation between
 nearby checkpoints of one run. Filtering noisy subtasks raises the SNR of an
 average in their Section~5.1, and their Appendix~B.3 gives the single-task advice
-tested here. The present tests estimate noise from independent seed repeats and
+tested here, for models of 1.5B to 32B parameters. The present tests estimate noise from independent seed repeats and
 put that advice against the full average.
 
 \textbf{Closest work.} The argument that recipe comparisons need multi-seed runs
@@ -318,8 +319,8 @@ A paired standard error is conditional on two fixed checkpoints by design, and f
 that question it is the right tool. The concern is its reuse for recipes.
 \citet{miller2024} recommends it with no seed caveat, and the proposal for Marin's
 policy carries none either \citep{bethehand2026paired}, although that policy
-compares fixed checkpoints, where the paired rule fits. Four limits apply to this
-result. The mechanism is simple, and it follows from the variance model. The 45
+compares fixed checkpoints, where the paired rule fits. The mechanism is simple,
+and it follows from the variance model. Three limits apply to this result. The 45
 pairs per swarm come from 10 runs and are correlated, so 34 to 39 of 45 is not a
 binomial count. The clustered unpaired rule is close to nominal on these averages,
 although without clustering of the MBPP problems its rate rises to 42\%, 22\% and
@@ -375,7 +376,8 @@ tasks and the target is the other half (T3), SciQ gets 0.529 against 0.776, a
 loss of 24.7 points. Every interval excludes zero, and the result holds on all
 280 shared mixtures. The best single task chosen in hindsight also falls short of
 the average on all three targets. The average here has a lower SNR (8.1) than
-SciQ, which is the case in which \citet{heineman2025} recommend the single task.
+SciQ, which is the case in which \citet{heineman2025} recommend the single task,
+although their advice comes from models of 1.5B to 32B parameters, so this tests it at 160M to 200M parameters and with seed-repeat noise.
 
 DataDecide gives the same sign with less precision. With one 300M seed per
 recipe, HellaSwag log-probability (SNR 8.83) gets 0.570 against 0.822 for the
@@ -412,8 +414,8 @@ tests their advice under another noise estimate.
 \section{Low noise as a filter}
 \label{sec:filter}
 
-Low noise helps when it removes tasks from a broad average and hurts when it
-selects one task. The MARINER release lists task subsets by SNR threshold. Decided
+Selecting by low noise costs little when it removes tasks from a broad average
+and costs much when it selects one task. The MARINER release lists task subsets by SNR threshold. Decided
 at 160M against OBE Easy at 200M/6B (post hoc), the subsets with SNR of at least
 2, 5 and 8 keep 49, 32 and 17 tasks and get 0.809, 0.799 and 0.773 against 0.811
 for all 51 tasks. Removing the noisy tasks thus costs 0.1 to 3.8 points. In
@@ -445,7 +447,8 @@ size cannot remove.
 \begin{table}[t]
 \caption{Full-seed Uncheatable BPB seed SDs in public runs near $10^{19}$ FLOPs
 (descriptive). A full seed changes initialization and data order. Uncheatable is
-the unweighted mean of the 7 corpora here.}
+the unweighted mean of the 7 corpora here. FLOPs are as logged on W\&B; by the
+swarm's own count the MARINER recipe is $7.2\times10^{18}$.}
 \label{tab:seeds}
 \vskip 0.05in
 \centering
@@ -482,19 +485,20 @@ a gap between two one-run arms is significant at two-sided 0.05 only above about
 \subsection{Cheaper ways to account for seed noise}
 \label{sec:cheaper}
 
-Two cheaper rules were tried on DataDecide, both exploratory. The first scales the
+Two cheaper rules were tried on DataDecide. The first scales the
 unpaired threshold by the ratio of seed variance to item variance, which is
 $c^2=2.69$ at 150M. A pair is called only when its gap exceeds
 $1.96\,c\sqrt{\mathrm{SE}_a^2+\mathrm{SE}_b^2}$. At 300M it cuts same-recipe false
-calls from 30.6\% (22 of 72) to 1.4\% (1 of 72). Its calls are right more often
-(0.919 against 0.886 for the unpaired rule and 0.852 for a 1\% band), but it calls
+calls from 30.6\% (22 of 72) to 1.4\% (1 of 72) (exploratory). In the
+preregistered gate comparison of Part~2, its calls are right more often
+(0.919 against 0.886 for the unpaired rule and 0.852 for a 1\% band). But it calls
 0.61 of pairs against 0.75 and 0.89, so it pays only when a wrong call costs much
 more than an abstention. One task drives the ratio (post hoc): without BoolQ,
 $c^2$ at 150M falls to 0.98, and the unpaired rule makes 4 false calls of 72
 instead of 22.
 
-The second rule buys another seed pair only when the posterior of the gap is
-close to zero. With 1.34 seed pairs on average it disagrees with the 300M
+The second rule (exploratory) buys another seed pair only when the posterior of
+the gap is close to zero. With 1.34 seed pairs on average it disagrees with the 300M
 three-seed decision on 1.09\% of pairs, against 7.13\% for one pair and 3.99\% for
 two. Its gain at 1B is not established (policy minus two pairs: $-0.0038$ to
 $+0.0312$), and the saving holds only for an isolated comparison of a variant with
@@ -609,8 +613,9 @@ on.
 When a variant and its control are trained with the same seeds, the error bar of
 their difference can be paired over seeds, and the gain from that differs
 between setups. Marin's Data Belay gate trains each candidate dataset with seeds
-0 to 2 against a shared control that also has those seeds, on a dense model at
-two widths, d512 and d768 \citep{marin2026databelay}. On these public runs (Part~31, preregistered), $R$ is
+0 to 2 against a shared control that also has those seeds, on a ladder of dense
+models that runs from d512 to d1024 in trunk \citep{marin2026databelay}. On the
+public d512 and d768 runs (Part~31, preregistered), $R$ is
 the variance of the seed-matched treatment minus control difference over the sum
 of the two arms' variances. Over 185 arms per width, $R$ is 0.65 and 0.60 on
 Paloma, 0.28 and 0.42 on Uncheatable and 0.59 and 0.57 on a commonsense BPB
@@ -623,7 +628,8 @@ group the result changes with the width.
 The direction agrees with 20
 seed-matched pairs of small Llama models trained in PyTorch for this study, where
 sharing initialization and data order cut the variance of a difference 2.0 times
-on Paloma-16 and 2.9 times on OBE Easy BPB (exploratory). In contrast, on Calvin
+on Paloma-16 and 2.9 times on OBE Easy BPB (Part~7B, preregistered, amended
+after early runs of Part~7C were seen). In contrast, on Calvin
 Xu's public seed grid on Marin's TPU stack, 8 seed-matched differences gave a
 variance ratio of 1.01, because the data-seed effects had opposite signs in the
 two arms (exploratory). A paired seed error bar thus fits a setup in which
@@ -634,8 +640,9 @@ arms change between a yes and a no (preregistered).
 
 The second and third results give the same advice for the choice of evals. A
 broad average with its noisiest tasks removed kept almost all of its decision
-accuracy, while one task, however low its noise, measured too little of the
-target. In an exploratory check on the swarms, the target family's own tasks at
+accuracy. One task, however low its noise, lost about 25 to 31 points: it
+measured less of the target and, on the swarms, was also unstable between the
+two sizes. In an exploratory check on the swarms, the target family's own tasks at
 the small size ranked the target at 0.70, 0.89 and 0.87 for question answering,
 math and code, far above three tasks picked from other families by agreement with
 the larger size.
@@ -645,8 +652,9 @@ the larger size.
 
 The models are small. The swarm tests stop at $7.2\times10^{18}$ FLOPs and the
 DataDecide tests at 1B parameters. Delphi reaches $10^{22}$ FLOPs, but with one
-pair of seeds per budget, so its rates rest on 11 pairs, and seed 0 differs from
-the other two seeds by its launch as well as its seed.
+pair of seeds per budget, so its rates rest on 11 pairs, and at 8 of the 11
+budgets seed 0 differs from the other two seeds by its launch as well as its
+seed.
 
 The swarm noise comes from 10 repeats of one mixture per setting. The false-call
 rates use 45 correlated pairs and carry no interval, and the SNR denominators
@@ -667,7 +675,7 @@ SFT scores it is 8\% to 15\%. The rules were tested without the release policy's
 $1/\sqrt{0.9}$ factor, which would lower every rate a little. The cheaper rules of
 Section~\ref{sec:cheaper} were fitted and tested on one data set. The Data Belay
 pairing result covers two widths of one dense model ($9.4\times10^{16}$ and
-$6.3\times10^{17}$ FLOPs).
+$6.3\times10^{17}$ FLOPs as logged by the trainer).
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -812,6 +820,8 @@ Data Belay (Marin trunk \texttt{317abff}) judges a dataset mixed in at a 20\%
 share against a shared control \citep{marin2026databelay}. At d512 it compares 3
 treatment seeds with 6 control seeds, puts a Welch interval on each eval group,
 requires a gain to clear a 1\% floor and sets harm limits from the control seeds.
+It judges harm against dilution references, arms that give the same share to text
+that no eval measures.
 Part~31 was preregistered before any summary metric of a treatment arm was read,
 but the runs were public before the plan, and the Paloma and Uncheatable values
 of the controls had been seen. It reads the d512 and d768 runs of the public
@@ -879,12 +889,15 @@ yes and no. None of the 13 arms with 6 seeds changes its verdict between
 treatment seeds 0 to 2 and 3 to 5, and with 13 arms the interval (0 to 24.7\%)
 gives no label.
 
-\textbf{Post hoc.} The d512 controls come from two code trees, seeds 0 to 8 and
-9 to 14. The math group of seeds 9 to 14 is 1.15\% worse than that of seeds 0 to
-8 (Welch $p=0.002$), while the other groups differ by at most 0.3\%. Within one
-tree the null yes rate is 1.2\% (84 splits), so the excess of 3.1\% over 1.2\%
-comes from mixing the two trees. Seed and tree are confounded here, the check
-was chosen after the results, and a GPU rerun of 2 or 3 of control seeds 0 to 5
-at the arms' commit is needed to settle it.
+\textbf{Control trees.} The d512 controls come from two code trees, seeds 0 to 8
+and 9 to 14. Two descriptive rows of the plan compare them. The math group of
+seeds 9 to 14 is 1.15\% worse than that of seeds 0 to 8 (Welch $p=0.002$), while
+the other groups differ by at most 0.3\%. Within seeds 0 to 8 the null yes rate
+is 1.2\% (84 splits). Post hoc, the yes rate rises to about 10\% to 50\%
+when a null arm from seeds 0 to 8 meets a control with 3 or more of seeds 9 to
+14, almost all through math. So the excess of 3.1\% over 1.2\% comes from splits
+that mix the two trees. Seed and tree are confounded here, so this does not show
+that the tree is the cause, and a GPU rerun of 2 or 3 of control seeds 0 to 5 at
+the arms' commit is needed to settle it.
 
 \end{document}
