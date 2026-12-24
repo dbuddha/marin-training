@@ -1113,7 +1113,7 @@ Limits:
 - The 40 Part 7C runs of this preset with deterministic kernels logged 133k to 161k tokens/s (`ledger/runs_part7.csv`, other H100 pods, before the pilot removed a per-micro-batch sync). Even if the pilot pod was 19% slower than the fastest of them, the best setting would need about 8.6 H100-hours, above the gate.
 - Spend: about $4 for the pilot pod (55 minutes at $4.39 per hour); see the ledger.
 
-## Part 9C-L: single-bucket deletions on the Llama swarms (December 24, GPU, $135.44)
+## Part 9C-L: single-bucket deletions on the Llama swarms (December 24, GPU, about $145: relaunch $135.44, stopped first launch about $9.50)
 
 Preregistration `prereg/p9cl.md` (commits `86fbf89` and `e37c3bf`, with Amendments 1 to 4). It runs Part 9 analysis C on both Llama swarms: 78 deletion checkpoints and the two `baseline_proportional` checkpoints, scored with the official OLMo-Eval path. The analysis script `p9cl_analysis.py` was committed before any output existed (`a08fbe5`) and amended under Amendment 4 before any output was read (`4161090`, `693d6f5`; the amendments drop nothing here, since no output was a duplicate or incomplete); it runs the Part 9 code (`p9_swarm.py`, `C_deletions`) unchanged on the old and new units. Results: `results/p9cl_analysis.json`; extracted units: `results/p9cl_units.json`.
 
