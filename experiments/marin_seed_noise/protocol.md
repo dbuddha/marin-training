@@ -1347,3 +1347,7 @@ Any target above 7.2e18 FLOPs. Math or code accuracy. A target from the same fam
 ## Part 9C-L: single-bucket deletions on the Llama swarms
 
 Preregistration: `prereg/p9cl.md` (2026-12-24, before any Llama deletion or baseline accuracy was scored). Queue: `pod/p9/queue_llama_deletions.json`.
+
+## Part 31: seed choice and seed pairing in Data Belay verdicts
+
+Preregistration: `prereg/p31.md` (2026-12-24, before any Data Belay arm metric was read), with Amendment 31.1.
