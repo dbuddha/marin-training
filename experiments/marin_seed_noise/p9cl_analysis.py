@@ -22,18 +22,21 @@ SKIP = ("_l100.json.gz", "_refB.json.gz", "_fix.json.gz")
 
 
 def extract_new(src):
-    # Two pods can claim one item; keep the lowest pod index (Amendment 4).
-    res, dups = {}, []
-    for f in sorted(src.rglob("*.json.gz")):
+    # Two pods can score one item: keep a complete copy, then the lowest pod.
+    cands = {}
+    for f in sorted(src.rglob("*.json.gz"), key=lambda p: (int(p.parts[-3].rsplit("_", 1)[-1]), str(p))):
         if "/logs/" in str(f) or f.name.endswith(SKIP) or "_sent" in f.name:
             continue
         key = f"{f.parent.name}/{f.name.removesuffix('.json.gz').removesuffix('_ref')}"
         if key.split("/")[0] in LLAMA:
-            if key in res:
-                dups.append(str(f.relative_to(src)))
-                continue
-            res[key] = p9_extract.extract(f)
-    return dict(sorted(res.items())), dups
+            cands.setdefault(key, []).append((f, p9_extract.extract(f)))
+    res, dups = {}, []
+    for key, cs in cands.items():
+        full = [c for c in cs if sum(u[3] for u in c[1]["units"].values()) == 68830]
+        keep = (full or cs)[0]
+        res[key] = keep[1]
+        dups += [str(c[0].relative_to(src)) for c in cs if c is not keep]
+    return dict(sorted(res.items())), sorted(dups)
 
 
 def run_part9(units):
