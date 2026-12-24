@@ -1,0 +1,2 @@
+m2e97n8iq2kymj p30_pilot 1xH100 rate 4.39 start 2026-12-24T04:31:57Z self-remove 5400s
+2026-12-24T05:26:49Z terminated p30 pilot pod, PILOT_DONE

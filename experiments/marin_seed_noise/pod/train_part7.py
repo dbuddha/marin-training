@@ -259,6 +259,11 @@ def eval_paloma_packed(model: LlamaLM, paloma_npz: dict, cos, sin, seq_len: int 
     return p16, p14, sub_losses
 
 
+def hf_token():
+    p = Path.home() / ".cache/huggingface/token"
+    return os.environ.get("HF_TOKEN") or (p.read_text().strip() if p.exists() else None)
+
+
 def prepare_pools(data_dir: Path, tok_name: str, seq_len: int, fwe_chunks: int, dclm_chunks: int, paloma_dir: Path, token: str):
     """Build local uint32 mmap pools once on CPU/disk: FineWeb-Edu, DCLM, and packed Paloma-16."""
     from datasets import load_dataset
@@ -381,6 +386,7 @@ def run_single(args):
     model.init_isolated(args.init_seed)
     step0_hash = canonical_weight_hash(model)
     model = model.cuda()
+    fwd = torch.compile(model.forward_hidden) if args.compile else model.forward_hidden
 
     # Deterministic mode needs an SDPA backend with deterministic backward
     cos, sin = build_rope_cache(seq_len, d_model // n_heads, device="cuda")
@@ -478,18 +484,20 @@ def run_single(args):
             batch_hash.update(batch_np[:, :16].tobytes())
 
         opt.zero_grad(set_to_none=True)
-        step_loss = 0.0
+        step_loss_t = torch.zeros((), device="cuda")
         for acc in range(grad_accum):
             mb = torch.from_numpy(batch_np[acc * mbatch : (acc + 1) * mbatch].astype(np.int64)).cuda(non_blocking=True)
             inp, tgt = mb[:, :-1], mb[:, 1:]
             with torch.nn.attention.sdpa_kernel(sdpa_backends), torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                h = model.forward_hidden(inp, cos, sin)
+                h = fwd(inp, cos, sin)
                 loss = chunked_ce_loss(h, model.lm_head.weight, tgt) / grad_accum
             loss.backward()
-            step_loss += float(loss.item())
+            step_loss_t += loss.detach()
 
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        need_loss = step % 100 == 0 or step == 1 or step == total_steps or (step in eval_steps and not args.skip_traj)
+        step_loss = float(step_loss_t) if need_loss else float("nan")
 
         if step % 100 == 0 or step == 1 or step == total_steps:
             elapsed = time.time() - t0
@@ -560,7 +568,7 @@ def run_single(args):
         f"final={final_hash[:12]} elapsed={elapsed:.1f}s ({payload['tok_per_sec']:,.0f} tok/s)",
         flush=True,
     )
-    tok_hf = os.environ.get("HF_TOKEN") or Path.home().joinpath(".cache/huggingface/token").read_text().strip()
+    tok_hf = hf_token()
     if args.upload_repo:
         api = HfApi(token=tok_hf)
         api.upload_file(path_or_fileobj=str(out_json), path_in_repo=f"part7_pretrain/{out_json.name}", repo_id=args.upload_repo, repo_type="dataset")
@@ -633,6 +641,7 @@ def main():
     p_run.add_argument("--seq-len", type=int, default=2048)
     p_run.add_argument("--deterministic", action="store_true")
     p_run.add_argument("--force-math-sdpa", action="store_true")
+    p_run.add_argument("--compile", action="store_true", help="torch.compile the forward pass")
     p_run.add_argument("--split-qkv", action="store_true")
     p_run.add_argument("--qk-norm", action="store_true")
     p_run.add_argument("--beta2", type=float, default=0.95)
@@ -647,7 +656,7 @@ def main():
 
     args = ap.parse_args()
     if args.cmd == "prepare":
-        token = os.environ.get("HF_TOKEN") or Path.home().joinpath(".cache/huggingface/token").read_text().strip()
+        token = hf_token()
         prepare_pools(Path(args.data_dir), args.tok_name, args.seq_len, args.fwe_chunks, args.dclm_chunks, Path(args.paloma_dir), token)
     else:
         run_single(args)

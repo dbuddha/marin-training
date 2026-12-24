@@ -1,0 +1,37 @@
+{
+ "what": "Part 30 speed pilot: 160m preset (d768, 12 layers), 300 steps, global batch 128 x 2048, 50/50 FineWeb-Edu/DCLM, one Secure Cloud H100 80GB HBM3, 2026-12-24",
+ "tokens_1e19": 9084906578,
+ "gate_h100_hours": 8.0,
+ "runs": {
+  "pilot_det_mb16": {
+   "tok_per_s_cumulative": 128047.0,
+   "tok_per_s_steps_200_300": 129774,
+   "loss_step_300": 5.5552,
+   "h100_hours_per_1e19_run": 19.4
+  },
+  "pilot_nondet_mb16": {
+   "tok_per_s_cumulative": 139316.0,
+   "tok_per_s_steps_200_300": 140938,
+   "loss_step_300": 5.5332,
+   "h100_hours_per_1e19_run": 17.9
+  },
+  "pilot_nondet_mb32": {
+   "tok_per_s_cumulative": 176154.0,
+   "tok_per_s_steps_200_300": 179551,
+   "loss_step_300": 5.5745,
+   "h100_hours_per_1e19_run": 14.1
+  },
+  "pilot_compile_mb32": {
+   "tok_per_s_cumulative": 224211.0,
+   "tok_per_s_steps_200_300": 238313,
+   "loss_step_300": 5.5587,
+   "h100_hours_per_1e19_run": 10.6
+  }
+ },
+ "flop_convention": "6 x total params x tokens; mariner-data ladder.csv compute_flops / (6 N_total D) = 0.885 to 1.065",
+ "best_h100_hours": 10.6,
+ "gate_passed": false,
+ "cost_4_seeds_secure_usd": 186,
+ "total_params": 183454464,
+ "param_note": "tied embedding and output head; 128256 x 768 embedding plus 12 blocks plus final norm"
+}
