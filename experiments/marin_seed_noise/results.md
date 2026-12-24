@@ -603,7 +603,7 @@ Limits: one same-code pair per budget; our scorer, gated against Marin's harness
 
 ## Part 20A: BPB two-stage baseline on Delphi GSM8K, with Paloma BPB (December 9, CPU, $0)
 
-Script `two_stage_baseline.py` (imports Marin's `hinted_fit.py` at `608b301284` unchanged; fetches the paper data at run time), outputs `results/two_stage_baseline_gate.json` and `results/two_stage_baseline.json`, protocol Part 20. 20B (the Mix25 OlympiadBench gap that #11870 names) and Part 21 have not run; they wait for Deepak's approval of their deviations.
+Script `two_stage_baseline.py` (imports Marin's `hinted_fit.py` at `608b301284` unchanged; fetches the paper data at run time), outputs `results/two_stage_baseline_gate.json` and `results/two_stage_baseline.json`, protocol Part 20. 20B (the Mix25 OlympiadBench gap that #11870 names) ran later (below), and Part 21 was dropped.
 
 - **Gate passed.** Our call of Marin's code reproduces Marin's and the paper's Delphi numbers to 4 decimals (15 of 15): two-stage error at 1e23 of 0.1628 to 0.2364, sigmoid and ensemble errors as in `reproduce_paper.py`.
 - **The BPB input does not matter.** With Paloma macro BPB (the input #11867 and #11870 name), c4_en BPB, Uncheatable BPB or the reference-solution BPB that Marin ran, the two-stage error at 1e23 differs by at most 0.02.
@@ -1103,15 +1103,16 @@ Limits:
 |---|---|---|
 | Deterministic kernels, micro-batch 16 (the Part 7 setting) | 129,774 | 19.4 |
 | Non-deterministic, micro-batch 16 | 140,938 | 17.9 |
-| Non-deterministic, micro-batch 32 | 179,551 | 14.0 |
+| Non-deterministic, micro-batch 32 | 179,551 | 14.1 |
 | `--compile`, micro-batch 32 | 238,313 | 10.6 |
 
 - Not run: the best setting needs 10.6 H100-hours per run, so 4 seeds would cost about $186 on Secure Cloud. No seed run was trained.
 - The four settings reach losses of 5.53 to 5.57 at step 300, so `--compile` does not change training in any visible way. `--compile` cannot be combined with `--deterministic` or `--force-math-sdpa` (it overrides their kernel choices).
 - Even a run that fit the gate would have limits: 4 seeds of one mixture give one SD with 3 df (95% interval about 0.57 to 3.7 times the estimate), the default pools would repeat FineWeb-Edu and DCLM at different rates, and the 160m preset has 85M non-embedding parameters against 59M in Calvin's Llama 160M.
 - The public full-seed Uncheatable SDs of Part 25 already cover 8.6e18 to 4.7e19 on Marin's stack.
-- Spend: about $6 for the pilot pod; see the ledger.
+- Part 7C ran this deterministic setting at about 160k tokens/s on another H100 pod, so the pilot pod was about 19% slower. At that speed-up the best setting would still need about 8.6 H100-hours, above the gate.
+- Spend: about $4 for the pilot pod (55 minutes at $4.39 per hour); see the ledger.
 
 ## Part 9C-L: single-bucket deletions on the Llama swarms (December 24, GPU; not yet run)
 
-Preregistration `prereg/p9cl.md` (commit `86fbf89`, with Amendments 1 to 3). It runs Part 9 analysis C on both Llama swarms: 78 deletion checkpoints and the two `baseline_proportional` checkpoints, scored with the official OLMo-Eval path. The first launch (five Secure Cloud pods without a Hugging Face token) was stopped after about 40 minutes, because Hugging Face rate-limited every pod on its first task load; no checkpoint was scored. The relaunch needs a write token (Amendment 3).
+Preregistration `prereg/p9cl.md` (commits `86fbf89` and `e37c3bf`, with Amendments 1 to 3). It runs Part 9 analysis C on both Llama swarms: 78 deletion checkpoints and the two `baseline_proportional` checkpoints, scored with the official OLMo-Eval path. The first launch (five Secure Cloud pods without a Hugging Face token) was stopped after 23 to 29 minutes per pod, because Hugging Face rate-limited the pods on their first task loads; no checkpoint was scored (about $9.50). The relaunch needs a write token (Amendment 3).

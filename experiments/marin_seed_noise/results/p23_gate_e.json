@@ -1,6 +1,6 @@
 {
  "part": 23,
- "status": "registered: E1 FAIL (23.B); E1 PASS after rescue (23.C, post hoc); Gate R not launched, needs Deepak's yes",
+ "status": "registered: E1 FAIL (23.B); E1 PASS after rescue (23.C, post hoc); Gate R-C ran later and failed (results.md, Part 23)",
  "first_pod_23A": {
   "status": "not run (setup)",
   "rule": "Amendment 23.A: a setup failure that needs a code change ends Part 23 as not run (setup), not as a gate fail; 23.8 allows no rescue and no rerun for a non-infra failure",

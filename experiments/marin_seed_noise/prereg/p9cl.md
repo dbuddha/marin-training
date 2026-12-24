@@ -53,9 +53,13 @@ The pods run without a Hugging Face token. Each pod opens SSH only; this machine
 
 Community Cloud had no H100 for an SSH pod, so the pods run on Secure Cloud at $4.39 per hour. Part 9 found the official harness CPU-bound at one process per H100 (two processes failed the 9.9 gate), so the cost stays about $1.8 per checkpoint. To keep the worst case under the $160 cap, the 5 exploratory baselines (`baseline_stratified`, `baseline_unimax` at both sizes and `baseline_olmix_loglinear` at 160M) leave the queue, which keeps its order and now has 80 items: the two `baseline_proportional` items and the 78 deletions. Five pods take positions i mod 5 = j (16 items each), each with a 7-hour self-removal and runner deadline of 6.6 hours (worst case 5 x 7.1 h x $4.39 = $155). No test changes.
 
+## Correction to the first version (commit `e37c3bf`, 2026-12-24 04:12 UTC, before any pod)
+
+Three minutes after the first commit, the Harness line was changed in place from two official processes per H100 at `gpu_memory_utilization=0.42` to one process, because the two-process setup failed the 9.9 gate in Part 9, and the budget line was changed from four Secure Cloud pods to six Community Cloud pods. Both changes came before any pod started.
+
 ## Amendment 3 (2026-12-24, after a failed launch, before any checkpoint was scored)
 
-The SSH pods of Amendment 1 (`pod/rp.py`, `pod/p9/p9cl_start.sh`, log in `pod/p9/pods_log_p9cl.txt`) started at 04:25 UTC on Secure Cloud and were terminated at about 05:05 UTC. Without a token, Hugging Face rate-limited every pod (HTTP 429) on its first task load, also with one pod active, and no checkpoint finished scoring. A runner change made during that attempt (`P9_NO_HUB` pods read the task datasets from the local cache offline after their first successful run) applies only to token-free pods.
+The SSH pods of Amendment 1 (`pod/rp.py`, `pod/p9/p9cl_start.sh`, log in `pod/p9/pods_log_p9cl.txt`) started between 04:25 and 04:32 UTC on Secure Cloud and were terminated at 04:54 UTC. Without a token, Hugging Face rate-limited pods 1 to 4 (HTTP 429) on their first task loads; pod 1's first item also failed twice when vLLM started (GPU memory still held after a restart), and pod 0's runner did not start after an in-place script update. No checkpoint finished scoring. A runner change made during that attempt (`P9_NO_HUB` pods read the task datasets from the local cache offline after their first successful run) applies only to token-free pods.
 
 The relaunch uses the Part 24 path with a write token: `pod/p9/launch_p9cl.py`, a shared claim queue on `dbuddha/marin-p9-work` instead of the fixed i mod 5 split, so pods share the work, and five Secure Cloud pods (Community Cloud if it has stock) with a 7-hour hard stop (worst case 5 x 7.1 h x $4.39 = $155). The runner skips an item that cannot finish before its deadline, so the last few queue positions may be cut by the clock; those positions were fixed in advance.
 

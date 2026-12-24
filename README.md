@@ -129,7 +129,7 @@ The GPU step only runs once. It writes compact per-question scores to Hugging Fa
 
 - Python 3.12 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/). The core analysis needs numpy, scipy, pyarrow and matplotlib; `uv.lock` pins the exact versions.
 - Optional extras in `pyproject.toml`: `hub` (huggingface_hub and PyYAML, for downloading data and rebuilding the ledger), `wandb` (exporting runs to Weights & Biases) and `deck` (the PPTX export of the slides).
-- Only for the GPU step: an NVIDIA H100 80 GB. `pod/setup_pod.sh` installs PyTorch, Transformers, vLLM, Marin's lm-evaluation-harness fork (`d5e3391f`) and OLMo-Eval (`b0cb464f`) on the pod; the upstream commits are pinned in `pod/manifest_pins.json`.
+- Only for the GPU step: an NVIDIA H100 80 GB. `pod/setup_pod.sh` installs PyTorch, Transformers, vLLM, Marin's lm-evaluation-harness fork (`d5e3391f`) and OLMo-Eval (`b0cb464f`) on the pod; the upstream commits are pinned in `pod/setup_pod.sh`.
 
 ## Setup
 
@@ -171,7 +171,7 @@ uv run --extra hub hf download dbuddha/marin-seed-noise-evals --repo-type datase
   --local-dir experiments/marin_mixture_research/data/marin-seed-noise-evals
 ```
 
-The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 40 MB and `marin-seed-noise-evals` is 3.3 GB. With these three, the swarm, Delphi and Q6 analyses run.
+The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 33 MB and `marin-seed-noise-evals` is 3.3 GB. With these three, the swarm, Delphi and Q6 analyses run.
 
 Three inputs are separate:
 
@@ -210,7 +210,7 @@ Three inputs are separate:
 
 With the data in place, run any analysis script the same way. Most print a short summary and rewrite their file in `results/`. GPU scoring and training are not part of these steps.
 
-The live HTML slides in `notes/marin/final/video/site/` were updated on December 20, 2026 to reflect the December 8 to 10 disjoint-task Q5/P1 results (Parts 24 and 28), Part 13's Marin TPU grid note, and updated H100 spend and hours. [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) still predates those edits and needs a Chrome re-export (`notes/marin/final/video/tools/build_pdf.sh`). Where any slide summarizes briefly, this page and `results.md` are authoritative. To view the live deck:
+The live HTML slides in `notes/marin/final/video/site/` were updated on December 24, 2026 to reflect the December 8 to 10 disjoint-task Q5/P1 results (Parts 24 and 28), Part 13's Marin TPU grid note, and updated H100 spend and hours. [`export/marin-seed-noise-video.pdf`](notes/marin/final/video/export/marin-seed-noise-video.pdf) still predates those edits and needs a Chrome re-export (`notes/marin/final/video/tools/build_pdf.sh`). Where any slide summarizes briefly, this page and `results.md` are authoritative. To view the live deck:
 
 ```sh
 cd notes/marin/final/video/site
@@ -225,7 +225,7 @@ Then open http://127.0.0.1:8710/. The arrow keys step through each slide's build
 |---|---|---|---|
 | [dbuddha/marin-seed-noise-evals](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) | `eabe6d32d3ec` | 3.3 GB | per-question eval outputs for Q2, Q5 and Q6 (`part9_ppl_vs_acc/` is Q5) |
 | [dbuddha/marin-seed-noise-part7-ckpts](https://huggingface.co/dbuddha/marin-seed-noise-part7-ckpts) | `e4a2a411a016` | 36.8 GB | 167 BF16 checkpoints of the Q6 models |
-| [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | `f403a1bd2805` | 0.04 GB | mirror of `Calvin-Xu/mariner-data` (Apache-2.0) |
+| [dbuddha/mariner-data](https://huggingface.co/datasets/dbuddha/mariner-data) | `f403a1bd2805` | 0.03 GB | mirror of `Calvin-Xu/mariner-data` (Apache-2.0) |
 | [dbuddha/mariner-swarm-repeats](https://huggingface.co/dbuddha/mariner-swarm-repeats) | `040127c2ae7b` | 29.2 GB | mirror of 30 seed-repeat swarm models (Apache-2.0) |
 
 Full revisions are in `experiments/marin_seed_noise/ledger/compute_ledger.json`. The upstream sources are `allenai/DataDecide-eval-instances`, `Calvin-Xu/mariner-data`, the Delphi checkpoints (`marin-community/delphi-*` and `rohithck/delphi-*`) and the Delphi runs in the `marin-community/marin` W&B project.

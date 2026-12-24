@@ -264,12 +264,12 @@
   "status": "all pods terminated; teacher logit-mixing line closed after Part 16 futility stop"
  },
  "all_allocations_summary": {
-  "updated_utc": "2026-12-10",
+  "updated_utc": "2026-12-24",
   "alloc1_parts1_7_usd": 999.32,
   "alloc2_part9_usd_approx": 432.0,
   "dec8_parts10_14_16_usd_approx": 135.0,
   "dec9_mission_parts23_24_28_usd": 729.24,
-  "grand_total_usd_approx": 2295.56,
+  "grand_total_usd_approx": 2308.89,
   "dec9_mission_remaining_usd": 270.76,
   "open_disk_pod_to_check": "none (verified gone 2026-12-20; yfl81kvo1oakj2 no longer listed)",
   "runpod_live_check_2026_12_20": {
@@ -281,7 +281,8 @@
    "client_balance_usd": 328.3,
    "current_spend_per_hr_usd": 0,
    "pods": []
-  }
+  },
+  "dec24_parts9cl_30_usd": 13.33
  },
  "dec24_parts9cl_30": {
   "updated_utc": "2026-12-24",
@@ -298,8 +299,10 @@
     "uql7myh9z3xtvr",
     "ecc8cb3tjawldf"
    ],
-   "outcome": "terminated after about 40 minutes; anonymous Hugging Face 429 on task loads; no checkpoint scored",
-   "log": "pod/p9/pods_log_p9cl.txt"
+   "outcome": "terminated after 23 to 29 minutes per pod (04:25 to 04:32 start, 04:54 stop); Hugging Face 429 on task loads; no checkpoint scored",
+   "log": "pod/p9/pods_log_p9cl.txt",
+   "pod_minutes": 129.7,
+   "usd_from_times": 9.49
   },
   "part30_pilot": {
    "pods": [
@@ -307,8 +310,10 @@
    ],
    "outcome": "pilot done, speed gate failed (10.6 H100-hours per 1e19 run)",
    "log": "pod/p30/pods_log_p30.txt",
-   "result": "results/p30_pilot.json"
+   "result": "results/p30_pilot.json",
+   "pod_minutes": 54.9,
+   "usd_from_times": 4.02
   },
-  "note": "spend is the RunPod balance change over both; per-pod split not taken from the audit log"
+  "note": "spend_usd is the RunPod balance change; usd_from_times is pod minutes x $4.39/h (sum $13.51)"
  }
 }
