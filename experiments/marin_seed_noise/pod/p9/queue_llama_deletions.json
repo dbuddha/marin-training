@@ -1,0 +1,597 @@
+[
+{
+"swarm": "llama_160m_1p2b",
+"label": "baseline_proportional",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "baseline_proportional",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_health_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_crime_and_law_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_science_math_and_technology_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_common_crawl_hq",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_finance_and_business_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_health_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_games_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_education_and_jobs_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_synth_qa",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_history_and_geography_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_stem_heavy_crawl",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_education_and_jobs_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_arxiv",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_food_and_dining_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_education_and_jobs_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_electronics_and_hardware_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_history_and_geography_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_electronics_and_hardware_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_electronics_and_hardware_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_arxiv",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_art_and_design_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_wikipedia",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_industrial_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "baseline_stratified",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_industrial_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_crime_and_law_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_entertainment_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_entertainment_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_finemath_3plus",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_synth_thinking",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_science_math_and_technology_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_art_and_design_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_synth_math",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_synth_math",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_synth_instruction",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_finemath_3plus",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_electronics_and_hardware_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_finance_and_business_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_games_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_science_math_and_technology_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_finance_and_business_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_games_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_synth_qa",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_food_and_dining_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_education_and_jobs_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_olmocr_pdfs_hq",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_olmocr_pdfs_hq",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_synth_thinking",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_finance_and_business_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_synth_code",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "baseline_unimax",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_common_crawl_hq",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_stack_edu_fim",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_games_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_stack_edu",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_industrial_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_industrial_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_wikipedia",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_stem_heavy_crawl",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_synth_code",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_science_math_and_technology_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_art_and_design_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_literature_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_food_and_dining_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "baseline_stratified",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_literature_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_entertainment_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_literature_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_art_and_design_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_crime_and_law_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_food_and_dining_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_crime_and_law_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "baseline_olmix_loglinear",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_dolmino_stack_edu_fim",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_history_and_geography_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_stack_edu",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_health_low",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_history_and_geography_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_160m_1p2b",
+"label": "deletion_cc_literature_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_dolmino_synth_instruction",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "baseline_unimax",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_health_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+},
+{
+"swarm": "llama_200m_6b",
+"label": "deletion_cc_entertainment_high",
+"tasks": "RC",
+"est_sec": 1500,
+"ref": true
+}
+]

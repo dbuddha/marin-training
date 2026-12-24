@@ -1,0 +1,46 @@
+# Part 9C-L preregistration: single-bucket deletions on the Llama swarms (GPU, cap $160)
+
+Author: Deepak Buddha. Written 2026-12-24, before any accuracy of a Llama deletion or baseline checkpoint was scored or read.
+
+## Ask
+
+Part 9 analysis C (protocol Part 9.2, analysis C) asks whether a data bucket that matters for corpus perplexity also matters for downstream accuracy. For each of the 39 single-bucket deletions it compares the change in Uncheatable BPB with the change in accuracy, both measured against the proportional mixture. Amendment 9.7 ran it on Qwen3 360M/1.6B only, because the Llama deletion runs did not fit the budget. On Qwen3 the test had little power: only 4 of 39 deletions moved accuracy by more than 2 seed SDs, and the Spearman correlation of the two changes was +0.04 (p = 0.82) for Uncheatable and +0.31 (p = 0.057) for OBE Easy BPB (`results/p9_swarm.json`, `C_deletions`). This part runs the same analysis on the two Llama swarms.
+
+## What is known before this file
+
+- The BPB side is public. `mariner-data` has Uncheatable and OBE Easy BPB for every deletion at both Llama sizes, and earlier parts (3, 26) read those columns. No accuracy of a Llama deletion or of a Llama `baseline_*` run has been scored by this study.
+- Llama accuracy noise from the 10 repeats (`results/p9_swarm.json`, `E_noise`): accuracy macro seed SD 0.00247 at 160M/1.2B and 0.00332 at 200M/6B; Uncheatable 0.00114 and 0.00119.
+- `baseline_proportional` was never scored at either Llama size, so the Part 9 reference at Llama is the 10 repeats alone (`n_base` 10).
+
+## Data
+
+- Checkpoints: `Calvin-Xu/mariner-swarm-llama-160m-1p2b@718721b6` and `Calvin-Xu/mariner-swarm-llama-200m-6b@e211cb4b`, the Part 9 pins in `pod/p9/p9_runner.py`.
+- Items (85): the 39 `deletion_*` folders at each size, `baseline_proportional`, `baseline_stratified` and `baseline_unimax` at each size, and `baseline_olmix_loglinear` at 160M (it does not exist at 200M/6B). These are the deletion and baseline items of the Part 9 queue `pod/p9/queue_main_llama.json`, unchanged.
+- Order: the two `baseline_proportional` items first, then the other 83 in the order of `numpy.random.default_rng(9031).permutation`, written to `pod/p9/queue_llama_deletions.json` before launch.
+
+## Harness
+
+The Part 9 Llama path, unchanged: `allenai/OLMo-Eval@b0cb464f`, the official vLLM provider, BF16, `batching.chunk_size=2048`, the 16 `RC` specs of `pod/p9/p9_runner.py` (68,830 instances), and two official processes per H100 at `gpu_memory_utilization=0.42` (Amendments 9.7 and 9.9). Scoring uses `p9_extract.py` and the Part 9 task filter (`kept_units` in `results/p9_swarm.json`), unchanged.
+
+## Analysis (Part 9.2 analysis C, unchanged)
+
+For each Llama size, with the reference R = mean of the 10 repeats and `baseline_proportional`:
+
+- dx = metric(deletion) minus metric(R), dy = accuracy macro(deletion) minus accuracy macro(R), with BPB negated so that higher is better on both sides (as `p9_swarm.py` does).
+- Report the Spearman correlation of dx and dy with its p-value, for Uncheatable (primary) and OBE Easy BPB (secondary).
+- A change is "big" when it exceeds 2 sd, with sd = seed SD times sqrt(1 + 1/n_ref). Report how many deletions are big on each metric, how many are big on both, and how many of those agree in sign.
+- Code: `p9_swarm.py`, `C_deletions`, unchanged. The new Llama units enter through `p9_extract.py`.
+
+Reading rules, fixed now:
+
+- Power: if fewer than 8 deletions are big on accuracy at a size, that size's test is labeled "underpowered", whatever its Spearman.
+- Otherwise, a Spearman whose p-value is below 0.05 is reported as "accuracy and BPB changes agree (or disagree)" by its sign; else "no relation detected".
+- The baselines other than `baseline_proportional` are exploratory: their accuracy is reported beside their BPB and is not part of any test.
+
+Forecast: underpowered at both sizes, as on Qwen3, with at most 6 deletions big on accuracy at either size.
+
+## Budget and stopping
+
+- Cap $160 at $4.39 per H100-hour (Secure Cloud). Four single-H100 pods with hard stops that keep the total under the cap.
+- The analysed set is every item that completed before the hard stops. The cut depends only on the clock, never on an outcome. A size with fewer than 30 completed deletions is reported descriptively, with no label.
+- Outputs go to `dbuddha/marin-p9-work` under `outputs/llama_deletions/`, then to `dbuddha/marin-seed-noise-evals` under `part9_llama_deletions/`.
