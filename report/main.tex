@@ -128,7 +128,7 @@ and the interval reaches zero once the eval is re-picked. \\
 Q2 How large is seed noise against item SE, and how often do item-SE rules
 make false calls? &
 Seed SD is 0.05 to 4.1 times item SE on Delphi, both ends at $10^{21}$,
-where seed 0 used older code. Paired rules call 76\% to 87\%
+where seed 0 used a different code commit. Paired rules call 76\% to 87\%
 of same-recipe swarm pairs different on BPB and 20\% to 33\% on accuracy
 (nominal 5\%). \\
 \addlinespace
@@ -736,7 +736,8 @@ confounded in this run.
 This part repeats the Part 9 deletion analysis (Section~\ref{sec:q5}) on the
 two Llama swarms and is preregistered (\texttt{prereg/p9cl.md}). It has not
 run. The first launch, on December 24, was stopped before any checkpoint was
-scored, because Hugging Face rate-limited the pods' task downloads.
+scored, because Hugging Face rate-limited four of the five pods' task downloads
+and the fifth pod's runner did not start.
 
 \subsection{Seed noise near $10^{19}$ FLOPs (Part 30, not run)}
 \label{sec:p30}
@@ -773,8 +774,8 @@ one.
 
 The calibrated threshold borrows one ratio from 150M, and that ratio rests mostly on BoolQ. On Delphi the MMLU 0-shot log-probability ratio changed from
 4.10 at $10^{21}$ to 1.03 at $10^{22}$ ($p$ about 0.12 with three seeds). Most results rest on three seeds per
-setting. The swarm repeats have ten per swarm, and the larger pools (77 df on
-Calvin's $3\times10^{18}$ grid, 20-run center controls) are public runs I did
+setting. The swarm repeats have ten per swarm, and the larger pools (77 df from the trainer-seed repeats of
+Calvin's $3\times10^{18}$ validation runs, 20-run center controls) are public runs I did
 not train. The
 stopping policy assumes a normal prior on gaps and the same noise for every
 pair. The Q5 tests cover one step each, with one run per mixture and task

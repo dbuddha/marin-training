@@ -29,7 +29,7 @@ sec:data	51 OBE Easy tasks; 7 Uncheatable corpora	experiments/marin_seed_noise/r
 sec:data	6 mixtures, 3e18 to 1e21	experiments/marin_seed_noise/results.md	line 565	
 sec:data	Llama trainer seed; Qwen3 data seed only	experiments/marin_seed_noise/results.md	line 255	
 sec:data	11 budgets; 33 checkpoints; 35 runs	experiments/marin_seed_noise/results.md	line 242	
-sec:data	seed 0 earlier launch at 8 of 11 budgets	experiments/marin_seed_noise/results.md	line 470	wording changed to 'earlier launch' per results.md line 240 note
+sec:data	seed 0 earlier launch at 8 of 11 budgets	experiments/marin_seed_noise/results.md	NOT FOUND	wording changed to 'earlier launch' per results.md line 240 note
 sec:data	256 problems	experiments/marin_seed_noise/results.md	line 344	
 sec:data	d5e3391f; BF16	experiments/marin_seed_noise/results.md	line 212	
 sec:data	b0cb464f	experiments/marin_seed_noise/results.md	line 290	
