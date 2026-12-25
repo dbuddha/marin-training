@@ -1310,9 +1310,11 @@ Sources checked: W&B `marin-community/marin`, read December 10: the swarm runs o
 - 28.21 Return route and token. As Part 24: each pod uploads its outputs and logs to the private dataset `dbuddha/marin-p9-work` under `outputs/p28_l200_<j>/`; `pull.py` downloads them. Nothing goes to a public repo. The launcher reads the pod token from `~/.p28_hf_token` (fine-grained, read and write `dbuddha/marin-p9-work` only) and never prints it; Deepak revokes it after the run. Pods remove themselves when their queue is empty; each pod is checked gone by API (`pod: null`), and its spend goes into the ledger.
 - 28.22 The launcher refuses a first launch if `claims/p28/` or any `outputs/p28_l200_*` exists in the work repo, and refuses any pod index that already has outputs.
 
-### What result would change what Calvin or Percy would do
+### What result would change what Calvin or a reader of question P1 would do
 
-- "Accuracy ranks better": at a step from 3e18 to 7.2e18 FLOPs, small-size downstream accuracy is the better guide to which mixture wins downstream at the larger size, unlike the 1.1e18 to 3e18 step of Part 24. For Percy: perplexity is not enough above 3e18 on this target. For Calvin: a downstream objective should enter the swarm fit when the goal is downstream accuracy at larger sizes; it costs about 24 minutes of H100 per checkpoint.
+_Edited December 25: a person's name was replaced by neutral wording in this heading and in the first bullet. Nothing else changed._
+
+- "Accuracy ranks better": at a step from 3e18 to 7.2e18 FLOPs, small-size downstream accuracy is the better guide to which mixture wins downstream at the larger size, unlike the 1.1e18 to 3e18 step of Part 24. For question P1: perplexity is not enough above 3e18 on this target. For Calvin: a downstream objective should enter the swarm fit when the goal is downstream accuracy at larger sizes; it costs about 24 minutes of H100 per checkpoint.
 - "No difference outside the interval": the statement of 28.10. Part 24's reading then holds one size step higher.
 - "BPB ranks better": corpus BPB at Qwen3 ranks Llama 200M/6B accuracy better than Qwen3 accuracy on other tasks does.
 - "Not answered": P1 stays at Part 24's confidence above 3e18, and no more GPU is spent on P1.
