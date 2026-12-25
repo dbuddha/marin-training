@@ -217,7 +217,8 @@ proposal by about 6\% to 8\% of the mixture mass (Section~\ref{sec:mariner}).
 \item On Marin's dense Data Belay runs, a treatment minus control difference at
 matched seeds has 28\% to 65\% of the unpaired variance on Paloma, Uncheatable
 and commonsense at d512 and d768 (preregistered, ``pairing as run''); at d1024
-only Paloma and Uncheatable gain (post hoc). The choice of
+commonsense does not gain, so only Paloma and Uncheatable gain at all three
+rungs (post hoc). The choice of
 control seeds changes the yes/no verdict of 5 of 184 arms (2.7\%) in more than
 10\% of control subsets, a count the plan reports without a reading rule (Section~\ref{sec:part31}).
 \end{itemize}
@@ -1085,7 +1086,8 @@ which was not checked (Appendix~\ref{part:25}). On Marin's dense Data Belay
 runs, in contrast, matched seeds cut the variance of a treatment minus control
 difference to 28\% to 65\% of the unpaired value on Paloma, Uncheatable and
 commonsense at d512 and d768 (Part 31, preregistered, Section~\ref{sec:part31}),
-and at d1024 on Paloma and Uncheatable only (post hoc). So
+and at d1024 commonsense does not gain, so only Paloma and Uncheatable gain at
+all three rungs (post hoc). So
 the gain from pairing differs between these setups, and it should be measured
 in the setup where it is used.
 
@@ -1390,23 +1392,28 @@ output \path{results/p31_addendum.json}. These checks were chosen after the
 results and after two reviews of the posted text, so no label reads them. They
 correct three statements of the first version of this section.
 
-\emph{The control shift does not appear in arms.} The arms ran on the later
+\emph{The control shift does not appear in arms.} The arms can separate seed
+from tree for a tree effect that acts on every run. They ran on the later
 trees with seeds 0 to 2, the same seeds as the dirty-tree controls and the 4
 dirty-tree dilution references. If the later trees raised math BPB by the 1.16\%
-of the control split, an arm on a later tree would show about 1.2 points more
+of the control split (1.15\% on the 15-seed mean), an arm on a later tree would show about 1.2 points more
 math change against controls 0 to 2 than a reference with the same dilution
 cost. The 15 one-language FinePDFs arms on later trees (13 at \texttt{cc81637},
 2 at \texttt{9be1e60}) change math by $+2.11\%$ (1.64 to 2.68), and the 4
-references by $+2.47\%$ (2.19 to 2.76): the arms are 0.36 points lower (Welch
-$p=0.07$), and 0.43 lower on GSM8K ($p=0.19$). The other five groups agree
+references by $+2.47\%$ (2.19 to 2.76): the arms are 0.36 points lower (95\%
+interval $-0.76$ to $+0.05$, Welch $p=0.07$), and 0.43 lower on GSM8K ($p=0.19$). The other five groups agree
 within 0.33 points. At d768 the same comparison gives $+0.13$ on math
-($p=0.68$) and $+0.11$ on GSM8K, against control differences of $+0.65\%$ and
-$+1.43\%$. One arm, \path{fineweb-sample-10bt-p20-cb6b5a}, has seeds 0 to 2 on
+($-0.68$ to $+0.93$) and $+0.11$ on GSM8K ($-0.98$ to $+1.21$), against control
+differences of $+0.65\%$ and $+1.43\%$, so d768 cannot exclude its own control
+difference and only d512 is decisive. One arm, \path{fineweb-sample-10bt-p20-cb6b5a}, has seeds 0 to 2 on
 the dirty tree and seeds 3 to 5 at \texttt{ba30b94}, a commit 23 after
 \texttt{89a267e} and 2 before \texttt{9be1e60}. Each seed against the control of
 that seed gives $+1.15\%$ and $+1.25\%$ on math, a difference of 0.10
-($p=0.76$). The arms and the references are different sources, so an equal
-dilution cost is an assumption, and each change rests on 3 seeds. With those
+($-0.93$ to $+1.13$), which only just excludes 1.16. The arms and the references
+are different sources, so an equal dilution cost is an assumption, and each
+change rests on 3 seeds. The comparison cannot see an effect on control runs
+alone, because every arm and reference uses the mix path; only a rerun of the
+controls tests that. With those
 limits, the 1.15\% shift is a difference between two groups of control runs.
 Nothing shows that the code tree causes it or that arms at \texttt{cc81637} are
 judged with a math offset, and its cause is not known. It is the smallest of the
@@ -1452,8 +1459,11 @@ groups of control seeds the rate is 3.1\%, through math. The first version of
 this section said that, if the shift was real, arms at \texttt{cc81637} were
 judged with about a 1\% math offset against them. The arms do not show that
 offset, so the statement is withdrawn. A direct test is still cheap: rerun
-control seeds 0 to 2 at \texttt{cc81637} (on main: \texttt{234479e}) under new
-run ids and compare each with the original run of its seed. At the
+control seeds 0 to 5 at \texttt{cc81637} (on main: \texttt{234479e}) under new
+run ids and output paths, and compare each with the original run of its seed
+(about 3 H100-hours). If a rerun differs from its original as much as a new seed
+does (math seed SD 0.48\%, the worst case), a paired $t$-test at 5\% has 38\%
+power for a 1.16\% shift with 3 reruns and 92\% with 6. At the
 yes/no level, which decides the ladder, only 5 arms (2.7\%) change in more than
 10\% of control subsets. The 4-verdict instability is mostly
 \texttt{helps} against \texttt{trade-off}, from harm limits estimated on 6 seeds.
@@ -3717,7 +3727,7 @@ BPB on the target's own items moves with the accuracy change, which here is larg
 
 \rec{Results} 1(a): yes rate 3.1\% (0 to 6.9\%), labels ``near the simulated 1.2\%'' and ``consistent with the simulated rate''. 1(b): 28 of 184 arms (15.2\%) below 90\% agreement, label ``verdicts depend on which control seeds ran'', and 5 (2.7\%) at the yes/no level. 1(c): 0 of 13 (0 to 24.7\%), ``not determined with 13 arms''. 2: at d512 pairing helps on 4 groups and helps a little on 2, at d768 it helps on 3, gives no evidence of a gain on 1 and hurts on 2, and the overall label is ``depends on the group''. The labels for \#13751, Paloma and Uncheatable, read ``pairing helps'' at both rungs. Descriptive rows without a label: in 1(a), K0 2.7\%, K2 4.3\%, no floor on a gain 13.2\% (Belay's simulation 13.8\%) and seeds 0 to 8 alone 1.2\% (84 splits). The math group of control seeds 9 to 14 is 1.15\% worse than that of seeds 0 to 8 (Welch $p=0.002$). In 1(b), K0 19 arms (10.3\%) and K2 41 (22.3\%). In 2, the 13 d512 arms with 6 seeds give $R$ from 0.39 to 0.62, the same-tree arms give Uncheatable 0.19 against 0.28 at d512, and K2 knowledge gives 0.80 (0.72 to 0.89) at d768.
 
-\rec{Post hoc} Not preregistered and not part of any label (Section~\ref{sec:part31}). The excess of 1(a) over 1.2\% comes from splits that mix the two control trees, but seed and tree are confounded in the controls, so the tree is not shown to be the cause. The addendum of December 25 (\path{p31_addendum.py}, \path{results/p31_addendum.json}) finds that arms trained on the later trees do not show the math shift, that the null rate is 0 of 1,680 in Belay's own direction, that at d1024 only Paloma and Uncheatable gain from pairing, and that a paired interval on 3 seeds is 0.72 to 1.03 times the Welch width, not 0.5 to 0.8. With the harm limits held fixed, 5 arms (2.7\%) pass the 1(b) bar, and with the control values held fixed, 24 (13.0\%) do. So most of the 4-verdict instability comes from harm limits estimated on 6 seeds.
+\rec{Post hoc} Not preregistered and not part of any label (Section~\ref{sec:part31}). The excess of 1(a) over 1.2\% comes from splits that mix the two control trees, but seed and tree are confounded in the controls, so the tree is not shown to be the cause. The addendum of December 25 (\path{p31_addendum.py}, \path{results/p31_addendum.json}) finds that arms trained on the later trees do not show the math shift, that the null rate is 0 of 1,680 in Belay's own direction, that at d1024 commonsense does not gain from pairing, so only Paloma and Uncheatable gain at all three rungs, and that a paired interval on 3 seeds is 0.72 to 1.03 times the Welch width, not 0.5 to 0.8. With the harm limits held fixed, 5 arms (2.7\%) pass the 1(b) bar, and with the control values held fixed, 24 (13.0\%) do. So most of the 4-verdict instability comes from harm limits estimated on 6 seeds.
 
 \rec{Forecasts} These are judgments written before the data, and no reading rule uses them. For 1(a) I gave a yes rate of 1\% to 4\% and ``near the simulated 1.2\%'' a chance of 0.65, and both came true (3.1\%). For 1(b) I gave ``verdicts are stable'' 0.55, and it did not happen. For 1(c) I expected 1 or 2 of 13 arms to change, and none did. For check 2 I gave $R$ between 0.5 and 0.9 with the upper end below 1 on Paloma and Uncheatable at d512 a chance of 0.5. Paloma (0.65) met it and Uncheatable (0.28) fell below the range.
 

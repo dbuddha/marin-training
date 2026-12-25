@@ -60,7 +60,8 @@ def pull_d1024():
 
 def welch(a, b):
     t = stats.ttest_ind(a, b, equal_var=False)
-    return {"difference": float(np.mean(a) - np.mean(b)), "t": float(t.statistic), "p": float(t.pvalue), "df": float(t.df)}
+    lo, hi = t.confidence_interval(0.95)
+    return {"difference": float(np.mean(a) - np.mean(b)), "ci95": [float(lo), float(hi)], "t": float(t.statistic), "p": float(t.pvalue), "df": float(t.df)}
 
 
 def by_label(runs, rung):
@@ -220,6 +221,21 @@ def schedab():
     return out
 
 
+def rerun_power(runs, shift_pct):
+    """Power of a paired t-test of rerun minus original on math, if a rerun differs like a new seed (worst case)."""
+    L = by_label(runs, "d512")
+    ctl = {s: m for s, (_, m) in L["control"].items()}
+    cm = control_means(ctl, (0, 1, 2))
+    v = [values(ctl[s], cm)["math"] for s in range(6)]
+    sd_pct = 100 * statistics.stdev(v) / statistics.fmean(v)
+    out = {"shift_pct": shift_pct, "math_seed_sd_pct_seeds_0_5": sd_pct, "sd_of_difference_pct": sd_pct * 2**0.5, "alpha": 0.05, "power": {}}
+    for n in (3, 6):
+        nc = shift_pct / (sd_pct * 2**0.5 / n**0.5)
+        crit = stats.t.ppf(0.975, n - 1)
+        out["power"][f"n={n}"] = float(stats.nct.sf(crit, n - 1, nc) + stats.nct.cdf(-crit, n - 1, nc))
+    return out
+
+
 def main():
     runs = load_runs(gzip.open(CACHE).read().decode())
     text = gzip.open(CACHE_1024).read().decode() if CACHE_1024.exists() else pull_d1024()
@@ -236,6 +252,7 @@ def main():
     Rs = {round(main_run[r]["R"][g], 2) for r in ("d512", "d768") for g in ("paloma", "uncheatable", "commonsense")}
     Rs = sorted(Rs | {round(out["d1024_pairing"]["R"][g], 2) for g in ("paloma", "uncheatable")})
     out["interval_widths"] = widths(Rs)
+    out["rerun_power"] = rerun_power(runs, out["tree_in_arms"]["d512"]["rows"]["math"]["control_late_minus_early_pct"])
     OUT.write_text(json.dumps(out, indent=1) + "\n")
     for rung, t in out["tree_in_arms"].items():
         for k in ("math", "gsm8k", "code", "commonsense", "paloma", "uncheatable", "knowledge"):
