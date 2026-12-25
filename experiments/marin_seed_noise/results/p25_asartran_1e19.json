@@ -543,7 +543,7 @@
    "paired_sd": 0.004118117357958885
   }
  },
- "david_step": {
+ "first_step": {
   "ask": "3 to 4 full seeds of one fixed mixture at 1e19 or 3e19",
   "flops": 1.0016130022244352e+19,
   "seeds_per_mixture": 3,

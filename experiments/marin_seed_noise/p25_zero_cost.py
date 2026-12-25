@@ -120,7 +120,7 @@ for m in DROP + CAPACITY:
     t1.setdefault("pooled", {})[m] = {"sd": sd, "df": 4, "sd_ci95": ci(sd, 4), "arm_gap_harrier_minus_main0": g[0]["mean"] - g[1]["mean"],
                                       "gap_in_pooled_sd": (g[0]["mean"] - g[1]["mean"]) / sd, "welch_p": float(stats.ttest_ind([summ[f"h100-schedab-d512-harrier-s{i}"][m] for i in range(3)], [summ[f"h100-schedab-d512-main0-s{i}"][m] for i in range(3)], equal_var=False).pvalue),
                                       "paired_by_seed_diffs": d, "paired_sd": float(np.std(d, ddof=1))}
-t1["david_step"] = {"ask": "3 to 4 full seeds of one fixed mixture at 1e19 or 3e19", "flops": t1["runs"]["h100-schedab-d512-main0-s0"]["flops"], "seeds_per_mixture": 3, "mixtures": 2,
+t1["first_step"] = {"ask": "3 to 4 full seeds of one fixed mixture at 1e19 or 3e19", "flops": t1["runs"]["h100-schedab-d512-main0-s0"]["flops"], "seeds_per_mixture": 3, "mixtures": 2,
                     "full_seed": True, "fixed_mixture": True, "from_scratch": True, "recipe": "Marin MoE hero EP recipe on H100 (d512, 384 experts, top 8)",
                     "reading": "partly: three full seeds per mixture (the low end of 3 to 4) at 1.0e19, on Marin's MoE stack, from scratch; df 2 per mixture and 4 pooled, so the SD is known only to a factor of about 0.6 to 2.9"}
 (RES / "p25_asartran_1e19.json").write_text(json.dumps(t1, indent=1) + "\n")
