@@ -216,7 +216,8 @@ and the line is closed (Section~\ref{sec:hinted}). Seed noise moves MARINER's
 proposal by about 6\% to 8\% of the mixture mass (Section~\ref{sec:mariner}).
 \item On Marin's dense Data Belay runs, a treatment minus control difference at
 matched seeds has 28\% to 65\% of the unpaired variance on Paloma, Uncheatable
-and commonsense at both rungs (preregistered, ``pairing as run''). The choice of
+and commonsense at d512 and d768 (preregistered, ``pairing as run''); at d1024
+only Paloma and Uncheatable gain (post hoc). The choice of
 control seeds changes the yes/no verdict of 5 of 184 arms (2.7\%) in more than
 10\% of control subsets, a count the plan reports without a reading rule (Section~\ref{sec:part31}).
 \end{itemize}
@@ -1083,7 +1084,8 @@ gave identical final metrics, so the residual there may be mostly interaction,
 which was not checked (Appendix~\ref{part:25}). On Marin's dense Data Belay
 runs, in contrast, matched seeds cut the variance of a treatment minus control
 difference to 28\% to 65\% of the unpaired value on Paloma, Uncheatable and
-commonsense at both rungs (Part 31, preregistered, Section~\ref{sec:part31}). So
+commonsense at d512 and d768 (Part 31, preregistered, Section~\ref{sec:part31}),
+and at d1024 on Paloma and Uncheatable only (post hoc). So
 the gain from pairing differs between these setups, and it should be measured
 in the setup where it is used.
 
@@ -1314,8 +1316,10 @@ arms (10.3\%), and with K2 it is 41 (22.3\%).
 \textbf{1(c), an arm's own seeds.} None of the 13 arms with 6 seeds changes its
 verdict between treatment seeds 0 to 2 and 3 to 5, and 12 of them ran at
 \texttt{9be1e60}. With 13 arms the upper end of the interval is 24.7\%, so the
-rule gives ``not determined with 13 arms''. Why these arms have 6 seeds is not
-known, so they may not be typical.
+rule gives ``not determined with 13 arms''. The 12 arms at \texttt{9be1e60}
+match the test-retest in Marin's own report of these runs (\#11582, test T4: 12
+sources on seeds 3 to 5, 12 of 12 with the same verdict), so check 1(c) repeats
+that test with one more arm. I did not match the source names.
 
 \textbf{2, pairing.} On Paloma, Uncheatable and commonsense, a treatment minus
 control difference at matched seeds has 28\% to 65\% of the variance of an
@@ -1367,10 +1371,10 @@ higher on the \texttt{9be1e60} seeds 3 to 5 than on the dirty-tree seeds 0 to 2
 ($p=0.11$, 3 runs each). In 1(a) the yes rate rises to about 10\% to 50\% when
 a null arm from seeds 0 to 8 meets a control with 3 or more of seeds 9 to 14,
 almost all through math. So the excess of 1(a) over 1.2\% comes from splits
-that mix the two trees. Seed and tree cannot be separated here, because seeds 0
-to 8 are all on one tree, so this does not show that the tree is the cause. A
-GPU rerun of 2 or 3 of control seeds 0 to 5 at \texttt{cc81637} or trunk would
-settle it.
+that mix the two trees. Seed and tree cannot be separated in the controls,
+because seeds 0 to 8 are all on one tree, so this does not show that the tree is
+the cause. The addendum below separates them through the arms, and the shift does
+not appear there.
 
 \textbf{Post hoc: where the 1(b) changes come from.} With the harm limits held at
 their official values and only the control values moving, 5 arms (2.7\%) pass the
@@ -1381,26 +1385,91 @@ So most of the instability is the harm limit, which is 2.5 SDs of 6 control seed
 (5 df), moving a non-gaining group between \texttt{neutral} and
 \texttt{unresolved}. It is not the tree split.
 
+\textbf{Addendum of December 25 (post hoc).} Script \path{p31_addendum.py},
+output \path{results/p31_addendum.json}. These checks were chosen after the
+results and after two reviews of the posted text, so no label reads them. They
+correct three statements of the first version of this section.
+
+\emph{The control shift does not appear in arms.} The arms ran on the later
+trees with seeds 0 to 2, the same seeds as the dirty-tree controls and the 4
+dirty-tree dilution references. If the later trees raised math BPB by the 1.16\%
+of the control split, an arm on a later tree would show about 1.2 points more
+math change against controls 0 to 2 than a reference with the same dilution
+cost. The 15 one-language FinePDFs arms on later trees (13 at \texttt{cc81637},
+2 at \texttt{9be1e60}) change math by $+2.11\%$ (1.64 to 2.68), and the 4
+references by $+2.47\%$ (2.19 to 2.76): the arms are 0.36 points lower (Welch
+$p=0.07$), and 0.43 lower on GSM8K ($p=0.19$). The other five groups agree
+within 0.33 points. At d768 the same comparison gives $+0.13$ on math
+($p=0.68$) and $+0.11$ on GSM8K, against control differences of $+0.65\%$ and
+$+1.43\%$. One arm, \path{fineweb-sample-10bt-p20-cb6b5a}, has seeds 0 to 2 on
+the dirty tree and seeds 3 to 5 at \texttt{ba30b94}, a commit 23 after
+\texttt{89a267e} and 2 before \texttt{9be1e60}. Each seed against the control of
+that seed gives $+1.15\%$ and $+1.25\%$ on math, a difference of 0.10
+($p=0.76$). The arms and the references are different sources, so an equal
+dilution cost is an assumption, and each change rests on 3 seeds. With those
+limits, the 1.15\% shift is a difference between two groups of control runs.
+Nothing shows that the code tree causes it or that arms at \texttt{cc81637} are
+judged with a math offset, and its cause is not known. It is the smallest of the
+6 group $p$-values of the plan (0.012 after a Bonferroni correction). The math
+eval file does not exist at \texttt{89a267e}, so the eval code of seeds 0 to 8
+was itself uncommitted.
+
+\emph{The null rate in Belay's direction.} The 10\% to 50\% yes rates are for a
+null arm from seeds 0 to 8 against a control with seeds 9 to 14. Belay judges
+new runs against stored controls, which is the reverse. With the null arm from
+seeds 9 to 14 and all 6 control seeds from 0 to 8, 0 of 1,680 splits read yes:
+1,672 read \texttt{no gain} with math \texttt{unresolved}, and 8 read
+\texttt{hurts}. Test T1 of \#11582 agrees: null arms of control seeds 6 to 8, 9
+to 11 and 12 to 14 against seeds 0 to 2 all read \texttt{no gain}.
+
+\emph{Pairing at d1024.} The plan left d1024 out because Belay's README says
+that the rung has no fast-track controls. That line is stale: W\&B holds 3 clean
+d1024 controls and 91 arms with seeds 0 to 2, and \#11582 judged them and
+reports its seed problem at this rung. With 3 controls no control-subset check
+is possible, so only check 2 is repeated. $R$ is 0.09 (0.08 to 0.11) on Paloma,
+0.33 (0.28 to 0.38) on Uncheatable, 0.80 (0.73 to 0.86) on K1 knowledge, 1.08
+(0.97 to 1.19) on commonsense, 0.69 (0.59 to 0.81) on math and 1.27 (1.23 to
+1.32) on code. So over the three rungs only Paloma and Uncheatable gain from
+pairing every time.
+
+\emph{Width of a paired interval.} $R$ is a variance ratio, so its square root
+(0.53 to 0.81 at d512 and d768) is the ratio of standard errors, not of interval
+widths. A paired interval on 3 seeds has 2 degrees of freedom. In 200,000 normal
+draws per value of $R$, its mean half-width is 0.72 to 1.03 times that of the
+Welch interval for 3 seeds against 3, and 0.87 to 1.30 times for 3 paired
+controls in place of the 6 that d512 uses now. With 6 matched seeds it is 0.60 to
+0.89 times. For the d1024 values of Paloma (0.09) and Uncheatable (0.33), the
+3-seed ratios are 0.44 and 0.77.
+
+\emph{Matched seeds on the ladder of \#13751.} The schedule A/B of Part 25 (MoE
+d512, \ee{1.0}{19}, seeds 0 to 2 in both arms) uses the ladder recipe that
+\#13751 names. Its $R$ is 0.36 on dropless Uncheatable BPB and 0.65 on dropless
+Paloma loss, from 3 pairs (2 df), so it is descriptive only.
+
 \textbf{What this means for Belay.} The 1\% floor works on real seeds from one
 tree (1.2\% yes on 84 splits, too few for a precise rate). Mixed across the two
-control trees the rate is 3.1\%, through math. If the GSM8K shift between the
-dirty tree and \texttt{9be1e60} is real, every arm at \texttt{cc81637} (158 of
-185 at d512) is compared with controls 0 to 5 from the dirty tree with about a
-1\% math offset against it, which hides math gains and adds math harm. At the
+groups of control seeds the rate is 3.1\%, through math. The first version of
+this section said that, if the shift was real, arms at \texttt{cc81637} were
+judged with about a 1\% math offset against them. The arms do not show that
+offset, so the statement is withdrawn. A direct test is still cheap: rerun
+control seeds 0 to 2 at \texttt{cc81637} (on main: \texttt{234479e}) under new
+run ids and compare each with the original run of its seed. At the
 yes/no level, which decides the ladder, only 5 arms (2.7\%) change in more than
 10\% of control subsets. The 4-verdict instability is mostly
 \texttt{helps} against \texttt{trade-off}, from harm limits estimated on 6 seeds.
 Computing the harm limits from all 15 d512 control seeds, or printing the subset
-agreement next to the verdict, would remove most of it. On Paloma, Uncheatable
-and commonsense a paired interval on matched seeds would be narrower (about 0.5
-to 0.8 times the width) from runs that Belay already trains, but at d512 it needs
-matched treatment and control seeds (3 controls, or 6 treatment seeds). For code,
-math and knowledge, Welch is the safe default until more seeds are matched.
+agreement next to the verdict, would remove most of it. The first version said
+that a paired interval would be about 0.5 to 0.8 times the Welch width. That
+figure is the ratio of standard errors. A paired interval is worth it for Paloma
+and Uncheatable when 6 seeds are matched, or at 3 seeds where $R$ is about 0.3
+or less. For the other groups, Welch is the safe default.
 
 For \#13751, held-out text loss (Paloma and Uncheatable) gains from pairing at
 both rungs of Belay's dense fast-track model ($R$ 0.28 to 0.65), so counting
 seeds as paired is supported there. The pilot of \#13751 runs on the width-512
-MoE ladder, so this is indirect evidence. Part 13 (Calvin Xu's TPU grid, variance
+MoE ladder, so this is indirect evidence. The one public set with matched seeds
+on that ladder, the schedule A/B of Part 25, agrees in direction with 3 pairs
+(addendum). Part 13 (Calvin Xu's TPU grid, variance
 ratio 1.01, Section~\ref{sec:q6}) shows a stack where pairing gave nothing.
 Appendix~\ref{part:31} gives the data inventory, the code provenance, the
 forecasts and the limits.
@@ -1613,7 +1682,8 @@ times in my PyTorch grid, but pairing gave no gain on Calvin Xu's TPU grid
 (variance ratio 1.01, Section~\ref{sec:q6}). On Data Belay's dense fast-track
 model, matched seeds give Paloma and Uncheatable $R$ of 0.28 to 0.65 at both
 rungs (Section~\ref{sec:part31}). That model is not the width-512 MoE ladder of
-the pilot, so this is indirect evidence. \\
+the pilot, so this is indirect evidence. On that ladder, the schedule A/B of
+Part 25 gives $R$ of 0.36 and 0.65 from 3 pairs (post hoc). \\
 \addlinespace
 \#13423, pull request, Rafal Wojdyla, Dec 14 \citep{wojdyla2026gb200} & Data
 Belay on GB200 against GB200 controls. Hardware-matched controls fit the rerun
@@ -1757,10 +1827,10 @@ a fixed three-seed screen. On Data Belay (Part 31), the yes/no verdict changes
 in more than 10\% of control subsets for only 5 of 184 arms (2.7\%), and the less
 stable
 4-verdict labels come mostly from harm limits set on 6 control seeds (post hoc). Matched
-seeds narrow the variance of a difference on Paloma, Uncheatable and
-commonsense, but not on every group. A GPU rerun of 2 or 3 of the d512 control
-seeds 0 to 5 at \texttt{cc81637} would test the math shift of 1.15\%
-between the two control trees. Q5 still needs a test above \ee{7.2}{18} FLOPs and
+seeds narrow the variance of a difference on Paloma and Uncheatable at all
+three rungs, but not on every group. The math shift of 1.15\% between two
+groups of d512 control seeds does not appear in arms trained on the later trees
+(post hoc), and its cause is not known. Q5 still needs a test above \ee{7.2}{18} FLOPs and
 on math or code targets, and the HumanEval offset and Q6 on Marin's hardware
 remain open.
 
@@ -2816,6 +2886,8 @@ A second, vanilla family (\texttt{dbelay-d*}) has larger seed SDs (Uncheatable 0
 
 \rec{Reading of Parts 18, 19 and 25} The size of full-seed noise near the suggested range is known from public runs: Uncheatable SD about 0.001 to 0.002 from \ee{8.6}{18} to \ee{4.7}{19}, on three recipes (Calvin Xu's swarm recipe with 27 df, MoE d512 at \ee{1.0}{19} with 4 df, and dense d1536 at \ee{4.7}{19} with 10 to 12 df), with Delphi pairs in between (0.0008, 5 df). Data order alone gives about 0.0005 on Marin's MoE, and Calvin Xu's OBE Easy objective is 3 to 4 times noisier than Uncheatable in that recipe's own runs. Mixture gaps of 0.01 or more are visible with one or two seeds on Uncheatable, while a gap of 0.002 needs about 5 to 17 seeds per arm. Not measured in public: 3 or more seeds of one mixture at \ee{2}{19} to \ee{3}{19}, and seed noise of OBE Easy or downstream scores at these sizes. A new 4-seed run would add 3 degrees of freedom on one recipe. It would be the first direct measurement at \ee{2}{19} to \ee{3}{19}, but it would not narrow the 0.001 to 0.002 range.
 
+\rec{Cost in FLOPs (added December 25)} This is arithmetic on the seed counts above, for one comparison of two recipes at $10^{19}$ FLOPs per run. A gap of 0.01 or more on Uncheatable needs 1 to 2 seeds per arm, or \ee{2}{19} to \ee{4}{19} FLOPs. A gap of 0.005 needs 2 to 4 seeds (\ee{4}{19} to \ee{8}{19}), and a gap of 0.002 needs 5 to 17 (\ee{1}{20} to \ee{3.4}{20}). On OBE Easy a gap of 0.005 needs about 13 seeds (about \ee{2.6}{20}) and a gap of 0.002 about 75 (about \ee{1.5}{21}), each with a wide interval. So signal is cheap for gaps the size of those between Calvin Xu's six ladder mixtures (0.014 BPB or more at the median) and expensive for small effects: a 0.002 gap on OBE Easy costs about as much as the whole swarm with its validation runs (about \ee{1.5}{21} FLOPs). Seed noise of downstream accuracy at these sizes is not measured in public.
+
 \subsection{Part 20A: BPB two-stage baseline on Delphi GSM8K}
 \label{part:20a}
 
@@ -3635,7 +3707,7 @@ BPB on the target's own items moves with the accuracy change, which here is larg
 
 \rec{Status} Preregistered, CPU, \$0, December 24. The preregistration is \path{prereg/p31.md} (\texttt{6188342}), written before any summary metric of a Data Belay treatment arm was read, with Amendment 31.1 in \texttt{2132118}. Script \path{p31_belay_checks.py}, output \path{results/p31_belay_checks.json} (\texttt{21e2d1c}). Post hoc checks \path{p31_posthoc.py}, output \path{results/p31_posthoc.json} (\texttt{6cd45ab}). The pull is cached in the git-ignored \path{local/p31/}, with its sha256 in the output. The checks are preregistered, but the W\&B data were public before the plan, the Part~18 control values (Paloma, Uncheatable) had been seen, and so had the count of 13 arms with 6 seeds.
 
-\rec{Data} W\&B \path{marin-community/marin_moe}, read December 24 through anonymous GraphQL. There are 15 d512 controls (seeds 0 to 8 from a dirty tree on top of \texttt{89a267e}, tree \texttt{257e745f1f9}, and seeds 9 to 14 at \texttt{9be1e60}) and 6 d768 controls (0 to 2 from the dirty tree, 3 to 5 at \texttt{9be1e60}). There are 185 d512 arms (172 with seeds 0 to 2 and 13 with seeds 0 to 5, 158 at \texttt{cc81637}) and 185 d768 arms. All 1,170 runs are finished and dense (\texttt{dense\_mlp} true), with the trainer seed equal to the run seed and no data seed. The rungs are \ee{9.4}{16} (d512) and \ee{6.3}{17} (d768) FLOPs as logged by the trainer. d1024 is not used, because Belay's README says it has no fast-track controls yet. No summary has a \texttt{choice/} key, so the primary knowledge group (K1) uses the answer BPB of MMLU-Pro and TruthfulQA in place of their choice loss, with TriviaQA BPB, scaled by the control means as Belay does. K0 leaves knowledge out and K2 uses TriviaQA alone.
+\rec{Data} W\&B \path{marin-community/marin_moe}, read December 24 through anonymous GraphQL. There are 15 d512 controls (seeds 0 to 8 from a dirty tree on top of \texttt{89a267e}, tree \texttt{257e745f1f9}, and seeds 9 to 14 at \texttt{9be1e60}) and 6 d768 controls (0 to 2 from the dirty tree, 3 to 5 at \texttt{9be1e60}). There are 185 d512 arms (172 with seeds 0 to 2 and 13 with seeds 0 to 5, 158 at \texttt{cc81637}) and 185 d768 arms. All 1,170 runs are finished and dense (\texttt{dense\_mlp} true), with the trainer seed equal to the run seed and no data seed. The rungs are \ee{9.4}{16} (d512) and \ee{6.3}{17} (d768) FLOPs as logged by the trainer. d1024 is not used in the preregistered checks, because Belay's README says it has no fast-track controls yet; that line is stale, and the addendum repeats check 2 there. No summary has a \texttt{choice/} key, so the primary knowledge group (K1) uses the answer BPB of MMLU-Pro and TruthfulQA in place of their choice loss, with TriviaQA BPB, scaled by the control means as Belay does. K0 leaves knowledge out and K2 uses TriviaQA alone.
 
 \rec{Belay code} \path{judge.py} and the Eval Policy task module from Marin trunk \texttt{317abff} are copied unchanged to \path{third_party/marin_data_belay_317abff/} with Marin's license, and their sha256 is in the output. \path{judge.py} is byte-identical to the \texttt{cc81637} version that most arms ran with. Checks 1(a) to 1(c) call \texttt{judge.judge}, \texttt{judge.harm\_limits} and \texttt{judge.group\_values} unchanged. The sensitivity rows use a numpy copy of the judge, which gives the same verdict as \path{judge.py} on all 420,420 and 920,920 cases.
 
@@ -3645,17 +3717,17 @@ BPB on the target's own items moves with the accuracy change, which here is larg
 
 \rec{Results} 1(a): yes rate 3.1\% (0 to 6.9\%), labels ``near the simulated 1.2\%'' and ``consistent with the simulated rate''. 1(b): 28 of 184 arms (15.2\%) below 90\% agreement, label ``verdicts depend on which control seeds ran'', and 5 (2.7\%) at the yes/no level. 1(c): 0 of 13 (0 to 24.7\%), ``not determined with 13 arms''. 2: at d512 pairing helps on 4 groups and helps a little on 2, at d768 it helps on 3, gives no evidence of a gain on 1 and hurts on 2, and the overall label is ``depends on the group''. The labels for \#13751, Paloma and Uncheatable, read ``pairing helps'' at both rungs. Descriptive rows without a label: in 1(a), K0 2.7\%, K2 4.3\%, no floor on a gain 13.2\% (Belay's simulation 13.8\%) and seeds 0 to 8 alone 1.2\% (84 splits). The math group of control seeds 9 to 14 is 1.15\% worse than that of seeds 0 to 8 (Welch $p=0.002$). In 1(b), K0 19 arms (10.3\%) and K2 41 (22.3\%). In 2, the 13 d512 arms with 6 seeds give $R$ from 0.39 to 0.62, the same-tree arms give Uncheatable 0.19 against 0.28 at d512, and K2 knowledge gives 0.80 (0.72 to 0.89) at d768.
 
-\rec{Post hoc} Not preregistered and not part of any label (Section~\ref{sec:part31}). The excess of 1(a) over 1.2\% comes from splits that mix the two control trees, but seed and tree are confounded, so the tree is not shown to be the cause. With the harm limits held fixed, 5 arms (2.7\%) pass the 1(b) bar, and with the control values held fixed, 24 (13.0\%) do. So most of the 4-verdict instability comes from harm limits estimated on 6 seeds.
+\rec{Post hoc} Not preregistered and not part of any label (Section~\ref{sec:part31}). The excess of 1(a) over 1.2\% comes from splits that mix the two control trees, but seed and tree are confounded in the controls, so the tree is not shown to be the cause. The addendum of December 25 (\path{p31_addendum.py}, \path{results/p31_addendum.json}) finds that arms trained on the later trees do not show the math shift, that the null rate is 0 of 1,680 in Belay's own direction, that at d1024 only Paloma and Uncheatable gain from pairing, and that a paired interval on 3 seeds is 0.72 to 1.03 times the Welch width, not 0.5 to 0.8. With the harm limits held fixed, 5 arms (2.7\%) pass the 1(b) bar, and with the control values held fixed, 24 (13.0\%) do. So most of the 4-verdict instability comes from harm limits estimated on 6 seeds.
 
 \rec{Forecasts} These are judgments written before the data, and no reading rule uses them. For 1(a) I gave a yes rate of 1\% to 4\% and ``near the simulated 1.2\%'' a chance of 0.65, and both came true (3.1\%). For 1(b) I gave ``verdicts are stable'' 0.55, and it did not happen. For 1(c) I expected 1 or 2 of 13 arms to change, and none did. For check 2 I gave $R$ between 0.5 and 0.9 with the upper end below 1 on Paloma and Uncheatable at d512 a chance of 0.5. Paloma (0.65) met it and Uncheatable (0.28) fell below the range.
 
 \rec{Limits}
 \begin{itemize}
-\item Two rungs of the dense fast-track model only, at \ee{9.4}{16} and \ee{6.3}{17} FLOPs as logged by the trainer. No d1024, no ladder step and no GB200 runs, since the \path{belay-data} project of PR \#13423 is not public.
+\item Two rungs of the dense fast-track model only, at \ee{9.4}{16} and \ee{6.3}{17} FLOPs as logged by the trainer. No d1024 in the preregistered checks, no ladder step and no GB200 runs, since the \path{belay-data} project of PR \#13423 is not public.
 \item Knowledge is not Belay's knowledge group, and no knowledge result here reproduces a Belay knowledge call. Five of the six groups are Belay's exact metrics.
 \item The d512 controls 0 to 8, the d768 controls 0 to 2 and the dilution references ran from an unpublished dirty tree, so check 2 is ``pairing as run''.
 \item The check 2 intervals hold the 3 control runs fixed. They cover arm-to-arm noise only and leave out the draw of the 3 control seeds.
-\item The math shift between the control trees rests on 9 and 6 runs at d512 and 3 and 3 at d768, and needs a GPU rerun to settle.
+\item The math shift between the two groups of control seeds rests on 9 and 6 runs at d512 and 3 and 3 at d768. Arms on the later trees do not show it (post hoc), and its cause is not known.
 \end{itemize}
 
 \section{Stopping Policy Details}

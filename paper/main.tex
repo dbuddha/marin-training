@@ -593,7 +593,7 @@ Comparison & Error bar & Measured here \\
 Two fixed checkpoints & Paired item SE & Standard practice, not tested \\
 Two recipes, BPB average & Seed repeats & Paired 76\% to 87\%, clustered unpaired 4\% to 13\% \\
 Two recipes, accuracy & Seed repeats & Paired 20\% to 33\%, unpaired 2\% to 11\% \\
-Variant and control at matched seeds & Seed repeats, paired if measured in that setup & $R$ 0.28 to 0.65 on 3 Data Belay groups, no gain on a TPU grid \\
+Variant and control at matched seeds & Seed repeats, paired if measured in that setup & $R$ 0.09 to 0.65 on 2 Data Belay text losses, no gain on a TPU grid \\
 A seed SD from few runs & Report $n$ & True SD 0.52 to 6.3 times the estimate with 3 runs \\
 \bottomrule
 \end{tabular}
@@ -624,7 +624,13 @@ group, and every 95\% interval is below 1 (Appendix~\ref{app:belay}). The label
 is ``pairing as run'', because control seeds 0 to 2 ran from a code tree that is
 on no public commit, and the arm bootstrap holds the 3 control runs fixed, so the
 intervals do not cover a new draw of control seeds. On math, code and a knowledge
-group the result changes with the width.
+group the result changes with the width. Post hoc, on the 91 public d1024 arms
+$R$ is 0.09 on Paloma and 0.33 on Uncheatable but 1.08 on the commonsense group,
+so only the two held-out text losses gain at all three widths. $R$ is a variance
+ratio: with 3 matched seeds a paired interval has 2 degrees of freedom and is
+0.72 to 1.03 times as wide as a Welch interval on 3 seeds per arm at the d512
+and d768 values, and 0.60 to 0.89 times with 6 matched seeds
+(Appendix~\ref{app:belay}).
 
 The direction agrees with 20
 seed-matched pairs of small Llama models trained in PyTorch for this study, where
@@ -690,8 +696,9 @@ with seeds. The single highest-SNR
 task loses 24.7 to 30.9 points of decision accuracy to the average, while an SNR
 filter inside the average costs 0.1 to 3.8 points. A recipe comparison therefore
 needs seed repeats, about 5 to 17 per arm for a 0.002 Uncheatable gap near
-$10^{19}$ FLOPs. When variant and control share seeds, a paired error bar can be
-narrower ($R$ 0.28 to 0.65 on three Data Belay groups), but pairing gave no gain
+$10^{19}$ FLOPs. When variant and control share seeds, the variance of their
+difference can be lower ($R$ 0.09 to 0.65 on Paloma and Uncheatable in Data
+Belay), but pairing gave no gain
 on a TPU grid, so the gain must be measured in the setup that uses it. Whether a stopping rule that buys seeds only for close pairs can
 cut that cost at larger scales is the main open question.
 
@@ -892,8 +899,25 @@ the other groups differ by at most 0.3\%. Within seeds 0 to 8 the null yes rate
 is 1.2\% (84 splits). Post hoc, the yes rate rises to about 10\% to 50\%
 when a null arm from seeds 0 to 8 meets a control with 3 or more of seeds 9 to
 14, almost all through math. So the excess of 3.1\% over 1.2\% comes from splits
-that mix the two trees. Seed and tree are confounded here, so this does not show
-that the tree is the cause, and a GPU rerun of 2 or 3 of control seeds 0 to 5 at
-the arms' commit is needed to settle it.
+that mix the two trees. Seed and tree are confounded in the controls, so this
+does not show that the tree is the cause.
+
+\textbf{Post hoc checks of December 25.} The arms separate seed from tree,
+because they ran on the later trees with seeds 0 to 2. Against the controls of
+the same seeds, 15 one-language FinePDFs arms on the later trees change math by
+$+2.11\%$ and the 4 dilution references on the first tree by $+2.47\%$, so the
+arms are 0.36 points lower (Welch $p=0.07$) where a tree effect would put them
+about 1.2 points higher. One arm with seeds on both trees differs by 0.10
+($p=0.76$). The arms and references are different sources, and each change rests
+on 3 seeds. With those limits, the shift is a difference between two groups of
+control runs, its cause is not known, and it is the smallest of 6 group
+$p$-values (0.012 after a Bonferroni correction). In the direction Belay runs
+(a null arm from seeds 9 to 14 against controls from 0 to 8), 0 of 1,680 splits
+read yes. At d1024 (3 controls, 91 arms), $R$ is 0.09 (0.08 to 0.11) on Paloma,
+0.33 (0.28 to 0.38) on Uncheatable, 0.80 on the knowledge group, 1.08 (0.97 to
+1.19) on commonsense, 0.69 on math and 1.27 on code. In 200,000 normal draws per
+value of $R$, a paired interval on 3 seeds is 0.72 to 1.03 times as wide as a
+Welch interval on 3 seeds per arm for $R$ from 0.28 to 0.65, and 0.87 to 1.30
+times as wide as Welch on 3 against 6 seeds, which is the d512 case.
 
 \end{document}

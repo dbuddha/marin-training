@@ -7,7 +7,7 @@ abstract; sec:q3	30.6% to 1.4%	experiments/marin_seed_noise/results.md	line 284
 abstract; sec:q3	three preregistered tests	experiments/marin_seed_noise/results.md	line 40	DataDecide (line 39), Delphi GSM8K (line 67), blind forecasts (Part 5)
 abstract; sec:q5	no difference at one step	experiments/marin_seed_noise/results/p24_analysis.json	final.D_primary.label	value=no difference outside the interval
 abstract; sec:q5	no difference ... near chance	experiments/marin_seed_noise/results/p28_analysis.json	final.D_primary.label	value=no difference outside the interval
-abstract; sec:q5	rests on one task	experiments/marin_seed_noise/results.md	line 1059	
+abstract; sec:q5	rests on one task	experiments/marin_seed_noise/results.md	line 1071	
 abstract; tab:questions Q1; sec:q1	300M interval reaches zero once re-picked	experiments/marin_seed_noise/results/claim_checks.json	q1_datadecide_repicked_ci95	post hoc; -0.394 to +0.012; value=[-0.39405498937528566, 0.011520179759744068]
 tab:questions Q2	0.05 to 4.1	experiments/marin_seed_noise/results.md	line 202	4.10 at line of MMLU 0-shot gold-choice log-prob
 tab:questions Q2	20% to 33% on accuracy	experiments/marin_seed_noise/results/transfer_checks.json	q2_swarm_accuracy.llama_200m_6b.paired_false_calls	9/45=20% (qwen3) to 15/45=33% (llama_200m_6b); value=15
@@ -127,69 +127,69 @@ tab:q5; sec:q5	Part 24: 0.639	experiments/marin_seed_noise/results/p24_analysis.
 tab:q5; sec:q5	Part 24: (-0.066, 0.014)	experiments/marin_seed_noise/results/p24_analysis.json	final.D_primary.ci95	value=[-0.06603818640193719, 0.014287175444684524]
 tab:q5	Part 24: skill BPB 0.670	experiments/marin_seed_noise/results/p24_analysis.json	final.A_vs_qwen3_accuracy_half_b.skill_bpb_half_a.A	value=0.6703661507031937
 tab:q5; sec:q5	Part 24: -0.055 (-0.079, -0.031)	experiments/marin_seed_noise/results/p24_analysis.json	final.D_same_skill.D	value=-0.05532344541194445
-sec:q5	Part 24 post hoc: +0.046 (0.001 to 0.088)	experiments/marin_seed_noise/results.md	line 743	post hoc
-sec:q5	Part 24 post hoc: -0.170 to +0.121	experiments/marin_seed_noise/results.md	line 743	post hoc
-sec:q5	five basic_skills units	experiments/marin_seed_noise/results.md	line 743	
+sec:q5	Part 24 post hoc: +0.046 (0.001 to 0.088)	experiments/marin_seed_noise/results.md	line 755	post hoc
+sec:q5	Part 24 post hoc: -0.170 to +0.121	experiments/marin_seed_noise/results.md	line 755	post hoc
+sec:q5	five basic_skills units	experiments/marin_seed_noise/results.md	line 755	
 tab:q5; sec:q5	Part 28: 188 mixtures	experiments/marin_seed_noise/results/p28_analysis.json	final.mixtures	value=188
 tab:q5; sec:q5	Part 28: 0.531	experiments/marin_seed_noise/results/p28_analysis.json	final.A_vs_llama200_accuracy_half_b.qwen3_accuracy_half_a.A	value=0.5313538246181112
 tab:q5; sec:q5	Part 28: 0.534	experiments/marin_seed_noise/results/p28_analysis.json	final.A_vs_llama200_accuracy_half_b.qwen3_uncheatable_bpb.A	value=0.5338477703507566
 tab:q5; sec:q5	Part 28: (-0.041, 0.039)	experiments/marin_seed_noise/results/p28_analysis.json	final.D_primary.ci95	value=[-0.04066462534159796, 0.03880343227657127]
-sec:q5	Part 28: both A intervals include 0.5	experiments/marin_seed_noise/results.md	line 1019	
+sec:q5	Part 28: both A intervals include 0.5	experiments/marin_seed_noise/results.md	line 1031	
 sec:q5	Part 28: own half 0.672	experiments/marin_seed_noise/results/p28_analysis.json	final.A_vs_llama200_accuracy_half_b.llama200_own_half_a.A	value=0.6724961616302663
 tab:q5; sec:q5	Part 28: skill BPB 0.509	experiments/marin_seed_noise/results/p28_analysis.json	final.A_vs_llama200_accuracy_half_b.qwen3_skill_bpb_half_a.A	value=0.5093587363256619
 tab:q5; sec:q5	Part 28: +0.022 (0.0005, 0.043)	experiments/marin_seed_noise/results/p28_analysis.json	final.D_same_skill.D	label 'accuracy ranks better'; value=0.02199508829244934
-sec:q5	Part 28: 13 of 40 bootstrap seeds	experiments/marin_seed_noise/results.md	line 1040	post hoc
-sec:q5	Part 28 same-skill opposite sign from Part 24; neither supports a claim	experiments/marin_seed_noise/results.md	line 1049	
+sec:q5	Part 28: 13 of 40 bootstrap seeds	experiments/marin_seed_noise/results.md	line 1052	post hoc
+sec:q5	Part 28 same-skill opposite sign from Part 24; neither supports a claim	experiments/marin_seed_noise/results.md	line 1061	
 tab:q5; sec:q5	Part 29: 238 mixtures	experiments/marin_seed_noise/results/p29_older_swarm.json	final.mixtures	value=238
 tab:q5; sec:q5	Part 29: 0.542	experiments/marin_seed_noise/results/p29_older_swarm.json	final.A_vs_target_accuracy_half_b.accuracy_half_a.A	value=0.541929683265711
 tab:q5; sec:q5	Part 29: 0.495	experiments/marin_seed_noise/results/p29_older_swarm.json	final.A_vs_target_accuracy_half_b.uncheatable_bpb.A	value=0.495070939768312
 tab:q5; sec:q5	Part 29: (0.008, 0.082)	experiments/marin_seed_noise/results/p29_older_swarm.json	final.D_primary.ci95	value=[0.008363919722243183, 0.08243226719785009]
 tab:q5	Part 29: skill BPB 0.557; -0.015 (-0.043, 0.012)	experiments/marin_seed_noise/results/p29_older_swarm.json	final.D_same_skill.D	value=-0.015386914259374551
 sec:q5	Part 29: own halves 0.569	experiments/marin_seed_noise/results/p29_older_swarm.json	ceilings.practical_ceiling_target_own_half_a.A	value=0.5686233987265786
-sec:q5	Part 29 without SciQ: 0.007 (-0.031 to 0.044)	experiments/marin_seed_noise/results.md	line 1059	post hoc
-sec:q5	Part 29 counts against Part 24 only if Part 28 also gives accuracy ranks better	experiments/marin_seed_noise/results.md	line 1059	
-sec:q5	0.688; 0.678; 0.701	experiments/marin_seed_noise/results.md	line 790	
-sec:q5	7.2e18 FLOPs	experiments/marin_seed_noise/results.md	line 1017	
+sec:q5	Part 29 without SciQ: 0.007 (-0.031 to 0.044)	experiments/marin_seed_noise/results.md	line 1071	post hoc
+sec:q5	Part 29 counts against Part 24 only if Part 28 also gives accuracy ranks better	experiments/marin_seed_noise/results.md	line 1071	
+sec:q5	0.688; 0.678; 0.701	experiments/marin_seed_noise/results.md	line 802	
+sec:q5	7.2e18 FLOPs	experiments/marin_seed_noise/results.md	line 1029	
 sec:q5	at most about 0.89; 0.98 to 0.99	experiments/marin_seed_noise/results.md	line 474	accuracy 0.894, Uncheatable 0.986, OBE Easy 0.972; noisy gaps 0.86 and 0.98
 sec:q5	0.66 to 0.74; 0.35	experiments/marin_seed_noise/results.md	line 472	0.737 Qwen3 same line; DataDecide 0.351 at results.md line 404
 sec:q5	39 deletions; 4; Spearman 0.04 p=0.82	experiments/marin_seed_noise/results.md	line 475	
 sec:q5	0.33 vs 0.26; r=0.44 (0.31 to 0.56)	experiments/marin_seed_noise/results.md	line 483	
-sec:public	0.0009 (27 df) at 8.6e18	experiments/marin_seed_noise/results.md	line 766	
-sec:public	0.0014 (4 df) at 1.0e19	experiments/marin_seed_noise/results.md	line 767	
-sec:public	0.0014 (10 df) at 4.7e19	experiments/marin_seed_noise/results.md	line 768	
-sec:public	0.0008 (5 df)	experiments/marin_seed_noise/results.md	line 769	
+sec:public	0.0009 (27 df) at 8.6e18	experiments/marin_seed_noise/results.md	line 778	
+sec:public	0.0014 (4 df) at 1.0e19	experiments/marin_seed_noise/results.md	line 779	
+sec:public	0.0014 (10 df) at 4.7e19	experiments/marin_seed_noise/results.md	line 780	
+sec:public	0.0008 (5 df)	experiments/marin_seed_noise/results.md	line 781	
 sec:public	0.00045	experiments/marin_seed_noise/results.md	line 594	
-sec:public	5 to 17 seeds; 2 to 4	experiments/marin_seed_noise/results.md	line 777	
+sec:public	5 to 17 seeds; 2 to 4	experiments/marin_seed_noise/results.md	line 789	
 sec:public	3.2 to 4.3 times; 3 to 6 times the seeds	experiments/marin_seed_noise/results.md	line 608	
 sec:public	8 to 15 seed SDs	experiments/marin_seed_noise/results.md	line 580	
-sec:public	0.0027 (d512, 15 runs); 0.0007 (d1024, 3 runs)	experiments/marin_seed_noise/results.md	line 631	
-sec:public	0.0037 vs 0.0056	experiments/marin_seed_noise/results.md	line 636	seed SD 0.0056 same paragraph
-sec:public	7 of 7	experiments/marin_seed_noise/results.md	line 779	
-sec:public	no 3+ seeds at 2e19 to 3e19	experiments/marin_seed_noise/results.md	line 777	
-sec:mariner	median TV 0.063; 0.079; 94%	experiments/marin_seed_noise/results.md	line 835	
-sec:mariner	0.33 to 0.40	experiments/marin_seed_noise/results.md	line 838	
-sec:mariner	1.09 (0.85 to 1.35)	experiments/marin_seed_noise/results.md	line 833	
-sec:mariner	0.72; 0.45 to 0.67	experiments/marin_seed_noise/results.md	line 817	
-sec:mariner	about half from arxiv_computer_science boundary rule	experiments/marin_seed_noise/results.md	line 865	
-sec:mariner	0.00114; 0.00412; 77 df	experiments/marin_seed_noise/results.md	line 926	
-sec:mariner	27 of 27; 29 of 30; 10 of 18; 24 of 29; 0.004; 0.015	experiments/marin_seed_noise/results.md	line 914	
-sec:mariner	0.00104 and 0.0036	experiments/marin_seed_noise/results.md	line 1007	
-sec:mariner	0.00076 and 0.0026	experiments/marin_seed_noise/results.md	line 1003	
+sec:public	0.0027 (d512, 15 runs); 0.0007 (d1024, 3 runs)	experiments/marin_seed_noise/results.md	line 643	
+sec:public	0.0037 vs 0.0056	experiments/marin_seed_noise/results.md	line 648	seed SD 0.0056 same paragraph
+sec:public	7 of 7	experiments/marin_seed_noise/results.md	line 791	
+sec:public	no 3+ seeds at 2e19 to 3e19	experiments/marin_seed_noise/results.md	line 789	
+sec:mariner	median TV 0.063; 0.079; 94%	experiments/marin_seed_noise/results.md	line 847	
+sec:mariner	0.33 to 0.40	experiments/marin_seed_noise/results.md	line 850	
+sec:mariner	1.09 (0.85 to 1.35)	experiments/marin_seed_noise/results.md	line 845	
+sec:mariner	0.72; 0.45 to 0.67	experiments/marin_seed_noise/results.md	line 829	
+sec:mariner	about half from arxiv_computer_science boundary rule	experiments/marin_seed_noise/results.md	line 877	
+sec:mariner	0.00114; 0.00412; 77 df	experiments/marin_seed_noise/results.md	line 938	
+sec:mariner	27 of 27; 29 of 30; 10 of 18; 24 of 29; 0.004; 0.015	experiments/marin_seed_noise/results.md	line 926	
+sec:mariner	0.00104 and 0.0036	experiments/marin_seed_noise/results.md	line 1019	
+sec:mariner	0.00076 and 0.0026	experiments/marin_seed_noise/results.md	line 1015	
 sec:hinted	2.13 (F 1.11 to 3.62)	experiments/marin_seed_noise/results.md	line 500	F interval 1.11 to 3.62 at results.md line 490
 sec:hinted	1.08	experiments/marin_seed_noise/results.md	line 533	
 sec:hinted	0.518; 0.689; D -0.172 (-0.279 to -0.073)	experiments/marin_seed_noise/results.md	line 561	
 sec:hinted	59%; 3.3%	experiments/marin_seed_noise/results.md	line 571	
-sec:hinted	0.21 (0.17 to 0.22)	experiments/marin_seed_noise/results.md	line 622	
-sec:hinted	1.4%; 5 to 15 points	experiments/marin_seed_noise/results.md	line 803	1.4% mean at 3e18 in the table above
-sec:port	within 0.00035	experiments/marin_seed_noise/results.md	line 676	
-sec:port	+0.0074; 8 runs; about 7 SDs; 0.0021	experiments/marin_seed_noise/results.md	line 656	
+sec:hinted	0.21 (0.17 to 0.22)	experiments/marin_seed_noise/results.md	line 634	
+sec:hinted	1.4%; 5 to 15 points	experiments/marin_seed_noise/results.md	line 815	1.4% mean at 3e18 in the table above
+sec:port	within 0.00035	experiments/marin_seed_noise/results.md	line 688	
+sec:port	+0.0074; 8 runs; about 7 SDs; 0.0021	experiments/marin_seed_noise/results.md	line 668	
 sec:error	92 of 276; 90 of 92	experiments/marin_seed_noise/results/error_analysis.json	datadecide.k1_all3seeds_snr_wrong_agg_right_count	90: k1_failures_hellaswag_self_consistent; value=92
 sec:error	0.0743	experiments/marin_seed_noise/results/error_analysis.json	datadecide.top_10_failure_pairs.0.1b_macro_gap	value=0.07429910753462077
 sec:error	67.7%; 12.0%	experiments/marin_seed_noise/results.md	line 264	
 sec:error	53.2%; 25.7%	experiments/marin_seed_noise/results.md	line 252	
 sec:error	0.49 vs 0.40	experiments/marin_seed_noise/results.md	line 211	
 sec:error	4.10 to 1.03; p about 0.12	experiments/marin_seed_noise/results.md	line 184	
-sec:future	7.2e18 FLOPs	experiments/marin_seed_noise/results.md	line 1101	
+sec:future	7.2e18 FLOPs	experiments/marin_seed_noise/results.md	line 1113	
 tab:compute	4.36 h; $19.14	experiments/marin_seed_noise/ledger/compute_ledger.json	pods.1.gpu_usd	gpu_hours 4.3603; value=19.1416
 tab:compute	2.54 h; $11.16	experiments/marin_seed_noise/ledger/compute_ledger.json	pods.3.gpu_usd	value=11.1641
 tab:compute	21.70 h; $95.26	experiments/marin_seed_noise/ledger/compute_ledger.json	pods.4.gpu_usd	value=95.2604
@@ -218,7 +218,7 @@ sec:related	DataDecide 25 corpora	arXiv:2504.11393		cited paper; carried from gr
 sec:methods	1.96	experiments/marin_seed_noise/protocol.md	line 691	two-sided 95% normal quantile
 sec:data	revisions 23f3b2e; 836a894	experiments/marin_seed_noise/protocol.md	line 11	mariner-data revision 836a894 in README/protocol
 sec:q5	0.370	experiments/marin_seed_noise/results.md	line 401	
-sec:public	0.001 to 0.002; 0.002 gap; 80% power	experiments/marin_seed_noise/results.md	line 777	
+sec:public	0.001 to 0.002; 0.002 gap; 80% power	experiments/marin_seed_noise/results.md	line 789	
 sec:hinted	hint level 0.7	experiments/marin_seed_noise/results.md	line 500	
 tab:noise	CI (0.00371, 0.00986)	experiments/marin_seed_noise/results/noise_table.json	rows.9.sd_ci95	value=[0.0037135382792389633, 0.009856246422449831]
 tab:noise	CI (0.00241, 0.00640)	experiments/marin_seed_noise/results/noise_table.json	rows.10.sd_ci95	value=[0.0024113063138086806, 0.006399941899556261]
@@ -228,8 +228,8 @@ tab:noise	bars 0.005 Paloma; 0.002 swarms; power 0.80	experiments/marin_seed_noi
 tab:compute	setup pods $0.35; disk $7.69	experiments/marin_seed_noise/ledger/compute_ledger.json	totals.disk_usd	pods 0 and 2: 0.103+0.2457 USD; value=7.69
 app:otherparts	Part 15: 0.78 to 0.94; 0.70 to 0.91; 0.61 to 0.87; 0.92 to 0.98	experiments/marin_seed_noise/results.md	line 547	
 app:otherparts	Part 15: 0.11 to 0.23; 0.73; 0.43 to 0.53; 0.61	experiments/marin_seed_noise/results.md	line 548	
-app:otherparts	Part 20B: 0.026 vs 0.035	experiments/marin_seed_noise/results.md	line 645	
-app:otherparts	Part 20B: 0.18 vs 0.377; 0.039; 0.044; 0.056	experiments/marin_seed_noise/results.md	line 646	
+app:otherparts	Part 20B: 0.026 vs 0.035	experiments/marin_seed_noise/results.md	line 657	
+app:otherparts	Part 20B: 0.18 vs 0.377; 0.039; 0.044; 0.056	experiments/marin_seed_noise/results.md	line 658	
 app:otherparts	Part 21 dropped; Part 22 held	experiments/marin_seed_noise/protocol.md	line 1011	
 app:otherparts	Part 22 four seeds at 2e19	experiments/marin_seed_noise/protocol.md	line 916	
 sec:p30	300-step pilot; 160M preset; one H100	experiments/marin_seed_noise/results/p30_pilot.json	what	value=Part 30 speed pilot: 160m preset (d768, 12 layers), 300 steps, global batch 128 x 2048, 50/50 FineWeb-Edu/DCLM, one Secure Cloud H100 80GB HBM3, 2026-12-24
@@ -240,7 +240,7 @@ sec:p30	N = 183.5M, tied embeddings	experiments/marin_seed_noise/results/p30_pil
 sec:p30	10.6 H100-hours	experiments/marin_seed_noise/results/p30_pilot.json	best_h100_hours	value=10.6
 sec:p30	about $186 for 4 seeds	experiments/marin_seed_noise/results/p30_pilot.json	cost_4_seeds_secure_usd	value=186
 sec:p30	8 H100-hour gate; not passed	experiments/marin_seed_noise/results/p30_pilot.json	gate_h100_hours	gate_passed=false; 'set before the pilot' from the team lead's message, not a repo file; value=8.0
-sec:p9cl	preregistered	experiments/marin_seed_noise/protocol.md	line 1347	prereg/p9cl.md
+sec:p9cl	preregistered	experiments/marin_seed_noise/protocol.md	line 1349	prereg/p9cl.md
 sec:p9cl	79 of the 80 checkpoints	experiments/marin_seed_noise/results/p9cl_analysis.json	complete_outputs	queue has 80 items (pod/p9/queue_llama_deletions.json); value=79
 sec:p9cl	38 deletions at 200M/6B	experiments/marin_seed_noise/results/p9cl_analysis.json	sizes.llama_200m_6b.n_deletions	value=38
 sec:p9cl	5 times at 160M/1.2B; needs 8	experiments/marin_seed_noise/results/p9cl_analysis.json	sizes.llama_160m_1p2b.uncheatable.n_acc_big	8 is the prereg power rule; value=5
@@ -252,7 +252,7 @@ sec:p9cl	+0.08 (p=0.64)	experiments/marin_seed_noise/results/p9cl_analysis.json	
 sec:p9cl	+0.32 (p=0.048)	experiments/marin_seed_noise/results/p9cl_analysis.json	sizes.llama_200m_6b.obe_easy_bpb.spearman	p 0.048; value=0.3233395338658496
 sec:p9cl	Qwen3 4 and 15; +0.31	experiments/marin_seed_noise/results/p9_swarm.json	C_deletions.qwen3_360m_1p6b.uncheatable.n_metric_big	n_acc_big 4; obe_easy_bpb spearman 0.308; value=15
 sec:q5	5 of 39; 1 of 38	experiments/marin_seed_noise/results/p9cl_analysis.json	sizes.llama_200m_6b.uncheatable.n_acc_big	160M value 5; value=1
-sec:p9cl	about 3 of 39 by chance	experiments/marin_seed_noise/results.md	line 1143	39 x P(|t_9| > 2) = 2.99
+sec:p9cl	about 3 of 39 by chance	experiments/marin_seed_noise/results.md	line 1155	39 x P(|t_9| > 2) = 2.99
 sec:data	byte-weighted; W&B unweighted mean	experiments/marin_seed_noise/results.md	line 8	mariner-data README: aggregate_weight
 sec:q5	OBE Easy includes target's tasks; 25 of 51	experiments/marin_seed_noise/results.md	line 457	post hoc
 sec:q5	pooled +0.01 Uncheatable	experiments/marin_seed_noise/results/p9cl_pooled_posthoc.json	all.pooled.uncheatable.mean_rho_n_weighted	post hoc; value=0.013661750889518586
