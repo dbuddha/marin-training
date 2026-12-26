@@ -1,47 +1,41 @@
-%% Revised CS221 final report in ICML 2026 two-column format.
-%% Author: Deepak Buddha. Build: ./build.sh (tectonic).
+%% Revised CS221 final report, in the format of the submitted version
+%% (ICLR conference style, one column). Author: Deepak Buddha.
+%% Build: ./build.sh (tectonic).
 \documentclass{article}
 
+\usepackage{iclr2026_conference,times}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[T1]{fontenc}
 \usepackage{hyperref}
-\usepackage[accepted]{icml2026}
+\usepackage{url}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{multirow}
 \usepackage{xcolor}
 
-% The [accepted] option prints an ICML proceedings notice. This paper did not
-% appear at ICML, so replace that notice with the revision note.
-\makeatletter
-\renewcommand{\Notice@String}{CS221 final report, Stanford University, Autumn
-2026. Revised after submission (December 2026). The graded version is
-unchanged. This version adds later results and fixes errors.}
-\makeatother
+\title{Seed Noise and Eval Choice in \\ Small-Scale Data Decisions}
 
+\author{Deepak Buddha \\
+\texttt{dbuddha} \\
+CS221, Autumn 2026 \\
+Classroom track}
 
-\icmltitlerunning{Seed noise and eval choice in small-scale data decisions}
+\iclrfinalcopy
 
 \begin{document}
 
-\twocolumn[
-  \icmltitle{Seed Noise and Eval Choice in Small-Scale Data Decisions}
-
-  \begin{icmlauthorlist}
-    \icmlauthor{Deepak Buddha}{stan}
-  \end{icmlauthorlist}
-
-  \icmlaffiliation{stan}{Stanford University (CS221, Autumn 2026, Classroom track)}
-  \icmlcorrespondingauthor{Deepak Buddha}{github.com/dbuddha}
-
-  \icmlkeywords{seed noise, data mixtures, evaluation, decision accuracy}
-
-  \vskip 0.3in
-]
-
-\printAffiliationsAndNotice{}
+\maketitle
+% The style prints an ICLR notice in the header; this is a course report.
+\lhead{CS221 Autumn 2026 final report: Classroom track}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{Revised after submission (December 2026). The graded version is
+unchanged. This version keeps its format and section order, adds later results
+and fixes errors. The complete record of the study is the technical report in
+\texttt{report/tech}.}
+\endgroup
 
 \begin{abstract}
 Marin often chooses a pretraining recipe from small runs, but repeated runs of
@@ -104,7 +98,7 @@ seed.
 it also rejects some recipes that would have won at scale. Six questions
 separate eval choice, noise estimation, threshold calibration, seed allocation,
 perplexity and the source of seed variance (Table~\ref{tab:questions}). This
-revision keeps the graded structure, adds the results of Parts 13 to 30 of the
+revision keeps the graded structure, adds the results of Parts 13 to 31 of the
 study (Section~\ref{sec:later}) and corrects the Q5 answer
 (Section~\ref{sec:q5}).
 
@@ -114,6 +108,7 @@ accuracy is the share of recipe pairs ordered like the large-scale target
 (Section~\ref{sec:metrics}).}
 \label{tab:questions}
 \vskip 0.05in
+\centering
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}p{0.30\columnwidth}p{0.66\columnwidth}@{}}
@@ -157,7 +152,7 @@ In my PyTorch models neither main effect is larger and the interaction carries
 \vskip -0.1in
 \end{table}
 
-\section{Related Work}
+\section{Literature Review}
 \label{sec:related}
 
 DataDecide \citep{magnusson2025datadecide} trains 25 pretraining corpora at
@@ -200,7 +195,7 @@ with lower small-size perplexity wins on large-size accuracy.
 On the source of seed variance, output-layer initialization and data order
 contribute comparable variance in BERT fine-tuning \citep{dodge2020}. Q6 varies the two seeds independently during pretraining.
 
-\section{Data and Setup}
+\section{Dataset}
 \label{sec:data}
 
 \textbf{DataDecide} (\texttt{allenai/\allowbreak DataDecide-eval-instances}, revision
@@ -235,12 +230,14 @@ and 62746 were run together, and at 8 of 11 budgets seed 0 is an earlier launch.
 also use the hinted-scaling-laws GSM8K rollouts: 256 problems per run at the
 same 11 budgets \citep{vanadrichem2026}.
 
+\subsection{Experimental setup and run history}
+
 \textbf{Runs and compute.} Q1 to Q4 use released checkpoints or their released
 per-question results. For Q5 I scored downstream accuracy on swarm, Delphi and
 my own checkpoints, and for Q6 I trained 202 small models
 (Section~\ref{sec:q6}). All GPU work ran on H100 SXM 80\,GB cards rented from
 RunPod and cost about \$2,445 in all (Table~\ref{tab:compute} in
-Appendix~\ref{app:compute}). Delphi runs used Marin's
+Section~\ref{sec:compute}). Delphi runs used Marin's
 lm-evaluation-harness fork at commit \texttt{d5e3391f} with the Hugging Face
 backend and BF16 weights, and swarm runs used the OLMo-Eval tasks and scorers
 at commit \texttt{b0cb464f}. The DataDecide extraction, every fit and every
@@ -255,8 +252,8 @@ same weights twice gave zero difference on every per-question BPB value, and
 two official Llama accuracy runs of the same weights agreed on all 68,830
 instances.
 
-\section{Methods}
-\label{sec:methods}
+\section{Baselines and Oracle}
+\label{sec:baselines}
 
 \textbf{Baselines and oracle.} A random ranking has decision accuracy 0.5.
 Q1's main baseline averages all small-size evals. The threshold baseline is
@@ -273,6 +270,9 @@ single-seed 1B rankings agree with each other on 0.89 to 0.91 of pairs, which is
 an approximate ceiling once the target contains seed noise, and the swarm
 ceiling is 0.965. For eval selection I also report the best single eval chosen
 after seeing the target.
+
+\section{Main Approach}
+\label{sec:methods}
 
 \textbf{Eval selection.} I assign each candidate
 $\mathrm{SNR}=\mathrm{SD}(\text{recipe means})/\text{pooled seed SD}$ at the
@@ -327,7 +327,7 @@ baseline is right, the calibrated rule abstains, and the SNR rule is wrong.
 \textbf{Preregistration and labels.} Before scoring held-out outcomes, I
 committed plans for Q1, the threshold rule, the compute-law test, the swarm
 tests and the Delphi forecasts. Q5 (Part 9) and Q6 (Part 7) had their own
-committed plans, as did Parts 14, 16, 20, 23, 24 and 26 to 29. The threshold
+committed plans, as did Parts 14, 16, 20, 23, 24, 26 to 29 and 31. The threshold
 plan named 150M to 300M for calibration, but the code uses 150M only. Part 29's
 deviations were approved after the data, so that part stays provisional. The
 DataDecide variance split and false-positive rates, the stopping policy, the
@@ -362,19 +362,20 @@ then for $k$ seeds $(k-1)s^2/\sigma^2\sim\chi^2_{k-1}$. A forecast
 $\hat\sigma^2$ is scored by the log-likelihood of the held-out sample variance
 $s^2$ and by the coverage of its 90\% interval.
 
-\section{Results: Q1 to Q4 and Q6}
+\section{Results and Analysis}
 \label{sec:results}
 
 \subsection{Q1: one high-SNR eval against the average}
 \label{sec:q1}
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{Decision accuracy (preregistered). DataDecide has 276 pairs, and each swarm row has 28,203 pairs. In the last row the rules see one half of the tasks and
 the target uses the other half.}
 \label{tab:q1}
 \vskip 0.05in
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccl@{}}
 \toprule
 Setting & Average & Highest-SNR eval & Top 5 by SNR & Best single eval in hindsight \\
@@ -386,9 +387,9 @@ Swarms, OBE Easy & 0.811 & 0.520 & 0.599 & MBPP (R), 0.784 \\
 Swarms, Uncheatable & 0.822 & 0.513 & n/a & GitHub Python, 0.771 \\
 Swarms, disjoint task halves & 0.776 & 0.529 & 0.665 & MBPP (JavaScript), 0.747 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \vskip -0.1in
-\end{table*}
+\end{table}
 
 With one 300M seed, the DataDecide SNR rule gets 0.570 decision accuracy
 against 0.822 for the average (difference interval $-0.447$ to $-0.048$). The
@@ -416,7 +417,7 @@ average rises to 0.883 while SciQ stays at 0.523.
 
 Filtering noisy tasks inside an average keeps most of the accuracy. Calvin Xu's
 SNR-filtered subsets of 49, 32 and 17 tasks score 0.809, 0.799 and 0.773 on the
-swarms, so removing noisy tasks costs 0.2 to 3.8 points, while replacing the
+swarms, so removing noisy tasks costs 0.1 to 3.8 points, while replacing the
 average with one SNR-picked task costs about 30. The best rule I tried was the
 average of the ten DataDecide log-probabilities (0.844, exploratory). In these
 ladders every eval reuses the same training runs, so a broad average costs only
@@ -468,6 +469,7 @@ factor. Swarm rows cluster MBPP problems. Delphi rows compare seeds 42 and
 62746 (run together), and 11 pairs give wide intervals. l.-p.: log-probability.}
 \label{tab:fpr}
 \vskip 0.05in
+\centering
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrr@{}}
@@ -537,6 +539,122 @@ isolated comparison of one variant with a control. When all 24 recipes are
 ranked together, each recipe needs the most seeds any of its pairs asks for,
 2.93 on average, which saves about 2\%.
 
+\subsection{Q5: corpus perplexity against downstream accuracy}
+\label{sec:q5}
+
+The graded version answered Q5 with the preregistered Part 9 test. On
+DataDecide, corpus perplexity orders 0.370 of pairs like 1B accuracy against
+0.822 for the 300M accuracy average (perplexity minus accuracy $-0.453$,
+interval $-0.657$ to $-0.208$). On the Llama swarm, 160M Uncheatable perplexity
+orders 0.571 of pairs like the 200M/6B accuracy average (byte-weighted
+aggregate; the protocol named the unweighted mean, which gives 0.579) against 0.714 for 160M
+accuracy (perplexity minus accuracy $-0.143$, $-0.242$ to $-0.040$, 48
+mixtures). Both numbers stand as computed. However, the swarm comparison has a
+flaw that the graded text did not state: the accuracy predictor and the target
+used the same 20 task units, so accuracy had an advantage that perplexity did
+not. On DataDecide the accuracy predictor also uses the target's ten tasks, and
+the gap there depends on the recipe set, since on the 15 recipes without Dolma
+or C4 the two rules are close (0.629 and 0.667, post hoc).
+
+With disjoint random task halves on the same 48 mixtures (exploratory),
+accuracy at 160M orders 0.62 of pairs on the other half and Uncheatable 0.55
+(difference $+0.06$, interval $-0.01$ to $0.15$). I preregistered three later
+tests with disjoint halves over all splits of their task groups (14 groups in
+Parts 24 and 28, 8 in Part 29) (Table~\ref{tab:q5}, Figure~\ref{fig:q5}).
+
+\begin{table}[t]
+\caption{Q5 tests. A is decision accuracy for the target's accuracy, and $D$ is
+predictor accuracy minus the BPB row, with 95\% mixture-bootstrap intervals.
+Row 1 (graded Part 9) uses the same tasks as predictor and target, and the other rows predict half B from half A. The repository stores Part 9 as BPB minus accuracy, so its sign is flipped here; its BPB is the byte-weighted Uncheatable aggregate (0.579 with the unweighted mean). Labels are those in the results files (``no
+difference'' is short for ``no difference outside the interval''). Part 9 predates the label rule.}
+\label{tab:q5}
+\vskip 0.05in
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrcccccl@{}}
+\toprule
+Part (status) & Step & Mix. & A, acc. & A, Unch. & $D$ vs Uncheatable & A, skill BPB & $D$ vs skill BPB & Primary label \\
+\midrule
+9 (prereg., same tasks) & Llama 160M $\to$ 200M/6B & 48 & 0.714 & 0.571 & $+0.143$ ($0.040$, $0.242$) & n/a & n/a & none (CI excludes 0) \\
+9 split (exploratory) & Llama 160M $\to$ 200M/6B & 48 & 0.62 & 0.55 & $+0.06$ ($-0.01$, $0.15$) & n/a & n/a & none \\
+24 (prereg.) & Llama 160M $\to$ Qwen3 360M & 179 & 0.615 & 0.639 & $-0.024$ ($-0.066$, $0.014$) & 0.670 & $-0.055$ ($-0.079$, $-0.031$) & no difference \\
+28 (prereg.) & Qwen3 360M $\to$ Llama 200M/6B & 188 & 0.531 & 0.534 & $-0.0025$ ($-0.041$, $0.039$) & 0.509 & $+0.022$ ($0.0005$, $0.043$) & no difference \\
+29 (prereg., provisional) & Llama 160M $\to$ 200M/6B (older swarm) & 238 & 0.542 & 0.495 & $+0.047$ ($0.008$, $0.082$) & 0.557 & $-0.015$ ($-0.043$, $0.012$) & accuracy ranks better \\
+\bottomrule
+\end{tabular}}
+\vskip -0.1in
+\end{table}
+
+\textbf{Part 24} (preregistered, 179 fresh mixtures, 15,931 pairs). Llama 160M
+accuracy on one half ranks Qwen3 360M accuracy on the other half at 0.615, and
+Llama 160M Uncheatable BPB ranks it at 0.639: $D=-0.024$ ($-0.066$ to $0.014$),
+``no difference outside the interval''. The BPB of the predictor half's own
+tasks ranks better than their accuracy ($-0.055$). Post hoc, the primary result
+depends on how the five \texttt{basic\_skills} units are weighted, and
+weighting the 14 groups equally moves $D$ to $+0.046$ ($0.001$ to $0.088$).
+Resampling task groups as well as mixtures widens the interval to $-0.170$ to
+$+0.121$.
+
+\textbf{Part 28} (preregistered, 188 fresh mixtures). One step up, Qwen3 360M
+decides and Llama 200M/6B accuracy is the target. Accuracy ranks it at 0.531
+and Uncheatable at 0.534: $D=-0.0025$ ($-0.041$ to $0.039$), ``no difference
+outside the interval'', and both A intervals include 0.5. The target's own other
+half ranks it at 0.672, so the target carries signal that neither Qwen3 score
+sees. Same-skill BPB gives 0.509 against 0.531 for accuracy. The registered
+label for that comparison is ``accuracy ranks better'', the opposite sign from
+Part 24, but the lower end of its interval is 0.0005 and post hoc it is at or
+below zero in 13 of 40 bootstrap seeds. Neither same-skill result supports a
+claim on its own.
+
+\textbf{Part 29} (preregistered, provisional, 238 mixtures of Calvin Xu's older
+two-phase swarm, with deviations approved after the data). Llama 160M accuracy
+ranks Llama 200M/6B accuracy at 0.542 and Uncheatable BPB ranks it at 0.495,
+which is chance: $D=+0.047$ ($0.008$ to $0.082$), ``accuracy ranks
+better''. The two sizes share each mixture's data seed and model family, the
+accuracy comes from another harness, and the target's own halves agree at only
+0.569. Post hoc, without SciQ $D=0.007$ ($-0.031$ to $0.044$). The
+preregistration lets this result count against Part 24 only if Part 28 also
+gives ``accuracy ranks better'', and Part 28 did not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig5_q5_forest.pdf}
+\caption{$D$ (accuracy minus BPB) with 95\% intervals, from the results files.
+Part 9 shares tasks between predictor and target, and the other rows use disjoint
+halves. New figure (\texttt{report/figures/make\_q5\_forest.py}).}
+\label{fig:q5}
+\vskip -0.1in
+\end{figure}
+
+\textbf{Reading.} I withdraw the graded claim that small-size accuracy beats
+corpus perplexity on Marin's swarms. On disjoint tasks, accuracy is not shown
+to be the better guide at two steps, and the one positive result is provisional
+and rests on SciQ. At one size (Qwen3, 238 mixtures, exploratory), accuracy on
+10 random units ranks the other 10 at 0.688, and Uncheatable and OBE Easy BPB
+rank them at 0.678 and 0.701 (OBE Easy includes BPB on the target's own tasks). The tests cover swarm sizes up to $7.2\times
+10^{18}$ FLOPs and QA-heavy multiple-choice targets. None covers math, code or the Delphi ladder.
+
+\textbf{Other Q5 results} (exploratory unless marked). On the Qwen3 swarm a
+rerun would keep the accuracy order on at most about 0.89 of pairs and the
+perplexity order on about 0.98 to 0.99. At one size the two rankings agree on
+only 0.66 to 0.74 of swarm pairs, and on 0.35 of DataDecide pairs at 1B. Within
+seeds of one recipe the tests are too small to decide, except in my weak Q6
+models (Section~\ref{sec:q6}; accuracy 0.33 against 0.26 at chance), where lower Paloma-16 loss went
+with higher accuracy (pooled within-arm $r=0.44$, 0.31 to 0.56).
+
+The single-bucket deletion tests of Part 9 (Qwen3) and Part 9C-L (Llama), both
+preregistered, have little power. On the 39 Qwen3 deletions,
+only 4 moved accuracy by more than two seed SDs (Spearman 0.04, $p=0.82$, for
+Uncheatable), and the same test on the two Llama swarms finds 5 of 39 at
+160M/1.2B and 1 of 38 at 200M/6B (Section~\ref{sec:p9cl}). Pooled over the
+three swarms (post hoc), the deletion Spearman is $+0.01$ for Uncheatable and
+$+0.27$ for OBE Easy. Of the 51 OBE Easy tasks, 25 are BPB versions of the
+accuracy units, and the Spearman is $+0.38$ on those and $-0.03$ on the 26 math
+and code tasks, a split that seed noise on the same items can give without any
+deletion effect.
+
 \subsection{Q6: initialization against data order}
 \label{sec:q6}
 
@@ -577,121 +695,37 @@ grid cannot resolve the difference from my models, and a regime difference
 explains it as well as a stack difference. My attempt to retrain a swarm cell
 on H100s to extend this grid failed its gate (Section~\ref{sec:port}).
 
-\section{Q5 Revisited: Perplexity Against Accuracy}
-\label{sec:q5}
+\subsection{Compute}
+\label{sec:compute}
 
-The graded version answered Q5 with the preregistered Part 9 test. On
-DataDecide, corpus perplexity orders 0.370 of pairs like 1B accuracy against
-0.822 for the 300M accuracy average (perplexity minus accuracy $-0.453$,
-interval $-0.657$ to $-0.208$). On the Llama swarm, 160M Uncheatable perplexity
-orders 0.571 of pairs like the 200M/6B accuracy average (byte-weighted
-aggregate; the protocol named the unweighted mean, which gives 0.579) against 0.714 for 160M
-accuracy (perplexity minus accuracy $-0.143$, $-0.242$ to $-0.040$, 48
-mixtures). Both numbers stand as computed. However, the swarm comparison has a
-flaw that the graded text did not state: the accuracy predictor and the target
-used the same 20 task units, so accuracy had an advantage that perplexity did
-not. On DataDecide the accuracy predictor also uses the target's ten tasks, and
-the gap there depends on the recipe set, since on the 15 recipes without Dolma
-or C4 the two rules are close (0.629 and 0.667, post hoc).
-
-With disjoint random task halves on the same 48 mixtures (exploratory),
-accuracy at 160M orders 0.62 of pairs on the other half and Uncheatable 0.55
-(difference $+0.06$, interval $-0.01$ to $0.15$). I preregistered three later
-tests with disjoint halves over all splits of their task groups (14 groups in
-Parts 24 and 28, 8 in Part 29) (Table~\ref{tab:q5}, Figure~\ref{fig:q5}).
-
-\begin{table*}[t]
-\caption{Q5 tests. A is decision accuracy for the target's accuracy, and $D$ is
-predictor accuracy minus the BPB row, with 95\% mixture-bootstrap intervals.
-Row 1 (graded Part 9) uses the same tasks as predictor and target, and the other rows predict half B from half A. The repository stores Part 9 as BPB minus accuracy, so its sign is flipped here; its BPB is the byte-weighted Uncheatable aggregate (0.579 with the unweighted mean). Labels are those in the results files (``no
-difference'' is short for ``no difference outside the interval''). Part 9 predates the label rule.}
-\label{tab:q5}
+\begin{table}[t]
+\caption{GPU runs behind this report, from the billing ledger. Rows marked
+``about'' are rate times uptime, and the others are billed values or audit-log pod
+lifetimes. Two short setup pods (\$0.35) and disk storage (\$7.69) are not listed. With them the rows sum to the study total of about \$2,445.}
+\label{tab:compute}
 \vskip 0.05in
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llrcccccl@{}}
+\begin{tabular}{@{}lp{0.47\columnwidth}rr@{}}
 \toprule
-Part (status) & Step & Mix. & A, acc. & A, Unch. & $D$ vs Uncheatable & A, skill BPB & $D$ vs skill BPB & Primary label \\
+Date & Work & H100 h & Cost \\
 \midrule
-9 (prereg., same tasks) & Llama 160M $\to$ 200M/6B & 48 & 0.714 & 0.571 & $+0.143$ ($0.040$, $0.242$) & n/a & n/a & none (CI excludes 0) \\
-9 split (exploratory) & Llama 160M $\to$ 200M/6B & 48 & 0.62 & 0.55 & $+0.06$ ($-0.01$, $0.15$) & n/a & n/a & none \\
-24 (prereg.) & Llama 160M $\to$ Qwen3 360M & 179 & 0.615 & 0.639 & $-0.024$ ($-0.066$, $0.014$) & 0.670 & $-0.055$ ($-0.079$, $-0.031$) & no difference \\
-28 (prereg.) & Qwen3 360M $\to$ Llama 200M/6B & 188 & 0.531 & 0.534 & $-0.0025$ ($-0.041$, $0.039$) & 0.509 & $+0.022$ ($0.0005$, $0.043$) & no difference \\
-29 (prereg., provisional) & Llama 160M $\to$ 200M/6B (older swarm) & 238 & 0.542 & 0.495 & $+0.047$ ($0.008$, $0.082$) & 0.557 & $-0.015$ ($-0.043$, $0.012$) & accuracy ranks better \\
+Nov 19 & Delphi $10^{21}$, $10^{22}$ on Marin's suite & 4.36 & \$19.14 \\
+Dec 1 & 30 swarm repeats & 2.54 & \$11.16 \\
+Dec 1--2 & 11-budget Delphi ladder, blind forecasts & 21.70 & \$95.26 \\
+Dec 2--3 & Training 202 small models (Q6) & 175.38 & \$769.91 \\
+Dec 2--3 & Scoring them, post-training runs & 21.83 & \$95.81 \\
+Dec 5--6 & Downstream accuracy (Part 9) & about 98 & about \$432 \\
+Dec 8 & Hinted GSM8K (Parts 10, 14, 16) & n/a & about \$135 \\
+Dec 9--10 & Part 24 accuracy, 11 pods & 79.57 & \$349.30 \\
+Dec 10 & Part 23 port gate & n/a & \$36.82 \\
+Dec 10 & Part 28 accuracy, 7 pods & 78.16 & \$343.12 \\
+Dec 24 & Part 9C-L launch (stopped), Part 30 pilot & about 3.1 & \$13.64 \\
+Dec 24 & Part 9C-L accuracy, 5 pods & about 30.7 & \$135.44 \\
 \bottomrule
-\end{tabular}}
-\vskip -0.1in
-\end{table*}
-
-\textbf{Part 24} (preregistered, 179 fresh mixtures, 15,931 pairs). Llama 160M
-accuracy on one half ranks Qwen3 360M accuracy on the other half at 0.615, and
-Llama 160M Uncheatable BPB ranks it at 0.639: $D=-0.024$ ($-0.066$ to $0.014$),
-``no difference outside the interval''. The BPB of the predictor half's own
-tasks ranks better than their accuracy ($-0.055$). Post hoc, the primary result
-depends on how the five \texttt{basic\_skills} units are weighted, and
-weighting the 14 groups equally moves $D$ to $+0.046$ ($0.001$ to $0.088$).
-Resampling task groups as well as mixtures widens the interval to $-0.170$ to
-$+0.121$.
-
-\textbf{Part 28} (preregistered, 188 fresh mixtures). One step up, Qwen3 360M
-decides and Llama 200M/6B accuracy is the target. Accuracy ranks it at 0.531
-and Uncheatable at 0.534: $D=-0.0025$ ($-0.041$ to $0.039$), ``no difference
-outside the interval'', and both A intervals include 0.5. The target's own other
-half ranks it at 0.672, so the target carries signal that neither Qwen3 score
-sees. Same-skill BPB gives 0.509 against 0.531 for accuracy. The registered
-label for that comparison is ``accuracy ranks better'', the opposite sign from
-Part 24, but the lower end of its interval is 0.0005 and post hoc it is at or
-below zero in 13 of 40 bootstrap seeds. Neither same-skill result supports a
-claim on its own.
-
-\textbf{Part 29} (preregistered, provisional, 238 mixtures of Calvin Xu's older
-two-phase swarm, with deviations approved after the data). Llama 160M accuracy
-ranks Llama 200M/6B accuracy at 0.542 and Uncheatable BPB ranks it at 0.495,
-which is chance: $D=+0.047$ ($0.008$ to $0.082$), ``accuracy ranks
-better''. The two sizes share each mixture's data seed and model family, the
-accuracy comes from another harness, and the target's own halves agree at only
-0.569. Post hoc, without SciQ $D=0.007$ ($-0.031$ to $0.044$). The
-preregistration lets this result count against Part 24 only if Part 28 also
-gives ``accuracy ranks better'', and Part 28 did not.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig5_q5_forest.pdf}
-\caption{$D$ (accuracy minus BPB) with 95\% intervals, from the results files.
-Part 9 shares tasks between predictor and target, and the other rows use disjoint
-halves. New figure (\texttt{report/figures/make\_q5\_forest.py}).}
-\label{fig:q5}
-\vskip -0.1in
-\end{figure}
-
-\textbf{Reading.} I withdraw the graded claim that small-size accuracy beats
-corpus perplexity on Marin's swarms. On disjoint tasks, accuracy is not shown
-to be the better guide at two steps, and the one positive result is provisional
-and rests on SciQ. At one size (Qwen3, 238 mixtures, exploratory), accuracy on
-10 random units ranks the other 10 at 0.688, and Uncheatable and OBE Easy BPB
-rank them at 0.678 and 0.701 (OBE Easy includes BPB on the target's own tasks). The tests cover swarm sizes up to $7.2\times
-10^{18}$ FLOPs and QA-heavy multiple-choice targets. None covers math, code or the Delphi ladder.
-
-\textbf{Other Q5 results} (exploratory unless marked). On the Qwen3 swarm a
-rerun would keep the accuracy order on at most about 0.89 of pairs and the
-perplexity order on about 0.98 to 0.99. At one size the two rankings agree on
-only 0.66 to 0.74 of swarm pairs, and on 0.35 of DataDecide pairs at 1B. Within
-seeds of one recipe the tests are too small to decide, except in my weak Q6
-models (accuracy 0.33 against 0.26 at chance), where lower Paloma-16 loss went
-with higher accuracy (pooled within-arm $r=0.44$, 0.31 to 0.56).
-
-The single-bucket deletion tests of Part 9 (Qwen3) and Part 9C-L (Llama), both
-preregistered, have little power. On the 39 Qwen3 deletions,
-only 4 moved accuracy by more than two seed SDs (Spearman 0.04, $p=0.82$, for
-Uncheatable), and the same test on the two Llama swarms finds 5 of 39 at
-160M/1.2B and 1 of 38 at 200M/6B (Section~\ref{sec:p9cl}). Pooled over the
-three swarms (post hoc), the deletion Spearman is $+0.01$ for Uncheatable and
-$+0.27$ for OBE Easy. Of the 51 OBE Easy tasks, 25 are BPB versions of the
-accuracy units, and the Spearman is $+0.38$ on those and $-0.03$ on the 26 math
-and code tasks, a split that seed noise on the same items can give without any
-deletion effect.
+\end{tabular}
+\end{table}
 
 \section{Results Added After Submission}
 \label{sec:later}
@@ -815,7 +849,38 @@ deterministic kernels and 238k with \texttt{torch.compile} and micro-batch 32
 would take 10.6 H100-hours, about \$186 for 4 seeds on Secure Cloud, and no seed
 runs were trained.
 
-\section{Error Analysis and Limitations}
+\subsection{Data Belay verdicts and seed pairing (Part 31)}
+\label{sec:belay31}
+
+Data Belay judges a candidate dataset at d512 with 3 treatment seeds against 6
+control seeds, a 1\% floor on gains and harm limits set from the control seeds.
+A verdict of helps or trade-off is a yes, and no gain or hurts is a no. Part 31
+rejudged the public dense d512 and d768 runs on CPU with Belay's judge code,
+unchanged (preregistered). The knowledge group uses answer BPB in place of
+Belay's choice loss, which is not public, so a verdict that knowledge decides
+can differ from Belay's. The official verdict here is the one from control
+seeds 0 to 5. Over the 5,005 six-seed subsets of the 15 d512 control seeds, 28
+of 184 arms get their official verdict from fewer than 90\% of subsets, so the
+preregistered label is ``verdicts depend on which control seeds ran''. Only 5
+arms (2.7\%) change between yes and no that often (a planned count with no
+reading rule). Post hoc, most of the other changes come from harm limits that
+are set on 6 control seeds.
+
+A treatment minus control difference at matched seeds has 0.28 to 0.65 of the
+unpaired variance on Paloma, Uncheatable and commonsense at d512 and d768
+(preregistered). On math, code and knowledge the result changes with the rung,
+so the overall label is ``depends on the group'', and at d1024 commonsense does
+not gain (post hoc). With 3 seeds a paired interval has 2 degrees of freedom. In
+a simulation it is 0.72 to 1.03 times as wide as a Welch interval on 3 seeds per
+arm, and 0.87 to 1.30 times as wide as the 3 against 6 interval that d512 uses
+(post hoc).
+
+The d512 control seeds 9 to 14 are 1.15\% worse on math than seeds 0 to 8, and
+the two groups ran from different code trees. Post hoc, d512 arms trained on the
+later trees show no math offset near that size, so the tree is not shown to be
+the cause, and the cause is open. The technical report gives the details.
+
+\section{Error Analysis}
 \label{sec:error}
 
 The SNR rule's errors repeat across seeds and sizes. For 92 of the 276
@@ -853,13 +918,16 @@ groups held fixed in the main interval.
 
 The next experiment should freeze the stopping policy, train new seed pairs
 only when it asks for them, and compare its large-scale decisions with those of
-a fixed three-seed screen. Data Belay is the next operational target, since near
-its 1\% floor a call depends on which three seeds ran
-\citep{marin2026databelay}. Q5 still needs a test above $7.2\times10^{18}$
+a fixed three-seed screen. Data Belay is the next operational target. Marin's
+own report says that at d1024 calls near the 1\% floor depend on which three
+seeds ran \citep{marin2026databelay}. At d512, Part 31 finds that the choice of
+control seeds changes the yes or no call in more than 10\% of subsets for only 5
+of 184 arms, and the effect of an arm's own seeds is not determined with 13 arms
+(Section~\ref{sec:belay31}). Q5 still needs a test above $7.2\times10^{18}$
 FLOPs and on math or code targets, and the HumanEval offset and Q6 on Marin's
 hardware remain open.
 
-\section*{Impact Statement}
+\section{Ethical Considerations}
 
 A noise-aware gate can still pass a mixture that degrades a minority language
 or a safety behavior while the broad average stays inside its noise band, so
@@ -877,11 +945,10 @@ checkpoints are on Hugging Face (\texttt{dbuddha}), and \citet{buddha2026issue}
 reports the earlier results.\par}
 
 \bibliography{refs}
-\bibliographystyle{icml2026}
+\bibliographystyle{iclr2026_conference}
 
 \newpage
 \appendix
-\onecolumn
 
 \section{AI-Use Disclosure Statement}
 \label{app:ai}
@@ -909,10 +976,11 @@ grammar, style and clarity.
 \item \textbf{Formatting.} Claude Opus 5.5 helped with the \LaTeX{} layout,
 tables and figure placement.
 \item \textbf{Revision (December 2026).} Claude Opus 5.5 rebuilt the lost
-\LaTeX{} source in ICML format, condensed Parts 13 to 30 from the repository's
+\LaTeX{} source, condensed Parts 13 to 30 from the repository's
 results files, regenerated the figures from the results JSON files, drew the Q5
 forest plot, rechecked arXiv identifiers and cited issues, and kept a claim
 ledger (\texttt{report/claims.tsv}) that maps each number to its source file.
+Claude also condensed Part 31 and restored the format of the submitted version.
 \end{itemize}
 
 \section{Changes From the Graded Version}
@@ -922,6 +990,9 @@ ledger (\texttt{report/claims.tsv}) that maps each number to its source file.
 \item Q5: the swarm result (0.571 against 0.714) used the same task groups as
 predictor and target. The answer now rests on the disjoint-task tests of Parts
 24, 28 and 29 (Section~\ref{sec:q5}).
+\item Format: this version keeps the layout and the section order of the graded
+version. Later results are in the Q5 and Q6 subsections,
+Section~\ref{sec:later} and Appendix~\ref{app:otherparts}.
 \item Code availability: the repository is now public.
 \item Delphi: the graded text called seeds 42 and 62746 a ``same-code'' pair and
 seed 0 an ``older code version''. A code difference is recorded only at
@@ -946,7 +1017,7 @@ single-eval rule in Q1, which Marin has not adopted, tests one version of the
 proposal to use fewer evals.
 \end{itemize}
 
-\section{Further Figures}
+\section{Figures}
 \label{app:figs}
 
 \begin{figure}[h]
@@ -997,37 +1068,6 @@ $\mu_{k+1}\mid\mu_k\sim\mathcal N(\mu_k,v_k-v_{k+1})$. I solve the recursion
 backward on a grid of 401 points with at most three pairs. The policy buys
 another pair only when $|\mu_k|$ is below a threshold $\theta_k(\lambda)$.
 
-\section{Compute}
-\label{app:compute}
-
-\begin{table}[h]
-\caption{GPU runs behind this report, from the billing ledger. Rows marked
-``about'' are rate times uptime, and the others are billed values or audit-log pod
-lifetimes. Two short setup pods (\$0.35) and disk storage (\$7.69) are not listed. With them the rows sum to the study total of about \$2,445.}
-\label{tab:compute}
-\vskip 0.05in
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lp{0.47\columnwidth}rr@{}}
-\toprule
-Date & Work & H100 h & Cost \\
-\midrule
-Nov 19 & Delphi $10^{21}$, $10^{22}$ on Marin's suite & 4.36 & \$19.14 \\
-Dec 1 & 30 swarm repeats & 2.54 & \$11.16 \\
-Dec 1--2 & 11-budget Delphi ladder, blind forecasts & 21.70 & \$95.26 \\
-Dec 2--3 & Training 202 small models (Q6) & 175.38 & \$769.91 \\
-Dec 2--3 & Scoring them, post-training runs & 21.83 & \$95.81 \\
-Dec 5--6 & Downstream accuracy (Part 9) & about 98 & about \$432 \\
-Dec 8 & Hinted GSM8K (Parts 10, 14, 16) & n/a & about \$135 \\
-Dec 9--10 & Part 24 accuracy, 11 pods & 79.57 & \$349.30 \\
-Dec 10 & Part 23 port gate & n/a & \$36.82 \\
-Dec 10 & Part 28 accuracy, 7 pods & 78.16 & \$343.12 \\
-Dec 24 & Part 9C-L launch (stopped), Part 30 pilot & about 3.1 & \$13.64 \\
-Dec 24 & Part 9C-L accuracy, 5 pods & about 30.7 & \$135.44 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \section{Task Weighting (Exploratory)}
 \label{app:weighting}
 
@@ -1077,6 +1117,7 @@ to a per-run SD here.}
 \vskip 0.05in
 \centering
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccc@{}}
 \toprule
 Source & Metric & Seed SD (95\% CI) & $P(\text{win}\mid H_0)$ & $n(0.005)$ & $n(0.002)$ \\
@@ -1088,7 +1129,7 @@ Swarm, Llama 200M/6B & OBE Easy BPB & 0.00351 (0.00241, 0.00640) & 0.343 & 8 & 4
 Swarm, Qwen3 360M/1.6B (data seed) & OBE Easy BPB & 0.00377 (0.00259, 0.00689) & 0.354 & 9 & 56 \\
 Swarm, Llama 160M/1.2B & Uncheatable BPB & 0.00114 (0.00078, 0.00208) & 0.108 & 1 & 6 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \end{document}

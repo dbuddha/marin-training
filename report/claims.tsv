@@ -240,6 +240,13 @@ sec:p30	N = 183.5M, tied embeddings	experiments/marin_seed_noise/results/p30_pil
 sec:p30	10.6 H100-hours	experiments/marin_seed_noise/results/p30_pilot.json	best_h100_hours	value=10.6
 sec:p30	about $186 for 4 seeds	experiments/marin_seed_noise/results/p30_pilot.json	cost_4_seeds_secure_usd	value=186
 sec:p30	8 H100-hour gate; not passed	experiments/marin_seed_noise/results/p30_pilot.json	gate_h100_hours	gate_passed=false; 'set before the pilot' from the team lead's message, not a repo file; value=8.0
+sec:belay31	5,005 subsets; 28 of 184 arms; 5 arms (2.7%)	experiments/marin_seed_noise/results.md	line 1181	preregistered label
+sec:belay31; sec:future	5 of 184 arms change between yes and no	experiments/marin_seed_noise/results.md	line 1198	planned row, no reading rule
+sec:belay31	0.28 to 0.65 of the unpaired variance	experiments/marin_seed_noise/results.md	line 1190	Paloma 0.65 and 0.60, commonsense 0.59 and 0.57
+sec:belay31	0.72 to 1.03 times as wide	experiments/marin_seed_noise/results.md	line 1216	post hoc simulation
+sec:belay31	0.87 to 1.30 times as wide	experiments/marin_seed_noise/results.md	line 1216	post hoc simulation
+sec:future	13 arms	experiments/marin_seed_noise/results.md	line 1182	label: not determined with 13 arms
+sec:belay31	1.15% worse on math	experiments/marin_seed_noise/results.md	line 1197	
 sec:p9cl	preregistered	experiments/marin_seed_noise/protocol.md	line 1349	prereg/p9cl.md
 sec:p9cl	79 of the 80 checkpoints	experiments/marin_seed_noise/results/p9cl_analysis.json	complete_outputs	queue has 80 items (pod/p9/queue_llama_deletions.json); value=79
 sec:p9cl	38 deletions at 200M/6B	experiments/marin_seed_noise/results/p9cl_analysis.json	sizes.llama_200m_6b.n_deletions	value=38
