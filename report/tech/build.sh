@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 TECTONIC="${TECTONIC:-$HOME/.local/bin/tectonic}"
-"$TECTONIC" --keep-logs --keep-intermediates main.tex
+# The style files are in the parent folder.
+"$TECTONIC" -Z search-path=.. --keep-logs --keep-intermediates main.tex
 if grep -E "Citation .* undefined|Reference .* undefined|There were undefined" main.log; then
   echo "build: undefined references found" >&2
   exit 1

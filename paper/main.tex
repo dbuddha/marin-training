@@ -50,7 +50,7 @@ a recipe is retrained with another seed. This paper measures what the omission
 costs on public seed repeats. In a preregistered test on three
 MARINER swarms (45 same-recipe pairs each), paired item
 standard errors on 51-task bits-per-byte (BPB) averages call 76\% to 87\% of
-identical-recipe pairs different at a nominal 5\%, against 4\% to 13\% for
+same-recipe pairs different at a nominal 5\%, against 4\% to 13\% for
 clustered unpaired ones. A median 96.5\% to 97.2\% of per-task seed variance is a
 shift shared by all questions of the task, which pairing cannot see. DataDecide
 log-probability averages give 69\% to 90\% and swarm accuracy 20\% to 33\% (both
@@ -118,7 +118,7 @@ because 96.5\% to 97.2\% of per-task seed variance is a task-level shift
 (Section~\ref{sec:fpr}, preregistered). The same holds when only the data seed
 changes (75.6\%).
 \item For 200M/6B targets decided at 160M/1.2B, the single highest-SNR task loses
-24.7 to 30.9 points of decision accuracy to the average, and the loss stays on
+29 to 31 points of decision accuracy to the average, and 25 points on
 disjoint task halves (Section~\ref{sec:select}, preregistered).
 \item Removing low-SNR tasks from the average costs 0.1 to 3.8 points (post hoc),
 and no filtered subset beats the full average, so an SNR filter inside a broad
@@ -367,8 +367,8 @@ DataDecide bar is the 300M, one-seed row.}
 \label{fig:select}
 \end{figure}
 
-On the swarms the highest-SNR task loses about 25 to 31 points to the average
-(Table~\ref{tab:select}, Figure~\ref{fig:select}). Deciding at 160M/1.2B for the
+On the swarms the highest-SNR task loses 29 to 31 points to the average, and 25
+points on disjoint task halves (Table~\ref{tab:select}, Figure~\ref{fig:select}). Deciding at 160M/1.2B for the
 OBE Easy average at
 200M/6B, SciQ (SNR 22.8) gets 0.520 against 0.811, and for Uncheatable BPB, BBC
 News (SNR 24.0) gets 0.513 against 0.822. When the rules see one half of the
@@ -647,7 +647,7 @@ arms change between a yes and a no (preregistered).
 
 The second and third results give the same advice for the choice of evals. A
 broad average with its noisiest tasks removed kept almost all of its decision
-accuracy. One task, however low its noise, lost about 25 to 31 points: it
+accuracy. One task, however low its noise, lost 25 to 31 points: it
 measured less of the target and, on the swarms, was also unstable between the
 two sizes. In an exploratory check on the swarms, the target family's own tasks at
 the small size ranked the target at 0.70, 0.89 and 0.87 for question answering,
@@ -688,12 +688,13 @@ $6.3\times10^{17}$ FLOPs as logged by the trainer).
 \label{sec:conclusion}
 
 Item-level error bars do not measure training-seed noise. On three MARINER swarms,
-paired item standard errors call 76\% to 87\% of identical-recipe seed pairs
+paired item standard errors call 76\% to 87\% of same-recipe seed pairs
 different on 51-task BPB averages, because almost all per-task seed variance is a
 shift that pairing cannot see. The clustered unpaired rule is close to nominal
 there, but it is widened by question difficulty, a term that has nothing to do
 with seeds. The single highest-SNR
-task loses 24.7 to 30.9 points of decision accuracy to the average, while an SNR
+task loses 29 to 31 points of decision accuracy to the average, and 25 points on
+disjoint task halves, while an SNR
 filter inside the average costs 0.1 to 3.8 points. A recipe comparison therefore
 needs seed repeats, about 5 to 17 per arm for a 0.002 Uncheatable gap near
 $10^{19}$ FLOPs. When variant and control share seeds, the variance of their
@@ -717,7 +718,9 @@ Kuditipudi, and the Delphi and Data Belay runs come from Marin's public Weights
 \url{https://github.com/dbuddha/marin-training}
 (\texttt{experiments/marin\_seed\_noise}). The per-question outputs are in the
 Hugging Face dataset \texttt{dbuddha/marin-seed-noise-evals} at revision
-\texttt{251f71c3}.\par}
+\texttt{251f71c3}. The technical report in the same repository
+(\texttt{report/tech}) is the complete record of the study: every Part, with its
+plan, deviations and failed gates.\par}
 
 \bibliography{refs}
 \bibliographystyle{icml2026}

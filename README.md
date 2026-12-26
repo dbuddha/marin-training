@@ -29,6 +29,18 @@ Marin chooses pretraining data by training small models on candidate recipes and
 
 All rows of the table above come from small models, and nothing here changes a current Marin gate. Part 29 is provisional, and Part 30 (seed noise near 1e19) was not run because its speed pilot failed the 8-hour gate. A second audit of Part 9 and Part 9C-L on December 24 had 12 findings and found no wrong numbers. The labels and disclosures that it asked for are now in the [results](experiments/marin_seed_noise/results.md), which give each result with its preregistered, exploratory or post hoc label.
 
+## Documents
+
+There are three write-ups of this study. They give the same numbers and differ in length and order.
+
+| Document | What it is | Read it when |
+|---|---|---|
+| [Paper](paper/main.pdf) ([source](paper/main.tex)) | The short argument, in two columns. It leads with the error-bar result, then the test of one high-SNR eval against the average. | You want the main results and the evidence for them. |
+| [Technical report](report/tech/main.pdf) ([source](report/tech/main.tex)) | The complete record: Parts 1 to 31, each with its plan, numbers, deviations and failed gates. It has the paper's title and the same main results. | You want to check a number, or to see what did not work. |
+| [Course report](report/main.pdf) ([source](report/main.tex)) | My CS221 final report, revised in December 2026. It keeps the title, the format and the section order of the graded version, and it follows the six questions in order. | You want the six questions one by one. |
+
+The course report starts with eval choice because that is its first question (Q1). The paper and the technical report start with the error bars, which is the paper's main result.
+
 ## Reproduce
 
 ### Requirements

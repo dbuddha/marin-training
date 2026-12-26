@@ -30,8 +30,11 @@ OVERRIDES = [
     # derived decision-accuracy losses (points = 100 x difference)
     ("24.7", "", RM, "Part 9 T1-T3 rows: 0.776-0.529", "derived", (0.776 - 0.529) * 100),
     ("30.9", "", RM, "Part 9 T1-T3 rows: 0.822-0.513", "derived", (0.822 - 0.513) * 100),
-    ("25", "loses about 25 to 31", RM, "0.776-0.529=24.7 rounded", "derived", (0.776 - 0.529) * 100),
-    ("31", "loses about 25 to 31", RM, "0.822-0.513=30.9 rounded", "derived", (0.822 - 0.513) * 100),
+    ("29", "loses 29 to 31 points", RM, "0.811-0.520=29.1 rounded", "derived", (0.811 - 0.520) * 100),
+    ("31", "loses 29 to 31 points", RM, "0.822-0.513=30.9 rounded", "derived", (0.822 - 0.513) * 100),
+    ("25", "25 points on", RM, "0.776-0.529=24.7 rounded", "derived", (0.776 - 0.529) * 100),
+    ("25", "lost 25 to 31 points", RM, "0.776-0.529=24.7 rounded", "derived", (0.776 - 0.529) * 100),
+    ("31", "lost 25 to 31 points", RM, "0.822-0.513=30.9 rounded", "derived", (0.822 - 0.513) * 100),
     ("25", "loss is 25 to 28", RM, "DataDecide 300M rows: 0.822-0.570", "derived", (0.822 - 0.570) * 100),
     ("28", "loss is 25 to 28", RM, "DataDecide 300M rows: 0.848-0.569", "derived", (0.848 - 0.569) * 100),
     ("25.2", "", RM, "0.822-0.570", "derived", (0.822 - 0.570) * 100),

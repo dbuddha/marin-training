@@ -1,10 +1,11 @@
 %% Technical report: the complete record of the Marin training-seed noise study.
 %% Author: Deepak Buddha. Build: ./build.sh (tectonic).
-\documentclass[11pt]{article}
+\documentclass{article}
+
+% Same one-column style as the course report.
+\usepackage{iclr2026_conference,times}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -16,7 +17,6 @@
 \usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 
@@ -37,16 +37,18 @@
 % Run-in label for the parts of each per-Part record.
 \newcommand{\rec}[1]{\par\smallskip\noindent\textbf{#1.}\ }
 
-\title{Seed Noise and Eval Choice in Small-Scale Data Decisions:\\
-\large Technical Report and Complete Study Record}
+\title{Item-Level Error Bars Do Not Measure \\ Training-Seed Noise in \\
+Small-Scale Data Decisions \\
+{\large Technical Report and Complete Study Record}}
 \author{Deepak Buddha}
-\date{December 2026}
+\iclrfinalcopy
 
 \begin{document}
 
 \hypersetup{pageanchor=false}
-\begin{titlepage}
 \maketitle
+% The style prints an ICLR notice in the header; this is a report.
+\lhead{Technical report, December 2026}
 \thispagestyle{empty}
 \begin{abstract}
 Marin often chooses a pretraining recipe from small runs, but repeated runs of
@@ -54,13 +56,13 @@ one recipe with different seeds do not return one score, so a small gap between
 two recipes can be seed noise. This report is the complete record of a study of
 how much the training seed moves these decisions, on DataDecide, Marin's mixture
 swarms, the Delphi ladder and 202 models that I trained, in 31 numbered Parts
-with their preregistration status, deviations and failed gates. On the swarms, an
-average of evals beats the single eval with the highest signal-to-noise ratio by
-29 to 31 points of decision accuracy, and by 25 points when the rules and the
-target use disjoint task halves (preregistered). On swarm bits per byte, paired
-item-level error bars call 76\% to 87\% of same-recipe seed pairs different,
-against a nominal 5\%, because most seed noise is a shift that all questions of a
-task share. In an exploratory analysis a seed-calibrated threshold cuts the
+with their preregistration status, deviations and failed gates. On swarm bits
+per byte, paired item-level error bars call 76\% to 87\% of same-recipe seed
+pairs different, against a nominal 5\%, because most seed noise is a shift that
+all questions of a task share (preregistered). An average of evals also beats
+the single eval with the highest signal-to-noise ratio, by 29 to 31 points of
+decision accuracy on the swarms and by 25 points when the rules and the target
+use disjoint task halves (preregistered). In an exploratory analysis a seed-calibrated threshold cuts the
 DataDecide false-call rate from 30.6\% to 1.4\%, while a power law in compute
 forecasts seed noise worse than simpler baselines in three preregistered tests.
 Three preregistered tests on disjoint task halves do not show that small-size
@@ -73,7 +75,7 @@ about 0.001 to 0.002, so a 0.002 gap needs about 5 to 17 seeds per arm. My own
 two attempts to measure seed noise near that scale failed their gates, and the
 study used about \$2,445 of H100 time.
 \end{abstract}
-\end{titlepage}
+\clearpage
 \hypersetup{pageanchor=true}
 
 \tableofcontents
@@ -171,9 +173,11 @@ In my PyTorch models neither main effect is larger and the interaction carries
 \end{table}
 
 \textbf{This report.} The study began as my final project for Stanford's CS221
-(Autumn 2026). The course report, revised in December 2026, keeps an 8-page
-main text and stays in \path{report/main.tex}. This technical report has no
-page limit and is the complete record of the study. It gives every Part, from
+(Autumn 2026). The course report, revised in December 2026, keeps the format
+and the section order of the graded version and stays in
+\path{report/main.tex}. The paper in \path{paper/main.tex} is the short
+argument drawn from this record, and it gives the same numbers. This technical
+report has no page limit and is the complete record of the study. It gives every Part, from
 Part 1 to Part 31, with its question, design, preregistration status, numbers
 with intervals, deviations, corrections and dead ends. Sections~\ref{sec:q1}
 to~\ref{sec:q6} answer the six questions. Sections~\ref{sec:hinted}
@@ -187,14 +191,14 @@ number, the appendix also gives its source script and output file.
 
 \textbf{Main results.} Each item names the section that supports it.
 \begin{itemize}
+\item Paired item SEs call 76\% to 87\% of same-recipe swarm pairs different on
+bits per byte (BPB), against a nominal 5\%. Most seed noise is a shift that all
+questions of a task share, which no item SE contains (Section~\ref{sec:q2}).
 \item An average of evals ranks recipes better than the single eval with the
 highest signal-to-noise ratio (SNR): by 29 to 31 points of decision accuracy on
 Marin's swarms and by 25 points on disjoint task halves. One eval measures less
 of the target, and on the swarms it is also unstable between sizes
 (Section~\ref{sec:q1}).
-\item Paired item SEs call 76\% to 87\% of same-recipe swarm pairs different on
-bits per byte (BPB), against a nominal 5\%. Most seed noise is a shift that all
-questions of a task share, which no item SE contains (Section~\ref{sec:q2}).
 \item Public full-seed repeats near \ee{1}{19} FLOPs give an Uncheatable seed SD
 of about 0.001 to 0.002 on three recipes, so a 0.002 gap needs about 5 to 17
 seeds per arm and a 0.005 gap needs 2 to 4 (Section~\ref{sec:public}).
@@ -205,7 +209,7 @@ calls from 30.6\% to 1.4\%, but one task sets most of that ratio
 \item A stopping policy reaches a 1.09\% error against the three-seed decision
 with 1.34 seed pairs on average, for an isolated comparison only
 (Section~\ref{sec:q4}).
-\item The course report's claim that small-size accuracy beats corpus perplexity
+\item The graded course report's claim that small-size accuracy beats corpus perplexity
 is withdrawn. Three preregistered tests on disjoint task halves do not show an
 advantage (Section~\ref{sec:q5}).
 \item In my PyTorch grid the interaction of initialization and data order
@@ -528,10 +532,10 @@ Dec 8 (\ref{part:dec8}) & Q1, Q2, Q5 & Paired accuracy SEs, task halves, task pi
 23 (\ref{part:23}) & Q6 & Port gate on Calvin Xu's \ee{3}{18} seed grid & Preregistered gates, rescue post hoc & protocol.md, Amendments 23.A to 23.G & Gate R-C failed ($+0.0074$ BPB) \\
 24 (\ref{part:24}) & Q5 & Llama 160M accuracy or BPB, ranking Qwen3 360M accuracy & Preregistered & protocol.md, Amendments 24.A to 24.D & $D=-0.024$, no difference \\
 25 (\ref{part:25}) & Q2, Q5, H & Public data on full-seed and rerun noise, perplexity, masking, post-training & Descriptive, no protocol before the data & None & Full-seed SD 0.0008 to 0.0014 \\
-26 (\ref{part:26}) & M & How far does seed noise move MARINER's proposal? & Preregistered, script committed with results, second design post hoc & \texttt{prereg/p26.md} & Q95 cross-regret 1.09 SD on Uncheatable \\
-27 (\ref{part:27}) & M & Which validation arms differ from the released proposal? & Preregistered, post hoc checks & \texttt{prereg/p27.md} & 27 of 27 and 29 of 30 baseline arms separated \\
+26 (\ref{part:26}) & M & How far does seed noise move MARINER's proposal? & Preregistered, script committed with results, second design post hoc & \path{prereg/p26.md} & Q95 cross-regret 1.09 SD on Uncheatable \\
+27 (\ref{part:27}) & M & Which validation arms differ from the released proposal? & Preregistered, post hoc checks & \path{prereg/p27.md} & 27 of 27 and 29 of 30 baseline arms separated \\
 28 (\ref{part:28}) & Q5 & Qwen3 360M accuracy or BPB, ranking Llama 200M/6B accuracy & Preregistered & \texttt{9c4a31c}, \texttt{b922e12} & $D=-0.0025$, both near chance \\
-29 (\ref{part:29}) & Q5 & The same question on Calvin Xu's older swarm & Preregistered, provisional & \texttt{prereg/p29.md} & $D=+0.047$, rests on SciQ \\
+29 (\ref{part:29}) & Q5 & The same question on Calvin Xu's older swarm & Preregistered, provisional & \path{prereg/p29.md} & $D=+0.047$, rests on SciQ \\
 30 (\ref{part:30}) & Q2 & Four full seeds at $10^{19}$ on my PyTorch stack & Gate not committed to protocol.md & Approved plan & Speed gate failed, not run \\
 Dec 24 (\ref{part:posthoc24}) & Q5 & Ladder test and pooled deletion test & Post hoc & None & Pooled OBE Easy signal comes from shared tasks \\
 31 (\ref{part:31}) & Q2, Q6 & Do Data Belay verdicts depend on which seeds ran, and does a shared seed cut the variance of a difference? & Preregistered, post hoc checks & \path{prereg/p31.md} (\texttt{6188342}), Amendment 31.1 & Yes/no verdicts change in 2.7\% of arms, matched seeds give $R$ 0.28 to 0.65 on 3 groups \\
@@ -863,9 +867,9 @@ fewer seeds (exploratory). Regenerated with \texttt{make\_figures.py}.}
 \section{Q5: Perplexity Against Accuracy}
 \label{sec:q5}
 
-\subsection{The course report's test and its flaw}
+\subsection{The graded course report's test and its flaw}
 
-The course report answered Q5 with the preregistered Part 9 test
+The graded course report answered Q5 with the preregistered Part 9 test
 (Appendix~\ref{part:09}). On DataDecide, corpus perplexity orders 0.370 of
 pairs like 1B accuracy against 0.822 for the 300M accuracy average (perplexity
 minus accuracy $-0.453$, interval $-0.657$ to $-0.208$). Single corpora at 300M
@@ -876,7 +880,7 @@ Uncheatable perplexity orders 0.571 of pairs like the 200M/6B accuracy average
 (byte-weighted aggregate. The protocol named the unweighted mean, which gives
 0.579) against 0.714 for 160M accuracy (perplexity minus accuracy $-0.143$,
 $-0.242$ to $-0.040$, 48 mixtures). Both numbers stand as computed. However,
-the swarm comparison has a flaw that the course report did not state: the
+the swarm comparison has a flaw that the graded course report did not state: the
 accuracy predictor and the target used the same 20 task units, so accuracy had
 an advantage that perplexity did not. On DataDecide the accuracy predictor also
 uses the target's ten tasks, and the gap there depends on the recipe set, since
@@ -964,7 +968,7 @@ halves (\texttt{report/figures/make\_q5\_forest.py}).}
 \label{fig:q5}
 \end{figure}
 
-\textbf{Reading.} I withdraw the course report's claim that small-size accuracy
+\textbf{Reading.} I withdraw the graded course report's claim that small-size accuracy
 beats corpus perplexity on Marin's swarms. On disjoint tasks, accuracy is not
 shown to be the better guide at two steps, and the one positive result is
 provisional and rests on SciQ. At one size (Qwen3, 238 mixtures, exploratory),
@@ -1532,7 +1536,7 @@ period 8192 (Appendix~\ref{part:07}).
 These corrections change labels, definitions or readings. Unless stated, no
 number changed.
 \begin{itemize}
-\item \textbf{Q5.} The course report's swarm result (0.571 against 0.714) used
+\item \textbf{Q5.} The graded course report's swarm result (0.571 against 0.714) used
 the same task groups as predictor and target. The answer now rests on the
 disjoint-task tests of Parts 24, 28 and 29 (Section~\ref{sec:q5}).
 \item \textbf{Data Belay controls are dense.} The Data Belay control runs were
@@ -1564,7 +1568,7 @@ controls (Appendix~\ref{part:18}).
 code version), ``beats every baseline'' counted arms instead of methods, and
 ``about 7 seeds per arm'' used example gaps larger than the real ones
 (Appendix~\ref{part:26} and~\ref{part:27}).
-\item \textbf{Delphi seeds.} The course report described seeds 42 and 62746 as
+\item \textbf{Delphi seeds.} The graded course report described seeds 42 and 62746 as
 sharing one code version and seed 0 as an older code version. A code difference is
 recorded only at $10^{21}$, and elsewhere the runs differ in launch date. The
 text now says ``run together'' and ``drift between launches''.
@@ -1576,7 +1580,7 @@ are for the 45/55 variant on 20 pairs.
 chose the highest-SNR smooth score for each task and kept many tasks. The
 single-eval rule in Q1, which Marin has not adopted, tests one version of the
 proposal to use fewer evals.
-\item \textbf{Removed from the course report.} The Chinchilla refit and the cost
+\item \textbf{Removed from the graded course report.} The Chinchilla refit and the cost
 of one extra seed at $10^{21}$ and $10^{22}$ FLOPs, and the idle-time note in the
 compute table, could not be traced to a file in the repository. The noise
 table's Belay rows divided the source values by $\sqrt2$, which
@@ -1816,13 +1820,13 @@ Dec 24 & Part 9C-L accuracy, 5 pods & about 30.7 & \$135.44 \\
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
-Seed noise should change both the eval set and the threshold of a small-scale
-data decision. A broad average of evals ranks recipes better than the single
-highest-SNR eval, by 29 to 31 points of decision accuracy on Marin's swarms.
-One eval measures less of the target, and on the swarms it is also unstable
-between sizes. Item SEs miss the task seed
+Seed noise should change both the threshold and the eval set of a small-scale
+data decision. Item SEs miss the task seed
 shift that dominates seed noise on soft scores, so paired item SEs call 76\% to
-87\% of same-recipe swarm pairs different. A ratio calibrated at a smaller size
+87\% of same-recipe swarm pairs different. A broad average of evals ranks
+recipes better than the single highest-SNR eval, by 29 to 31 points of decision
+accuracy on Marin's swarms. One eval measures less of the target, and on the
+swarms it is also unstable between sizes. A ratio calibrated at a smaller size
 cuts false calls, but no compute law forecast seed noise better than simple
 baselines in three preregistered tests. Buying seeds only
 when needed saves seeds for isolated comparisons. On disjoint task halves,
@@ -1851,7 +1855,7 @@ Seed repeats cost energy and money, which means that a many-seed rule favors
 groups with large budgets. Published noise estimates and the Q4 stopping rule
 reduce that cost.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{iclr2026_conference}
 \bibliography{refs}
 
 \clearpage
@@ -1863,7 +1867,7 @@ reduce that cost.
 This statement follows the LLM policy of the ICLR 2026 Author Guide
 (\url{https://iclr.cc/Conferences/2026/AuthorGuide}): I take full responsibility
 for everything written under my name, and any significant LLM role in ideation
-or writing is disclosed here, in an appendix outside the page limit.
+or writing is disclosed here, in an appendix.
 
 \begin{itemize}
 \item \textbf{Brainstorming.} Gemini 3 Flash (proposal) and Google Carbon
@@ -1883,7 +1887,7 @@ grammar, style and clarity.
 \item \textbf{Formatting.} Claude Opus 5.5 helped with the \LaTeX{} layout,
 tables and figure placement.
 \item \textbf{Revision (December 2026).} Claude Opus 5.5 rebuilt the lost
-\LaTeX{} source in ICML format, condensed Parts 13 to 30 from the repository's
+\LaTeX{} source of the course report, condensed Parts 13 to 30 from the repository's
 results files, regenerated the figures from the results JSON files, drew the Q5
 forest plot, rechecked arXiv identifiers and cited issues, and kept a claim
 ledger (\texttt{report/claims.tsv}) that maps each number to its source file.
@@ -2824,7 +2828,7 @@ For Delphi seeds 42 and 62746, run together, on Uncheatable macro BPB (another r
 \rec{Results} Public runs hold part of the suggested first step. Full-seed repeats of fixed training data near that range are the following.
 \begin{enumerate}[label=(\alph*)]
 \item Calvin Xu's Llama 200M/6B swarm recipe (\ee{8.6}{18} FLOPs logged, \ee{7.2}{18} by the swarm's own count): 10 seeds of the proportional mixture (the repeat set of Parts 1 to 12) and 10 seeds of one RegMix mixture, run twice. Uncheatable SD 0.0007 to 0.0011, pooled 0.0009 (27 df).
-\item Marin's MoE d512 at \ee{1.0}{19} (\texttt{h100-schedab-d512-\{harrier,main0\}-s0..s2}, asartran): 3 seeds of each of two mixture schedules. Dropless Uncheatable SD 0.0019 and 0.0007, pooled 0.0014 (4 df, 0.0008 to 0.0040).
+\item Marin's MoE d512 at \ee{1.0}{19} (\texttt{h100-schedab-d512-\allowbreak\{harrier,main0\}-s0..s2}, asartran): 3 seeds of each of two mixture schedules. Dropless Uncheatable SD 0.0019 and 0.0007, pooled 0.0014 (4 df, 0.0008 to 0.0040).
 \item Michael Ryan's dense d1536 runs at \ee{4.7}{19}: 3 seeds of each of six fixed corpora or two-stage curricula, which are not mixtures. Pooled 0.0014 (10 df without one group, 12 df with it, 0.0010 to 0.0024).
 \end{enumerate}
 The two scanned projects (\path{marin}, \path{marin_moe}) still do not hold 3 or more seeds of one mixture at \ee{2}{19} to \ee{3}{19}, and they hold no such repeat scored on OBE Easy or on a downstream task. A third project has a 4-seed group at \ee{9.4}{18} (Part~25.1, Section~\ref{part:25}).
@@ -2855,7 +2859,7 @@ Calvin Xu's own groups: \texttt{fiberrep} and \texttt{wsd80} (\ee{1.1}{18}, 4 se
 \caption{Data Belay control seed SDs fall from 0.0027 Uncheatable BPB at d512 to 0.0007 at d1024 (dense controls, W\&B unweighted macro).}
 \label{tab:p18-belay}
 \small
-\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\begin{tabularx}{\linewidth}{@{}Yrr>{\raggedleft\arraybackslash}p{0.9in}>{\raggedleft\arraybackslash}p{0.8in}@{}}
 \toprule
 Control group & Runs & FLOPs & Uncheatable macro BPB SD & Paloma macro loss SD \\
 \midrule
@@ -3002,7 +3006,7 @@ E2 again (23.C control) & \path{proportional_noise_3e18_a_3e18-2ed485} & $+0.000
 \caption{My H100 port ends 0.0074 Uncheatable BPB (about 7 seed SDs) above the mean of Calvin Xu's 8 arm-C runs, so Gate R-C fails (fail band 0.0021).}
 \label{tab:p23-gate-r}
 \small
-\begin{tabularx}{\linewidth}{@{}YL{1.35in}L{1.9in}L{1.2in}@{}}
+\begin{tabularx}{\linewidth}{@{}YL{1.2in}L{1.6in}L{1.1in}@{}}
 \toprule
  & My run (data seed 10230000, trainer seed 0) & Arm C, 8 runs (W\&B) & Mine minus mean \\
 \midrule
