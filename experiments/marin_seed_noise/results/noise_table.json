@@ -1,48 +1,6 @@
 {
  "rows": [
   {
-   "source": "Belay d512 (bethehand #9514, per-seed noise SD)",
-   "metric": "Paloma-16 macro loss",
-   "seed_type": "trainer_seed",
-   "df": 234,
-   "seed_sd": 0.00158,
-   "sd_ci95": [
-    0.0014488990971703122,
-    0.001737389443370411
-   ],
-   "diff_sd_1v1": 0.00223445742854949,
-   "mde_1v1_alpha05": 0.004379536559957001,
-   "chance_win_under_bar": 0.01262097540687411,
-   "two_sided_false_call_under_bar": 0.02524195081374822,
-   "bar": 0.005,
-   "seeds_per_arm_power80": {
-    "delta_0.002": 10,
-    "delta_0.005": 2,
-    "delta_0.01": 1
-   }
-  },
-  {
-   "source": "Belay d512 (bethehand #9514, per-seed noise SD)",
-   "metric": "Paloma-14 (no ptb/wt103)",
-   "seed_type": "trainer_seed",
-   "df": 234,
-   "seed_sd": 0.00126,
-   "sd_ci95": [
-    0.0011554511787560718,
-    0.001385513100409315
-   ],
-   "diff_sd_1v1": 0.0017819090885901,
-   "mde_1v1_alpha05": 0.003492541813636596,
-   "chance_win_under_bar": 0.002508195812863546,
-   "two_sided_false_call_under_bar": 0.005016391625727092,
-   "bar": 0.005,
-   "seeds_per_arm_power80": {
-    "delta_0.002": 7,
-    "delta_0.005": 1,
-    "delta_0.01": 1
-   }
-  },
-  {
    "source": "Delphi 11-rung pooled (42 vs 62746)",
    "metric": "Paloma-16 macro loss",
    "seed_type": "trainer_seed (init+data)",
@@ -54,8 +12,8 @@
    ],
    "diff_sd_1v1": 0.0030137859215975827,
    "mde_1v1_alpha05": 0.005907020406331262,
-   "chance_win_under_bar": 0.04855357850734974,
-   "two_sided_false_call_under_bar": 0.09710715701469948,
+   "chance_win_under_bar": 0.04855357850734973,
+   "two_sided_false_call_under_bar": 0.09710715701469946,
    "bar": 0.005,
    "seeds_per_arm_power80": {
     "delta_0.002": 18,
@@ -91,7 +49,7 @@
    "df": 2,
    "seed_sd": 0.0036553869799916595,
    "sd_ci95": [
-    0.001903207449115882,
+    0.0019032074491158824,
     0.022973137382234502
    ],
    "diff_sd_1v1": 0.0051694978428262345,
@@ -112,7 +70,7 @@
    "df": 2,
    "seed_sd": 0.0031781904538695817,
    "sd_ci95": [
-    0.0016547511329504639,
+    0.0016547511329504643,
     0.019974083817472784
    ],
    "diff_sd_1v1": 0.004494640043667065,
@@ -133,13 +91,13 @@
    "df": 2,
    "seed_sd": 0.001126757586552909,
    "sd_ci95": [
-    0.0005866556520043802,
+    0.0005866556520043803,
     0.007081372498737199
    ],
    "diff_sd_1v1": 0.0015934758604099007,
    "mde_1v1_alpha05": 0.0031232126864034052,
-   "chance_win_under_bar": 0.0008511204938767961,
-   "two_sided_false_call_under_bar": 0.0017022409877535923,
+   "chance_win_under_bar": 0.0008511204938767959,
+   "two_sided_false_call_under_bar": 0.0017022409877535919,
    "bar": 0.005,
    "seeds_per_arm_power80": {
     "delta_0.002": 5,
@@ -154,13 +112,13 @@
    "df": 2,
    "seed_sd": 0.0009449893648378799,
    "sd_ci95": [
-    0.0004920165247453068,
+    0.000492016524745307,
     0.0059390074490063074
    ],
    "diff_sd_1v1": 0.0013364167760520666,
    "mde_1v1_alpha05": 0.0026193768810620502,
-   "chance_win_under_bar": 9.151799623362875e-05,
-   "two_sided_false_call_under_bar": 0.0001830359924672575,
+   "chance_win_under_bar": 9.151799623362874e-05,
+   "two_sided_false_call_under_bar": 0.00018303599246725748,
    "bar": 0.005,
    "seeds_per_arm_power80": {
     "delta_0.002": 4,
@@ -175,13 +133,13 @@
    "df": 2,
    "seed_sd": 0.001903653086360246,
    "sd_ci95": [
-    0.0009911527163401796,
+    0.0009911527163401798,
     0.011963954601919721
    ],
    "diff_sd_1v1": 0.0026921720127840608,
    "mde_1v1_alpha05": 0.005276657145056759,
-   "chance_win_under_bar": 0.031638760432035444,
-   "two_sided_false_call_under_bar": 0.06327752086407089,
+   "chance_win_under_bar": 0.03163876043203544,
+   "two_sided_false_call_under_bar": 0.06327752086407087,
    "bar": 0.005,
    "seeds_per_arm_power80": {
     "delta_0.002": 15,
@@ -306,8 +264,8 @@
    ],
    "diff_sd_1v1": 0.0012911975511809776,
    "mde_1v1_alpha05": 0.002530747200314716,
-   "chance_win_under_bar": 0.060696911629910276,
-   "two_sided_false_call_under_bar": 0.12139382325982055,
+   "chance_win_under_bar": 0.06069691162991026,
+   "two_sided_false_call_under_bar": 0.12139382325982052,
    "bar": 0.002,
    "seeds_per_arm_power80": {
     "delta_0.002": 4,
@@ -318,15 +276,16 @@
  ],
  "belay_ladder_projection_noise": {
   "weights_l2_norm": 1.2025265069843576,
-  "at_sigma_0.00158_bethehand_d512": {
-   "diff_sd_1v1_hero": 0.0026869942865588685,
-   "crit95_alpha05": 0.0052665088016553814,
-   "mde_power80_alpha05": 0.007527843474377327
-  },
   "at_sigma_0.00213_delphi_same_code": {
    "diff_sd_1v1_hero": 0.003624157457097374,
    "crit95_alpha05": 0.007103348615910853,
    "mde_power80_alpha05": 0.010153385959917887
   }
+ },
+ "source_only": {
+  "url": "https://github.com/marin-community/marin/issues/9514#issuecomment-6148216908",
+  "metric": "d512 noise SD of a 2-seed paired difference",
+  "paloma_16": 0.0016,
+  "paloma_14": 0.0013
  }
 }

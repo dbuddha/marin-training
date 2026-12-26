@@ -1,0 +1,108 @@
+{
+ "method": "two-sided pooled two-sample t, alpha 0.05, power >= 0.80, equal independent normal arms",
+ "scope": "Planning examples only. Uncheatable SDs are assumptions. OBE Easy uses the pooled Delphi point estimate.",
+ "obe_over_uncheatable_by_swarm": {
+  "swarm_llama_160m_1p2b": {
+   "sd_ratio": 4.7317874287727815,
+   "mixture_spread_ratio": 1.9848983453216857,
+   "asymptotic_seed_ratio_at_equal_standardized_gap": 5.682951018188087
+  },
+  "swarm_llama_200m_6b": {
+   "sd_ratio": 2.9497336326290036,
+   "mixture_spread_ratio": 1.8428216489910112,
+   "asymptotic_seed_ratio_at_equal_standardized_gap": 2.5621171815103816
+  },
+  "swarm_qwen3_360m_1p6b": {
+   "sd_ratio": 4.131115013866355,
+   "mixture_spread_ratio": 2.129100588509951,
+   "asymptotic_seed_ratio_at_equal_standardized_gap": 3.764802624477843
+  }
+ },
+ "uncheatable_low": {
+  "sd": 0.001,
+  "by_gap": {
+   "0.002": {
+    "seeds_per_arm": 6,
+    "power": 0.8764177714119891,
+    "power_one_fewer": 0.7905423779725714,
+    "total_flops_at_1e19_per_run": 120000000000000000000
+   },
+   "0.005": {
+    "seeds_per_arm": 3,
+    "power": 0.9927759136279909,
+    "power_one_fewer": 0.7191805363914984,
+    "total_flops_at_1e19_per_run": 60000000000000000000
+   },
+   "0.01": {
+    "seeds_per_arm": 2,
+    "power": 0.9927466604920833,
+    "power_one_fewer": null,
+    "total_flops_at_1e19_per_run": 40000000000000000000
+   },
+   "0.014": {
+    "seeds_per_arm": 2,
+    "power": 0.9999326961619787,
+    "power_one_fewer": null,
+    "total_flops_at_1e19_per_run": 40000000000000000000
+   }
+  }
+ },
+ "uncheatable_high": {
+  "sd": 0.002,
+  "by_gap": {
+   "0.002": {
+    "seeds_per_arm": 17,
+    "power": 0.8070367151472198,
+    "power_one_fewer": 0.7813977924664223,
+    "total_flops_at_1e19_per_run": 340000000000000000000
+   },
+   "0.005": {
+    "seeds_per_arm": 4,
+    "power": 0.8359504088543318,
+    "power_one_fewer": 0.6359859893006392,
+    "total_flops_at_1e19_per_run": 80000000000000000000
+   },
+   "0.01": {
+    "seeds_per_arm": 3,
+    "power": 0.9927759136279909,
+    "power_one_fewer": 0.7191805363914984,
+    "total_flops_at_1e19_per_run": 60000000000000000000
+   },
+   "0.014": {
+    "seeds_per_arm": 2,
+    "power": 0.9128429220320148,
+    "power_one_fewer": null,
+    "total_flops_at_1e19_per_run": 40000000000000000000
+   }
+  }
+ },
+ "obe_easy": {
+  "sd": 0.004335945447541175,
+  "by_gap": {
+   "0.002": {
+    "seeds_per_arm": 75,
+    "power": 0.8013064716650853,
+    "power_one_fewer": 0.795959764753563,
+    "total_flops_at_1e19_per_run": 1500000000000000000000
+   },
+   "0.005": {
+    "seeds_per_arm": 13,
+    "power": 0.8052767991674036,
+    "power_one_fewer": 0.7702301316746736,
+    "total_flops_at_1e19_per_run": 260000000000000000000
+   },
+   "0.01": {
+    "seeds_per_arm": 5,
+    "power": 0.8897176014562146,
+    "power_one_fewer": 0.775273150066955,
+    "total_flops_at_1e19_per_run": 100000000000000000000
+   },
+   "0.014": {
+    "seeds_per_arm": 3,
+    "power": 0.8355845504492706,
+    "power_one_fewer": 0.42852042864326423,
+    "total_flops_at_1e19_per_run": 60000000000000000000
+   }
+  }
+ }
+}

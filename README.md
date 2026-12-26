@@ -1,45 +1,47 @@
 # Seed noise in Marin's small-scale data decisions
 
-Marin chooses pretraining data by training small models on candidate recipes and keeping the one that scores best. A gap between two recipes means something only if it is larger than training-seed noise. That noise is the change in score that you get when you retrain the same recipe with a different random seed. I measured that noise on DataDecide, Marin's mixture swarms, the Delphi scaling ladder and 202 small models that I trained. Then I used it to answer six questions about how Marin should compare recipes. This was my CS221 final project at Stanford (Autumn 2026).
+Marin trains small models to compare pretraining recipes before spending more compute on a larger run. If I train the same recipe twice, how often does the score change enough to look like a win? I measured that on DataDecide, Marin's mixture swarms, the Delphi scaling ladder, public Data Belay runs and 202 small models I trained for this study. The project began as my Stanford CS221 final project (Autumn 2026).
 
 [![Data](https://img.shields.io/badge/data-marin--seed--noise--evals-yellow)](https://huggingface.co/datasets/dbuddha/marin-seed-noise-evals) [![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
 
 ## What I found
 
-1. Paired item-level error bars are right for two fixed checkpoints and wrong for two retrained recipes. On bits-per-byte scores they call 76% to 87% of same-recipe swarm pairs different. On swarm accuracy they call 20% to 33% different, against 2% to 11% for unpaired error bars.
-2. When the target is the same average at the larger size, the eval with the highest signal-to-noise ratio loses 29 to 31 points of decision accuracy on the swarms, and the best single eval picked in hindsight still falls short of the average (0.784 and 0.771 against 0.811 and 0.822). With disjoint task halves the loss is 25 points. On a question-answering target of 20 accuracy units (48 mixtures), the highest-SNR unit, CoQA, loses 6.3 points (0.650 against 0.714). On DataDecide the gap is not firm: its interval reaches zero when the eval is re-picked inside the bootstrap.
-3. On the swarms, seed noise explains only about 5 of the average's 19 points of error. The rest is transfer to a larger model trained on more tokens, with more data repetition and a different learning rate (exploratory, one step: Llama 160M/1.2B to 200M/6B).
-4. On Marin's Llama swarm, small-size accuracy ordered more mixture pairs the same way as large-size accuracy than the byte-weighted seven-corpus Uncheatable perplexity average did (decision accuracy 0.71 against 0.57, preregistered; the protocol named the unweighted mean, which gives 0.58). Predictor and target use the same accuracy tasks, so part of the gap can come from that: with different task groups on each side it is 0.62 against 0.55, and the difference is not resolved. Follow-up tests on fresh mixtures with disjoint task groups (Parts 24 and 28) find no difference outside the preregistered interval on unit-weighted averages (-0.024 and -0.0025), while Part 24's Uncheatable comparison flips sign under equal task-group weighting (+0.046) or without the five `basic_skills` units (+0.074), and same-skill BPB beats accuracy under every weighting (-0.047 to -0.055).
-5. On both Llama swarms, removing one data bucket at a time (Part 9C-L, December 24) moved accuracy beyond the 2 sd noise threshold in 5 of 39 deletions at 160M and in 1 of 38 at 200M/6B. So both sizes are underpowered by the preregistered rule, which needs at least 8. Pooled with the Qwen3 swarm (post hoc), OBE Easy BPB (an average over 51 tasks) tracks the accuracy change and Uncheatable does not. But OBE Easy shares 25 of its 51 tasks with the accuracy units, and the signal comes from those shared tasks, where it may be seed noise on the same items. Whether corpus perplexity is enough to choose mixtures for downstream accuracy (P1 in `results.md`) is still open.
-6. A seed-calibrated threshold removed most DataDecide false calls, but one near-chance task (BoolQ) causes most of them. A fixed band of 0.018, set from 150M seed variance, does about as well. A 1% band does not.
-7. On Marin's public Data Belay runs (Part 31, preregistered), a treatment minus control difference at matched seeds has 0.28 to 0.65 of the unpaired variance on Paloma, Uncheatable and commonsense at d512 and d768, with mixed results on math, code and knowledge. The label is "pairing as run", since the controls' code tree is not public. Over the 5,005 subsets of 6 of the 15 d512 control seeds, 28 of 184 arms change their verdict in more than 10% of subsets ("verdicts depend on which control seeds ran"), but only 5 (2.7%) change between yes and no. The controls ran from two code trees, and the math group of the later seeds is 1.15% worse (descriptive). Post hoc (December 25): arms trained on the later trees do not show that shift, so a tree effect on all runs is not shown to be its cause. At d1024 commonsense does not gain from pairing (R 1.08; Paloma 0.09, Uncheatable 0.33), so only Paloma and Uncheatable gain at all three rungs. R is a variance ratio: with 3 matched seeds a paired interval is 0.72 to 1.03 times the Welch width, and 0.60 to 0.89 times with 6.
+1. On the 51-task OBE Easy average, an item-level test that pairs questions calls **76% to 87%** of same-recipe pairs different at a nominal 5%. The three swarms each have ten runs, so the 45 pairs overlap. I clustered 17 translations of the same problems after scoring. Including the original MBPP task in that cluster leaves the paired range unchanged.
+2. On two targets across 238 sampled mixtures, choosing the one task with the highest signal-to-noise ratio (SNR) loses 29 to 31 points of decision accuracy against the full average. The best single task in hindsight falls short on those mixtures. With baselines and deletions included, it beats the average on OBE Easy. The loss is 25 points when the two halves use different task IDs but share some problems. On DataDecide the one-seed interval at 300M includes zero when I repeat the selection in each bootstrap draw (post hoc).
+3. Between Llama 160M/1.2B and 200M/6B the OBE Easy ranking reverses on 18.9% of mixture pairs. A simulation that adds independent seed noise to a fixed ranking gives 5.3% (exploratory). Size, schedule and data repetition change together, so I cannot assign the remaining 13.6 points to any one of them.
+4. On 48 Llama mixtures, small-size accuracy ranked large-size accuracy better than byte-weighted Uncheatable BPB did (0.714 against 0.571). The protocol named an unweighted mean, which gives 0.579. Predictor and target used the same accuracy tasks. Splitting the tasks gives 0.616 against 0.553 (difference +0.064, 95% interval −0.015 to +0.149, exploratory). Later preregistered tests on separate task groups give differences of −0.024 and −0.0025 (Parts 24 and 28). Both intervals include zero. Neither establishes equivalence.
+5. Removing one data bucket changed accuracy by more than twice the estimated SD of the difference in 5 of 39 deletions at 160M and 1 of 38 at 200M/6B. Both miss the preregistered minimum of eight. In a post hoc comparison across three swarms, the 25 OBE Easy tasks that match the original candidate accuracy units track the changes better than the 26 math and code tasks. The two sets differ in both domain and overlap with the target.
+6. On DataDecide at 300M, scaling an unpaired item threshold with seed variance from 150M cuts false calls from 22 of 72 to 1. Dropping BoolQ alone leaves 4 of 72 before scaling. A fixed band of 0.01755 gives 2 and a 1% relative band gives 45 (post hoc checks).
+7. I rejudged 184 dense Data Belay arms at d512 against all 5,005 ways to choose six of 15 controls. Relative to controls 0 to 5, **28 arms change full verdict in over 10% of subsets and five change yes/no that often**. I used the original judge with a proxy for two missing knowledge scores. This preregistered test measures one rung. The subsets overlap, and seed, time and code differ between control cohorts.
 
 ## Which error bar for which comparison
 
 | You are comparing | Use | Measured here |
 |---|---|---|
-| Two fixed checkpoints, to ship one | Paired item standard errors (standard practice, not my result) | |
-| Two recipes that would be retrained, bits-per-byte score | Training-seed repeats. Not paired item errors | Paired errors call 76% to 87% of same-recipe pairs different (nominal 5%); clustered unpaired errors call 4% to 13% |
-| Two recipes that would be retrained, accuracy | Training-seed repeats | Paired errors: 20% to 33%. Unpaired: 2% to 11% |
-| A variant and its control trained at matched seeds | Training-seed repeats, paired over seeds only where pairing was measured in that setup | Data Belay (Part 31): the matched difference has 0.28 to 0.65 of the unpaired variance on Paloma, Uncheatable and commonsense at d512 and d768; at d1024 commonsense does not gain, so only Paloma and Uncheatable gain at all three rungs (post hoc). On Calvin's TPU grid pairing gave no gain (ratio 1.01, Part 13) |
+| Two fixed checkpoints scored on the same questions | Paired item errors, with the independent problem as the unit | Conditional on the checkpoints and an appropriate sample of items |
+| Two recipes to retrain, OBE Easy BPB | Repeat training seeds | Paired item errors call 76% to 87% different. Unpaired errors call 4% to 13% with the 17 translations clustered and 2% to 13% with original MBPP added |
+| Two recipes to retrain, swarm accuracy | Repeat training seeds | On 20 accuracy units, paired item errors call 20% to 33% different and unpaired errors call 2% to 11% (exploratory) |
+| A treatment and control trained at matched seeds | Estimate the variance of the matched difference, and check interval widths and coverage | At d512 and d768 the ratio to unpaired variance is 0.28 to 0.65 on Paloma, Uncheatable and commonsense. At d1024 the respective ratios are 0.09, 0.33 and 1.08 (post hoc). On the TPU grid the ratios are 0.99 for Paloma and 0.63 for Uncheatable (exploratory) |
 | A seed standard deviation from few runs | Say how few | 95% interval, normal scores: the true value can be 0.45 to 32 times the estimate with 2 runs, 0.52 to 6.3 with 3, 0.62 to 2.5 with 6, 0.69 to 1.8 with 10 |
 | A small-size eval chosen to stand in for another skill | Score the skill you care about | In an exploratory check, the target's own tasks at the small size beat three picks from other task families by a wide margin |
 
 ## Status and limits
 
-All rows of the table above come from small models, and nothing here changes a current Marin gate. Part 29 is provisional, and Part 30 (seed noise near 1e19) was not run because its speed pilot failed the 8-hour gate. A second audit of Part 9 and Part 9C-L on December 24 had 12 findings and found no wrong numbers. The labels and disclosures that it asked for are now in the [results](experiments/marin_seed_noise/results.md), which give each result with its preregistered, exploratory or post hoc label.
+The [results](experiments/marin_seed_noise/results.md) distinguish preregistered findings from exploratory and post hoc checks. Part 29 stays provisional. Part 30 stopped after the speed pilot exceeded the eight-hour limit. These runs cannot establish which score to use above the tested sizes or how many decisions would change on Marin's live ladder.
+
+For planning, a 0.002 BPB gap needs **6 to 17 seeds per arm** at assumed SDs of 0.001 to 0.002. A 0.005 gap needs 3 to 4. These examples use 80% power, independent normal runs, equal variances and a two-sided pooled t test at 0.05. The appendix noise table uses a known-SD normal approximation instead.
 
 ## Documents
 
-There are three write-ups of this study. They give the same numbers and differ in length and order.
+The course report keeps the title *Seed Noise and Eval Choice in Small-Scale Data Decisions*. The paper and the technical report share the title *Item-Level Error Bars Do Not Measure Training-Seed Noise in Small-Scale Data Decisions*. They cover the same study.
 
 | Document | What it is | Read it when |
 |---|---|---|
-| [Paper](paper/main.pdf) ([source](paper/main.tex)) | The short argument, in two columns. It leads with the error-bar result, then the test of one high-SNR eval against the average. | You want the main results and the evidence for them. |
-| [Technical report](report/tech/main.pdf) ([source](report/tech/main.tex)) | The complete record: Parts 1 to 31, each with its plan, numbers, deviations and failed gates. It has the paper's title and the same main results. | You want to check a number, or to see what did not work. |
-| [Course report](report/main.pdf) ([source](report/main.tex)) | My CS221 final report, revised in December 2026. It keeps the title, the format and the section order of the graded version, and it follows the six questions in order. | You want the six questions one by one. |
+| [Paper](paper/main.pdf) ([source](paper/main.tex)) | The short argument in the ICML two-column format, including the appendix. | You want the main results and the evidence for them. |
+| [Technical report](report/tech/main.pdf) ([source](report/tech/main.tex)) | The one-column record of the study through Part 31, including deviations, dropped plans and failed gates. | You want to check a number or see which tests failed. |
+| [Course report](report/main.pdf) ([source](report/main.tex)) | My revised CS221 report in the original one-column ICLR format and section order. | You want the six questions in order. |
 
-The course report starts with eval choice because that is its first question (Q1). The paper and the technical report start with the error bars, which is the paper's main result.
+Both reports take the six questions in order, starting with eval choice (Q1). The paper leads with the error-bar result (Q2), as does the technical report’s abstract.
 
 ## Reproduce
 
@@ -60,22 +62,33 @@ uv sync --extra hub      # add this if you want to download the source data
 
 ### Tests and the offline scripts
 
-Run the unit tests first. They take a few seconds and end with `Ran 10 tests ... OK` (checked on December 24, 2026).
+Run the unit tests first. They include checks of sample sizes and of the saved results used in the documents.
 
 ```sh
 cd experiments/marin_seed_noise
 uv run python -m unittest discover -p 'test_*.py'
 ```
 
-These three scripts work from the committed results alone. From `experiments/marin_seed_noise/`:
+The following scripts use the committed data. Run them from `experiments/marin_seed_noise/`.
 
 ```sh
 uv run python noise_table.py            # writes results/noise_table.json (appendix noise table)
-uv run python make_figures.py           # writes four figures to notes/marin/final/figures/
-uv run python p9_numbers.py 98 '\$432'  # writes notes/marin/final/p9_numbers.tex (Q5 sentences)
+uv run python seed_power.py             # two-sided t-test planning examples
+uv run python make_figures.py --documents  # five report figures and two shared paper PDFs
+uv run python make_figures.py           # four local slide figures
+uv run python p9_numbers.py 98 '\$432'  # writes notes/marin/final/p9_numbers.tex
 ```
 
-Each one finishes in a few seconds. The figures and `p9_numbers.tex` are build products and are not committed.
+The document figures are tracked. The slide figures and `p9_numbers.tex` are local build products. From the repository root, use the following commands to check the sources and rebuild the PDFs with Tectonic.
+
+```sh
+python3 report/make_claims.py
+python3 paper/make_claims.py
+uv run python scripts/check_documents.py
+bash report/build.sh
+bash report/tech/build.sh
+bash paper/build.sh
+```
 
 ### Source data
 
@@ -93,7 +106,17 @@ uv run --extra hub hf download dbuddha/marin-seed-noise-evals --repo-type datase
 
 The restore script checks every file against its SHA-256 and pulls about 0.15 GB of DataDecide results. `mariner-data` is about 33 MB and `marin-seed-noise-evals` is 3.6 GB. With these three, the swarm, Delphi and Q6 analyses run.
 
-Three inputs are separate:
+To check DataDecide accuracy without the full per-question extract, use the four subject-level shards (about 0.7 GB) after running the restore script. MMLU uses `acc_per_char` averaged over questions. Taking the summary's `primary_metric` instead changes the scores. The script also replays all eight stopping policies and checks the baselines and bootstrap intervals against `stopping_mdp.json`.
+
+```sh
+d=experiments/marin_mixture_research/data/dd-subjects
+uv run --extra hub hf download allenai/DataDecide-eval-results --repo-type dataset \
+  --revision 9919b5a0e61e57a85021263918fa82d6ceaee038 \
+  --include 'data/train-*.parquet' --local-dir "$d"
+uv run python experiments/marin_seed_noise/datadecide_accuracy_check.py "$d"/data/train-*.parquet
+```
+
+Three other inputs are separate.
 
 - **GDsuite summaries**, for `gdsuite_noise.py`:
 
@@ -163,17 +186,21 @@ Run these from `experiments/marin_seed_noise/`. "Data" names the inputs listed u
 | Appendix noise table | `uv run python noise_table.py` | `results/noise_table.json` | none |
 | Part 23: H100 port gate on Calvin's 3e18 seed grid. E1 failed (+0.117 BPB) from `rope_parameters` config loading in 280/290 checkpoints under transformers 4.57.5, passed after rescue (+0.0001); Gate R-C failed (+0.0074 BPB, about 7 seed SDs) and closed the port | `pod/p23/launch_p23.py` (GPU) | `results/p23_gate_e.json`, `results/p23_gate_r.json` | public W&B, Hugging Face checkpoints |
 | Part 24: Llama 160M accuracy against BPB for ranking Qwen3 360M accuracy, 179 fresh mixtures. Preregistered unit-weighted D = -0.024 (-0.066 to 0.014, no difference outside the interval), same-skill BPB -0.055; post hoc equal-group weighting +0.046, without `basic_skills` +0.074, two-way mixture+group width 0.291 | `uv run python p24_analysis.py`, `uv run python p24_p28_group_sensitivity.py` | `results/p24_analysis.json`, `results/p24_p28_group_sensitivity.json` | mariner-data, `results/p24_units.json` |
-| Part 25: public seed repeats from 8.6e18 to 4.7e19, rerun noise and same-size perplexity against accuracy. Uncheatable full-seed SD about 0.001 to 0.002 | `uv run python p25_seed_scan.py`, then `uv run python p25_zero_cost.py` | `results/p25_*.json` | public W&B, mariner-data, hinted-scaling-laws rollouts |
+| Part 25: public seed repeats from 8.6e18 to 4.7e19, rerun noise and same-size perplexity against accuracy. Uncheatable full-seed SDs 0.0009 to 0.0014 across three families | `uv run python p25_seed_scan.py`, then `uv run python p25_zero_cost.py` | `results/p25_*.json` | public W&B, mariner-data, hinted-scaling-laws rollouts |
 | Part 26: seed noise and MARINER's proposal. Seed noise moves the proposal by about 6% to 8% of the mixture mass: about 0.0004 BPB at the median and 0.72 to 1.09 seed SDs at the 95th percentile on Uncheatable. The preregistered point rule reads "repeats or a noise-aware fit" at 1.09 (interval 0.85 to 1.35); the post hoc reading is that single runs are enough at this swarm size | `uv run python p26_surrogate_noise.py gate <objective>`, `run`, then `summarize` | `results/p26_surrogate_noise.json` | mariner-data, `p26_fold_labels.csv` |
-| Part 27: MARINER's 3e18 validation runs against Calvin's trainer-seed repeats. The released proposal beats all 27 baseline arms on Uncheatable and 29 of 30 on OBE Easy; most variants are not separated from it | `uv run python p27_validation_audit.py` | `results/p27_validation_audit.json` | mariner-data |
+| Part 27: MARINER at 3e18 with fixed data seeds. After Holm correction the released proposal beats 27 of 27 baselines on Uncheatable and 29 of 30 on OBE Easy. Averaging the five same-seed pairs across TPU types leaves these counts unchanged | `uv run python p27_validation_audit.py` | `results/p27_validation_audit.json` | mariner-data |
 | Part 28: Qwen3 360M accuracy against BPB for ranking Llama 200M/6B accuracy, 188 fresh mixtures. D = -0.0025 (-0.041 to 0.039), no difference outside the interval, both near chance (0.531, 0.534); two-way width 0.184 | `uv run python p28_analysis.py`, `uv run python p24_p28_group_sensitivity.py` | `results/p28_analysis.json`, `results/p24_p28_group_sensitivity.json` | mariner-data, `results/p28_units.json` |
-| Part 29 (provisional): Llama 160M accuracy against BPB on Calvin's older two-phase swarm (`ngd3dm2_qsplit240`, 238 mixtures). D = +0.047 (0.008 to 0.082), comparator at chance (0.495), rests on SciQ (0.007 without it) | `uv run python p29_older_swarm.py` | `results/p29_older_swarm.json` | public W&B, mariner-data |
+| Part 29 (provisional): Llama 160M accuracy against BPB on Calvin's older two-phase swarm (`ngd3dm2_qsplit240`, 238 mixtures). D = +0.047 (0.008 to 0.082), comparator near chance (0.495), rests on SciQ (0.007 without it) | `uv run python p29_older_swarm.py` | `results/p29_older_swarm.json` | public W&B, mariner-data |
 | Part 30 (not run): seed noise near 1e19 on the PyTorch stack. A 300-step pilot reaches 238k tokens/s at best (`--compile`, micro-batch 32), so one 1e19 run of the 160m preset takes 10.6 H100-hours, above the 8-hour gate | `pod/p30/pilot.sh` on one H100 | `results/p30_pilot.json` | none |
 | Part 9C-L: single-bucket deletions on both Llama swarms. Underpowered at both sizes by the preregistered rule: 5 of 39 deletions (160M) and 1 of 38 (200M/6B) big on accuracy, against the 8 needed | `uv run python p9cl_analysis.py` | `results/p9cl_analysis.json` | mariner-data, `results/p9cl_units.json` |
-| Part 31: Data Belay verdict stability and seed pairing, judged with Belay's unchanged `judge.py` (copied in `third_party/marin_data_belay_317abff/`). 28 of 184 d512 arms change verdict in more than 10% of control subsets, 5 at the yes/no level; matched-seed variance ratio 0.28 to 0.65 on Paloma, Uncheatable and commonsense. The first script pulls the runs once (anonymous GraphQL, cached in the git-ignored `local/p31/`) and takes about 54 minutes on 8 CPUs (`--workers`); the second holds the post hoc checks and reads that cache; the third is the December 25 addendum (the control shift in arms, d1024 pairing, interval widths), which pulls the d1024 runs once | `uv run python p31_belay_checks.py`, then `uv run python p31_posthoc.py`, then `uv run python p31_addendum.py` | `results/p31_belay_checks.json`, `results/p31_posthoc.json`, `results/p31_addendum.json` | public W&B |
-| Post hoc, December 24: the deletion test pooled over three swarms and split by OBE Easy task group (25 tasks shared with the accuracy units, 26 math and code), and Calvin's ladder, which cannot test perplexity against accuracy above 7.2e18 (1e21 accuracy for 4 mixtures, so 6 pairs) | `uv run python p9cl_pooled_posthoc.py`, `uv run python ladder_q5_posthoc.py` | `results/p9cl_pooled_posthoc.json`, `results/ladder_q5_posthoc.json` | mariner-data |
+| Part 31, Data Belay verdicts and pairing. At d512, 28 of 184 arms change verdict in over 10% of control subsets and five change yes/no that often. The first script caches public runs in `local/p31/` and the addendum fetches d1024. The post hoc checks include fixed harm limits, measured interval widths and a hypothetical next step with d768 held fixed | `uv run python p31_belay_checks.py`, then `uv run python p31_posthoc.py`, `uv run python p31_addendum.py` and `uv run python p31_decision_sensitivity.py` | `results/p31_*.json` | public W&B |
+| Original MBPP in the cluster of translations and variance components for the 51-task mean (post hoc) | `uv run python p4_mbpp_sensitivity.py` | `results/p4_mbpp_sensitivity.json` | seed-noise evals and mariner-data |
+| DataDecide example, thresholds, accuracy, perplexity contrasts and stopping rules (post hoc) | `uv run python datadecide_accuracy_check.py <four shards>` | `results/datadecide_accuracy_check.json` | DataDecide subject files and restore script |
+| Part 27, SD ratios for the two mixtures with 20 matched data seeds (post hoc) | `uv run python p27_posthoc.py` | `results/p27_posthoc.json` under `center_controls` | mariner-data and saved W&B tags |
+| Seed counts and relative sample sizes (planning) | `uv run python seed_power.py` | `results/seed_power.json` | committed results |
+| Post hoc, December 24: the deletion test pooled over three swarms and split by OBE Easy task group (25 tasks matching the original candidate units, 26 math and code), and Calvin's ladder, which cannot test perplexity against accuracy above 7.2e18 (1e21 accuracy for 4 mixtures, so 6 pairs) | `uv run python p9cl_pooled_posthoc.py`, `uv run python ladder_q5_posthoc.py` | `results/p9cl_pooled_posthoc.json`, `results/ladder_q5_posthoc.json` | mariner-data |
 
-"Uncheatable" has two definitions, set by the source. Values from mariner-data (Parts 3, 9, 9C-L, 24, 25.3, 27 and 28) are Calvin's byte-weighted aggregate of the 7 corpora. Values from Marin's W&B key `eval/uncheatable_eval/macro_bpb` (the Delphi rows and Parts 18, 20, 23, 25.1 and 25.2) are the unweighted mean of the 7. Part 29 and the Part 27 seed grid apply the byte weights to the W&B per-corpus values.
+Uncheatable BPB covers seven corpora. `mariner-data` weights them by bytes (Parts 3, 9, 9C-L, 24, 25.3, 27 and 28). Part 29 and the Part 27 seed grid apply those weights to W&B per-corpus values. The W&B macro weights corpora equally (Delphi, the TPU grid, public seed scans and Data Belay). The MoE comparison uses the dropless macro.
 
 ## The six questions
 
@@ -192,7 +219,7 @@ All scripts and results are in `experiments/marin_seed_noise/`. The plans and re
 
 | To do this | Go here |
 |---|---|
-| Read each plan, committed before its run (Part 30 has none), and each result | [protocol.md](experiments/marin_seed_noise/protocol.md), the [preregistrations](experiments/marin_seed_noise/prereg/), [results.md](experiments/marin_seed_noise/results.md), and [commit-ids.md](experiments/marin_seed_noise/commit-ids.md) for the commits that they cite |
+| Read the plans, amendments, exploratory checks and results | [protocol.md](experiments/marin_seed_noise/protocol.md), the [preregistrations](experiments/marin_seed_noise/prereg/), [results.md](experiments/marin_seed_noise/results.md), and [commit-ids.md](experiments/marin_seed_noise/commit-ids.md) for the commits that they cite |
 | Rerun a CPU analysis or read its JSON output | [the study folder](experiments/marin_seed_noise/) and its `results/` |
 | Check runs, checkpoints, eval files, W&B sources and GPU spend | [the ledger](experiments/marin_seed_noise/ledger/), described in the [study README](experiments/marin_seed_noise/README.md) |
 | Rerun GPU scoring or training (RunPod H100) | [pod scripts](experiments/marin_seed_noise/pod/) |
@@ -228,7 +255,7 @@ The full revisions are in the [compute ledger](experiments/marin_seed_noise/ledg
 
 ## How this relates to Marin
 
-I checked this against public sources on December 24, 2026. This is an independent course and follow-up project, and it does not state Marin policy.
+Marin's [data work](https://marin.community/blog/2026/09/11/marin-data-pipeline-overview/) uses small runs to help choose data for larger ones. This independent study asks how reliable those comparisons are. It does not set Marin policy. The [Data Belay workflow](https://github.com/marin-community/marin/blob/f5d4ef06295fd1e6ca5978988a6879c2e4c8a4bf/experiments/data_belay/README.md) also supports direct comparisons between two caches. Part 31 studies shared controls. A direct filter test would need its own matched runs.
 
 | Work | What I used | What I did not do |
 |---|---|---|
@@ -237,7 +264,7 @@ I checked this against public sources on December 24, 2026. This is an independe
 | [DataDecide](https://arxiv.org/abs/2504.11393) | Per-question eval instances, eval results and perplexity results for 24 recipes | Train DataDecide models or reproduce the paper's scaling-law baselines. The paper already studies likelihood proxies and ranking from one small size |
 | [Paloma](https://arxiv.org/abs/2312.10523) | Raw `allenai/paloma` data and the Paloma-16 values in W&B | Match Marin's loader on every subset: my rescoring used `--no-reset-doc-attn`, and only 4 long-document subsets matched |
 | [Delphi seed repeats](https://github.com/marin-community/marin/blob/main/docs/reproducibility/delphi-seed-repeats.md) | Checkpoints and W&B runs | Separate initialization from data order there: one trainer seed sets both |
-| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/blob/main/experiments/data_belay/README.md) | CPU audit of the Belay v1 registry (`898b3c02`, Dec 7, 311 YAMLs) and public W&B Data Belay control scan (`data_belay_seeds.py`). Note open Dec 14 to 18 Data Belay PRs ([#13423](https://github.com/marin-community/marin/pull/13423) GB200 hardware-matched controls, [#13432](https://github.com/marin-community/marin/pull/13432) last-step judge, [#13658](https://github.com/marin-community/marin/pull/13658) GitHub code group) and a four-run, one-seed Mochi against Belay comparison at d2048 ([#13705](https://github.com/marin-community/marin/issues/13705)) and NVFP4 ([#13695](https://github.com/marin-community/marin/issues/13695)) | Run either loop. Data Belay already compares candidates against shared control seeds |
+| [Marin Belay](https://github.com/marin-community/marin/issues/9514) and [Data Belay](https://github.com/marin-community/marin/issues/11582) | CPU audit of the Belay v1 registry (`898b3c02`, Dec 7, 311 YAMLs). Replay of the Data Belay judge (`317abff`) on public W&B runs, substituting answer BPB for two unavailable knowledge losses | Launch a ladder, judge actual promotions or compare a filter directly against its unfiltered source |
 | Marin's [eval policy](https://github.com/marin-community/marin/issues/10197), with [changes proposed](https://github.com/marin-community/marin/issues/12156) | The idea of calling a tie from item standard errors | Test that policy. It compares fixed post-trained checkpoints for release, where item error bars can be the right ones. My false calls are about retrained recipes |
 
 ## Notes on the history

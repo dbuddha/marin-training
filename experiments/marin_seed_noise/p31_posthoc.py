@@ -101,9 +101,11 @@ def parts_1b(runs, subsets, V, official):
     labs = sorted({r["label"] for r in runs.values() if r["rung"] == "d512" and r["label"] != "control" and r["share"] == SHARE})
     off = tuple(range(6))
     G = list(J.GROUP_METRICS)
-    rows = {"fixed_limits": np.zeros_like(V), "fixed_control": np.zeros_like(V)}
+    rows = {k: np.zeros_like(V) for k in ("fixed_limits", "fixed_control", "fixed_limits_15")}
     om = control_means(ctl, off)
     olim = J.harm_limits({g: [J.group_values(ctl[s], om)[g] for s in off] for g in G})
+    pooled = control_means(ctl, range(15))
+    limits15 = J.harm_limits({g: [J.group_values(ctl[s], pooled)[g] for s in ctl] for g in G})
     for si, C in enumerate(subsets):
         m = control_means(ctl, C)
         cv = {s: J.group_values(ctl[s], m) for s in range(15)}
@@ -116,19 +118,29 @@ def parts_1b(runs, subsets, V, official):
         nd = np.array([3 if lab in DILUTION_REFERENCES else 4 for lab in labs])
         Cs = np.array([[cv[s][g] for g in G] for s in C])
         Co = np.array([[cv[s][g] for g in G] for s in off])
-        for key, (cvals, L) in {"fixed_limits": (Cs, olim), "fixed_control": (Co, lim)}.items():
+        cases = {"fixed_limits": (Cs, olim), "fixed_control": (Co, lim), "fixed_limits_15": (Cs, limits15)}
+        for key, (cvals, L) in cases.items():
             Lv = np.array([L[g] for g in G])
             for n in (3, 4):
                 idx = np.where(nd == n)[0]
                 v, *_ = judge_np(np.repeat(cvals.T[None], len(idx), 0), T[idx].transpose(0, 2, 1), np.repeat(Lv[None], len(idx), 0), D[idx, :n].transpose(0, 2, 1))
                 rows[key][si, idx] = v
-    res = {"arms": len(labs), "note": "numpy copy of the judge; knowledge scaled by the subset's means in both rows"}
+    res = {"arms": len(labs), "note": "numpy copy of the judge, knowledge scaled by the subset's means in every case"}
     for key, Vk in rows.items():
         ok = Vk[subsets.index(off)]
-        assert (ok == official).all()
-        ag = (Vk == official[None]).mean(0)
+        if key != "fixed_limits_15":
+            assert (ok == official).all()
+        ag = (Vk == ok[None]).mean(0)
         res[key] = {"arms_agreement_below_0_9": int((ag < 0.9).sum()), "share": float((ag < 0.9).mean()),
-                    "yes_no_below_0_9": int(((YES[Vk] == YES[official][None]).mean(0) < 0.9).sum())}
+                    "yes_no_below_0_9": int(((YES[Vk] == YES[ok][None]).mean(0) < 0.9).sum())}
+        if key == "fixed_limits_15":
+            res[key].update(
+                note="Post hoc. Agreement relative to seeds 0 to 5 with the same fixed limits.",
+                limits_6=olim, limits_15=limits15,
+                baseline_changes=int((ok != official).sum()),
+                baseline_yes_no_changes=int((YES[ok] != YES[official]).sum()),
+                below_0_9_vs_original=int(((Vk == official[None]).mean(0) < 0.9).sum()),
+            )
     return res
 
 

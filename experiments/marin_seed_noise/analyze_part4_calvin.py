@@ -60,8 +60,7 @@ def load_calvin_ref_sd(csv_name):
     return out
 
 
-def analyze_swarm(swarm_dir, swarm_tag, csv_name, seed_sem):
-    ref = load_calvin_ref_sd(csv_name)
+def load_task_matrices(swarm_dir, swarm_tag, ref):
     mmlu_groups = load_mmlu_groups()
 
     runs = []
@@ -69,7 +68,8 @@ def analyze_swarm(swarm_dir, swarm_tag, csv_name, seed_sem):
         p = Path(swarm_dir) / swarm_tag / f"proportional_repeat_{i:02d}.json.gz"
         if not p.exists():
             raise SystemExit(f"Missing {p}")
-        runs.append(json.load(gzip.open(p, "rt"))["instances"])
+        with gzip.open(p, "rt") as stream:
+            runs.append(json.load(stream)["instances"])
 
     all_specs = sorted(runs[0].keys())
     task_mats = {}
@@ -92,10 +92,18 @@ def analyze_swarm(swarm_dir, swarm_tag, csv_name, seed_sem):
                 rows = sorted(runs[s_idx][sp], key=lambda r: r["id"])
                 mat_cols.append([float(r["bpb"]) for r in rows])
             task_mats[base] = np.array(mat_cols, dtype=float)
+    return task_mats
+
+
+def analyze_swarm(swarm_dir, swarm_tag, csv_name, seed_sem, *, include_original=False):
+    ref = load_calvin_ref_sd(csv_name)
+    task_mats = load_task_matrices(swarm_dir, swarm_tag, ref)
 
     tasks_51 = sorted(t for t in ref if t != "obe_easy" and t in task_mats)
     mt_mbpp_tasks = [t for t in tasks_51 if t.startswith("mt_mbpp_")]
-    other_tasks = [t for t in tasks_51 if not t.startswith("mt_mbpp_")]
+    if include_original:
+        mt_mbpp_tasks.append("mbpp")
+    other_tasks = [t for t in tasks_51 if t not in mt_mbpp_tasks]
     # MT-MBPP's 17 tasks share 500 problems: cluster on them for item covariance
     mt_cluster = np.mean([task_mats[t] for t in mt_mbpp_tasks], axis=0)
 

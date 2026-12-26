@@ -8,12 +8,15 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[T1]{fontenc}
-\usepackage{hyperref}
+\usepackage{float}
+\usepackage[hyperfootnotes=false]{hyperref}
 \usepackage{url}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{multirow}
 \usepackage{xcolor}
+\usepackage{tabularx}
+\hypersetup{pdftitle={Seed Noise and Eval Choice in Small-Scale Data Decisions},pdfauthor={Deepak Buddha}}
 
 \title{Seed Noise and Eval Choice in \\ Small-Scale Data Decisions}
 
@@ -43,20 +46,20 @@ one recipe with different seeds do not return one score. I measure how much the
 training seed moves these decisions on DataDecide, Marin's mixture swarms, the
 Delphi ladder and 202 models that I trained. On the swarms, an average of evals
 beats the single eval with the highest signal-to-noise ratio by 29 to 31 points
-of decision accuracy, and by 25 points when the rules and the target use
-disjoint task halves (preregistered). On DataDecide the gap at 300M is 25 to 28
-points, but its interval reaches zero once the eval is re-picked inside the
-bootstrap (post hoc). On swarm bits per byte, paired item-level error bars call 76\% to
-87\% of same-recipe seed pairs different, against a nominal 5\%. In an
-exploratory analysis a seed-calibrated threshold cuts the DataDecide false-call
-rate from 30.6\% to 1.4\%. A power law in compute forecasts seed noise worse
-than simpler baselines in three preregistered tests. The graded version said
-that small-size accuracy picks the downstream-accuracy winner more often than
-corpus perplexity, but that swarm test used the same tasks as predictor and
-target. Three later preregistered tests on disjoint task halves give no
-difference at one step, no difference at a second step where both predictors
-are near chance, and at a third a provisional accuracy advantage that rests on
-one task.
+of decision accuracy, or 25 points using different task IDs
+(preregistered). Some tasks share coding problems. On DataDecide
+the gap is 25 to 28 points at 300M. A post hoc bootstrap that repeats
+the choice of eval gives an interval that includes zero for one seed.
+On swarm bits per byte, paired item errors call 76\% to 87\% of
+same-recipe seed pairs different at a nominal 5\%. I clustered
+translations by problem after scoring. In an exploratory analysis
+a seed-calibrated threshold cuts DataDecide false calls from 30.6\%
+to 1.4\%. A power law in compute fails to beat simpler forecasts
+in three preregistered tests. The graded version favored accuracy
+over corpus perplexity for predicting accuracy, but it used the same
+tasks at both sizes. On separate task groups two later intervals
+include zero, and a provisional accuracy advantage in a third test
+depends on one task.
 \end{abstract}
 
 \section{Introduction}
@@ -69,10 +72,11 @@ larger run, so the choice depends on the eval set and on how large a gap the
 team is willing to trust. In this report I test how measured seed noise should
 change the eval set and the decision threshold.
 
-Marin's gates already make both choices. The release policy compares fixed checkpoints with unpaired item-sampling
-standard errors (item SEs), and an open comment asks whether paired item SEs
-should replace them \citep{marin2026evalpolicy}. Data Belay, Marin's data gate,
-screens candidate datasets with three seeds per arm and a 1\% floor on gains
+Marin's release policy compares fixed checkpoints with unpaired
+item-sampling standard errors (item SEs). A comment asks whether
+paired errors would help \citep{marin2026evalpolicy}. Data Belay
+screens candidate datasets with three treatment seeds, six shared
+controls at d512 and a 1\% floor on gains
 \citep{marin2026databelay}. Marin Belay holds the training data fixed and
 hill-climbs the architecture, and it counts a change as a win only if its
 Paloma-16 loss, the mean over 16 Paloma subsets \citep{magnusson2023paloma},
@@ -87,10 +91,10 @@ results for $R$ recipes trained at a small size, the rule predicts which recipe
 will score higher at the large size, or it abstains. On DataDecide the small
 sizes are 150M and 300M parameters and the large size is 1B. On Marin's
 mixtures the decision is made at 160M parameters and 1.2B tokens and checked at
-200M parameters and 6B tokens. That step has 1.3 times the parameters, 5 times
-the tokens and half the peak learning rate, so it tests data repetition as much
-as scale. Each input row records the recipe, size, seed, task, question,
-correctness and gold-answer log-probability, and the rule returns one decision
+200M parameters and 6B tokens. Parameter count increases by a factor
+of 1.28 (157M to 201M), token count by five, and the peak learning rate halves.
+Scale and data repetition change together. I score recipes by accuracy,
+log-probability or loss. The rule returns one decision
 per pair (``recipe $a$'', ``recipe $b$'' or ``tie'') and may request another
 seed.
 
@@ -117,14 +121,14 @@ Question & Short answer \\
 \midrule
 Q1 Does the single highest-SNR eval pick the large-scale winner as often as an
 average of evals? &
-No. On the swarms it loses 29 to 31 points of decision accuracy to the
-average (25 on disjoint task halves). On DataDecide it loses 25 to 28 at 300M,
-and the interval reaches zero once the eval is re-picked. \\
+On the swarms it loses 29 to 31 points, or 25 on separate task IDs.
+At 300M on DataDecide it loses 25 to 28. Reselecting the eval in
+the one-seed bootstrap gives an interval that includes zero. \\
 \addlinespace
 Q2 How large is seed noise against item SE, and how often do item-SE rules
 make false calls? &
-Seed SD is 0.05 to 4.1 times item SE on Delphi, both ends at $10^{21}$,
-where seed 0 used a different code commit. Paired rules call 76\% to 87\%
+Seed SD is 0.05 to 4.1 times item SE on the three-seed Delphi suite
+at $10^{21}$ and $10^{22}$ FLOPs. Paired rules call 76\% to 87\%
 of same-recipe swarm pairs different on BPB and 20\% to 33\% on accuracy
 (nominal 5\%). \\
 \addlinespace
@@ -134,19 +138,21 @@ The calibrated threshold cuts same-recipe false positives from 30.6\% to 1.4\%
 forecast in all three tests. \\
 \addlinespace
 Q4 Can buying seeds only when needed cut errors at lower cost? &
-With 1.34 seed pairs on average it matches the three-seed decision on about
-99\% of pairs (exploratory). The 1B gain is within noise. \\
+With 1.34 seed pairs on average, the rule agrees with the mean of
+the same three pairs about 99\% of the time (exploratory). The
+gain at 1B is uncertain. \\
 \addlinespace
 Q5 Does lower corpus perplexity pick the accuracy winner? &
-Not on DataDecide (0.37 against 0.82), but there accuracy shares the target's
-tasks and the gap depends on the Dolma and C4 recipes. On disjoint swarm tasks, three
-preregistered tests give accuracy minus perplexity of $-0.024$ and $-0.0025$
-(no difference) and $+0.047$ (provisional, rests on SciQ). \\
+At 300M on DataDecide, perplexity scores 0.37 and accuracy 0.82
+on the target's tasks. On disjoint swarm tasks the differences
+(accuracy minus perplexity) are $-0.024$ and $-0.0025$ (both
+intervals include zero) and $+0.047$ (provisional, rests on SciQ). \\
 \addlinespace
 Q6 How much seed noise comes from initialization and how much from data
 order? &
-In my PyTorch models neither main effect is larger and the interaction carries
-49\% to 66\%. On Marin's TPU stack the residual is never the largest part. \\
+In my PyTorch grid the interaction is largest on the aggregate
+scores. I cannot order the two main effects. On Marin's TPU grid
+the residual is never largest on the four averages. \\
 \bottomrule
 \end{tabular}
 \vskip -0.1in
@@ -203,10 +209,13 @@ contribute comparable variance in BERT fine-tuning \citep{dodge2020}. Q6 varies 
 extracted each recipe at the last step shared by every recipe and seed: 150M at
 step 37,500 and 300M at 45,000 (about 98\% of training), and 1B at 69,369
 (final). One recipe has only a step-57,500 checkpoint for one 1B seed, so I
-drop it, which leaves 24 recipes and 276 pairs. Each recipe, size and seed has
-37,682 questions over ten tasks, from OpenBookQA (500) to MMLU (14,042). For
-each question I keep correctness under the task's primary metric and the gold
-answer's log-probability per character. The noise forecast uses five recipes at
+drop it, which leaves 24 recipes and 276 pairs. Each run has 37,682
+questions over ten tasks, from OpenBookQA (500) to MMLU (14,042).
+I weight the ten tasks equally. For MMLU I pool all items across
+subjects and score accuracy with \texttt{acc\_per\_char}, as in the
+instance files. The released subject summaries call a different MMLU
+metric primary. I also keep the gold answer's log-probability per
+character. The noise forecast uses five recipes at
 all five sizes (150M to 1B), each read at the last step that its own seeds
 share, which is at 89\% of training for 530M but only 43\% for 750M.
 
@@ -218,17 +227,20 @@ Qwen3 360M with 1.6B tokens. Every run reports bits per byte (BPB, lower is
 better) on 51 OlmoBaseEval Easy (OBE Easy) tasks and 7 Uncheatable Eval
 corpora. Uncheatable BPB from this data weights the 7 corpora by bytes, and the
 W\&B key \texttt{eval/uncheatable\_eval/macro\_bpb} is their unweighted mean. A separate ladder of 6 mixtures runs from $3\times10^{18}$ to
-$10^{21}$ training FLOPs. The Llama repeats change the trainer seed, which
-moves initialization and data order together. The Qwen3 repeats keep the
-trainer seed fixed and change only the data seed.
+$10^{21}$ training FLOPs. Llama repeats vary initialization and data
+order together. Sampled Llama mixtures hold the trainer seed at 0 and
+match data seeds across sizes. Qwen3 repeats vary only the data seed.
+Across model families I match run labels. Individual mixture weights
+can differ by up to 0.0005.
 
 \textbf{Delphi} \citep{held2026delphi,kuditipudi2026} gives three seeds at each
 of 11 budgets from $3\times10^{18}$ to $10^{22}$ FLOPs, 33 checkpoints in all
 (seeds 0, 42 and 62746). All 35 training runs, including two reruns of seed 0,
 are public in Weights \& Biases, and none sets a separate data seed. Seeds 42
-and 62746 were run together, and at 8 of 11 budgets seed 0 is an earlier launch. I
-also use the hinted-scaling-laws GSM8K rollouts: 256 problems per run at the
-same 11 budgets \citep{vanadrichem2026}.
+and 62746 ran together at each budget. At eight budgets seed 0 ran
+earlier. The hinted-scaling-laws release has 256 GSM8K problems for
+34 checkpoints at 12 budgets. I use the 11 matching budgets for the
+comparison with loss noise \citep{vanadrichem2026}.
 
 \subsection{Experimental setup and run history}
 
@@ -243,10 +255,12 @@ backend and BF16 weights, and swarm runs used the OLMo-Eval tasks and scorers
 at commit \texttt{b0cb464f}. The DataDecide extraction, every fit and every
 bootstrap ran on CPU.
 
-\textbf{Fidelity checks.} On the nine Delphi budgets with published values,
-GSM8K BPB matches within $-0.00005$ to $+0.00035$ and MMLU 0-shot gold
-log-probability within 0.00061. HumanEval BPB does not match (offset $+0.07$ to
-$+0.21$), so I treat it as a result of my harness only. On the swarm repeats,
+\textbf{Fidelity checks.} On nine Delphi budgets the largest absolute
+GSM8K BPB difference from the published result is about 0.00035.
+For MMLU zero-shot gold log-probability, averaged by subject at
+the smaller budgets, it is about 0.00061. I use the item mean
+for variance estimates. HumanEval BPB differs by about $+0.07$ to
+$+0.21$, so I report it for my harness only. Averaged over the ten swarm repeats,
 all 51 task means match \texttt{mariner-data} within 0.0016 BPB. Scoring the
 same weights twice gave zero difference on every per-question BPB value, and
 two official Llama accuracy runs of the same weights agreed on all 68,830
@@ -257,19 +271,21 @@ instances.
 
 \textbf{Baselines and oracle.} A random ranking has decision accuracy 0.5.
 Q1's main baseline averages all small-size evals. The threshold baseline is
-Marin's unpaired item-SE rule, which calls a pair when
-$|\hat s_a-\hat s_b|>1.96\sqrt{\mathrm{SE}_a^2+\mathrm{SE}_b^2}$, and I also
-test a fixed band equal to 1\% of the score. The three noise-forecast baselines
+the unpaired item-SE rule, which calls a pair when
+$|\hat s_a-\hat s_b|>1.96\sqrt{\mathrm{SE}_a^2+\mathrm{SE}_b^2}$.
+I omit the release policy's $1/\sqrt{0.9}$ factor. Restoring it can
+only reduce the number of calls or leave it unchanged. I also test
+a fixed band equal to 1\% of the score. The three noise-forecast baselines
 are item SE itself (B1), seed SD at the largest fitted size (B2) and seed SD
 pooled over the fitted sizes (B3). A stopping policy is compared with always
 using one, two or three seeds.
 
-The noise-forecast oracle fits one pooled $\sigma$ directly to the held-out
-data, so it sees information that a real gate would not have. On DataDecide,
-single-seed 1B rankings agree with each other on 0.89 to 0.91 of pairs, which is
-an approximate ceiling once the target contains seed noise, and the swarm
-ceiling is 0.965. For eval selection I also report the best single eval chosen
-after seeing the target.
+The oracle sees held-out outcomes. On DataDecide it fits a pooled
+$\sigma$ to those outcomes. On Delphi in Part~5 it fits each held-out
+cell separately. Single-seed 1B rankings agree on 0.89 to 0.91 of pairs.
+That measures repeatability, while the actual DataDecide target
+averages three seeds. The approximate swarm noise ceiling is 0.965.
+For eval selection I also report the best single eval in hindsight.
 
 \section{Main Approach}
 \label{sec:methods}
@@ -296,19 +312,22 @@ maximum-likelihood parameter learning from the course's Bayesian network unit.
 crossed random-effects model to one task's scores. For seed $s$ and question
 $i$ of a fixed recipe, $y_{s,i}=\mu+u_s+v_i+e_{s,i}$, where $u_s$ is a shift
 shared by all questions in the task (the task seed shift), $v_i$ is question
-difficulty and $e_{s,i}$ is the interaction. The variance of a difference
-between two seeds' task means is $2(\sigma_u^2+\sigma_e^2/N)$. The squared
-unpaired item SE of that difference estimates $2(\sigma_v^2+\sigma_e^2)/N$, and
-the paired one removes $v_i$ and estimates only $2\sigma_e^2/N$. Neither
-estimate contains $\sigma_u^2$. So when $\sigma_u^2>0$, pairing removes the term
-$2\sigma_v^2/N$ that was hiding the missing seed noise, and false positives
-rise. I estimate the components with two-way mean squares pooled over recipes.
+difficulty and $e_{s,i}$ is the interaction. I assume independent,
+centered effects with common component variances. On the same $N$
+questions, two independent seeds' task means differ with variance
+$2(\sigma_u^2+\sigma_e^2/N)$. The squared unpaired item SE estimates
+$2(\sigma_v^2+\sigma_e^2)/N$. The paired one removes $v_i$ and
+estimates only $2\sigma_e^2/N$. Neither captures $\sigma_u^2$. The
+extra term in the unpaired rule can mask this omission. I estimate
+components by two-way mean squares, pooling recipes on DataDecide.
 
-Marin's 17 multilingual MBPP tasks share the same 500 problems, so on the swarms
-I cluster item SEs by problem. I added this correction after the first scoring.
-Without it, the unpaired false-positive rates on the three swarms are 42\%, 22\%
-and 18\% (13\%, 4\% and 7\% with it), and the paired rates are 87\%, 87\% and
-78\%.
+The 17 MT-MBPP translations share 500 problems. After scoring I clustered
+those translations by problem. That reduces unpaired swarm false calls
+from 42\%, 22\% and 18\% to 13\%, 4\% and 7\%. The unclustered paired
+rates were 87\%, 87\% and 78\%. In a further post hoc check I verified
+that original MBPP shares the same IDs in all 30 checkpoints.
+Clustering all 18 tasks gives 37, 39 and 34 paired calls and 6, 1 and 1
+unpaired calls per 45 pairs. The paired range stays at 76\% to 87\%.
 
 \textbf{Buying seeds only when needed.} I write the choice between stopping and
 training another seed pair as a small Markov decision process over the
@@ -316,13 +335,12 @@ posterior of the true gap, with prior and noise estimated on 150M data only.
 Stopping costs the probability of the wrong sign and each new pair costs $\lambda$. I solve it backward on a 401-point grid with at most three pairs
 (Appendix~\ref{app:mdp}).
 
-\textbf{Worked example.} For \texttt{c4} against \texttt{dolma1.6++} at 300M
-with one seed, the ten-task average favors \texttt{c4} by 0.0124. With the mean
-item SE the unpaired threshold is about 0.0107, so the baseline calls
-\texttt{c4}. The 150M estimate is $c^2=2.69$, so the calibrated threshold is
-0.0176 and that rule abstains. The highest-SNR eval, HellaSwag log-probability
-(SNR 8.8), favors \texttt{dolma1.6++}. At 1B \texttt{c4} wins by 0.033, so the
-baseline is right, the calibrated rule abstains, and the SNR rule is wrong.
+\textbf{Worked example.} On the 300M seed labeled \texttt{small aux 2},
+\texttt{c4} scores 0.4549 on ten-task accuracy and \texttt{dolma1.6++}
+scores 0.4425. The 0.0124 gap exceeds the unpaired threshold of
+0.0107. Scaling by $c=\sqrt{2.69}\simeq1.64$ gives 0.0176, so the
+calibrated rule abstains. At 1B, the three-seed mean favors
+\texttt{c4} by 0.033. The unpaired rule gets this pair right.
 
 \textbf{Preregistration and labels.} Before scoring held-out outcomes, I
 committed plans for Q1, the threshold rule, the compute-law test, the swarm
@@ -331,7 +349,7 @@ committed plans, as did Parts 14, 16, 20, 23, 24, 26 to 29 and 31. The threshold
 plan named 150M to 300M for calibration, but the code uses 150M only. Part 29's
 deviations were approved after the data, so that part stays provisional. The
 DataDecide variance split and false-positive rates, the stopping policy, the
-noise-versus-transfer split, task weighting, the noise table, the diagnosis of
+noise simulation, task weighting, the noise table, the diagnosis of
 the SNR rule, the drift between Delphi launches and the error analysis are
 exploratory. Parts 13, 15, 17 to 19 and 25 are exploratory or descriptive.
 Appendix~\ref{app:otherparts} covers Parts 15, 20B, 21 and 22, and I mark
@@ -345,12 +363,13 @@ $y_a-y_b$, where $y$ is the large-scale score (on DataDecide, the three-seed
 mean of ten-task macro accuracy at 1B). A rule gives each recipe a small-scale
 score $\hat s$, and its decision accuracy over the pair set $P$ is
 $\mathrm{DA}=|P|^{-1}\sum_{(a,b)\in P}\mathbf{1}[\mathrm{sign}(\hat s_a-\hat
-s_b)=\mathrm{sign}(y_a-y_b)]$. With one seed per recipe I average DA over the
-seeds. A rule that may abstain reports its coverage and its accuracy on called
-pairs. Intervals are 95\% bootstrap intervals that resample recipes or
-mixtures (2,000 resamples). Parts 24, 28 and 29 report
-$D=\mathrm{DA}(\text{accuracy})-\mathrm{DA}(\text{BPB})$ and label it by
-whether the interval excludes zero, with a preregistered width rule of 0.1.
+s_b)=\mathrm{sign}(y_a-y_b)]$ in Q1. For one-seed DataDecide scores I
+average DA over the three choices of seed index, matching indices across
+recipes. Rules that abstain report coverage and agreement on called pairs.
+I use 95\% bootstrap intervals over recipes or mixtures, usually with
+2,000 resamples. Parts 24, 28 and 29 count ties as half and report
+$D=\mathrm{DA}(\text{accuracy})-\mathrm{DA}(\text{BPB})$.
+Their labels use the sign of the interval and a width rule of 0.1.
 
 \textbf{False-positive rate.} I give a tie rule two seeds of the same recipe and
 count how often it calls them different. A rule at nominal $\alpha=0.05$ should
@@ -369,44 +388,52 @@ $s^2$ and by the coverage of its 90\% interval.
 \label{sec:q1}
 
 \begin{table}[t]
-\caption{Decision accuracy (preregistered). DataDecide has 276 pairs, and each swarm row has 28,203 pairs. In the last row the rules see one half of the tasks and
-the target uses the other half.}
+\caption{Decision accuracy in the preregistered selection tests.
+DataDecide has 276 recipe pairs and uses SNR at 150M.
+Each swarm row has 28,203 pairs and uses SNR at 160M. The last row
+uses half the task IDs to predict the other half.}
 \label{tab:q1}
 \vskip 0.05in
 \centering
 \small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccl@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
 \toprule
-Setting & Average & Highest-SNR eval & Top 5 by SNR & Best single eval in hindsight \\
+Setting & Mean & Top SNR & Top five & Best single in hindsight \\
 \midrule
-DataDecide 300M to 1B, 1 seed & 0.822 & 0.570 & n/a & CommonsenseQA accuracy, 0.819 \\
-DataDecide 300M to 1B, 3 seeds & 0.848 & 0.569 & n/a & CommonsenseQA accuracy, 0.848 \\
-DataDecide 150M to 1B, 1 seed & 0.797 & 0.600 & n/a & OpenBookQA log-prob, 0.786 \\
-Swarms, OBE Easy & 0.811 & 0.520 & 0.599 & MBPP (R), 0.784 \\
+300M to 1B, 1 seed & 0.822 & 0.570 & n/a & CSQA accuracy, 0.819 \\
+300M to 1B, 3 seeds & 0.848 & 0.569 & n/a & CSQA accuracy, 0.848 \\
+150M to 1B, 1 seed & 0.797 & 0.600 & n/a & OpenBookQA LP, 0.786 \\
+Swarms, OBE Easy & 0.811 & 0.520 & 0.599 & MT-MBPP (R), 0.784 \\
 Swarms, Uncheatable & 0.822 & 0.513 & n/a & GitHub Python, 0.771 \\
-Swarms, disjoint task halves & 0.776 & 0.529 & 0.665 & MBPP (JavaScript), 0.747 \\
+Swarms, half A to B & 0.776 & 0.529 & 0.665 & MT-MBPP (JS), 0.747 \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}
 \vskip -0.1in
 \end{table}
 
 With one 300M seed, the DataDecide SNR rule gets 0.570 decision accuracy
 against 0.822 for the average (difference interval $-0.447$ to $-0.048$). The
-150M interval crosses zero ($-0.398$ to $+0.030$), and the 300M interval also
-reaches zero once the eval is re-picked inside the bootstrap (post hoc). Marin's mixtures
+150M interval includes zero ($-0.398$ to $+0.030$). Repeating the
+choice of eval in each draw gives $-0.394$ to $+0.012$ for one
+300M seed (post hoc). Marin's mixtures
 give larger and more precise gaps, 0.520 against 0.811 on OBE Easy ($-0.338$ to
 $-0.243$) and 0.513 against 0.822 on Uncheatable ($-0.354$ to $-0.265$)
-(Table~\ref{tab:q1}, Figure~\ref{fig:q1} in Appendix~\ref{app:figs}). On the
+(Table~\ref{tab:q1}, Figure~\ref{fig:q1} in Appendix~\ref{app:figs}).
+On all 280 mixtures, including baselines and deletions, SciQ still
+loses on OBE Easy (0.439 against 0.780). The best single task in
+hindsight now wins at 0.796. On the
 6-mixture ladder to $10^{21}$ FLOPs the average gets all 15 pairwise decisions
-right and the highest-SNR task gets 7 of 15, but those mixtures were optimized
-for the small-scale average, and six mixtures cannot settle the question alone.
-On random task halves (exploratory), the gap between the average and the
-highest-SNR task is 23 points with all 51 tasks and 13 points without the 17
-translated MBPP tasks, which share their problems.
+right and the highest-SNR task gets 7 of 15, but four of the six mixtures
+were optimized for small-scale averages. Six mixtures cannot settle the question.
+The planned split uses different task IDs but both halves include
+MBPP problems. One half has ten translations and the other has seven
+plus MBPP. In a separate exploratory check on 400 random splits, the
+average beats the top task by 23 points, or 13 without the translations.
 
-The SNR rule fails mainly because one eval measures too little of the target
-(exploratory). HellaSwag log-probability has the highest SNR (8.8) and predicts
+A single task can be reliable on its own target and still miss the
+average. HellaSwag log-probability has the highest DataDecide SNR
+(8.83) and predicts
 its own 1B ranking (0.941), but it orders recipes differently from the ten-task
 target. With a smoother target, the 1B average of log-probabilities, the same
 pick still gets only 0.510. On the swarms, the highest-SNR task (SciQ) orders
@@ -415,25 +442,26 @@ itself across sizes (0.571). Noise in the target does not explain the gap,
 because on the 20,929 swarm pairs that are clearly apart at the large size the
 average rises to 0.883 while SciQ stays at 0.523.
 
-Filtering noisy tasks inside an average keeps most of the accuracy. Calvin Xu's
-SNR-filtered subsets of 49, 32 and 17 tasks score 0.809, 0.799 and 0.773 on the
-swarms, so removing noisy tasks costs 0.1 to 3.8 points, while replacing the
-average with one SNR-picked task costs about 30. The best rule I tried was the
-average of the ten DataDecide log-probabilities (0.844, exploratory). In these
-ladders every eval reuses the same training runs, so a broad average costs only
-evaluation compute. Generation evals that need their own repeated samples would
+I also tried three SNR thresholds from the Qwen3 release (post hoc).
+Keeping 49, 32 or 17 tasks gives 0.809, 0.799 or 0.773 against 0.811
+on all 51 (Llama 160M to 200M/6B). These filters cost 0.1 to 3.8
+points. The top-five and single-task tests use a different ranking
+fitted on Llama 160M. On DataDecide the average of ten log-probabilities
+scores 0.844 with one 300M seed (exploratory), against 0.822 for
+accuracy. Three-seed accuracy scores 0.848. A broader average reuses
+the same runs. Generation evals that need repeated samples would
 cost more, but I did not measure that cost.
 
-Seed noise explains only part of the average's error on the swarms
-(exploratory). On the main swarm transition the average is wrong on 18.9\% of
-pairs, and a simulation with only seed noise gives 5.3\%. I attribute the
-remaining 13.6 points to transfer across model size, token count and learning
-rate, including data repetition, which more seeds cannot fix.
+The OBE Easy mean disagrees across Llama sizes on 18.9\% of pairs.
+In an exploratory simulation I treated the observed 200M/6B scores as
+truth and added independent Gaussian noise at both sizes using the
+repeat SDs. I got 5.3\% disagreement. The excess of 13.6 points
+cannot tell me how much comes from size, schedule or data repetition.
 
 \subsection{Q2: seed noise against item-sampling error}
 \label{sec:q2}
 
-Item SE is an unreliable stand-in for seed noise. On Delphi, seed SD divided by
+On the three-seed Delphi suite at $10^{21}$ and $10^{22}$ FLOPs, seed SD divided by
 item SE runs from 0.05 (HumanEval BPB at $10^{21}$) to 4.1 (MMLU 0-shot
 log-probability at $10^{21}$) and errs in both directions. At $10^{21}$ the
 seed-0 run used a different code commit from the other two seeds, so both
@@ -453,20 +481,25 @@ adding questions inside one task leaves the task shift in place.
 On the swarms, which have ten seeds per setting, the unpaired rule is close to
 nominal on two of the three swarms, and switching to paired item SEs raises the
 BPB false-positive rate to between 76\% and 87\% (Table~\ref{tab:fpr}). The
-median task seed share there is 96.5\% to 97.2\%. The Qwen3 swarm changes only
+median task seed share there is 96.5\% to 97.2\%. I initially omitted
+the planned decomposition for the average. Subtracting half the mean
+squared paired SE from its seed variance leaves 97.5\% to 98.7\%
+as a shared shift (post hoc, 17 translations clustered).
+The Qwen3 swarm changes only
 the data seed and shows the same pattern, so different initializations are not
 needed to produce it. On swarm accuracy over 20 task units (exploratory),
 paired rules make 10, 15 and 9 false calls of 45 against 1, 5 and 1 unpaired.
 
-Paired item SEs remain the right tool for two fixed checkpoints, the case that
-\citet{miller2024} and Marin's release policy address. The false positives come
-from reusing that rule to compare recipes.
+Paired item SEs describe variation over matched test items for fixed
+checkpoints when the sampling and clustering assumptions hold
+\citep{miller2024}. Retraining adds variation they miss.
 
 \begin{table}[t]
 \caption{False-positive rate of item-SE tie rules on pairs that differ only by
 seed. Nominal $\alpha=0.05$, without the release policy's $1/\sqrt{0.9}$
-factor. Swarm rows cluster MBPP problems. Delphi rows compare seeds 42 and
-62746 (run together), and 11 pairs give wide intervals. l.-p.: log-probability.}
+factor. For swarm BPB I clustered 17 translations by problem after
+scoring. Delphi compares seeds 42 and 62746. LP denotes gold
+log-probability per character.}
 \label{tab:fpr}
 \vskip 0.05in
 \centering
@@ -482,8 +515,10 @@ Llama 160M/1.2B (45) & 51-task BPB & 13.3\% & 84.4\% \\
 Llama 200M/6B (45) & 51-task BPB & 4.4\% & 86.7\% \\
 Qwen3 360M/1.6B (45) & 51-task BPB & 6.7\% & 75.6\% \\
 Delphi, 11 budgets (11) & GSM8K BPB & 27\% & 73\% \\
-Delphi, 11 budgets (11) & HellaSwag l.-p. & 0\% & 64\% \\
-Delphi, 11 budgets (11) & ARC-Easy l.-p. & 18\% & 45\% \\
+Delphi, 11 budgets (11) & HellaSwag LP & 0\% & 64\% \\
+Delphi, 11 budgets (11) & ARC-Easy LP & 18\% & 45\% \\
+Delphi, 11 budgets (11) & ARC-Easy norm. acc. & 0\% & 18\% \\
+Delphi, 11 budgets (11) & HellaSwag norm. acc. & 0\% & 0\% \\
 \bottomrule
 \end{tabular}
 \vskip -0.1in
@@ -496,10 +531,11 @@ The calibrated rule cuts same-recipe false positives at DataDecide 300M from
 30.6\% (22 of 72) to 1.4\% (1 of 72) (exploratory). Its calls are more often
 right (0.919 against 0.886 for the unpaired rule and 0.852 for the 1\% band),
 but it calls only 0.61 of pairs against 0.75 and 0.89, so it is correct on
-fewer pairs overall. This tradeoff helps only when a wrong call costs much more
-than an abstention. One task drives the ratio (post hoc): without BoolQ, $c^2$
-at 150M falls from 2.69 to 0.98, and the unpaired rule makes 4 false calls of
-72 instead of 22.
+fewer pairs overall. In a post hoc check, removing BoolQ moves
+$c^2$ from 2.69 to 0.98 and unpaired false calls from 22 to 4 of 72.
+An absolute band of 0.01755 from 150M gives 2 false calls and the
+same 0.919 agreement when it calls. The 1\% relative band gives
+45 false calls.
 
 Three committed forecasts tested a power law in compute, and a simpler forecast
 did better each time. For DataDecide, the power law beat the best simple
@@ -516,25 +552,28 @@ loses without its worst cell (ARC-Easy log-probability at $10^{22}$, forecast
 SD 0.00109 against 0.03071 observed), so I do not claim a compute law for seed
 noise.
 
-Seed 0 differs from the other Delphi seeds by more than its seed
-(exploratory; Figure~\ref{fig:delphi} in Appendix~\ref{app:figs}). On the 7 mixed budgets up
-to $3\times10^{20}$, the February seed-0 runs have lower loss than the
-September repeats on all 7 for Paloma-14 and Uncheatable (sign test $p=0.016$)
-and on 6 of 7 for Paloma-16 ($p=0.125$). The pooled Paloma-16 SD on
-those budgets is 0.00343 with all three seeds and 0.00241 for seeds 42 and
-62746, so drift may be half (50.6\%) of the apparent variance. A code
-difference is recorded only at $10^{21}$, so I call this drift between launches
-and use seeds 42 and 62746 as the main Delphi estimator.
+On seven Delphi budgets up to $3\times10^{20}$, the February
+seed-0 run has lower loss than the mean of the two September runs
+on all seven for Paloma-14 and Uncheatable (sign test $p=0.016$)
+and on six for Paloma-16 ($p=0.125$, exploratory,
+Figure~\ref{fig:delphi}). The pooled Paloma-16 SD is 0.00343 with
+all three seeds and 0.00241 for seeds 42 and 62746. Excluding seed
+0 lowers the variance by 50.6\%. Both seed and launch change, so
+this cannot isolate a launch effect. I use the two September seeds
+as the primary comparison. A code difference is recorded only at
+$10^{21}$.
 
 \subsection{Q4: buying seeds only when needed}
 \label{sec:q4}
 
-With 1.34 seed pairs on average, the stopping policy ($\lambda=0.02$, calibrated
-on 150M) has a 1.09\% error against the 300M three-seed decision, compared with
-7.13\% for one pair and 3.99\% for two fixed pairs
-(Figure~\ref{fig:mdp} in Appendix~\ref{app:figs}, exploratory). It uses 55\%
-fewer seed pairs than always using three. The 1B gain is not established
-(policy minus two pairs: $-0.0038$ to $+0.0312$). The saving holds only for an
+I replayed all six orders of the three 300M seed pairs. The stopping
+policy ($\lambda=0.02$, calibrated on 150M) uses 1.34 pairs on average
+and disagrees with the mean of the same three pairs 1.09\% of the time,
+against 7.13\% for one pair and 3.99\% for two
+(Figure~\ref{fig:mdp} in Appendix~\ref{app:figs}, exploratory).
+This saves 55\% of pairs against always using three. The interval
+for the gain at 1B over two pairs includes zero ($-0.0038$ to
+$+0.0312$). The saving holds only for an
 isolated comparison of one variant with a control. When all 24 recipes are
 ranked together, each recipe needs the most seeds any of its pairs asks for,
 2.93 on average, which saves about 2\%.
@@ -542,53 +581,61 @@ ranked together, each recipe needs the most seeds any of its pairs asks for,
 \subsection{Q5: corpus perplexity against downstream accuracy}
 \label{sec:q5}
 
-The graded version answered Q5 with the preregistered Part 9 test. On
-DataDecide, corpus perplexity orders 0.370 of pairs like 1B accuracy against
-0.822 for the 300M accuracy average (perplexity minus accuracy $-0.453$,
-interval $-0.657$ to $-0.208$). On the Llama swarm, 160M Uncheatable perplexity
-orders 0.571 of pairs like the 200M/6B accuracy average (byte-weighted
-aggregate; the protocol named the unweighted mean, which gives 0.579) against 0.714 for 160M
-accuracy (perplexity minus accuracy $-0.143$, $-0.242$ to $-0.040$, 48
-mixtures). Both numbers stand as computed. However, the swarm comparison has a
-flaw that the graded text did not state: the accuracy predictor and the target
-used the same 20 task units, so accuracy had an advantage that perplexity did
-not. On DataDecide the accuracy predictor also uses the target's ten tasks, and
-the gap there depends on the recipe set, since on the 15 recipes without Dolma
-or C4 the two rules are close (0.629 and 0.667, post hoc).
+In Part 9 the small and large accuracy scores used the same tasks.
+On DataDecide at 300M, accuracy agrees with 1B on 0.822 of pairs
+and mean log-perplexity on 0.370. The difference is $+0.453$
+($+0.208$ to $+0.657$). On the 15 recipes without Dolma or C4
+the scores are 0.667 and 0.629 (post hoc).
 
-With disjoint random task halves on the same 48 mixtures (exploratory),
-accuracy at 160M orders 0.62 of pairs on the other half and Uncheatable 0.55
-(difference $+0.06$, interval $-0.01$ to $0.15$). I preregistered three later
-tests with disjoint halves over all splits of their task groups (14 groups in
-Parts 24 and 28, 8 in Part 29) (Table~\ref{tab:q5}, Figure~\ref{fig:q5}).
+On 48 Llama mixtures, 160M accuracy orders 0.714 of pairs like
+200M/6B accuracy against 0.571 for byte-weighted Uncheatable BPB.
+The planned unweighted mean gives 0.579. The accuracy predictor
+shares all 20 units with the target. The graded report did not
+separate that overlap from the choice of metric.
+
+On the same 48 mixtures I averaged 400 random splits of 20 units
+into tens (exploratory, 500 bootstrap draws). Accuracy scores 0.616
+on the other half and Uncheatable 0.553. The gap is $+0.064$
+($-0.015$ to $+0.149$). Later preregistered tests use all 3,432
+ordered splits of 14 groups in Parts 24 and 28 and all 70 splits
+of eight groups in Part 29 (Table~\ref{tab:q5}, Figure~\ref{fig:q5}).
+Parts 24 and 28 share 177 run labels. Each added accuracy measurements
+at a different Llama size.
 
 \begin{table}[t]
-\caption{Q5 tests. A is decision accuracy for the target's accuracy, and $D$ is
-predictor accuracy minus the BPB row, with 95\% mixture-bootstrap intervals.
-Row 1 (graded Part 9) uses the same tasks as predictor and target, and the other rows predict half B from half A. The repository stores Part 9 as BPB minus accuracy, so its sign is flipped here; its BPB is the byte-weighted Uncheatable aggregate (0.579 with the unweighted mean). Labels are those in the results files (``no
-difference'' is short for ``no difference outside the interval''). Part 9 predates the label rule.}
+\caption{Decision accuracy for two predictors of target accuracy.
+$D$ is accuracy minus the BPB predictor with a 95\% mixture-bootstrap
+interval. This reverses the sign in the Part~9 file. The first row
+uses the same tasks at both sizes and changes the planned macro BPB
+to byte weighting. The split in Part~9 is exploratory. Parts 24, 28
+and 29 are preregistered. Part 29 uses an older swarm and is provisional.
+L denotes Llama and Q denotes Qwen3.}
 \label{tab:q5}
-\vskip 0.05in
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llrcccccl@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrccc@{}}
 \toprule
-Part (status) & Step & Mix. & A, acc. & A, Unch. & $D$ vs Uncheatable & A, skill BPB & $D$ vs skill BPB & Primary label \\
+Part & Step & Mix. & Accuracy & BPB & $D$ (95\% CI) \\
 \midrule
-9 (prereg., same tasks) & Llama 160M $\to$ 200M/6B & 48 & 0.714 & 0.571 & $+0.143$ ($0.040$, $0.242$) & n/a & n/a & none (CI excludes 0) \\
-9 split (exploratory) & Llama 160M $\to$ 200M/6B & 48 & 0.62 & 0.55 & $+0.06$ ($-0.01$, $0.15$) & n/a & n/a & none \\
-24 (prereg.) & Llama 160M $\to$ Qwen3 360M & 179 & 0.615 & 0.639 & $-0.024$ ($-0.066$, $0.014$) & 0.670 & $-0.055$ ($-0.079$, $-0.031$) & no difference \\
-28 (prereg.) & Qwen3 360M $\to$ Llama 200M/6B & 188 & 0.531 & 0.534 & $-0.0025$ ($-0.041$, $0.039$) & 0.509 & $+0.022$ ($0.0005$, $0.043$) & no difference \\
-29 (prereg., provisional) & Llama 160M $\to$ 200M/6B (older swarm) & 238 & 0.542 & 0.495 & $+0.047$ ($0.008$, $0.082$) & 0.557 & $-0.015$ ($-0.043$, $0.012$) & accuracy ranks better \\
+\multicolumn{6}{@{}l}{\textit{Uncheatable BPB, seven corpora}} \\
+9 & L160M to L200M/6B & 48 & 0.714 & 0.571 & $+0.143$ ($+0.040$, $+0.242$) \\
+9 split & L160M to L200M/6B & 48 & 0.616 & 0.553 & $+0.064$ ($-0.015$, $+0.149$) \\
+24 & L160M to Q360M & 179 & 0.615 & 0.639 & $-0.024$ ($-0.066$, $+0.014$) \\
+28 & Q360M to L200M/6B & 188 & 0.531 & 0.534 & $-0.0025$ ($-0.041$, $+0.039$) \\
+29 & L160M to L200M/6B & 238 & 0.542 & 0.495 & $+0.047$ ($+0.008$, $+0.082$) \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{BPB on the predictor's own tasks, secondary comparison}} \\
+24 & L160M to Q360M & 179 & 0.615 & 0.670 & $-0.055$ ($-0.079$, $-0.031$) \\
+28 & Q360M to L200M/6B & 188 & 0.531 & 0.509 & $+0.022$ ($+0.0005$, $+0.043$) \\
+29 & L160M to L200M/6B & 238 & 0.542 & 0.557 & $-0.015$ ($-0.043$, $+0.012$) \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}
 \vskip -0.1in
 \end{table}
 
-\textbf{Part 24} (preregistered, 179 fresh mixtures, 15,931 pairs). Llama 160M
-accuracy on one half ranks Qwen3 360M accuracy on the other half at 0.615, and
+\textbf{Part 24} (preregistered, 179 mixtures, 15,931 pairs). New
+Llama 160M accuracy on one half ranks Qwen3 360M accuracy on the other half at 0.615, and
 Llama 160M Uncheatable BPB ranks it at 0.639: $D=-0.024$ ($-0.066$ to $0.014$),
 ``no difference outside the interval''. The BPB of the predictor half's own
 tasks ranks better than their accuracy ($-0.055$). Post hoc, the primary result
@@ -597,7 +644,7 @@ weighting the 14 groups equally moves $D$ to $+0.046$ ($0.001$ to $0.088$).
 Resampling task groups as well as mixtures widens the interval to $-0.170$ to
 $+0.121$.
 
-\textbf{Part 28} (preregistered, 188 fresh mixtures). One step up, Qwen3 360M
+\textbf{Part 28} (preregistered, 188 mixtures). Here Qwen3 360M
 decides and Llama 200M/6B accuracy is the target. Accuracy ranks it at 0.531
 and Uncheatable at 0.534: $D=-0.0025$ ($-0.041$ to $0.039$), ``no difference
 outside the interval'', and both A intervals include 0.5. The target's own other
@@ -611,7 +658,7 @@ claim on its own.
 \textbf{Part 29} (preregistered, provisional, 238 mixtures of Calvin Xu's older
 two-phase swarm, with deviations approved after the data). Llama 160M accuracy
 ranks Llama 200M/6B accuracy at 0.542 and Uncheatable BPB ranks it at 0.495,
-which is chance: $D=+0.047$ ($0.008$ to $0.082$), ``accuracy ranks
+near chance, with $D=+0.047$ ($0.008$ to $0.082$), ``accuracy ranks
 better''. The two sizes share each mixture's data seed and model family, the
 accuracy comes from another harness, and the target's own halves agree at only
 0.569. Post hoc, without SciQ $D=0.007$ ($-0.031$ to $0.044$). The
@@ -621,9 +668,10 @@ gives ``accuracy ranks better'', and Part 28 did not.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.75\textwidth]{figures/fig5_q5_forest.pdf}
-\caption{$D$ (accuracy minus BPB) with 95\% intervals, from the results files.
-Part 9 shares tasks between predictor and target, and the other rows use disjoint
-halves. New figure (\texttt{report/figures/make\_q5\_forest.py}).}
+\caption{Decision accuracy of accuracy minus that of each BPB predictor
+(95\% intervals). Against Uncheatable, only the same-task Part~9 result
+and provisional Part~29 result have intervals wholly above zero.
+The secondary Part~28 interval starts at $+0.0005$.}
 \label{fig:q5}
 \vskip -0.1in
 \end{figure}
@@ -636,24 +684,26 @@ and rests on SciQ. At one size (Qwen3, 238 mixtures, exploratory), accuracy on
 rank them at 0.678 and 0.701 (OBE Easy includes BPB on the target's own tasks). The tests cover swarm sizes up to $7.2\times
 10^{18}$ FLOPs and QA-heavy multiple-choice targets. None covers math, code or the Delphi ladder.
 
-\textbf{Other Q5 results} (exploratory unless marked). On the Qwen3 swarm a
-rerun would keep the accuracy order on at most about 0.89 of pairs and the
-perplexity order on about 0.98 to 0.99. At one size the two rankings agree on
+\textbf{Other Q5 results} (exploratory unless marked). On the Qwen3 swarm, treating observed gaps as true and adding
+Gaussian noise from repeats gives estimated agreement of 0.894 for
+accuracy and 0.986 for Uncheatable BPB. Noisy gaps can inflate
+these estimates. At one size the two rankings agree on
 only 0.66 to 0.74 of swarm pairs, and on 0.35 of DataDecide pairs at 1B. Within
 seeds of one recipe the tests are too small to decide, except in my weak Q6
 models (Section~\ref{sec:q6}; accuracy 0.33 against 0.26 at chance), where lower Paloma-16 loss went
 with higher accuracy (pooled within-arm $r=0.44$, 0.31 to 0.56).
 
-The single-bucket deletion tests of Part 9 (Qwen3) and Part 9C-L (Llama), both
-preregistered, have little power. On the 39 Qwen3 deletions,
-only 4 moved accuracy by more than two seed SDs (Spearman 0.04, $p=0.82$, for
-Uncheatable), and the same test on the two Llama swarms finds 5 of 39 at
-160M/1.2B and 1 of 38 at 200M/6B (Section~\ref{sec:p9cl}). Pooled over the
-three swarms (post hoc), the deletion Spearman is $+0.01$ for Uncheatable and
-$+0.27$ for OBE Easy. Of the 51 OBE Easy tasks, 25 are BPB versions of the
-accuracy units, and the Spearman is $+0.38$ on those and $-0.03$ on the 26 math
-and code tasks, a split that seed noise on the same items can give without any
-deletion effect.
+The preregistered single-bucket deletion tests have little power.
+A large change exceeds $2s\sqrt{1+1/11}$ from the 11-run reference
+mean, with $s$ estimated on ten repeats. Only 4 of 39 deletions
+qualify on Qwen3 (Part~9), 5 of 39 on Llama 160M and 1 of 38 on
+Llama 200M/6B (Part~9C-L, Section~\ref{sec:p9cl}).
+Post hoc I averaged within-swarm Spearman correlations of accuracy
+and negative BPB, weighting by deletion count. I got $+0.01$ for
+Uncheatable and $+0.27$ for OBE Easy. The 25 tasks with candidate
+accuracy units give $+0.38$ and the 26 math and code tasks give
+$-0.03$. The target retains 20 of the 25 units. Item overlap and
+domain both change, so the split cannot identify a cause.
 
 \subsection{Q6: initialization against data order}
 \label{sec:q6}
@@ -666,34 +716,37 @@ fully crossed with six data orders. The data seed permutes a fixed tokenized
 pool and a run reads a prefix of it, so it changes which sequences a run sees
 as well as their order. On Paloma-16 loss (seed SD 0.01035),
 initialization explains 6.5\% of the seed variance, data order 36.5\% and their
-interaction 57.0\% (95\% interval 27\% to 98\%). On in-domain Paloma the
+interaction 57.0\% (post hoc parametric 95\% interval 27\% to 98\%). On in-domain Paloma the
 main effects reverse (31\% and 20\%, interaction 49\%), and with five degrees of
-freedom per main effect neither can be called larger. The interaction is the
-largest component on every metric: 57\% of Paloma-16 variance, 49\% of
-in-domain variance and a median of 66\% over the 16 subsets.
+freedom per main effect I cannot tell which is larger. The interaction
+has the largest estimate on both aggregates and 14 of 16 individual
+subsets. Its median share is 66\%. Data order leads on RedPajama and
+Dolma programming (post hoc).
 
-Two controls changed this interaction while keeping both seeds. Splitting the
+I also changed the implementation while keeping both seeds fixed. Splitting the
 fused attention projection, which leaves step-0 weights and data identical,
-moved Paloma-16 by more than 0.005 in 7 of 12 pairs, although the seed SD here
-is several times Belay's, so this rate does not transfer to Belay. Rerunning
+moved Paloma-16 by more than 0.005 in 7 of 12 pairs. The SD of these
+differences exceeds Belay's, so this rate need not transfer. Rerunning
 seeds with non-deterministic kernels and fused AdamW gave an SD of 0.0088 (6
 df), close to the interaction SD of 0.0078.
 
-Sharing both seeds between a control and a variant (common random numbers)
-reduces the noise of a difference. In 90 more runs around a 50/50 FineWeb-Edu
+Sharing seeds between a control and a variant (common random numbers)
+can reduce the noise of a difference. In 90 more runs around a 50/50 FineWeb-Edu
 and DCLM baseline, sharing both seeds reduced the variance of the difference
 between a 45/55 variant and the baseline by a factor of 2.0 on Paloma-16 and
-2.9 on OBE Easy BPB (20 pairs, exploratory).
+2.9 on OBE Easy BPB (20 pairs, Part~7B). I amended the plan after seeing
+early Part~7C results and before running Part~7B.
 
 Marin's own stack gives a different split (Part 13, exploratory). Calvin Xu's
 public grid at $3\times10^{18}$ FLOPs has two mixtures, 4 data seeds by 2
 trainer seeds and one run per cell. In it the data seed carries 37\% and 18\%
 of Paloma-16 variance, the trainer seed 47\% and 64\%, and the residual
 (interaction plus rerun noise) 16\% and 18\%. Across four macros the residual
-is never the largest part in 8 of 8 cells. With two trainer seeds the
-grid cannot resolve the difference from my models, and a regime difference
-explains it as well as a stack difference. My attempt to retrain a swarm cell
-on H100s to extend this grid failed its gate (Section~\ref{sec:port}).
+is never the largest component in eight cells. I cannot isolate a
+stack effect with just two trainer seeds. For the eight matched cells,
+the ratio of paired variance to the sum of the arm variances is 0.99
+on Paloma-16 and 0.63 on Uncheatable macro BPB. My attempt to retrain
+a swarm cell on H100s failed its gate (Section~\ref{sec:port}).
 
 \subsection{Compute}
 \label{sec:compute}
@@ -733,49 +786,73 @@ Dec 24 & Part 9C-L accuracy, 5 pods & about 30.7 & \$135.44 \\
 \subsection{Size of seed noise in public runs}
 \label{sec:public}
 
-Public full-seed repeats near $10^{19}$ FLOPs put Uncheatable BPB seed SD at
-about 0.001 to 0.002 on three recipes (Parts 18, 19 and 25, descriptive; W\&B
-unweighted mean). At that SD, a 0.002 Uncheatable gap needs about 5 to 17
-seeds per arm for 80\% power, and a 0.005 gap needs 2 to 4. The SD is 0.0009 for Calvin Xu's swarm recipe at $8.6\times10^{18}$ (27 df), 0.0014
-for Marin's MoE d512 at $1.0\times10^{19}$ (4 df) and 0.0014 for dense d1536
-runs at $4.7\times10^{19}$ (10 df), with Delphi seeds 42 and 62746 at 0.0008 (5
-df). Data order alone, in runs that branch from a shared trunk, gives 0.00045 on
-Marin's MoE, which is a lower bound.
+I found three public run families with full-seed Uncheatable SDs
+between 0.0009 and 0.0014 (Parts 18, 19 and 25, descriptive).
+The W\&B score weights the seven corpora equally. The SD is 0.0009
+for Calvin Xu's recipe at $8.6\times10^{18}$ FLOPs (27 df),
+0.0014 for the MoE d512 schedule comparison at $10^{19}$ (nominal 4 df,
+dropless eval) and 0.0014 for dense d1536 at $4.7\times10^{19}$
+(10 df). Five Delphi pairs from $9\times10^{18}$ to $9\times10^{19}$
+give 0.0008 pooled (5 df). The MoE arms share three seeds and their
+SDs differ by a factor of 2.7. I excluded one small, repeated corpus
+from the dense estimate post hoc. Including it gives 0.0015.
 
-OBE Easy is noisier, at 3.2 to 4.3 times the byte-weighted Uncheatable SD in
-Calvin Xu's runs, so for one pair of mixtures it needs about 3 to 6 times the
-seeds. On Calvin Xu's 6-mixture ladder (Part 17), median mixture gaps are
-8 to 15 seed SDs. Marin's Data Belay control arms give Uncheatable SDs of
-0.0027 (d512, 15 runs) down to 0.0007 (d1024, 3 runs), and same-seed reruns
-across two clusters move a run by an SD of 0.0037 against a seed SD of 0.0056.
-On Calvin Xu's TPU stack, 7 of 7 same-region same-seed pairs were identical. No
-scanned public project has 3 or more seeds of one mixture at $2\times10^{19}$
-to $3\times10^{19}$ (Section~\ref{sec:p30}).
+For planning I assume an SD of 0.001 to 0.002 and independent normal
+runs with equal variances. At 80\% power in a two-sided pooled $t$
+test at 0.05, a 0.002 gap needs 6 to 17 seeds per arm. A 0.005 gap
+needs 3 to 4. For the smaller gap, two arms at $10^{19}$ FLOPs per
+run cost $1.2\times10^{20}$ to $3.4\times10^{20}$ FLOPs. These
+counts depend on the assumed SD. Data order alone after a shared
+training prefix gives 0.00045 on Marin's MoE.
+
+On the three swarms, OBE Easy has 2.95 to 4.73 times the seed SD of
+byte-weighted Uncheatable. Its scores also vary about twice as much
+across mixtures. For gaps of the same size relative to each metric's
+spread across mixtures, OBE Easy would need about 3 to 6 times as
+many seeds at large sample sizes (post hoc). On Delphi the SD ratio
+is 5.5. At its pooled OBE Easy SD of 0.00434, the two gaps above
+would need 75 and 13 seeds per arm. On Calvin Xu's 6-mixture ladder
+(Part 17), median mixture gaps are 8 to 15 seed SDs.
+
+The dense Data Belay fast-track controls give Uncheatable SDs
+of 0.0027 (d512, 15 runs) and 0.0007 (d1024, three runs).
+In a separate vanilla d512 experiment, six seeds each ran on two
+clusters. The SD of their paired differences divided by $\sqrt{2}$
+is 0.0037 (5 df), against 0.0056 for full seeds. Seven same-region
+TPU rerun pairs gave identical scores. This need not hold on other
+runs. I found no group with three full seeds of one mixture at
+$2\times10^{19}$ to $3\times10^{19}$ (Section~\ref{sec:p30}).
 
 \subsection{Seed noise and MARINER}
 \label{sec:mariner}
 
-Part 26 (preregistered, with a post hoc second design) refits Calvin Xu's
-MARINER surrogate under simulated seed noise. Before any noise is added, the
-refit reproduces the released parameters and proposals. A simulated rerun moves
-the proposal by a median total variation of 0.063 (Uncheatable) and 0.079 (OBE
+Part 26 refits Calvin Xu's MARINER surrogate after adding simulated
+noise to the observed scores (preregistered, level B). Without added
+noise I reproduce the released parameters and proposals. With it the
+median total variation from the proposal is 0.063 (Uncheatable) and 0.079 (OBE
 Easy), and 94\% of draws stay within 0.10, while Olmix lies 0.33 to 0.40 away.
 The 95th percentile of cross-regret is 1.09 seed SDs on Uncheatable (interval
 0.85 to 1.35), so the preregistered point rule gives ``repeats or a noise-aware
-fit''. The second, known-truth design gives 0.72, and on OBE Easy the two
-designs give 0.45 to 0.67. About half of the shift in the predicted score comes
-from one boundary rule on the floor depth of \texttt{arxiv\_computer\_science}.
+fit''. A post hoc simulation treats the fitted surface as truth and
+compares two independent swarms. It gives 0.72. On OBE Easy the
+corresponding values are 0.67 and 0.47. About half the shift in the
+predicted Uncheatable score comes from one boundary rule for
+\texttt{arxiv\_computer\_science}.
 
-Part 27 (preregistered) audits the $3\times10^{18}$ validation runs against
-trainer-seed repeats (pooled SD 0.00114 Uncheatable and 0.00412 OBE Easy, 77
-df). The released proposal has lower BPB than every trained baseline arm, and
-the gap exceeds trainer-seed noise for 27 of 27 arms on Uncheatable and 29 of 30
-on OBE Easy. Most variants, however, are not separated from it (10 of 18 and 24
-of 29), because a one-run arm is separated only above about 0.004 (Uncheatable)
-or 0.015 (OBE Easy) BPB. Data-seed noise alone is about as large as
-trainer-seed noise (0.00104 and 0.0036 from 20-run center controls). Runs with
-the same seeds on another TPU type and code version are not seed-matched:
-five such pairs moved by an SD of 0.00076 and 0.0026.
+For Part 27 I saw approximate counts in a feasibility check before
+I registered the analysis. I compare the $3\times10^{18}$ validation runs with
+repeats at fixed data seeds (pooled SD 0.00114 Uncheatable and 0.00412 OBE Easy, nominal 77
+df). For each objective, the released proposal has lower BPB than
+all trained baseline arms. After Holm correction I can distinguish
+27 of 27 baselines on Uncheatable and 29 of 30 on OBE Easy, but
+only 8 of 18 and 5 of 29 variants. The pool includes five same-seed
+pairs across TPU types and code versions. Averaging each pair leaves the
+baseline results intact but reduces the OBE Easy variant count from five to four.
+
+The pooled data-seed SDs are
+0.00104 and 0.0036 across two 20-run center controls and ten
+proportional repeats (nominal 47 df, post hoc). The two controls
+share their data seeds.
 
 \subsection{Hinted GSM8K as a mixture signal}
 \label{sec:hinted}
@@ -817,26 +894,24 @@ did not start. The relaunch scored 79 of the 80 checkpoints with the official
 OLMo-Eval path and skipped the last one at the runner deadline, so the 200M/6B
 test has 38 deletions (\texttt{results/p9cl\_analysis.json}).
 
-Both sizes fail the preregistered power check, as forecast. Measured against
-each metric's own seed SD, a deletion moves accuracy by more than two SDs 5
-times at 160M/1.2B and once at 200M/6B, and the check needs 8. With seed SDs
-from 10 runs, about 3 of 39 deletions would pass two SDs on accuracy by chance
-alone, so the observed 5 and 1 are near chance. The same deletions move
-Uncheatable BPB that far 14 and 11 times, the pattern Part 9 found on Qwen3 (4
-and 15).
+Both sizes fail the preregistered power check, as forecast. Only
+5 of 39 deletions at 160M/1.2B and 1 of 38 at 200M/6B clear the
+accuracy threshold defined in Section~\ref{sec:q5}. The check
+needs eight. About 3 of 39 could pass by chance under a normal
+model. Uncheatable BPB clears its threshold 14 and 11 times.
 
 The Spearman correlation of the two changes on Uncheatable is $-0.07$
 ($p=0.66$) at 160M/1.2B and $+0.08$ ($p=0.64$) at 200M/6B. On OBE Easy BPB at
 200M/6B it is $+0.32$ ($p=0.048$), close to the Qwen3 value of $+0.31$, but I
 do not read it as agreement, because it is one of four uncorrected tests and
-only one deletion at that size moves accuracy past two seed SDs. It also comes
-from the 25 OBE Easy tasks that are BPB versions of the accuracy units, with
-$+0.49$ ($p=0.002$) on those and $-0.00$ ($p=0.99$) on the 26 math and code
-tasks (post hoc), and seed noise on the same items can give that split. At these
+only one deletion at that size clears the accuracy threshold.
+The 25 tasks with candidate accuracy units give $+0.49$ ($p=0.002$)
+and the 26 math and code tasks give about zero ($p=0.99$, post hoc).
+Domain and item overlap change together. At these
 sizes removing one bucket rarely moves accuracy beyond seed noise, and this
 design cannot tell whether the BPB and accuracy changes agree.
 
-\subsection{Seed noise near $10^{19}$ FLOPs (Part 30, not run)}
+\subsection{Seed noise near \texorpdfstring{$10^{19}$}{10\textasciicircum{}19} FLOPs (Part 30, not run)}
 \label{sec:p30}
 
 Part 30 failed its speed gate, so the gap near $10^{19}$ FLOPs
@@ -852,33 +927,38 @@ runs were trained.
 \subsection{Data Belay verdicts and seed pairing (Part 31)}
 \label{sec:belay31}
 
-Data Belay judges a candidate dataset at d512 with 3 treatment seeds against 6
-control seeds, a 1\% floor on gains and harm limits set from the control seeds.
-A verdict of helps or trade-off is a yes, and no gain or hurts is a no. Part 31
-rejudged the public dense d512 and d768 runs on CPU with Belay's judge code,
-unchanged (preregistered). The knowledge group uses answer BPB in place of
-Belay's choice loss, which is not public, so a verdict that knowledge decides
-can differ from Belay's. The official verdict here is the one from control
-seeds 0 to 5. Over the 5,005 six-seed subsets of the 15 d512 control seeds, 28
-of 184 arms get their official verdict from fewer than 90\% of subsets, so the
-preregistered label is ``verdicts depend on which control seeds ran''. Only 5
-arms (2.7\%) change between yes and no that often (a planned count with no
-reading rule). Post hoc, most of the other changes come from harm limits that
-are set on 6 control seeds.
+Data Belay compares three treatment seeds to six controls at d512.
+A gain must reach 1\% and clear a Welch interval. A group harm
+limit is the larger of 1\% and 2.5 control SDs divided by the control
+mean. A verdict of \texttt{helps} or \texttt{trade-off} counts as
+yes. I rejudged 184 dense d512 arms at 20\% share using the unchanged
+judge. I substituted answer BPB for two unavailable knowledge choice
+losses. The reference uses controls 0 to 5.
 
-A treatment minus control difference at matched seeds has 0.28 to 0.65 of the
-unpaired variance on Paloma, Uncheatable and commonsense at d512 and d768
-(preregistered). On math, code and knowledge the result changes with the rung,
-so the overall label is ``depends on the group'', and at d1024 commonsense does
-not gain (post hoc). With 3 seeds a paired interval has 2 degrees of freedom. In
-a simulation it is 0.72 to 1.03 times as wide as a Welch interval on 3 seeds per
-arm, and 0.87 to 1.30 times as wide as the 3 against 6 interval that d512 uses
-(post hoc).
+Across all 5,005 overlapping six-seed subsets of 15 controls,
+28 arms change full verdict in more than 10\% of subsets.
+The preregistered label is ``verdicts depend on which control seeds
+ran''. Five arms change yes/no that often. Of the other 23, 22 move
+mainly between \texttt{helps} and \texttt{trade-off}. Holding harm limits
+at their reference values leaves five arms above the threshold
+(post hoc). This tests one rung. Advancement also uses later group
+scores.
 
-The d512 control seeds 9 to 14 are 1.15\% worse on math than seeds 0 to 8, and
-the two groups ran from different code trees. Post hoc, d512 arms trained on the
-later trees show no math offset near that size, so the tree is not shown to be
-the cause, and the cause is open. The technical report gives the details.
+On all 185 arms per width at d512 and d768, the variance of a
+matched difference is 0.28 to 0.65 of the unpaired variance on
+Paloma, Uncheatable and commonsense (preregistered). The arm
+bootstrap holds three control seeds fixed. At d1024 the ratios
+are 0.09, 0.33 and 1.08, with the last interval spanning 1 (91 arms,
+post hoc). At the planned ratios a Gaussian simulation gives mean
+paired interval widths 0.72 to 1.03 times Welch with three controls
+and 0.87 to 1.30 times Welch with six. On the observed d512 runs
+the ratios against six controls are 0.935 and 0.696 for Paloma and
+Uncheatable (post hoc). Width alone cannot establish coverage.
+
+At d512, math BPB on controls 9 to 14 exceeds that on 0 to 8 by
+1.15\% of the grand mean. Seed, time and code tree change together.
+The post hoc arm comparison also changes data sources, so it cannot
+isolate a code effect. The technical report gives the details.
 
 \section{Error Analysis}
 \label{sec:error}
@@ -916,13 +996,13 @@ groups held fixed in the main interval.
 \section{Future Work}
 \label{sec:future}
 
-The next experiment should freeze the stopping policy, train new seed pairs
-only when it asks for them, and compare its large-scale decisions with those of
-a fixed three-seed screen. Data Belay is the next operational target. Marin's
-own report says that at d1024 calls near the 1\% floor depend on which three
-seeds ran \citep{marin2026databelay}. At d512, Part 31 finds that the choice of
-control seeds changes the yes or no call in more than 10\% of subsets for only 5
-of 184 arms, and the effect of an arm's own seeds is not determined with 13 arms
+I would test the stopping policy on fresh runs and compare its
+large-scale decisions with those of a fixed three-seed screen.
+For Data Belay I would keep the group scores and control identities
+so the same comparisons can be replayed. A direct test of a filter
+against its unfiltered source would answer a different question from
+Part 31. None of the 13 treatment retests at d512 changed verdict,
+but the nominal 95\% interval reaches 24.7\%
 (Section~\ref{sec:belay31}). Q5 still needs a test above $7.2\times10^{18}$
 FLOPs and on math or code targets, and the HumanEval offset and Q6 on Marin's
 hardware remain open.
@@ -933,8 +1013,9 @@ A noise-aware gate can still pass a mixture that degrades a minority language
 or a safety behavior while the broad average stays inside its noise band, so
 every tie or pass should report the smallest effect that the test could detect.
 Seed repeats cost energy and money, which means that a many-seed rule favors
-groups with large budgets. Published noise estimates and the Q4 stopping rule
-reduce that cost.
+groups with large budgets. I measured savings only in a replay of
+isolated comparisons. A live test would need to count all training
+runs, including shared controls.
 
 \section*{Code and Data}
 
@@ -1004,11 +1085,16 @@ pairs.
 \item Removed: the Chinchilla refit and the cost of one extra seed at $10^{21}$
 and $10^{22}$ FLOPs (graded Section 7.7), and the idle-time note in the compute
 table. I could not trace these numbers to a file in the repository.
-\item Noise table (Appendix~\ref{app:noise}): the Belay rows divided the source
-values by $\sqrt2$, but the repository's \texttt{noise\_table.json} does not. I
-removed those rows and quote the source values in the caption.
-\item Smaller changes: the DataDecide ceiling is now 0.89 to 0.91 (single-seed
-agreement across seed pairs) instead of 0.909, and the post-training item was dropped from Future Work.
+\item The Belay source gives the SD of a paired difference. The graded
+table divided it by $\sqrt2$ and the original script treated it as a per-run
+SD. Neither conversion follows without assumptions about pairing.
+I quote the source values in the caption of Table~\ref{tab:noise}.
+\item I now give the observed range of single-seed agreement on
+DataDecide and separate it from the three-seed target. I dropped
+the post-training item from Future Work.
+\item I checked MMLU weighting against the subject summaries,
+clustered original MBPP with the translations as a sensitivity check
+and recomputed the power examples with a two-sample $t$ test.
 \item The progress report said that Marin's eval-selection thread
 \citep{xu2026evals} adopted a single-eval SNR rule. That was wrong: the thread
 chose the highest-SNR smooth score for each task and kept many tasks. The
@@ -1016,40 +1102,49 @@ single-eval rule in Q1, which Marin has not adopted, tests one version of the
 proposal to use fewer evals.
 \end{itemize}
 
+\clearpage
 \section{Figures}
 \label{app:figs}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/fig1_eval_selection.pdf}
-\caption{Decision accuracy with one run per recipe (Table~\ref{tab:q1}).
-Regenerated with \texttt{make\_figures.py}.}
+\caption{Decision accuracy with one run per mixture or recipe
+(Table~\ref{tab:q1}). DataDecide uses one 300M seed, averaged over
+seed indices. The hindsight choice uses the target ranking.}
 \label{fig:q1}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/fig2_paired_fpr_random_effects.pdf}
-\caption{Left: share of within-task seed variance due to the task seed shift
-(DataDecide 300M, exploratory). Right: same-recipe false-positive rates
-(Table~\ref{tab:fpr}). Regenerated with \texttt{make\_figures.py}.}
+\caption{Left, the share of within-task seed variance due to the task
+shift on DataDecide at 300M (exploratory). I set negative estimates
+to zero. Right, false calls at a nominal 5\% on DataDecide (72 pairs),
+each swarm (45 pairs, 17 translations clustered by problem) and Delphi
+(11 pairs). Gold log-probabilities are per character. ARC-E and
+HellaSwag accuracy use length normalization.}
 \label{fig:fpr}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/fig4_delphi_11rung_drift_and_noise.pdf}
-\caption{Left: Delphi Paloma-16 seed SD by budget, with all three seeds and with
-seeds 42 and 62746 only. Right: hinted GSM8K seed SD at the same budgets.
-Regenerated with \texttt{make\_figures.py}.}
+\caption{Delphi seed SD at 11 matched budgets (exploratory).
+Left, Paloma-16 and Paloma-14 loss over all three seeds and the
+pair run together (42 and 62746). Paloma-14 omits \texttt{ptb}
+and \texttt{wikitext\_103}. Right, hinted GSM8K over all three
+seeds after correcting for rollout noise.}
 \label{fig:delphi}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/fig3_stopping_mdp.pdf}
-\caption{Stopping policy (Section~\ref{sec:q4}), exploratory. Regenerated with
-\texttt{make\_figures.py}.}
+\caption{Stopping policy calibrated on 150M runs (exploratory).
+Left, agreement with the 1B target. Right, disagreement with the
+mean of the same three 300M pairs. The 55\% saving is in pairs per
+isolated comparison, relative to using all three.}
 \label{fig:mdp}
 \end{figure}
 
@@ -1088,15 +1183,15 @@ accuracy is 0.78 to 0.94 from Llama 160M to Qwen3 360M, 0.70 to 0.91 from
 Llama 160M to Llama 200M/6B, and 0.61 to 0.87 from Qwen3 to Llama 200M/6B
 (ceilings 0.92 to 0.98, no interval). From Qwen3 to Llama 200M/6B, a family's
 own BPB beats the OBE Easy aggregate by 0.11 to 0.23 for math, code and the
-Uncheatable families, and math BPB ranks the larger model's math at 0.73
+Uncheatable families, and math BPB ranks the target's math at 0.73
 against 0.43 to 0.53 for every non-math score. QA BPB transfers worst (0.61).
 
 \textbf{Part 20B} (Part 20 protocol with four approved deviations, CPU). It adds the missing BPB two-stage baseline to Marin's Mix25
 OlympiadBench table. On the held-out d1536 rung the forecast is 0.026 against
-an observed 0.035. On the Mochi base model it is 0.18 against 0.377, farther
-than the hinted ensemble (0.039), masking (0.044) and the sigmoid baseline
-(0.056), but the sampling band does not separate them. It does not change the
-reading of that table.
+an observed 0.035. On Mochi base the forecast is 0.182 against 0.377.
+The absolute error is 0.195, compared with 0.039 for the hinted ensemble,
+0.044 for masking and 0.056 for the sigmoid baseline. The sampling band
+does not separate them.
 
 \textbf{Parts 21 and 22.} Part 21 (hinted GSM8K on swarm checkpoints) was
 dropped, and Part 22 (four full seeds of one ladder mixture at
@@ -1108,7 +1203,8 @@ $2\times10^{19}$) is held. Neither ran.
 \begin{table}[h]
 \caption{Seed SD, the chance that an equal variant clears the bar in a one-seed
 comparison (0.005 for Paloma, 0.002 BPB for the swarms), and seeds per arm
-$n(\delta)$ to detect a gap $\delta$ (two-sided $\alpha=0.05$, power 0.80). For
+$n(\delta)$ to detect a gap $\delta$. Here I use a normal approximation
+with known SD (two-sided $\alpha=0.05$, power 0.80). For
 Belay d512, \citet{bethehand2026} reports a ``noise SD of a 2-seed paired
 $\Delta$'' of 0.0016 (Paloma-16) and 0.0013 (Paloma-14). I do not convert these
 to a per-run SD here.}
@@ -1119,14 +1215,14 @@ to a per-run SD here.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccc@{}}
 \toprule
-Source & Metric & Seed SD (95\% CI) & $P(\text{win}\mid H_0)$ & $n(0.005)$ & $n(0.002)$ \\
+Source & Metric & SD (95\% CI) & $P(\text{win}\mid H_0)$ & $n(.005)$ & $n(.002)$ \\
 \midrule
-Delphi, 11 budgets, seeds 42 and 62746 & Paloma-16 loss & 0.00213 (0.00151, 0.00362) & 0.049 & 3 & 18 \\
-Delphi, 11 budgets, seeds 42 and 62746 & Paloma-14 loss & 0.00158 (0.00112, 0.00269) & 0.013 & 2 & 10 \\
-Swarm, Llama 160M/1.2B & OBE Easy BPB & 0.00540 (0.00371, 0.00986) & 0.397 & 19 & 115 \\
-Swarm, Llama 200M/6B & OBE Easy BPB & 0.00351 (0.00241, 0.00640) & 0.343 & 8 & 49 \\
-Swarm, Qwen3 360M/1.6B (data seed) & OBE Easy BPB & 0.00377 (0.00259, 0.00689) & 0.354 & 9 & 56 \\
-Swarm, Llama 160M/1.2B & Uncheatable BPB & 0.00114 (0.00078, 0.00208) & 0.108 & 1 & 6 \\
+Delphi, 11 pairs & Paloma-16 & 0.00213 (0.00151, 0.00362) & 0.049 & 3 & 18 \\
+Delphi, 11 pairs & Paloma-14 & 0.00158 (0.00112, 0.00269) & 0.013 & 2 & 10 \\
+Llama 160M & OBE Easy & 0.00540 (0.00371, 0.00986) & 0.397 & 19 & 115 \\
+Llama 200M & OBE Easy & 0.00351 (0.00241, 0.00640) & 0.343 & 8 & 49 \\
+Qwen3 360M & OBE Easy & 0.00377 (0.00259, 0.00689) & 0.354 & 9 & 56 \\
+Llama 160M & Uncheatable & 0.00114 (0.00078, 0.00208) & 0.108 & 1 & 6 \\
 \bottomrule
 \end{tabular}}
 \end{table}

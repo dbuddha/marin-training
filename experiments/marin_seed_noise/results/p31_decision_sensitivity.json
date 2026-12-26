@@ -1,0 +1,577 @@
+{
+ "label": "Post hoc. Scenarios for the original public runs, not observed promotions or coverage.",
+ "method": "95% t intervals on gains divided by each comparison's own control mean. Match the first treatment seeds.",
+ "relative_widths": {
+  "d512_3v3": {
+   "paloma": {
+    "arms": 185,
+    "mean_paired_half_width": 0.0036153742940721613,
+    "mean_welch_half_width": 0.003968516431365404,
+    "ratio_of_mean_widths": 0.9110140669943652,
+    "paired_narrower": 132
+   },
+   "uncheatable": {
+    "arms": 185,
+    "mean_paired_half_width": 0.004710664340054625,
+    "mean_welch_half_width": 0.006807224397863747,
+    "ratio_of_mean_widths": 0.6920095570131245,
+    "paired_narrower": 159
+   }
+  },
+  "d512_3v6": {
+   "paloma": {
+    "arms": 185,
+    "mean_paired_half_width": 0.0036153742940721613,
+    "mean_welch_half_width": 0.0038687436049934586,
+    "ratio_of_mean_widths": 0.9345086320545335,
+    "paired_narrower": 129
+   },
+   "uncheatable": {
+    "arms": 185,
+    "mean_paired_half_width": 0.004710664340054625,
+    "mean_welch_half_width": 0.0067658568262505105,
+    "ratio_of_mean_widths": 0.6962406183024673,
+    "paired_narrower": 153
+   }
+  },
+  "d512_6v6": {
+   "paloma": {
+    "arms": 13,
+    "mean_paired_half_width": 0.0015158466910809116,
+    "mean_welch_half_width": 0.0018835321973163055,
+    "ratio_of_mean_widths": 0.8047893703334196,
+    "paired_narrower": 13
+   },
+   "uncheatable": {
+    "arms": 13,
+    "mean_paired_half_width": 0.0020756390434447406,
+    "mean_welch_half_width": 0.002969914499039208,
+    "ratio_of_mean_widths": 0.6988884845392779,
+    "paired_narrower": 13
+   }
+  },
+  "d768_3v3": {
+   "paloma": {
+    "arms": 185,
+    "mean_paired_half_width": 0.003511353987407429,
+    "mean_welch_half_width": 0.003505746547618268,
+    "ratio_of_mean_widths": 1.0015994994826338,
+    "paired_narrower": 93
+   },
+   "uncheatable": {
+    "arms": 185,
+    "mean_paired_half_width": 0.003692145999505908,
+    "mean_welch_half_width": 0.004389454209548718,
+    "ratio_of_mean_widths": 0.8411401106484033,
+    "paired_narrower": 136
+   }
+  },
+  "d1024_3v3": {
+   "paloma": {
+    "arms": 91,
+    "mean_paired_half_width": 0.001854343357513233,
+    "mean_welch_half_width": 0.004396088388598916,
+    "ratio_of_mean_widths": 0.4218166682731858,
+    "paired_narrower": 89
+   },
+   "uncheatable": {
+    "arms": 91,
+    "mean_paired_half_width": 0.0018453145720201591,
+    "mean_welch_half_width": 0.002516355912847517,
+    "ratio_of_mean_widths": 0.7333281284252016,
+    "paired_narrower": 75
+   }
+  }
+ },
+ "d512_decision_boundaries": {
+  "all": {
+   "arms": 184,
+   "four_way": {
+    "ever": 41,
+    "over_10pct": 28
+   },
+   "yes_no": {
+    "ever": 13,
+    "over_10pct": 5
+   },
+   "helps_only": {
+    "ever": 37,
+    "over_10pct": 25
+   }
+  },
+  "datakit_nonreferences": {
+   "arms": 176,
+   "four_way": {
+    "ever": 40,
+    "over_10pct": 27
+   },
+   "yes_no": {
+    "ever": 13,
+    "over_10pct": 5
+   },
+   "helps_only": {
+    "ever": 36,
+    "over_10pct": 24
+   }
+  }
+ },
+ "d512_examples": {
+  "fineweb-edu-sample-10bt-p20-006b29": [
+   {
+    "treatment_seeds": [
+     0,
+     1,
+     2
+    ],
+    "control_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "verdict": "helps",
+    "groups": {
+     "paloma": {
+      "group": "paloma",
+      "gain": {
+       "delta": -0.006456571801509164,
+       "low": -0.01241529379514337,
+       "high": -0.0004978498078749567
+      },
+      "harm": {
+       "delta": -0.020558077771635187,
+       "low": -0.026213047101269586,
+       "high": -0.014903108442000787
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "uncheatable": {
+      "group": "uncheatable",
+      "gain": {
+       "delta": -0.006339573142733557,
+       "low": -0.014080349848746294,
+       "high": 0.0014012035632791798
+      },
+      "harm": {
+       "delta": -0.02545529433313416,
+       "low": -0.03417082987577245,
+       "high": -0.016739758790495867
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "knowledge": {
+      "group": "knowledge",
+      "gain": {
+       "delta": -0.01871713758273641,
+       "low": -0.029029003460893807,
+       "high": -0.00840527170457901
+      },
+      "harm": {
+       "delta": -0.04333855004744267,
+       "low": -0.05426699569991179,
+       "high": -0.032410104394973556
+      },
+      "harm_limit": 0.01625636545364199,
+      "call": "better"
+     },
+     "commonsense": {
+      "group": "commonsense",
+      "gain": {
+       "delta": -0.012427330466529857,
+       "low": -0.016164703049522527,
+       "high": -0.00868995788353719
+      },
+      "harm": {
+       "delta": -0.030466845019065287,
+       "low": -0.03519098233891557,
+       "high": -0.025742707699215002
+      },
+      "harm_limit": 0.01,
+      "call": "better"
+     },
+     "math": {
+      "group": "math",
+      "gain": {
+       "delta": 0.010310682909476223,
+       "low": -0.008481879929989241,
+       "high": 0.02910324574894169
+      },
+      "harm": {
+       "delta": -0.015551226871048311,
+       "low": -0.03500834024185685,
+       "high": 0.0039058864997602288
+      },
+      "harm_limit": 0.011890335503543842,
+      "call": "neutral"
+     },
+     "code": {
+      "group": "code",
+      "gain": {
+       "delta": 0.045827050162966,
+       "low": 0.03740514397003931,
+       "high": 0.05424895635589269
+      },
+      "harm": {
+       "delta": 0.009749456113165664,
+       "low": 0.0036070176284662813,
+       "high": 0.01589189459786505
+      },
+      "harm_limit": 0.01883998628733051,
+      "call": "neutral"
+     }
+    }
+   },
+   {
+    "treatment_seeds": [
+     0,
+     1,
+     2
+    ],
+    "control_seeds": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ],
+    "verdict": "trade-off",
+    "groups": {
+     "paloma": {
+      "group": "paloma",
+      "gain": {
+       "delta": -0.00651179324837264,
+       "low": -0.012434523916845592,
+       "high": -0.0005890625798996891
+      },
+      "harm": {
+       "delta": -0.020558077771635187,
+       "low": -0.026213047101269586,
+       "high": -0.014903108442000787
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "uncheatable": {
+      "group": "uncheatable",
+      "gain": {
+       "delta": -0.006286795106573583,
+       "low": -0.014030697208937395,
+       "high": 0.0014571069957902295
+      },
+      "harm": {
+       "delta": -0.02545529433313416,
+       "low": -0.03417082987577245,
+       "high": -0.016739758790495867
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "knowledge": {
+      "group": "knowledge",
+      "gain": {
+       "delta": -0.019115038007486596,
+       "low": -0.029439579271361704,
+       "high": -0.008790496743611488
+      },
+      "harm": {
+       "delta": -0.04332493916240505,
+       "low": -0.054263457988296515,
+       "high": -0.03238642033651358
+      },
+      "harm_limit": 0.016342671298692834,
+      "call": "better"
+     },
+     "commonsense": {
+      "group": "commonsense",
+      "gain": {
+       "delta": -0.013420981256109635,
+       "low": -0.01793847534383998,
+       "high": -0.008903487168379291
+      },
+      "harm": {
+       "delta": -0.030466845019065287,
+       "low": -0.03519098233891557,
+       "high": -0.025742707699215002
+      },
+      "harm_limit": 0.010624537026725552,
+      "call": "better"
+     },
+     "math": {
+      "group": "math",
+      "gain": {
+       "delta": 0.010819499063044281,
+       "low": -0.007760964504157207,
+       "high": 0.02939996263024577
+      },
+      "harm": {
+       "delta": -0.015551226871048311,
+       "low": -0.03500834024185685,
+       "high": 0.0039058864997602288
+      },
+      "harm_limit": 0.012629963143952379,
+      "call": "neutral"
+     },
+     "code": {
+      "group": "code",
+      "gain": {
+       "delta": 0.04368799668736248,
+       "low": 0.03684850912865381,
+       "high": 0.05052748424607115
+      },
+      "harm": {
+       "delta": 0.009749456113165664,
+       "low": 0.0036070176284662813,
+       "high": 0.01589189459786505
+      },
+      "harm_limit": 0.013713544445553057,
+      "call": "unresolved"
+     }
+    }
+   }
+  ],
+  "dk-swe-rebench-contree-p20-6ee37d": [
+   {
+    "treatment_seeds": [
+     0,
+     1,
+     2
+    ],
+    "control_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "verdict": "helps",
+    "groups": {
+     "paloma": {
+      "group": "paloma",
+      "gain": {
+       "delta": 0.013541324809953903,
+       "low": 0.008089547782500253,
+       "high": 0.018993101837407555
+      },
+      "harm": {
+       "delta": -0.0008440142070756014,
+       "low": -0.006008962753539328,
+       "high": 0.004320934339388125
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "uncheatable": {
+      "group": "uncheatable",
+      "gain": {
+       "delta": 0.014381226998573733,
+       "low": 0.009894075126617712,
+       "high": 0.018868378870529754
+      },
+      "harm": {
+       "delta": -0.005133114311575422,
+       "low": -0.010574277135553848,
+       "high": 0.0003080485124030031
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "knowledge": {
+      "group": "knowledge",
+      "gain": {
+       "delta": 0.023948143387180876,
+       "low": 0.01711294999010657,
+       "high": 0.030783336784255183
+      },
+      "harm": {
+       "delta": -0.0017437855625429667,
+       "low": -0.00543233958639119,
+       "high": 0.0019447684613052574
+      },
+      "harm_limit": 0.01625636545364199,
+      "call": "neutral"
+     },
+     "commonsense": {
+      "group": "commonsense",
+      "gain": {
+       "delta": 0.02040815015999721,
+       "low": 0.014565796899468806,
+       "high": 0.02625050342052561
+      },
+      "harm": {
+       "delta": 0.0017688456893370202,
+       "low": -0.004316603915548254,
+       "high": 0.007854295294222295
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "math": {
+      "group": "math",
+      "gain": {
+       "delta": 0.023950942592376397,
+       "low": 0.017410632171074795,
+       "high": 0.030491253013678
+      },
+      "harm": {
+       "delta": -0.00226013024389868,
+       "low": -0.008444263673404055,
+       "high": 0.003924003185606695
+      },
+      "harm_limit": 0.011890335503543842,
+      "call": "neutral"
+     },
+     "code": {
+      "group": "code",
+      "gain": {
+       "delta": -0.024602685564316655,
+       "low": -0.04707760517908593,
+       "high": -0.0021277659495473797
+      },
+      "harm": {
+       "delta": -0.05825068533826834,
+       "low": -0.08263463249589034,
+       "high": -0.03386673818064634
+      },
+      "harm_limit": 0.01883998628733051,
+      "call": "better"
+     }
+    }
+   },
+   {
+    "treatment_seeds": [
+     0,
+     1,
+     2
+    ],
+    "control_seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "verdict": "no gain",
+    "groups": {
+     "paloma": {
+      "group": "paloma",
+      "gain": {
+       "delta": 0.013676660681876689,
+       "low": 0.008354727203834166,
+       "high": 0.018998594159919214
+      },
+      "harm": {
+       "delta": -0.0008440142070756014,
+       "low": -0.006008962753539328,
+       "high": 0.004320934339388125
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "uncheatable": {
+      "group": "uncheatable",
+      "gain": {
+       "delta": 0.014718907696016215,
+       "low": 0.010285777182940915,
+       "high": 0.019152038209091515
+      },
+      "harm": {
+       "delta": -0.005133114311575422,
+       "low": -0.010574277135553848,
+       "high": 0.0003080485124030031
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "knowledge": {
+      "group": "knowledge",
+      "gain": {
+       "delta": 0.02547896569186836,
+       "low": 0.018057694196573902,
+       "high": 0.03290023718716282
+      },
+      "harm": {
+       "delta": -0.0017459550773321507,
+       "low": -0.005437931453428043,
+       "high": 0.0019460212987637414
+      },
+      "harm_limit": 0.01767577952019756,
+      "call": "neutral"
+     },
+     "commonsense": {
+      "group": "commonsense",
+      "gain": {
+       "delta": 0.01985854894994368,
+       "low": 0.013966970028013363,
+       "high": 0.025750127871873994
+      },
+      "harm": {
+       "delta": 0.0017688456893370202,
+       "low": -0.004316603915548254,
+       "high": 0.007854295294222295
+      },
+      "harm_limit": 0.01,
+      "call": "neutral"
+     },
+     "math": {
+      "group": "math",
+      "gain": {
+       "delta": 0.026003201652782075,
+       "low": 0.019236609553986737,
+       "high": 0.03276979375157742
+      },
+      "harm": {
+       "delta": -0.00226013024389868,
+       "low": -0.008444263673404055,
+       "high": 0.003924003185606695
+      },
+      "harm_limit": 0.012952093196634148,
+      "call": "neutral"
+     },
+     "code": {
+      "group": "code",
+      "gain": {
+       "delta": -0.02040285966468053,
+       "low": -0.04183712290247053,
+       "high": 0.0010314035731094683
+      },
+      "harm": {
+       "delta": -0.05825068533826834,
+       "low": -0.08263463249589034,
+       "high": -0.03386673818064634
+      },
+      "harm_limit": 0.029090144236976798,
+      "call": "neutral"
+     }
+    }
+   }
+  ]
+ },
+ "ladder": {
+  "assumption": "Three eligible rungs, d768 fixed, K1 at both widths. No cache eligibility or actual launch data.",
+  "d512_any_four_way_change": 41,
+  "d512_any_binary_change": 13,
+  "d512_over_10pct_binary_change": 5,
+  "arms": 184,
+  "advance_under_reference": 109,
+  "arms_changing_advance_decision": {
+   "dk-swe-rebench-contree-p20-6ee37d": {
+    "fraction_changed": 0.6683316683316683,
+    "d768_gain_by_group": {
+     "paloma": 0.014909958568523358,
+     "uncheatable": 0.019122564668975908,
+     "knowledge": 0.025032322091852466,
+     "commonsense": 0.014718181979828328,
+     "math": 0.02128499712510159,
+     "code": 8.114253102276479e-05
+    }
+   }
+  }
+ }
+}

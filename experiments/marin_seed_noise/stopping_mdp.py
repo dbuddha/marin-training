@@ -42,8 +42,7 @@ def solve_stopping_mdp(prior_tau, obs_sigma_pair, max_k=3, seed_cost=0.02, grid_
     return thresholds, vs
 
 
-def evaluate_on_datadecide():
-    r = dd_runs()
+def replay(r):
     recipes = sorted({k[0] for k in r})
     n_rec = len(recipes)
     rec_to_idx = {rec: i for i, rec in enumerate(recipes)}
@@ -176,7 +175,7 @@ def evaluate_on_datadecide():
             if diff > 1.96 * math.sqrt(c2_150 * (a[2] + b[2])):
                 fp_cal += 1
 
-    res = {
+    return {
         "calibrated_on_150m": {
             "prior_tau_pair": prior_tau,
             "obs_sigma_pair": obs_sigma_pair,
@@ -193,6 +192,12 @@ def evaluate_on_datadecide():
         "ci95_k3_minus_k1_da1b": ci_k3_minus_k1,
         "mdp_pareto_curve": mdp_curve,
     }
+
+
+def evaluate_on_datadecide():
+    res = replay(dd_runs())
+    ci_k3_minus_k1 = res["ci95_k3_minus_k1_da1b"]
+    mdp_curve = res["mdp_pareto_curve"]
     (HERE / "results" / "stopping_mdp.json").write_text(json.dumps(res, indent=1))
     print(f"k=3 minus k=1 1B DA 95% CI: [{ci_k3_minus_k1[0]:+.4f}, {ci_k3_minus_k1[1]:+.4f}]")
     for row in mdp_curve:

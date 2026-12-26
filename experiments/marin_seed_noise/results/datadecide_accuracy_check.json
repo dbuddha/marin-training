@@ -1,0 +1,115 @@
+{
+ "scope": "Post hoc. Accuracy and corpus perplexity only. No item-level pairing or answer log-probabilities.",
+ "perplexity": {
+  "one_billion": {
+   "agreement": 0.35144927536231885,
+   "ci95": [
+    0.20833333333333334,
+    0.509480068094765
+   ],
+   "kendall_negative_log_ppl": [
+    -0.2971014492753623,
+    0.04361625580154652
+   ],
+   "spearman_log_ppl": [
+    0.42173913043478256,
+    0.04010367500276698
+   ],
+   "c4_ppl_by_recipe": {
+    "c4": 13.887787150197768,
+    "dclm-baseline-top-fw-3p": 26.10500335181002
+   },
+   "geometric_ppl_11_corpora_c4_recipe": 25.55992034573677,
+   "lowest_ppl_recipes": [
+    "dolma1.7",
+    "dclm-baseline-25p-dolma1.7-75p",
+    "dolma1.7-no-flan",
+    "dolma1.7-no-reddit",
+    "dolma1.6++",
+    "dclm-baseline-50p-dolma1.7-50p",
+    "dolma1.7-no-code",
+    "dclm-baseline-75p-dolma1.7-25p"
+   ],
+   "highest_ppl_recipe": "c4"
+  },
+  "one_seed_300m": {
+   "within_recipe_r_identity_then_five_permutations": [
+    0.2022035872662261,
+    -0.26238873885786157,
+    0.17575562811590395,
+    0.06100476113625518,
+    -0.26320834840248125,
+    0.0866331107419576
+   ],
+   "non_dolma_corpora": 0.36714975845410625,
+   "pile_only": 0.38405797101449274,
+   "leave_one_corpus_out": [
+    0.358695652173913,
+    0.3792270531400966
+   ]
+  }
+ },
+ "source": "allenai/DataDecide-eval-results@9919b5a0e61e57a85021263918fa82d6ceaee038, train split, and DataDecide-ppl-results",
+ "mmlu": "acc_per_char weighted by subject item counts, 14042 total",
+ "items_per_run": 37682,
+ "decision_accuracy": {
+  "150M/k1": 0.7971014492753623,
+  "150M/k3": 0.8079710144927537,
+  "300M/k1": 0.822463768115942,
+  "300M/k3": 0.8478260869565217
+ },
+ "gates": {
+  "item_se": {
+   "called": 0.7536231884057971,
+   "accuracy_when_called": 0.8862179487179487
+  },
+  "band_1pct": {
+   "called": 0.8900966183574879,
+   "accuracy_when_called": 0.8521031207598372
+  },
+  "f2_ratio": {
+   "called": 0.6111111111111112,
+   "accuracy_when_called": 0.9189723320158103
+  },
+  "c2": 2.6853578070349386
+ },
+ "worked_example": {
+  "seed": "small aux 2",
+  "c4": 0.45487842353150976,
+  "dolma1.6++": 0.4425143641174613,
+  "gap": 0.012364059414048445,
+  "unpaired_threshold": 0.010729121035540867,
+  "scaled_threshold": 0.017581876497320417,
+  "three_seed_gap_at_1b": 0.032905775045069974
+ },
+ "one_seed_300m_vs_1b": {
+  "all": {
+   "recipes": 24,
+   "perplexity": 0.3695652173913043,
+   "accuracy": 0.822463768115942
+  },
+  "with_dolma": {
+   "recipes": 8,
+   "perplexity": 0.32142857142857145,
+   "accuracy": 0.9166666666666666
+  },
+  "without_dolma_or_c4": {
+   "recipes": 15,
+   "perplexity": 0.6285714285714286,
+   "accuracy": 0.6666666666666666
+  }
+ },
+ "task_sizes": {
+  "arc_challenge": 1172,
+  "arc_easy": 2376,
+  "boolq": 3270,
+  "csqa": 1221,
+  "hellaswag": 10042,
+  "mmlu": 14042,
+  "openbookqa": 500,
+  "piqa": 1838,
+  "socialiqa": 1954,
+  "winogrande": 1267
+ },
+ "stopping_policies_reproduced": 8
+}

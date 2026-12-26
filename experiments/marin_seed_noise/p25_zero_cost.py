@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+from seed_power import need
 from swarm_select import QWEN, SMALL, TASKS, swarm
 
 HERE = Path(__file__).resolve().parent
@@ -55,13 +56,6 @@ def flat(d, p=""):
 
 def ci(sd, df):
     return [sd * math.sqrt(df / stats.chi2.ppf(0.975, df)), sd * math.sqrt(df / stats.chi2.ppf(0.025, df))]
-
-
-def need(gap, sd):
-    for n in range(2, 100000):
-        df = 2 * n - 2
-        if stats.nct.sf(stats.t.ppf(0.975, df), df, gap / (sd * math.sqrt(2 / n))) >= 0.8:
-            return n
 
 
 def row(source, kind, flops, metric, values=None, sd=None, df=None, n=None, note=""):
@@ -137,14 +131,14 @@ for g in belay["groups"]:
         full.append(row(f"{fam} {g['group']}", "full seed", g["flops"], m, values=g["metrics"][k]["values"], note="dense (dense_mlp true); eval/ keys drop no tokens"))
 for r in belay["same_seed_reruns"]:
     for k, m in BM.items():
-        rerun.append(row("Data Belay vanilla d512, same seed us-east against rno", "same-seed rerun", 9.03e16, m, sd=r[k]["rerun_sd"], df=len(r[k]["diffs"]), n=2 * len(r[k]["diffs"]),
+        rerun.append(row("Data Belay vanilla d512, same seed us-east against rno", "same-seed rerun", 9.03e16, m, sd=r[k]["rerun_sd"], df=len(r[k]["diffs"]) - 1, n=2 * len(r[k]["diffs"]),
                          note="sd = SD(diff)/sqrt(2) with mean-centered diffs; cluster and caches differ"))
 dw = json.loads((RES / "delphi_wandb.json").read_text())["rungs"]
 for rung, v in dw.items():
     for k, m in [("uncheatable", "uncheatable_bpb"), ("paloma_16", "paloma_loss")]:
         a, b = v[k]["values"][1], v[k]["values"][2]
         assert abs(float(np.std([a, b], ddof=1)) - v[k]["sd_42_62746"]) < 1e-9
-        full.append(row(f"Delphi dense seeds 42, 62746 at {rung}", "full seed", v["flops"], m, values=[a, b], note="same code (Sept 2026); Paloma is the 16-subset macro loss"))
+        full.append(row(f"Delphi dense seeds 42, 62746 at {rung}", "full seed", v["flops"], m, values=[a, b], note="seeds 42 and 62746 ran together. Paloma is the 16-subset macro loss"))
 for lo_, hi_, tag in [(8e18, 1e20, "9e18 to 9e19"), (1e20, 2e22, "2e20 to 1e22")]:
     for m in ("uncheatable_bpb", "paloma_loss"):
         full.append(pooled([x for x in full if x["source"].startswith("Delphi dense seeds") and x["metric"] == m and lo_ <= x["flops"] < hi_], f"Delphi dense pairs pooled {tag}", "full seed", m))
@@ -170,7 +164,7 @@ full.append(row("Part 7A PyTorch dense d512, crossed 6 x 6 init x data", "full s
 rerun.append(row("Part 7A, both seeds fixed, nondeterministic BF16 reruns", "same-seed rerun", None, "paloma16_loss", sd=p7["hw_nondet_bf16"]["pooled_sd_paloma16"], df=6, n=12,
                  note=f"variance share of the full-seed SD: {p7['hw_nondet_bf16']['var_share_of_total_p16']:.2f}"))
 for rung, v in json.loads((RES / "delphi_wandb.json").read_text())["same_seed_control_drift"].items():
-    rerun.append({"source": f"Delphi seed 0, Feb run against Sept rerun at {rung}", "kind": "same seed, code 7 months apart", "metric": "uncheatable_bpb and paloma_loss",
+    rerun.append({"source": f"Delphi seed 0, Feb run against Sept rerun at {rung}", "kind": "same seed, launches 7 months apart", "metric": "uncheatable_bpb and paloma_loss",
                   "uncheatable_diff": v["uncheatable"]["drift_rerun_minus_orig"], "paloma_loss_diff": v["paloma_16"]["drift_rerun_minus_orig"]})
 lad = json.loads((RES / "ladder_seed_signal.json").read_text())["objectives"]
 for k, m in [("bpb__uncheatable", "uncheatable_bpb"), ("bpb__obe_easy", "obe_easy_bpb")]:

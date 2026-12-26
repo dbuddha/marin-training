@@ -393,7 +393,7 @@
  },
  "check_1b_parts": {
   "arms": 184,
-  "note": "numpy copy of the judge; knowledge scaled by the subset's means in both rows",
+  "note": "numpy copy of the judge, knowledge scaled by the subset's means in every case",
   "fixed_limits": {
    "arms_agreement_below_0_9": 5,
    "share": 0.02717391304347826,
@@ -403,6 +403,31 @@
    "arms_agreement_below_0_9": 24,
    "share": 0.13043478260869565,
    "yes_no_below_0_9": 0
+  },
+  "fixed_limits_15": {
+   "arms_agreement_below_0_9": 6,
+   "share": 0.03260869565217391,
+   "yes_no_below_0_9": 5,
+   "note": "Post hoc. Agreement relative to seeds 0 to 5 with the same fixed limits.",
+   "limits_6": {
+    "paloma": 0.01,
+    "uncheatable": 0.01,
+    "knowledge": 0.01625636545364199,
+    "commonsense": 0.01,
+    "math": 0.011890335503543842,
+    "code": 0.01883998628733051
+   },
+   "limits_15": {
+    "paloma": 0.01,
+    "uncheatable": 0.01,
+    "knowledge": 0.015202241718759887,
+    "commonsense": 0.01,
+    "math": 0.01903280760525278,
+    "code": 0.0202882011589157
+   },
+   "baseline_changes": 4,
+   "baseline_yes_no_changes": 0,
+   "below_0_9_vs_original": 8
   }
  }
 }

@@ -1,13 +1,9 @@
-"""Q5 forest plot: accuracy minus BPB decision accuracy across Parts 9, 24, 28, 29.
-
-Reads only experiments/marin_seed_noise/results/*.json and writes into this
-folder. Run from the repo root:
-  uv run --with matplotlib python report/figures/make_q5_forest.py
-"""
+"""Rebuild the Q5 plot from saved results with uv run python report/figures/make_q5_forest.py."""
 import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -20,42 +16,60 @@ def load(name):
     return json.loads((RES / f"{name}.json").read_text())
 
 
-p9 = load("p9_swarm")["A_decision"]["contrasts"]
-tc = load("transfer_checks")["q5_disjoint_tasks"]
-p24 = load("p24_analysis")["final"]
-p28 = load("p28_analysis")["final"]
-p29 = load("p29_older_swarm")["final"]
+def intervals():
+    p9 = load("p9_swarm")["A_decision"]
+    split = load("transfer_checks")["q5_disjoint_tasks"]
+    # Part 9 stores BPB minus accuracy. Reverse both the sign and the limits.
+    d, lo, hi = p9["contrasts"]["uncheatable minus acc_macro"]
+    yield f"Part 9   Same tasks\n{p9['n_mixtures']} mixtures, modified", (-d, -hi, -lo), None
+    yield (f"Part 9   Split tasks\n{split['mixtures']} mixtures, exploratory",
+           (split["accuracy_minus_perplexity"], *split["ci95"]), None)
+    for name, title, status in [
+        ("p24_analysis", "Part 24   Llama to Qwen3", "prereg."),
+        ("p28_analysis", "Part 28   Qwen3 to Llama", "prereg."),
+        ("p29_older_swarm", "Part 29   Older swarm", "provisional"),
+    ]:
+        result = load(name)["final"]
+        primary = result["D_primary"]
+        skill = result["D_same_skill"]
+        yield (f"{title}\n{result['mixtures']} mixtures, {status}",
+               (primary["D"], *primary["ci95"]), (skill["D"], *skill["ci95"]))
 
-# Part 9 reports BPB minus accuracy; flip it so every row is accuracy minus BPB.
-d9, lo9, hi9 = p9["uncheatable minus acc_macro"]
-rows = [
-    ("Part 9, same tasks\n(prereg.)", -d9, -hi9, -lo9, None),
-    ("Part 9, disjoint halves\n(exploratory)", tc["accuracy_minus_perplexity"], *tc["ci95"], None),
-    ("Part 24, Llama160M to Qwen3\n(prereg.)", p24["D_primary"]["D"], *p24["D_primary"]["ci95"],
-     (p24["D_same_skill"]["D"], *p24["D_same_skill"]["ci95"])),
-    ("Part 28, Qwen3 to Llama200M\n(prereg.)", p28["D_primary"]["D"], *p28["D_primary"]["ci95"],
-     (p28["D_same_skill"]["D"], *p28["D_same_skill"]["ci95"])),
-    ("Part 29, older swarm\n(prereg., provisional)", p29["D_primary"]["D"], *p29["D_primary"]["ci95"],
-     (p29["D_same_skill"]["D"], *p29["D_same_skill"]["ci95"])),
-]
 
-plt.rcParams.update({"font.family": "serif", "font.size": 7.5, "axes.spines.top": False,
-                     "axes.spines.right": False})
-fig, ax = plt.subplots(figsize=(3.25, 2.5))
-for i, (label, d, lo, hi, skill) in enumerate(rows):
-    y = len(rows) - 1 - i
-    ax.errorbar(d, y + 0.12, xerr=[[d - lo], [hi - d]], fmt="o", color="#1b4f72", ms=3.5, capsize=2,
-                label="vs Uncheatable BPB" if i == 0 else None)
-    if skill is not None:
-        s, slo, shi = skill
-        ax.errorbar(s, y - 0.12, xerr=[[s - slo], [shi - s]], fmt="s", color="#c0392b", ms=3, capsize=2,
-                    label="vs same-skill BPB" if i == 2 else None)
-ax.axvline(0, color="#555555", lw=0.8, ls="--")
-ax.set_yticks(range(len(rows)))
-ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=6.5)
-ax.set_xlabel("D (accuracy minus BPB), 95% CI")
-ax.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.22, 1.14), ncol=2)
-fig.tight_layout()
-fig.savefig(OUT / "fig5_q5_forest.pdf", bbox_inches="tight")
-fig.savefig(OUT / "fig5_q5_forest.png", dpi=200, bbox_inches="tight")
-print("wrote", OUT / "fig5_q5_forest.pdf")
+def main():
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.7, "pdf.fonttype": 42,
+                         "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.spines.left": False, "axes.linewidth": 0.6,
+                         "xtick.major.size": 2, "ytick.major.size": 0})
+    rows = list(intervals())
+    fig, ax = plt.subplots(figsize=(4.12, 2.45))
+    fig.subplots_adjust(left=0.37, right=0.985, top=0.88, bottom=0.18)
+    ax.axvline(0, color="#526573", lw=0.8, ls="--")
+    for i, (_, primary, skill) in enumerate(rows):
+        if i:
+            ax.axhline(i - 0.5, color="#D5DEE3", lw=0.5)
+        for values, offset, shape, color, label in [
+            (primary, -0.17 if skill else 0, "o", "#145880", "Accuracy vs Uncheatable BPB"),
+            (skill, 0.17, "s", "#B0401D", "Accuracy vs same-skill BPB"),
+        ]:
+            if values is None:
+                continue
+            d, lo, hi = values
+            ax.errorbar(d, i + offset, xerr=[[d - lo], [hi - d]], fmt=shape, color=color,
+                        lw=1.1, ms=4, capsize=2, label=label)
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows])
+    ax.set(ylim=(len(rows) - 0.5, -0.5), xlim=(-0.105, 0.255))
+    ax.set_xticks([-0.1, 0, 0.1, 0.2], ["−0.1", "0", "+0.1", "+0.2"])
+    ax.set_xlabel("Decision accuracy gap, D (95% CI)")
+    handles, labels = ax.get_legend_handles_labels()
+    unique = dict(zip(labels, handles))
+    fig.legend(unique.values(), unique.keys(), loc="upper center", ncol=2, frameon=False,
+               borderaxespad=0)
+    meta = {"Author": "Deepak Buddha", "Title": "Ranking recipes by accuracy or bits per byte"}
+    fig.savefig(OUT / "fig5_q5_forest.pdf", metadata={**meta, "CreationDate": None})
+    fig.savefig(OUT / "fig5_q5_forest.png", dpi=300, metadata=meta)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()

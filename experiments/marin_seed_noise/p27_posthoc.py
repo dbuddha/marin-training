@@ -261,6 +261,21 @@ for x, a in zip(rows, holm(np.array([x["p"] for x in rows]))):
 out["trainer_seed"]["V_u_paired_3_run_arms"] = paired
 out["trainer_seed"]["V_u_separated_with_pairing"] = int(sum(holm(np.array([x["p"] for x in rows])) < 0.05))
 
+def paired_spread(a, b):
+    """Post hoc Pitman-Morgan test and interval for SD(a)/SD(b), normal pairs."""
+    df = len(a) - 2
+    ratio = a.std(ddof=1) / b.std(ddof=1)
+    rho = stats.pearsonr(a, b).statistic
+    # Invert the test of zero correlation between a + k*b and a - k*b.
+    h = stats.t.ppf(0.975, df) * math.sqrt((1 - rho**2) / df)
+    factor = math.hypot(1, h) + h
+    return {
+        "sd_ratio": ratio,
+        "ci95": [ratio / factor, ratio * factor],
+        "equal_sd_p": stats.pearsonr(a + b, a - b).pvalue,
+    }
+
+
 cc = collections.defaultdict(dict)
 for r in H:
     cc[r["mixture_id"]][r["data_seed"]] = r
@@ -279,6 +294,7 @@ for m, c in MET.items():
     R_D[m], rp = stats.pearsonr(a, b)
     SD_P[m] = p.std(ddof=1)
     out["center_controls"][m] = {"sd": {CC[0]: a.std(ddof=1), CC[1]: b.std(ddof=1), "proportional": SD_P[m]}, "n": [len(a), len(b), len(p)],
+                                 "paired_centers_first_over_second": paired_spread(a, b),
                                  "pooled_sd": SD_D[m], "df": df, "ci95": ci(SD_D[m], df), "bartlett_p": stats.bartlett(a, b, p).pvalue,
                                  "corr_same_data_seed": R_D[m], "corr_p": rp, "sd_difference": (a - b).std(ddof=1),
                                  "sd_difference_if_independent": math.sqrt(a.var(ddof=1) + b.var(ddof=1)),

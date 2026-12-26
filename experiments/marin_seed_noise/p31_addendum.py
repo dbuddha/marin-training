@@ -222,7 +222,7 @@ def schedab():
 
 
 def rerun_power(runs, shift_pct):
-    """Power of a paired t-test of rerun minus original on math, if a rerun differs like a new seed (worst case)."""
+    """Power against zero mean math change if reruns and originals are independent."""
     L = by_label(runs, "d512")
     ctl = {s: m for s, (_, m) in L["control"].items()}
     cm = control_means(ctl, (0, 1, 2))
